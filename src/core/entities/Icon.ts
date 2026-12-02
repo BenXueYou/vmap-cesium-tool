@@ -2,12 +2,14 @@ import * as Cesium from 'cesium';
 import type { Viewer, Entity, Color, HeightReference, VerticalOrigin, HorizontalOrigin } from 'cesium';
 import { BaseOverlay, type BaseOverlayOptions, type OverlayPosition } from './BaseOverlay';
 
+export type IconImage = string | HTMLCanvasElement | HTMLImageElement;
+
 /**
  * Icon 配置选项
  */
 export interface IconOptions extends BaseOverlayOptions {
-  /** 图片 URL 或 base64 */
-  image: string;
+  /** 图片 URL、base64 或浏览器合成图片 */
+  image: IconImage;
   /** 宽度（像素） */
   width?: number;
   /** 高度（像素） */
@@ -74,7 +76,7 @@ export class Icon extends BaseOverlay {
    */
   private createBillboardGraphics(options: IconOptions): Cesium.BillboardGraphics {
     return new Cesium.BillboardGraphics({
-      image: options.image,
+      image: new Cesium.ConstantProperty(options.image),
       width: options.width,
       height: options.height,
       scale: options.scale ?? 1.0,
@@ -183,7 +185,7 @@ export class Icon extends BaseOverlay {
   /**
    * 更新图片
    */
-  setImage(image: string): void {
+  setImage(image: IconImage): void {
     if (this.destroyed) return;
     if (this.entity.billboard) {
       this.entity.billboard.image = new Cesium.ConstantProperty(image);
@@ -218,7 +220,7 @@ export class Icon extends BaseOverlay {
     
     const now = Cesium.JulianDate.now();
     return {
-      image: billboard.image?.getValue(now)?.toString() || '',
+      image: billboard.image?.getValue(now) ?? '',
       width: billboard.width?.getValue(now),
       height: billboard.height?.getValue(now),
       scale: billboard.scale?.getValue(now),

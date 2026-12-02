@@ -62,6 +62,7 @@ export class OverlayServiceAdapter {
       enableHoverHandler: this.hoverEnabled,
       clickPickMinIntervalMs: options.clickPickMinIntervalMs,
       picking: options.picking,
+      ordering: options.ordering,
       onOverlayEditChange: options.onOverlayEditChange as any,
       onOverlayEditEnd: options.onOverlayEditEnd as any,
     });

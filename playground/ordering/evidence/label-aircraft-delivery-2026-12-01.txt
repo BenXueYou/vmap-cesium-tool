@@ -1,0 +1,3 @@
+Browser tab: 1, Title: "独立文字开发验收", URL: "http://127.0.0.1:7890/playground/ordering/label.html".
+There has been no change in the accessibility tree.
+The focused UI element is 0 AXWebArea 独立文字开发验收, URL: 127.0.0.1:7890/playground/ordering/label.html

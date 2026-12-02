@@ -6,6 +6,7 @@
 
 // 导出覆盖物服务
 export { OverlayService, resolveOverlayPickCandidates } from './overlay';
+export * from './overlay/ordering';
 export type {
   OverlayEditHandleOptions,
   OverlayEditOptions,

@@ -6,6 +6,7 @@
 
 // 导出覆盖物服务
 export { OverlayService } from './OverlayService';
+export * from './ordering';
 export type {
   OverlayEditHandleOptions,
   OverlayEditOptions,

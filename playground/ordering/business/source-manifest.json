@@ -1,0 +1,123 @@
+[
+  {
+    "source": "src/pages/largeScreen/hooks/device/deviceBillboardImage.ts",
+    "sha256": "4331430E3B2124DA80EE7B6E7E67AC050A5E0AEE49C3DFC4EBFD7898A6A565F6",
+    "copy": "deviceBillboardImage.ts",
+    "snapshotSha256": "4331430E3B2124DA80EE7B6E7E67AC050A5E0AEE49C3DFC4EBFD7898A6A565F6"
+  },
+  {
+    "source": "src/hooks/map/overlay/useOverlayPolylineLayer.ts",
+    "sha256": "755D1E4DCDB05E666B5539A4E8BE1EEC300F0A39292D313745CD944B30987C47",
+    "copy": "useOverlayPolylineLayer.ts",
+    "snapshotSha256": "C563F42DF8EFEFA6B94102AFD4FC095948BA6C60AE4F0CDCD9E99F37543499AF"
+  },
+  {
+    "source": "src/hooks/map/overlay/trajectoryTextureMaterial.ts",
+    "sha256": "04E9C929DD6DD7CC56E9CE8E7FAF5E91198F7F666E2DF87867759830F7E6B598",
+    "copy": "trajectoryTextureMaterial.ts",
+    "snapshotSha256": "C4CF9085114D5941DB080F0F77C81D8AB077CA198800611DDB00E1B3A54E63E0"
+  },
+  {
+    "source": "src/pages/largeScreen/hooks/device/countermeasureCountdown.ts",
+    "sha256": "687B17F910F0563A0DE7440376DA03CA67A42A044496875DD15B20819FB00977",
+    "copy": "countermeasureCountdown.ts",
+    "snapshotSha256": "687B17F910F0563A0DE7440376DA03CA67A42A044496875DD15B20819FB00977"
+  },
+  {
+    "source": "src/pages/largeScreen/hooks/device/useLargeScreenDeviceRenderer.ts",
+    "sha256": "6FD7675EFF8A525B6A6BA62E93BD0821472B53F15801D3443F61323E06ACEDC9",
+    "copy": "useLargeScreenDeviceRenderer.ts",
+    "snapshotSha256": "90880FAC0DCE0C4E47BCFCC74F5A5B0380E68BD6C498E215E09E9B43D395B37C"
+  },
+  {
+    "source": "src/pages/largeScreen/hooks/device/useLargeScreenDeviceData.ts",
+    "sha256": "51E0E47F77D1F11310D5114A33C2EEBDC22C65645C356BA60E5869DDFC2E9FE6",
+    "copy": "useLargeScreenDeviceData.ts",
+    "snapshotSha256": "C137EF4B973DFE983AC01DB0A92AA534D84A2D365AD57437F213FF4B0C01D869"
+  },
+  {
+    "source": "src/pages/largeScreen/hooks/device/deviceIcon.ts",
+    "sha256": "9D7E9A958A1807C131C5A975BE8FC91688CB7A9F7DAEA27119809EE3B0836D62",
+    "copy": "deviceIcon.ts",
+    "snapshotSha256": "0FB54B9CFECAC49707B07D5C020DD1B250D371A7FBA8FF0BD5D538AB213316BB"
+  },
+  {
+    "source": "src/utils/trajectoryTexture.ts",
+    "sha256": "D5E4B8ADDA07E5F568A80E078D8FA56916747FEE1D4F4DA093BF5788F8B9DD5D",
+    "copy": "trajectoryTexture.ts",
+    "snapshotSha256": "D5E4B8ADDA07E5F568A80E078D8FA56916747FEE1D4F4DA093BF5788F8B9DD5D"
+  },
+  {
+    "sha256": "5DFC275751A3AD4D469A32DAD7B2C010B05C32D5E3EDEED769571B06E9033ED9",
+    "source": "src/pages/largeScreen/largeScreen.data.ts",
+    "snapshotSha256": "DC804C6965A7EA9DF2F7BBD7C4B19DA2953B35225BB5EC611F1196108DB107F7",
+    "kind": "摘取SVG生成器",
+    "copy": "source/aircraftIcons.ts"
+  },
+  {
+    "sha256": "82F8ED592A0CFAF4A3A48821C25A35B7267E23F34322ADBB0644DE127047201D",
+    "source": "src/hooks/map/overlay/useOverlayIconLayer.ts",
+    "kind": "只读核对"
+  },
+  {
+    "sha256": "D972AAEE97C916DDE67C173782939EE69FDC438B117DD4488E220B8646E65E05",
+    "source": "src/hooks/map/overlay/useOverlayAreaLayer.ts",
+    "kind": "只读核对"
+  },
+  {
+    "sha256": "750E8E3F288B00ED5FEB89C043945492E2FF16722C18C42CB1244FA54738DF95",
+    "source": "src/pages/largeScreen/hooks/device/useLargeScreenDeviceSelector.ts",
+    "kind": "只读核对"
+  },
+  {
+    "sha256": "F6031684AA97F9DFB101B22F0E4B967753AE91AE8DD63552F4EE57B74E50250F",
+    "source": "src/pages/largeScreen/hooks/infoWindow/useLargeScreenInfoWindowChain.ts",
+    "kind": "只读核对"
+  },
+  {
+    "sha256": "C0F29199B1198E695B19D081312206B8E5E393F93AEA8542E3F12106816845B0",
+    "source": "src/pages/largeScreen/countermeasure/CounterDeviceModal.vue",
+    "kind": "只读参数核对"
+  },
+  {
+    "sha256": "BD3BFAA394032E14F72521B1CFA7A959E35DF8B18E37EDEAC7A8228093D41FDF",
+    "source": "src/pages/largeScreen/optoelectronics/GrabTrackingModal.vue",
+    "kind": "只读参数核对"
+  },
+  {
+    "sha256": "B125571F45518ACA34611BBB249BCC809E43596346938C9CB41F5078C59E6664",
+    "source": "src/assets/images/screen/card-fill.svg",
+    "snapshotSha256": "B125571F45518ACA34611BBB249BCC809E43596346938C9CB41F5078C59E6664",
+    "copy": "assets/card-fill.svg"
+  },
+  {
+    "sha256": "8FEA445C8248B8038233960FDF5B074520B45272B85DF76D22C8B4EEEB287942",
+    "source": "src/assets/images/screen/counter.png",
+    "snapshotSha256": "8FEA445C8248B8038233960FDF5B074520B45272B85DF76D22C8B4EEEB287942",
+    "copy": "assets/counter.png"
+  },
+  {
+    "sha256": "DE74FDBE9AD40173345D4CD1E2B684FCBB5E797F7B7CC37B42DCBAA20DCF6BB3",
+    "source": "src/assets/images/screen/default.png",
+    "snapshotSha256": "DE74FDBE9AD40173345D4CD1E2B684FCBB5E797F7B7CC37B42DCBAA20DCF6BB3",
+    "copy": "assets/default.png"
+  },
+  {
+    "sha256": "6D062AFCB4CD78FEA44FE4DCF3682F4544CBF5EA3C8028DE427CEE9612D3D1DB",
+    "source": "src/assets/images/screen/guangdian.png",
+    "snapshotSha256": "6D062AFCB4CD78FEA44FE4DCF3682F4544CBF5EA3C8028DE427CEE9612D3D1DB",
+    "copy": "assets/guangdian.png"
+  },
+  {
+    "sha256": "9B206B4A0952EFE56ABA5ED10CA5E6136F9AA7E800A2AD5F9FE8B83567FE8593",
+    "source": "src/assets/images/screen/offline.png",
+    "snapshotSha256": "9B206B4A0952EFE56ABA5ED10CA5E6136F9AA7E800A2AD5F9FE8B83567FE8593",
+    "copy": "assets/offline.png"
+  },
+  {
+    "sha256": "CB71B44DD403C3FADC4CA93DCA608549B5C9573655CCFBF967F4744CEF1AE8F8",
+    "source": "src/assets/images/screen/online.png",
+    "snapshotSha256": "CB71B44DD403C3FADC4CA93DCA608549B5C9573655CCFBF967F4744CEF1AE8F8",
+    "copy": "assets/online.png"
+  }
+]

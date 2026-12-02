@@ -1,0 +1,17 @@
+{
+  "failures": [],
+  "resources": {
+    "entities": 217,
+    "ownedRegistrations": 214,
+    "registrations": 214,
+    "canvases": 5,
+    "preRender": 1,
+    "postRender": 4
+  },
+  "status": {
+    "requested": "strict-2d",
+    "effective": "strict-2d",
+    "reason": "active",
+    "issues": []
+  }
+}

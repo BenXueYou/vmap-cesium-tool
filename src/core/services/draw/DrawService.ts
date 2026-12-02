@@ -1,4 +1,5 @@
 import * as Cesium from 'cesium';
+import { suspendOverlayOrdering } from '../overlay/ordering';
 import type { Cartesian3, Entity, Viewer } from 'cesium';
 
 import { DrawEntityFactory } from './entities/drawEntityFactory';
@@ -50,6 +51,7 @@ export type {
  * DrawService 类提供绘图相关的功能，包括创建、管理和交互各种绘图实体
  */
 export class DrawService {
+  private releaseOrdering?: () => void;
   // 私有属性：存储绘图会话数据
   private readonly store = new DrawSessionStore();
   // 私有属性：交互控制器，处理绘图过程中的用户交互
@@ -121,6 +123,7 @@ export class DrawService {
     }
 
     this.resetCurrentSession();
+    this.releaseOrdering = suspendOverlayOrdering(this.viewer);
     this.store.start(mode, options);
 
     // 解析测量主题
@@ -502,6 +505,8 @@ export class DrawService {
   }
 
   private resetCurrentSession(): void {
+    this.releaseOrdering?.();
+    this.releaseOrdering = undefined;
     this.store.getTempEntities().forEach((entity) => this.viewer.entities.remove(entity));
     this.store.setHintEntity(this.hintController.remove(this.store.getHintEntity()));
     this.store.resetTemp();

@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "recordedAt": "2026-12-01T09:07:03.777Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 16,
+    "viewport": [
+      1280,
+      720
+    ],
+    "mapViewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "cesium": "1.134.1",
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "visibility": "visible",
+    "focused": true,
+    "measurement": "同场景隐藏/显示37个独立Label，24图标和几何相同，5秒热缓存"
+  },
+  "rows": [
+    {
+      "withLabels": false,
+      "draw": {
+        "samples": 0,
+        "median": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameInterval": {
+        "samples": 0,
+        "median": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "resources": {
+        "entities": 69,
+        "registrations": 69,
+        "canvases": 5,
+        "preRenderListeners": 1,
+        "postRenderListeners": 3,
+        "morphStartListeners": 2,
+        "morphCompleteListeners": 2,
+        "entityListeners": 0
+      },
+      "hidden": false
+    },
+    {
+      "withLabels": true,
+      "draw": {
+        "samples": 0,
+        "median": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameInterval": {
+        "samples": 0,
+        "median": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "resources": {
+        "entities": 69,
+        "registrations": 69,
+        "canvases": 5,
+        "preRenderListeners": 1,
+        "postRenderListeners": 3,
+        "morphStartListeners": 2,
+        "morphCompleteListeners": 2,
+        "entityListeners": 0
+      },
+      "hidden": false
+    }
+  ],
+  "note": "draw仅屏幕平面CPU，frameInterval为整帧间隔，非GPU耗时；隐藏Label保留登记管理开销，不是完全移除Label的基线"
+}

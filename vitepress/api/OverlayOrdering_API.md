@@ -1,0 +1,316 @@
+# 可选二维分层与统一点击
+
+该接口已进入源码公共导出，本阶段未发布组件包。默认不启用。
+它提供受限的平面分层后端。第三阶段已增加当前机器的100/500/1000对象测量与兼容夹具，
+原始结果、测量口径和接入阻塞见 `playground/ordering/PHASE3.md`；不能作为生产性能承诺。
+最终源码的可见浏览器兼容复测45项：29通过、15明确不支持、1接入阻塞。
+100/500/1000台静态和更新负载分别测量；高频全量换图仍存在严重长帧，
+native 1000台换图还触发本机纹理图集上限。上述是第三阶段历史数据。
+独立Label已增加受限二维支持，最新能力和验收见 `playground/ordering/LABEL-SUPPORT.md`；
+原私有ready备份流程仍不能直接严格接入；显式迁移到下文“图片替换事务”后可使用独立严格路径。
+2026-12-01专项与可运行适配示例见仓库 `playground/ordering/IMAGE-UPDATES.md`。
+
+## 适用能力
+
+- `billboard` 平面内按 `layerOrder` 降序、`pickPriority` 降序、`orderIndex` 升序显示和拾取。
+- 不同平面按 `layerOrder` 叠放；每个 `geometry` 平面使用独立透明 Cesium Viewer。
+- **同一 geometry 平面内部保留原生 pass/zIndex**，`pickPriority/orderIndex` 只影响候选，
+  不能保证任意几何之间的视觉顺序。需要跨类型严格顺序时配置不同平面。
+- 几何接受 Entity 的 polygon、ellipse、rectangle、polyline，复用原 Property/MaterialProperty。
+  不改高度、CallbackProperty、ArcType、GLSL、贴地 zIndex 或原实体集合归属。
+- 图标平面接受独立 Label 或同一 Entity 的 Billboard+Label；两者共享排序，
+  同一 Entity 内文字绘制在图标之后；独立名称与图标同root且顺序元数据相等时文字在上。
+  Label 保留独立源 Entity/Graphics/Property，
+  文字、字体、颜色、描边、背景及 padding、水平原点、TOP/CENTER/BOTTOM、
+  pixelOffset、scale、distanceDisplayCondition 按当前帧读取。
+  必须显式 `disableDepthTestDistance: Infinity`，heightReference 为 NONE、eyeOffset 为零；
+  字体限定为业务已验的 `14px sans-serif` / `16px sans-serif`，其他字体明确报错或整场回退。
+  BASELINE、各种 byDistance 与几何同 Entity 的 Label 不支持，报错或整场回退。
+  文字通过浏览器 Canvas 测量/光栅化，非 Cesium SDF 像素复刻，描边边缘、字距可能不同。
+  当前真实验收覆盖业务的14/16px sans-serif中文名称、多行倒计时及数字/角度。
+  不保证任意字体、文字排版和多语言与原生完全一致，依赖原生字形效果时应整场native。
+- 仅支持椭球地形。Point、Model、任意 Primitive、粒子及非零 Billboard eyeOffset、
+  alignedAxis、贴地 Billboard、distanceDisplayCondition、各种 byDistance、imageSubRegion、
+  sizeInMeters、BASELINE 原点均未支持，显式报错或整场回退。
+  源码中 Circle/Polygon 的 `*-primitive` 根对象也不属于 Entity 几何支持范围。
+  若业务确需现有 Primitive 后端，使用 `unsupported: "native"` 保留原效果并检查状态；
+  不可无审核地修改业务 renderMode。
+- 图标接受 string、HTMLCanvasElement、HTMLImageElement；支持像素尺寸、scale、rotation、
+  pixelOffset、CENTER/TOP/BOTTOM 与水平原点、Color 乘色及显隐。
+  显示和命中使用相同图像快照和投影，透明像素向下穿透。
+- 三维及变形阶段恢复原生；严格屏幕顺序只在二维生效。
+
+示例默认四平面：10 图标、20 几何、30 几何、40 图标。
+几何按需创建辅助 Viewer；示例共三个 WebGL 上下文、两个屏幕 Canvas。
+该成本比实验参照更高，优点是轨迹/区域跨平面顺序明确。
+当前机器已执行100/500/1000对象、分散/重叠/屏外、运动与刷新帧时间分位数测量，
+并不等于这些规模均满足生产要求。低端硬件、移动端、上下文丢失和长时间稳定性未验收。
+连续变形、多世界、日期变更线、真实地形/3DTiles和非标准投影未专项验收。
+几何解绑删除对应镜像；编辑/维度暂停保留隐藏镜像、同步数据源，恢复时复用。
+几何属性改变或跨平面调整后仍需异步就绪。频繁几何增删尚不具备性能验收。
+
+## 创建与所有权
+
+```ts
+import {
+  createOverlayOrdering,
+  OverlayService,
+} from "@xingm/vmap-cesium-toolbar";
+
+const ordering = createOverlayOrdering(viewer, {
+  mode: "strict-2d", // 默认 native
+  unsupported: "error", // 或 native，默认 error
+  layers: [
+    { layerOrder: 10, kind: "billboard" },
+    { layerOrder: 20, kind: "geometry" },
+    { layerOrder: 30, kind: "geometry" },
+    { layerOrder: 40, kind: "billboard" },
+  ],
+});
+const overlays = new OverlayService(viewer, {
+  ordering: {}, // 加入已有 Viewer 配置
+});
+```
+
+同 Viewer 共享管理器和一个 LEFT_CLICK 协调器。无参数或空配置加入已有配置，
+显式不同配置立即报错。首个存活会话是控制器，可修改模式和交互分组；
+其销毁后控制权按创建顺序转移。其余会话只管理自己的登记。
+`OverlayService` 省略 ordering 时完全保留旧默认拾取、16项上限和旧选择入口。
+即使 `ordering.mode === "native"`，新接口也使用显式登记元数据排序，不能把它称为纯原生拾取。
+
+```ts
+const entity = viewer.entities.add({ /* 原来的 Entity 选项 */ });
+const detach = ordering.attachOrderedEntity(entity, {
+  layerOrder: 10,
+  pickPriority: 1,
+  orderIndex: 0,
+  interaction: { group: "items", priority: 0 },
+});
+
+ordering.setOverlayOrder(entity, { pickPriority: 0 });
+detach(); // 幂等；只恢复接管属性和移除镜像，不删除原实体
+ordering.clear(); // 解绑本会话所有对象
+ordering.destroy(); // 同时移除本会话订阅和暂停令牌，幂等
+```
+
+实体、集合、父子关系和业务对象生命周期始终由原调用方负责。
+原实体 `show` 不会因分层而改为 false；接管的是 Graphics.show。
+直接更换 Graphics、Graphics.show 和其他 Property 会同步；
+解绑恢复被接管的原 Property，接管后明确更新的可见性保留最新值。
+也可用 `updateSourceVisibility(entity, property)` 同时更新实体上被接管 Graphics 的显示资格。
+**删除原实体前先 detach**，不得让登记继续引用已由业务移除的逻辑对象。
+同一 Entity 不允许重复登记；其他会话不能更新其顺序。
+`root` 为显式逻辑根，默认 entity；根和子实体/备份纹理分别登记，候选按根去重。
+备份必须使用与原对象一致的顺序及交互元数据。
+
+## OverlayService 集成
+
+```ts
+const icon = overlays.addIcon({
+  position: [116.39, 39.9],
+  image: canvas,
+  layerOrder: 10,
+  pickPriority: 1, // 复用既有字段；组件不解释在线枚举
+  orderIndex: inputIndex,
+  interaction: { group: "items" },
+  onClick: handleClick,
+});
+overlays.setOverlayOrder(icon.getEntity(), { pickPriority: 0 });
+overlays.setOverlayPickPriority(icon.getEntity(), 1); // 同步新顺序
+overlays.pickOverlays(position);
+overlays.onOverlayClick(handleOrderedClick);
+overlays.getOrdering()?.getStatus();
+```
+
+BaseOverlayOptions 新增可选 layerOrder、orderIndex、interaction。
+启用 ordering 的服务仅自动登记显式提供 layerOrder 的覆盖物及其已知复合子实体。
+省略 interaction 表示仅展示；省略 orderIndex 采用登记顺序，倒序重建要显式保留原输入索引。
+服务的显式 `setOverlayOrder` 是运行时顺序更新入口，样式 update 不隐式更新顺序。
+服务内自动登记失败会撤销本次创建的覆盖物，避免产生失去管理的对象。
+外部 Entity 可用服务的 attachOrderedEntity，解绑仍不删除。
+旧 OverlayServiceAdapter、libs/CesiumOverlayService 的 addIcon 等仍返回原 Entity；
+显式 ordering 配置透传到核心服务。可通过已有 `getCoreService()` 使用新的顺序/拾取接口，
+公共新接口也可独立作用于其返回值，不必改变旧返回契约。
+
+## 显示与交互分开
+
+```ts
+ordering.setInteractionGroups(["items", "symbols"]);
+// symbols 的 interaction.priority 可大于 items。
+// 高交互优先级命中后独占，底下 items 不同时触发。
+ordering.setInteractionGroups(["regions"]); // 选择工具只允许区域
+ordering.setInteractionGroups([]); // 所有已登记对象穿透
+ordering.setInteractionGroups(null); // 允许所有显式具备 interaction 的组
+```
+
+`interaction.enabled` 默认 true；**省略整个 interaction 则不可交互**。
+组名由调用方定义，不是组件内的设备/飞机枚举。
+选择模式退出时重新设置查看分组。显示层级不决定哪些对象拦截点击。
+组内候选只排序一次，去重后以同一数组构造卡片和回调。
+
+```ts
+const result = ordering.pickOverlays(screenPosition);
+// result: { candidates, completeness, status }
+// candidate: { entity, root, layerOrder, pickPriority, orderIndex, interaction }
+const off = ordering.onOverlayClick((event) => {
+  // 同一 Viewer 的监听接收同一全局命中结果，附带 position。
+  // 仅需要本服务对象时，按 root 显式筛选，不重新排序。
+  showCards(event.candidates);
+});
+```
+
+二维图标候选使用屏幕快照，无16项上限；当前允许交互的组全为图标时 completeness 为 complete。
+有原生几何参与查询、或处于原生回退时为 native-limited。
+内部不传固定 drillPick limit，但这不等于引擎能返回任意遮挡/半透明几何的完整列表。
+几何创建或维度切换后异步构建期间，可能短暂空命中；
+status 表示模式/能力，不是所有几何纹理的 ready 保证。
+`entries` 和拾取结果的顺序元数据是快照；更新顺序后重新拾取或读取 entries。
+
+启用 ordering 的 OverlayService 用共享结果驱动既有 selection、回调和 hover，
+不再安装该服务自己的 LEFT_CLICK。点击防抖和 selectable 继续生效；
+最高交互组不允许选中时不会穿透选择较低组。
+仅一个服务拥有某根实体，所以不会同时回调图标与底下设备。
+应用层可使用统一事件处理列表，再由服务选择单个目标。
+**协调器无法阻止未接入的业务独立 ScreenSpaceEventHandler，也不接管 Cesium 默认 selectedEntity 事件。**
+接入时禁用重复的业务选择 handler 和原有无人机 DOM 镜像。
+
+## 编辑、绘制与按需绘制
+
+OverlayService 编辑、setDrawInteractionActive 及 DrawService 绘制时自动申请 Viewer 级暂停令牌：
+恢复原生显示，协调器暂停派发，原生编辑控制点照常工作，结束后恢复分层。
+多个工具的令牌互不覆盖。MarkService 通过自己的 OverlayService/DrawService 复用该机制，
+不迁移 Draw 注册表或代替 Mark/Draw 删除实体。自行实现工具时：
+
+```ts
+const resume = ordering.suspend();
+// 或 suspendOverlayOrdering(viewer)，无管理器时为空操作
+try {
+  // 使用现有原生编辑/绘制流程
+} finally {
+  resume();
+}
+```
+
+使用服务注册的覆盖物进行选中/高亮/编辑；外部 attach 仅负责排序与拾取，
+不会自动加入某个服务的 selection 注册表。Mark/Draw 完成的 Entity 可显式登记，
+工具删除它时先解绑。不要在尚未创建管理器时启动工具、再在工具进行中首次创建管理器。
+
+Camera/Entity 定义变化、图片完成解码及辅助场景的异步 requestRender 会唤醒主场景。
+Canvas 原地像素变化必须显式通知：
+
+```ts
+context.fillText("新名称", x, y);
+ordering.invalidateImage(entity);
+```
+
+纹理按引用、src、尺寸、revision、Color 缓存；图片/颜色变化时复制和回读一次，
+相机移动/旋转/缩放/拾取不逐帧 getImageData。同一 HTMLImageElement 换 src 会重建；
+尚未解码的新图暂用旧快照，load 后请求绘制。Canvas 仍是同一对象时由 revision 确认修改。
+异步业务响应是否过期仍由业务检查，样例有 revision 防止旧结果覆盖重建后的对象。
+CallbackProperty 的持续动画需要应用继续驱动帧，不能把 requestRender 模式当作动画时钟。
+
+污染图片、加载失败、初始化/渲染错误会通过状态报告并恢复原生；
+修正图片后 invalidateImage 或更换属性可重试。不会静默吞掉错误并继续宣称严格分层有效。
+该缓存不等同于 Cesium 原生 Billboard atlas 的 ready；
+业务现有依赖私有 collection.ready 的备份流程已在忠实夹具中确认阻塞：
+严格分层接管后备份的 Graphics.show 为false，120个真实绘制帧后仍不ready，
+待提交新图未应用；原生对照可结束。不能直接叠加运行，也不能把decode当成原生上传完成。
+本轮独立严格图片路径与保留原生ready分支的显式适配见下文；
+原业务必须迁移后才能使用，旧流程本身没有被隐式修改。
+
+## 图片替换事务
+
+`replaceImage` 是新的显式图片写入入口。只在本会话拥有该实体且当前
+`getStatus().effective === "strict-2d"` 时开始；错误所有者、未登记、没有生效的strict
+同步抛错。准备失败等异步错误拒绝Promise；必须处理拒绝。
+旧的直接修改 `image` / `invalidateImage` 契约不变，不会被偷偷转换成事务。
+
+```ts
+const abort = new AbortController();
+try {
+  const result = await ordering.replaceImage(entity, nextImage, { signal: abort.signal });
+  // phase === "draw-submitted"：屏幕Canvas已提交，显示与alpha命中使用同一快照。
+  // 不表示浏览器合成、显示器扫描或GPU完成。
+} catch (error) {
+  // OrderedImageUpdateError.code：prepare / draw / cancelled /
+  // superseded / detached / conflict。失败保留上一张已提交图片。
+}
+// 可在加载/准备/等待绘制期间取消。
+abort.abort();
+```
+
+支持string、HTMLImageElement、HTMLCanvasElement。请求时复制Canvas；异步图片加载后复制，
+检查非空、读取alpha，单边最多8192且总像素不超过16777216。准备期间源image Property不变，
+原图继续显示。白色乘色复用已准备快照与alpha；其他乘色沿用独立着色快照。
+事务帧先完整绘制到离屏屏幕缓冲，成功后交换屏幕Canvas节点及命中投影，
+才显式把源 `billboard.image` 写为 `new ConstantProperty(result.image)`。
+因此调用此API明确授权更换image Property；CallbackProperty身份不保留，show Property、
+Entity、集合、parent和独立Label均不改。返回Canvas需要原地修改时仍须 `invalidateImage(entity)`。
+
+同一Entity最新请求优先，旧请求以 `superseded` 拒绝且过期加载不能回写。
+外部更换Billboard、image Property或其当前求值时以 `conflict` 拒绝，不覆盖外部改图。
+原地修改输入HTMLImageElement的src期间不得复用该输入发起不同版本请求；使用独立Image或string URL，
+Canvas输入则在每次调用时冻结像素。
+网络/解码/污染/快照尺寸失败是 `prepare`；事务绘制失败是 `draw`，两者保留旧图与旧alpha，
+不因这一失败将全场宣称为native成功。原有非事务直接改图的运行时回退行为仍然保留。
+
+请求开始后若切到native、3D/变形或编辑暂停，事务继续保留旧源图并等待strict绘制恢复，
+此时“已准备”不等于“已提交”。隐藏/不可投影对象也等待其实际绘制，不设固定帧数成功或默认超时。
+不再需要等待时使用AbortSignal；detach、clear、destroy以 `detached` 拒绝并移除加载监听。
+另一个会话销毁不会取消当前所有者的请求；最后会话销毁会释放事务/平面缓冲。
+提交只证明Canvas绘制命令已成功发出，屏外裁剪不代表用户已看见像素。
+
+native期间不能新建此事务，也不提供通用原生atlas ready通知。
+业务迁移示例 `playground/ordering/compatibilityFixtures.ts` 的 `adaptedBusinessImageUpdater`
+在native保留原 `businessImageUpdater` 的ready/parent流程，在strict调用本接口；
+有效模式改变时取消旧分支并重放最新输入，dispose同时清理分支和状态订阅。
+所有updater须先dispose，再detach/删除实体，不能让原生备份与strict事务并行。
+业务实际待替换点为 `useLargeScreenDeviceRenderer.ts` 创建 `createDeviceBillboardImageUpdater` 的工厂调用，
+既有imageKey/缓存身份校验、copy Canvas、update/dispose调用和独立名称继续保留。
+业务仓库本轮只读，尚未实际接入。
+
+专项真实浏览器35项、兼容矩阵47项及同场24图标/37Label图片更新成本，
+见 `playground/ordering/IMAGE-UPDATES.md` 与同目录 `evidence/image-update-*`。
+事务引入一份待处理快照/alpha和每活跃图标平面一个额外屏幕缓冲；
+它修复ready等待路径，不解决高频全量换图容量问题。
+
+已经加载失败且无有效像素的 HTMLImageElement 会被能力检查报告。
+运行时失败回退时，该无效图标保持隐藏，避免引擎atlas因0尺寸停止渲染；
+其他对象恢复原生。修复图片后恢复分层；解绑仍恢复调用方原有show和image Property。
+
+## 状态与错误
+
+```ts
+ordering.setMode("strict-2d");
+const offStatus = ordering.onStatusChange((status) => {
+  // requested/effective: native | strict-2d
+  // reason: requested | active | scene-mode | unsupported | suspended
+  // issues: string[]
+});
+```
+
+unsupported:error 在登记/切换/不兼容的顺序更新时抛 OverlayOrderingCapabilityError；
+运行时属性改变、异步纹理或渲染错误通过状态报告、整场回退，不在渲染回调抛异常。
+unsupported:native 对已知不支持特性允许登记但整场回退；不能局部静默分层。
+修正全部能力问题且回到二维后自动恢复。
+不启用 ordering 的旧服务与适配器无需修改。
+
+## 业务最小接入
+
+1. Viewer 创建后统一建立控制会话；业务 hooks 仅传层级、交互组和原始数据。
+   区域/范围在20、轨迹在30、设备在10、飞机与飞手在40。
+2. 设备顺序仍由 `candidate = device.online ?? device.status ?? 0`、
+   `Number(candidate) === 1` 计算0/1优先级；同状态传原输入索引。
+   状态及图片更新时同步 setOverlayOrder/invalidateImage。
+3. 原图标、Label、GLSL轨迹、范围特效和私有 ready 备份先逐项检查能力，
+   不支持项选择显式 native 回退；不要悄悄删名称、替换特效或改变高度。
+4. useLargeScreenDeviceSelector 收敛为组件统一点击入口，保持 deviceNo 的业务去重，
+   对同一候选数组生成 InfoWindowChain 卡片和同索引回调。
+5. 单独验收 id、deviceId、deviceNo、registrationId 各不相同时，
+   卡片→详情/反制/光电参数的原值及来源完全一致；不修改请求兜底和字段映射。
+
+本阶段业务仓库只读，没有修改业务代码或执行业务请求链路。
+业务独立名称与雷达距离/角度Label的限定属性已有专项夹具与二维支持；
+不支持的Label属性仍然error明确拒绝/native整场回退。
+完整业务雷达、服务端产品图片、备份无闪烁和业务端到端仍未通过接入验收。
+当前机器规模数据不能代替目标硬件与完整业务场景容量验收。

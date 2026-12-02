@@ -38,6 +38,8 @@
         <span>{{ drawCount }} drawings</span>
       </div>
 
+      <WhiteModelPanel v-show="activeTab === 'buildings'" :viewer="viewer" />
+
       <template v-if="activeTab === 'toolbar'">
         <section class="section-block">
           <div class="section-title">初始化配置</div>
@@ -452,7 +454,7 @@
         </section>
       </template>
 
-      <template v-else>
+      <template v-else-if="activeTab === 'draw'">
         <section class="section-block">
           <div class="section-title">Draw 初始化与运行状态</div>
 
@@ -588,6 +590,7 @@
 
 <script lang="ts" setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import WhiteModelPanel from "./components/WhiteModelPanel.vue";
 import type { MapPluginOptions, ToolbarCallbacks } from "../src/index";
 import { i18n } from "../src/i18n";
 import { useOverlaySelectionBenchmark } from "./hooks/useOverlaySelectionBenchmark";
@@ -600,9 +603,10 @@ import { useMapInit } from "./useMapInit";
 import { toolbarButtonConfigs, toolbarLayersMenu, toolbarSearchMenu } from "./z.const";
 
 type Locale = "zh-CN" | "en-US";
-type TabId = "toolbar" | "overlay" | "draw";
+type TabId = "buildings" | "toolbar" | "overlay" | "draw";
 
 const tabs = [
+  { id: "buildings", label: "建筑白模" },
   { id: "toolbar", label: "Toolbar API" },
   { id: "overlay", label: "Overlay API" },
   { id: "draw", label: "Draw API" },
@@ -610,7 +614,7 @@ const tabs = [
 
 const { initMap, rebuildMap, destroyMap, viewer, mapPlugin, toolbarService, drawService } = useMapInit("cesiumContainer");
 
-const activeTab = ref<TabId>("toolbar");
+const activeTab = ref<TabId>("buildings");
 const locale = ref<Locale>(i18n.getLocale() as Locale);
 const message = ref("");
 let unsubscribeI18n: (() => void) | null = null;
@@ -935,17 +939,20 @@ onBeforeUnmount(() => {
 
 .tab-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
 }
 
 .tab-button {
   height: 36px;
+  padding: 0 8px;
   border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 9px;
   background: rgba(15, 23, 42, 0.5);
   color: rgba(226, 232, 240, 0.86);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .tab-button.active {

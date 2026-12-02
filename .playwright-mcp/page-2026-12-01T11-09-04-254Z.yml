@@ -1,0 +1,14 @@
+- main [ref=f2e3]:
+  - link [ref=f2e13] [cursor=pointer]:
+    - /url: https://cesium.com/
+    - img "Cesium ion" [ref=f2e14]
+  - complementary [ref=f2e15]:
+    - heading "地图兼容开发验收" [level=1] [ref=f2e16]
+    - button "运行兼容矩阵" [ref=f2e17]
+    - button "导出兼容记录" [disabled] [ref=f2e18]
+    - button "展示范围与雷达" [ref=f2e19]
+    - button "展示独立名称与刻度" [ref=f2e20]
+    - paragraph [ref=f2e21]: 等待开始
+    - list
+    - group [ref=f2e22]:
+      - generic "完整证据" [ref=f2e23]

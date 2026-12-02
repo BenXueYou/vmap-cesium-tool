@@ -1,0 +1,99 @@
+- main [ref=f11e3]:
+  - generic [ref=f11e4]:
+    - link [ref=f11e13] [cursor=pointer]:
+      - /url: https://cesium.com/
+      - img "Cesium ion" [ref=f11e14]
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - link "Cesium ion":
+                  - /url: https://cesium.com/
+                  - img "Cesium ion"
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - link "Cesium ion":
+                  - /url: https://cesium.com/
+                  - img "Cesium ion"
+  - complementary [ref=f11e15]:
+    - heading "地图分层" [level=1] [ref=f11e16]
+    - paragraph [ref=f11e17]: 蓝：在线设备 灰：离线设备粉：飞机 黄：飞手 青：轨迹
+    - generic [ref=f11e18]:
+      - button "重建" [ref=f11e19] [cursor=pointer]
+      - button "倒序重建" [ref=f11e20] [cursor=pointer]
+      - button "关闭分层" [ref=f11e46] [cursor=pointer]
+      - button "切换设备状态" [ref=f11e22] [cursor=pointer]
+      - button "显隐飞机与飞手" [ref=f11e23] [cursor=pointer]
+      - button "显隐区域与轨迹" [ref=f11e24] [cursor=pointer]
+      - button "选择区域" [ref=f11e25] [cursor=pointer]
+      - button "选择监控范围" [ref=f11e26] [cursor=pointer]
+      - button "选择轨迹" [ref=f11e27] [cursor=pointer]
+      - button "退出选择" [pressed] [ref=f11e28] [cursor=pointer]
+      - button "飞机移至设备" [ref=f11e29] [cursor=pointer]
+      - button "设备移至范围" [ref=f11e30] [cursor=pointer]
+      - button "更新设备名称" [ref=f11e31] [cursor=pointer]
+      - button "加载设备图片" [ref=f11e32] [cursor=pointer]
+      - button "24台设备重叠" [ref=f11e33] [cursor=pointer]
+      - button "切换二维 / 三维" [ref=f11e34] [cursor=pointer]
+      - button "编辑区域" [ref=f11e35] [cursor=pointer]
+      - button "解绑飞机" [ref=f11e36] [cursor=pointer]
+      - button "按需绘制" [ref=f11e37] [cursor=pointer]
+      - button "清空" [ref=f11e38] [cursor=pointer]
+      - button "移除场景" [ref=f11e39] [cursor=pointer]
+    - paragraph [ref=f11e40]: 查看模式：区域、范围和轨迹允许点击穿透；飞机与飞手优先响应。
+    - paragraph [ref=f11e41]: 已选择设备1
+    - list [ref=f11e47]:
+      - listitem [ref=f11e48]:
+        - button "设备1" [ref=f11e49] [cursor=pointer]
+      - listitem [ref=f11e50]:
+        - button "设备3" [ref=f11e51] [cursor=pointer]
+      - listitem [ref=f11e52]:
+        - button "设备5" [ref=f11e53] [cursor=pointer]
+      - listitem [ref=f11e54]:
+        - button "设备7" [ref=f11e55] [cursor=pointer]
+      - listitem [ref=f11e56]:
+        - button "设备9" [ref=f11e57] [cursor=pointer]
+      - listitem [ref=f11e58]:
+        - button "设备11" [ref=f11e59] [cursor=pointer]
+      - listitem [ref=f11e60]:
+        - button "设备13" [ref=f11e61] [cursor=pointer]
+      - listitem [ref=f11e62]:
+        - button "设备15" [ref=f11e63] [cursor=pointer]
+      - listitem [ref=f11e64]:
+        - button "设备17" [ref=f11e65] [cursor=pointer]
+      - listitem [ref=f11e66]:
+        - button "设备19" [ref=f11e67] [cursor=pointer]
+      - listitem [ref=f11e68]:
+        - button "设备21" [ref=f11e69] [cursor=pointer]
+      - listitem [ref=f11e70]:
+        - button "设备23" [ref=f11e71] [cursor=pointer]
+      - listitem [ref=f11e72]:
+        - button "设备2" [ref=f11e73] [cursor=pointer]
+      - listitem [ref=f11e74]:
+        - button "设备4" [ref=f11e75] [cursor=pointer]
+      - listitem [ref=f11e76]:
+        - button "设备6" [ref=f11e77] [cursor=pointer]
+      - listitem [ref=f11e78]:
+        - button "设备8" [ref=f11e79] [cursor=pointer]
+      - listitem [ref=f11e80]:
+        - button "设备10" [ref=f11e81] [cursor=pointer]
+      - listitem [ref=f11e82]:
+        - button "设备12" [ref=f11e83] [cursor=pointer]
+      - listitem [ref=f11e84]:
+        - button "设备14" [ref=f11e85] [cursor=pointer]
+      - listitem [ref=f11e86]:
+        - button "设备16" [ref=f11e87] [cursor=pointer]
+      - listitem [ref=f11e88]:
+        - button "设备18" [ref=f11e89] [cursor=pointer]
+      - listitem [ref=f11e90]:
+        - button "设备20" [ref=f11e91] [cursor=pointer]
+      - listitem [ref=f11e92]:
+        - button "设备22" [ref=f11e93] [cursor=pointer]
+      - listitem [ref=f11e94]:
+        - button "设备24" [ref=f11e95] [cursor=pointer]

@@ -18,6 +18,15 @@ import { isClosedPolygonSelfIntersecting } from '../../../utils/selfIntersection
 import { DrawHintController } from '../draw/labels/drawHint';
 import { resolveLabelStyle, resolveMeasurementTheme } from '../draw/measurementThemeResolver';
 import type { ResolvedMeasurementLabelStyle } from '../draw/types/drawTypes';
+import {
+  createOverlayOrdering,
+  suspendOverlayOrdering,
+  type OrderedEntityOptions,
+  type OrderedOverlayClick,
+  type OverlayOrder,
+  type OverlayOrderingOptions,
+  type OverlayOrderingSession,
+} from './ordering';
 
 type OverlayInstance = Marker | Label | Icon | SVG | InfoWindow | Polyline | Polygon | Rectangle | Circle | Ring;
 
@@ -64,6 +73,8 @@ const DEFAULT_SELECTION_HIGHLIGHT_COLOR = '#00E5FF';
  * 覆盖物服务选项
  */
 export interface OverlayServiceOptions {
+  /** 显式启用统一排序/点击；省略时保持旧行为。 */
+  ordering?: OverlayOrderingOptions;
   /** 是否启用 hover 处理器（默认 true） */
   enableHoverHandler?: boolean;
   /** 点击防抖/节流间隔（毫秒，默认 250） */
@@ -277,7 +288,11 @@ export class OverlayService {
   private viewer: Viewer;
   private overlays: Map<string, OverlayInstance> = new Map();
   private entityOverlayMap: Map<Entity, OverlayInstance> = new Map();
-  private options: Required<OverlayServiceOptions>;
+  private options: Required<Omit<OverlayServiceOptions, 'ordering'>>;
+  private ordering?: OverlayOrderingSession;
+  private readonly orderedDetachers = new Map<string, () => void>();
+  private releaseOrderingEdit?: () => void;
+  private releaseOrderingDraw?: () => void;
   private readonly picking: ResolvedOverlayPickingOptions;
   private readonly pickGovernor: PickGovernor;
   private hoverEnabled: boolean;
@@ -287,6 +302,7 @@ export class OverlayService {
   private nextId = 1;
   private clickHandler: Cesium.ScreenSpaceEventHandler | null = null;
   private hoverHandler: Cesium.ScreenSpaceEventHandler | null = null;
+  private removeCanvasPointerLeaveListener: (() => void) | null = null;
   private clickHighlightTargets: Entity[] = [];
   private hoverHighlightTargets: Entity[] = [];
   private selectedOverlayId: string | null = null;
@@ -362,7 +378,20 @@ export class OverlayService {
     if (this.hoverEnabled) {
       this.setupHoverHandler();
     }
-    this.setupClickHandler();
+    if (options.ordering) {
+      this.ordering = createOverlayOrdering(viewer, options.ordering);
+      this.ordering.onOverlayClick((event) => {
+        if (!this.isPointerSelectionInteractionAvailable()) return;
+        const now = Date.now();
+        if (now - this.lastClickPickAt < this.picking.clickDebounceMs) return;
+        this.lastClickPickAt = now;
+        const first = event.candidates[0]?.root as OverlayEntity | undefined;
+        const local = first && this.entityOverlayMap.has(first) && this.isOverlaySelectable(first) ? first : null;
+        this.handlePointerSelectionClick(local);
+      });
+    } else {
+      this.setupClickHandler();
+    }
     this.setupCameraHoverLifecycle();
   }
 
@@ -390,12 +419,35 @@ export class OverlayService {
       rootEntity._pickPriority = 0;
     }
     this.bindOverlayEntities(overlay);
+    const configuration = rootEntity._orderingOptions;
+    if (this.ordering && configuration) {
+      const detachers: (() => void)[] = [];
+      try {
+        this.collectOverlayEntities(rootEntity).forEach((entity) => {
+          detachers.push(this.ordering!.attachOrderedEntity(entity, { ...configuration, root: rootEntity }));
+        });
+      } catch (error) {
+        detachers.forEach((detach) =>
+          detach(),
+        );
+        this.unbindOverlayEntities(overlay);
+        this.overlays.delete(id);
+        this.creationOrderById.delete(id);
+        overlay.remove();
+        throw error;
+      }
+      this.orderedDetachers.set(id, () => detachers.forEach((detach) =>
+        detach(),
+      ));
+    }
   }
 
   /**
    * 注销覆盖物
    */
   unregisterOverlay(id: string): void {
+    this.orderedDetachers.get(id)?.();
+    this.orderedDetachers.delete(id);
     const overlay = this.overlays.get(id);
     if (overlay) {
       this.unbindOverlayEntities(overlay);
@@ -545,11 +597,51 @@ export class OverlayService {
     }
 
     root._pickPriority = pickPriority;
+    if (this.ordering) this.setOverlayOrder(root, { pickPriority });
     if (this.isHoverInteractionAvailable()) {
       this.refreshHover();
     }
 
     return true;
+  }
+
+  /** 外部实体仅登记，解绑不删除实体、不改变原集合和 parent。 */
+  attachOrderedEntity(entity: Entity, options: OrderedEntityOptions = {}): () => void {
+    return this.requireOrdering().attachOrderedEntity(entity, options);
+  }
+
+  setOverlayOrder(entityOrId: Entity | string, order: Partial<OverlayOrder>): boolean {
+    const entity = typeof entityOrId === 'string'
+      ? this.overlays.get(entityOrId)?.getEntity() : entityOrId;
+    if (!entity) return false;
+    const ordering = this.requireOrdering();
+    const entries = ordering.entries.filter((entry) =>
+      entry.root === entity || entry.entity === entity,
+    );
+    let updated = false;
+    entries.forEach((entry) => {
+      updated = ordering.setOverlayOrder(entry.entity, order) || updated;
+    });
+    if (updated && order.pickPriority !== undefined) (entity as OverlayEntity)._pickPriority = order.pickPriority;
+    return updated;
+  }
+
+  pickOverlays(position: Cesium.Cartesian2) {
+    return this.requireOrdering().pickOverlays(position);
+  }
+
+  onOverlayClick(listener: (event: OrderedOverlayClick) => void): () => void {
+    return this.requireOrdering().onOverlayClick(listener);
+  }
+
+  /** 控制器配置、图片失效与能力状态入口。 */
+  getOrdering(): OverlayOrderingSession | undefined {
+    return this.ordering;
+  }
+
+  private requireOrdering(): OverlayOrderingSession {
+    if (!this.ordering) throw new Error('请通过 OverlayServiceOptions.ordering 显式启用分层接口');
+    return this.ordering;
   }
 
   /**
@@ -649,6 +741,8 @@ export class OverlayService {
 
     this.clearSelectionForOverlay(id, 'removed');
     this.clearOverlayHighlightState(overlay);
+    this.orderedDetachers?.get(id)?.();
+    this.orderedDetachers?.delete(id);
     this.unbindOverlayEntities(overlay);
     overlay.remove();
     this.overlays.delete(id);
@@ -773,11 +867,14 @@ export class OverlayService {
 
     this.drawInteractionActive = next;
     if (next) {
+      this.releaseOrderingDraw = suspendOverlayOrdering(this.viewer);
       this.cancelPendingHoverFrame();
       this.clearHoverTargets();
       return;
     }
 
+    this.releaseOrderingDraw?.();
+    this.releaseOrderingDraw = undefined;
     this.resumeHoverAfterInteractionPause();
   }
 
@@ -819,6 +916,7 @@ export class OverlayService {
     }
 
     const handler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
+    this.releaseOrderingEdit = suspendOverlayOrdering(this.viewer);
     const state: OverlayEditState = {
       entity: target,
       kind,
@@ -966,6 +1064,8 @@ export class OverlayService {
     });
     state.handler.destroy();
     this.overlayEditState = null;
+    this.releaseOrderingEdit?.();
+    this.releaseOrderingEdit = undefined;
     this.overlayEditEnabled = false;
     this.clearPolygonNoIntersectionHint();
     this.emitOverlayEditEnd(entity, editOptions);
@@ -2344,9 +2444,14 @@ export class OverlayService {
       });
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
 
-    this.viewer.scene.canvas.addEventListener('mouseleave', () => {
+    const onPointerLeave = () => {
       this.handleCanvasPointerLeave();
-    });
+    };
+    this.removeCanvasPointerLeaveListener?.();
+    this.viewer.scene.canvas.addEventListener('mouseleave', onPointerLeave);
+    this.removeCanvasPointerLeaveListener = () => {
+      this.viewer.scene.canvas.removeEventListener('mouseleave', onPointerLeave);
+    };
   }
 
   /**
@@ -2403,6 +2508,11 @@ export class OverlayService {
     windowPosition: Cesium.Cartesian2,
     reason: 'click' | 'hover',
   ): OverlayEntity | null {
+    if (this.ordering) {
+      const root = this.ordering.pickOverlays(windowPosition).candidates[0]?.root as OverlayEntity | undefined;
+      if (!root || !this.entityOverlayMap.has(root)) return null;
+      return (reason === 'hover' ? !!root._hoverHighlight : this.isOverlaySelectable(root)) ? root : null;
+    }
     const pickedObjects = this.safeDrillPick(windowPosition);
     const candidates = resolveOverlayPickCandidates(pickedObjects, {
       reason,
@@ -3205,6 +3315,18 @@ export class OverlayService {
    * 销毁服务
    */
   destroy(): void {
+    if (this.ordering && this.overlayEditState) {
+      const state = this.overlayEditState;
+      this.releaseEditDrag(state);
+      state.handles.forEach((handle) => { this.viewer.entities.remove(handle); });
+      state.handler.destroy();
+      this.overlayEditState = null;
+    }
+    this.releaseOrderingEdit?.();
+    this.releaseOrderingDraw?.();
+    this.ordering?.destroy();
+    this.ordering = undefined;
+    this.orderedDetachers?.clear();
     this.clearPolygonNoIntersectionHint();
     this.setHighlightTargets(this.clickHighlightTargets, 'click', false);
     this.setHighlightTargets(this.hoverHighlightTargets, 'hover', false);
@@ -3222,6 +3344,8 @@ export class OverlayService {
     this.removeCameraMoveStartListener = null;
     this.removeCameraMoveEndListener?.();
     this.removeCameraMoveEndListener = null;
+    this.removeCanvasPointerLeaveListener?.();
+    this.removeCanvasPointerLeaveListener = null;
 
     this.clickHandler?.destroy();
     this.clickHandler = null;

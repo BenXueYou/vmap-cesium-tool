@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "head": "ec5486f71a52007381579b78eb703296415e8048",
+  "state": "strict-image-transaction-and-explicit-native-adapter-validated-business-not-migrated",
+  "files": [
+    {
+      "path": "src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "5213CE88FB2FDA209ABBFA53F3A6E5D9D918FDC3D0AC2B187EE02433BA0DC7A3"
+    },
+    {
+      "path": "src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "CE3CBF3E5615BCACC3F2686BCC22BD539E562871A1ADBFF2890364E5EFD894B5"
+    },
+    {
+      "path": "src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "7A3FC363A5A9C92E180951B76066692159F832E3B2E6DFCF7E60288DB6C4C843"
+    },
+    {
+      "path": "src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "8BC2B88BB008EA81164A46BCDE50B08CC70864707E0FFE0C3E39C3FC239EBFCB"
+    },
+    {
+      "path": "src/core/services/overlay/ordering/index.ts",
+      "sha256": "ABCC8078A350E72D80EF3B732A735775AA2BC97F5240477A3172DB4E82B0D8B4"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "34531CC1B3755EC8F394A6DB6AC83EBC2F9EA28774977EE744FC6B222254953D"
+    },
+    {
+      "path": "playground/ordering/imageUpdateChecks.ts",
+      "sha256": "097073CD9B086C3DE6B822E46F73C2AF12177474CD9214150B975890266DDBE9"
+    },
+    {
+      "path": "playground/ordering/LabelApp.vue",
+      "sha256": "35F1AD2AE4666D204C98F0143CF15982464325A11023776913BBE8D26AE1B8A5"
+    },
+    {
+      "path": "playground/ordering/compatibilityFixtures.ts",
+      "sha256": "DF140D18D67A4999B1FE83DD8A3997A832E113B0A47884CECC4E7F0833357665"
+    },
+    {
+      "path": "playground/ordering/compatibility.ts",
+      "sha256": "95B13061A483C9337160691A2F81B68E627790A71565D65B8A7EEB3FC8A95A86"
+    },
+    {
+      "path": "tests/OrderedImageUpdates.test.ts",
+      "sha256": "2A552E34745820C26A94CF925031B35F9CB2BEEDA3838DE14E3E615A5DD2C425"
+    },
+    {
+      "path": "tests/OrderedIconPlane.test.ts",
+      "sha256": "440AB4B2E81069A74EBBFE13A74207B96E08DA96FA644265B1B86B8702A6307C"
+    },
+    {
+      "path": "tests/fixtures/orderingConsumer.ts",
+      "sha256": "E5B32646154621F165CBC26F941257FD24300688B9305ABA11C154257005D52D"
+    },
+    {
+      "path": "playground/ordering/IMAGE-UPDATES.md",
+      "sha256": "FAA16332E555B40D238FDC6D8A8500895A473A39BC9E6928CA0B8000C6DF5AE3"
+    },
+    {
+      "path": "vitepress/api/OverlayOrdering_API.md",
+      "sha256": "18CFD245CB913D0718F1ADA106C1F8A1CCC04F2FCB94C4C8A0E00B0FF93BBACD"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "playground/App.vue",
+      "sha256": "7BAD5540B2B38A579B72009956684A727E1115B414EEE545DFAEFE70149F2B4A"
+    },
+    {
+      "path": "vite.config.js",
+      "sha256": "99339150BDCD0C11CA7EBCEB781EAD43FB62CFF01230B1923DC042189C7A981C"
+    }
+  ],
+  "checks": {
+    "labelChecks": 17,
+    "compatibility": {
+      "unsupported": 13,
+      "blocked": 1,
+      "pass": 33
+    },
+    "unitTests": 216,
+    "browserImageChecks": 35
+  }
+}

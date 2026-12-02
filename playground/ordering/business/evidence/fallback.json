@@ -1,0 +1,7 @@
+{
+  "failed": [],
+  "before": "影像服务请求失败，可切换离线演练或刷新重试",
+  "after": "离线演练：无地图影像，可重载页面重试",
+  "candidateCount": 24,
+  "layerCount": 0
+}

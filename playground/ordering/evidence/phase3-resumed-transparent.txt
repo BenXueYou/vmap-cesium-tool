@@ -1,0 +1,74 @@
+Browser tab: 1, Title: "地图分层", URL: "http://127.0.0.1:7890/playground/ordering.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~		41 text 命中24个对象
+~				44 button 设备1
++			45 container
++				46 AXListMarker 2. 
++				47 button 设备3
++			48 container
++				49 AXListMarker 3. 
++				50 button 设备5
++			51 container
++				52 AXListMarker 4. 
++				53 button 设备7
++			54 container
++				55 AXListMarker 5. 
++				56 button 设备9
++			57 container
++				58 AXListMarker 6. 
++				59 button 设备11
++			60 container
++				61 AXListMarker 7. 
++				62 button 设备13
++			63 container
++				64 AXListMarker 8. 
++				65 button 设备15
++			66 container
++				67 AXListMarker 9. 
++				68 button 设备17
++			69 container
++				70 AXListMarker 10. 
++				71 button 设备19
++			72 container
++				73 AXListMarker 11. 
++				74 button 设备21
++			75 container
++				76 AXListMarker 12. 
++				77 button 设备23
++			78 container
++				79 AXListMarker 13. 
++				80 button 设备2
++			81 container
++				82 AXListMarker 14. 
++				83 button 设备4
++			84 container
++				85 AXListMarker 15. 
++				86 button 设备6
++			87 container
++				88 AXListMarker 16. 
++				89 button 设备8
++			90 container
++				91 AXListMarker 17. 
++				92 button 设备10
++			93 container
++				94 AXListMarker 18. 
++				95 button 设备12
++			96 container
++				97 AXListMarker 19. 
++				98 button 设备14
++			99 container
++				100 AXListMarker 20. 
++				101 button 设备16
++			102 container
++				103 AXListMarker 21. 
++				104 button 设备18
++			105 container
++				106 AXListMarker 22. 
++				107 button 设备20
++			108 container
++				109 AXListMarker 23. 
++				110 button 设备22
++			111 container
++				112 AXListMarker 24. 
++				113 button 设备24
+The focused UI element is 1 AXWebArea 地图分层, URL: 127.0.0.1:7890/playground/ordering.html

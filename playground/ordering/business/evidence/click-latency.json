@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-02",
+  "failed": [],
+  "samples": [
+    {
+      "count": 8,
+      "actual": [
+        {
+          "latency": 247.69999992847443,
+          "candidates": 1
+        },
+        {
+          "latency": 12.399999976158142,
+          "candidates": 1
+        },
+        {
+          "latency": 14.199999928474426,
+          "candidates": 1
+        },
+        {
+          "latency": 16.200000047683716,
+          "candidates": 1
+        },
+        {
+          "latency": 12.099999904632568,
+          "candidates": 1
+        },
+        {
+          "latency": 13,
+          "candidates": 1
+        },
+        {
+          "latency": 11.899999976158142,
+          "candidates": 1
+        },
+        {
+          "latency": 15.600000023841858,
+          "candidates": 1
+        },
+        {
+          "latency": 12.899999976158142,
+          "candidates": 1
+        },
+        {
+          "latency": 12.5,
+          "candidates": 1
+        }
+      ]
+    },
+    {
+      "count": 100,
+      "actual": [
+        {
+          "latency": 7.799999952316284,
+          "candidates": 2
+        },
+        {
+          "latency": 14.700000047683716,
+          "candidates": 2
+        },
+        {
+          "latency": 13.300000071525574,
+          "candidates": 2
+        },
+        {
+          "latency": 11.799999952316284,
+          "candidates": 2
+        },
+        {
+          "latency": 14.600000023841858,
+          "candidates": 2
+        },
+        {
+          "latency": 12.5,
+          "candidates": 2
+        },
+        {
+          "latency": 11.100000023841858,
+          "candidates": 2
+        },
+        {
+          "latency": 13,
+          "candidates": 2
+        },
+        {
+          "latency": 15.200000047683716,
+          "candidates": 2
+        },
+        {
+          "latency": 13,
+          "candidates": 2
+        }
+      ]
+    }
+  ]
+}

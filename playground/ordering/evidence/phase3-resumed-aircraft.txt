@@ -1,0 +1,8 @@
+Browser tab: 1, Title: "地图分层", URL: "http://127.0.0.1:7890/playground/ordering.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 39, 41-112
++		41 text 命中1个对象
++			42 container
++				43 AXListMarker 1. 
++				44 button 飞机
+The focused UI element is 1 AXWebArea 地图分层, URL: 127.0.0.1:7890/playground/ordering.html

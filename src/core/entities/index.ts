@@ -22,7 +22,7 @@ export { Label } from './Label';
 export type { LabelOptions } from './Label';
 
 export { Icon } from './Icon';
-export type { IconOptions } from './Icon';
+export type { IconOptions, IconImage } from './Icon';
 
 export { SVG } from './SVG';
 export type { SvgOptions } from './SVG';

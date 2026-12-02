@@ -94,6 +94,7 @@ export type {
   MarkerOptions,
   LabelOptions,
   IconOptions,
+  IconImage,
   SvgOptions,
   InfoWindowOptions,
   PolylineOptions,
@@ -147,6 +148,26 @@ export type {
   MeasureMenuItem,
 } from './core/services';
 export { MarkService, MarkToolbar } from './core/services';
+export {
+  createOverlayOrdering,
+  suspendOverlayOrdering,
+  compareOverlayOrder,
+  OverlayOrderingCapabilityError,
+} from './core/services';
+export type {
+  OverlayOrder,
+  OrderedEntityOptions,
+  OrderedOverlay,
+  OrderedOverlayPick,
+  OrderedOverlayClick,
+  OverlayOrderingOptions,
+  OverlayOrderingStatus,
+  OverlayOrderingSession,
+  OrderedImageInput,
+  OrderedImageErrorCode,
+  OrderedImageCommit,
+} from './core/services';
+export { OrderedImageUpdateError } from './core/services';
 
 // ==================== 图层模块 ====================
 export { 

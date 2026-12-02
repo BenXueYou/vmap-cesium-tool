@@ -1,8 +1,10 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import cesium from "vite-plugin-cesium";
 import { resolve } from "path";
 import dts from "vite-plugin-dts";
+import { homedir } from "node:os";
+import { localWhiteModels } from "./playground/server/localWhiteModels.js";
 
 /**
  * VMap Cesium Tool Vite 配置
@@ -84,9 +86,13 @@ export default defineConfig(({ mode }) => {
     };
   }
 
+  const env = loadEnv(mode, process.cwd(), "WHITE_MODEL_");
+  const whiteModelDirectory = env.WHITE_MODEL_DATA_DIR
+    || resolve(homedir(), "Downloads/china-data");
+
   // 开发模式配置
   return {
-    plugins: [vue(), cesium()],
+    plugins: [vue(), cesium(), localWhiteModels(whiteModelDirectory)],
     optimizeDeps: {
       include: ["cesium", "tdt-terrain-cesium-plugin"],
     },

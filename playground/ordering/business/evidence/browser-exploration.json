@@ -1,0 +1,2147 @@
+{
+  "date": "2026-12-02",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "checks": [
+    {
+      "name": "完整真实属性场景严格二维生效",
+      "pass": true,
+      "actual": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "真实影像与注记成功响应",
+      "pass": true,
+      "actual": [
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t1.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t2.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t4.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t3.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t7.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t5.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t0.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/png"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        },
+        {
+          "host": "t6.tianditu.gov.cn",
+          "status": 200,
+          "type": "image/jpg"
+        }
+      ]
+    },
+    {
+      "name": "初次图片已通过事务绘制提交",
+      "pass": true,
+      "actual": [
+        {
+          "id": "icon_1_1796178404341",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_16_1796178404346",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_18_1796178404348",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_20_1796178404352",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_22_1796178404356",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_24_1796178404356",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_26_1796178404357",
+          "result": "draw-submitted"
+        },
+        {
+          "id": "icon_28_1796178404357",
+          "result": "draw-submitted"
+        }
+      ]
+    },
+    {
+      "name": "真实单击24候选在线优先且原输入序稳定",
+      "pass": true,
+      "actual": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "倒序创建保持原输入候选顺序",
+      "pass": true,
+      "actual": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "状态图片更新复用原Entity",
+      "pass": true,
+      "actual": {
+        "before": [
+          "icon_93_1796178412995",
+          "icon_95_1796178412996",
+          "icon_97_1796178412996",
+          "icon_99_1796178412996",
+          "icon_101_1796178412996",
+          "icon_103_1796178412996",
+          "icon_105_1796178412997",
+          "icon_107_1796178412997",
+          "icon_109_1796178412997",
+          "icon_111_1796178412997",
+          "icon_113_1796178412997",
+          "icon_115_1796178412998",
+          "icon_117_1796178412998",
+          "icon_119_1796178412998",
+          "icon_121_1796178412998",
+          "icon_123_1796178412998",
+          "icon_125_1796178412998",
+          "icon_127_1796178412999",
+          "icon_129_1796178412999",
+          "icon_131_1796178412999",
+          "icon_133_1796178412999",
+          "icon_135_1796178413001",
+          "icon_137_1796178413004",
+          "icon_139_1796178413006"
+        ],
+        "after": [
+          "icon_93_1796178412995",
+          "icon_95_1796178412996",
+          "icon_97_1796178412996",
+          "icon_99_1796178412996",
+          "icon_101_1796178412996",
+          "icon_103_1796178412996",
+          "icon_105_1796178412997",
+          "icon_107_1796178412997",
+          "icon_109_1796178412997",
+          "icon_111_1796178412997",
+          "icon_113_1796178412997",
+          "icon_115_1796178412998",
+          "icon_117_1796178412998",
+          "icon_119_1796178412998",
+          "icon_121_1796178412998",
+          "icon_123_1796178412998",
+          "icon_125_1796178412998",
+          "icon_127_1796178412999",
+          "icon_129_1796178412999",
+          "icon_131_1796178412999",
+          "icon_133_1796178412999",
+          "icon_135_1796178413001",
+          "icon_137_1796178413004",
+          "icon_139_1796178413006"
+        ]
+      }
+    },
+    {
+      "name": "状态切换排序同步",
+      "pass": true,
+      "actual": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        0,
+        1,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "光电窗口按钮及deviceId/missionId/missionType/防区来源",
+      "pass": true,
+      "actual": [
+        {
+          "action": "tracking",
+          "selected": {
+            "id": 1003,
+            "deviceId": 2003,
+            "deviceNo": "SN-3003",
+            "registrationId": "REG-4003",
+            "deviceName": "光电3",
+            "categoryCode": "EOD",
+            "deviceModel": "MODEL-2",
+            "defenceZoneId": "pilot-zone-501",
+            "online": 1,
+            "status": 1,
+            "longitude": 116.391156,
+            "latitude": 39.907896,
+            "altitude": 0,
+            "detectionRange": 650,
+            "effectiveRange": 0,
+            "productIconUrl": "/playground/ordering/business/assets/default.png",
+            "radarDeviceStatus": {
+              "radarWorkingMode": "RADAR_MECHANICAL_SCAN"
+            },
+            "optoelectronicDeviceStatus": {
+              "trackingStatus": 1
+            },
+            "countermeasureExecuting": false,
+            "frequencyBands": [
+              {
+                "index": 7,
+                "display": "2.4GHz"
+              }
+            ]
+          },
+          "operation": {
+            "route": "/b-detect/optoelectronic/task/seize",
+            "data": {
+              "deviceId": 2003,
+              "missionId": "pilot-mission-701",
+              "missionType": 1
+            },
+            "headers": {
+              "X-Defence-Zone-Ids": "pilot-zone-501"
+            }
+          }
+        },
+        {
+          "action": "detail",
+          "selected": {
+            "id": 1003,
+            "deviceId": 2003,
+            "deviceNo": "SN-3003",
+            "registrationId": "REG-4003",
+            "deviceName": "光电3",
+            "categoryCode": "EOD",
+            "deviceModel": "MODEL-2",
+            "defenceZoneId": "pilot-zone-501",
+            "online": 1,
+            "status": 1,
+            "longitude": 116.391156,
+            "latitude": 39.907896,
+            "altitude": 0,
+            "detectionRange": 650,
+            "effectiveRange": 0,
+            "productIconUrl": "/playground/ordering/business/assets/default.png",
+            "radarDeviceStatus": {
+              "radarWorkingMode": "RADAR_MECHANICAL_SCAN"
+            },
+            "optoelectronicDeviceStatus": {
+              "trackingStatus": 1
+            },
+            "countermeasureExecuting": false,
+            "frequencyBands": [
+              {
+                "index": 7,
+                "display": "2.4GHz"
+              }
+            ]
+          },
+          "operation": {
+            "route": "/b-detect/optoelectronic/task/details",
+            "params": {
+              "deviceId": 2003
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "反制参数保持deviceId与频段index及默认时长",
+      "pass": true,
+      "actual": {
+        "action": "counter",
+        "selected": {
+          "id": 1004,
+          "deviceId": 2004,
+          "deviceNo": "SN-3004",
+          "registrationId": "REG-4004",
+          "deviceName": "反制4",
+          "categoryCode": "JAM",
+          "deviceModel": "MODEL-3",
+          "defenceZoneId": "pilot-zone-501",
+          "online": 1,
+          "status": 2,
+          "longitude": 116.391156,
+          "latitude": 39.907896,
+          "altitude": 0,
+          "detectionRange": 0,
+          "effectiveRange": 450,
+          "productIconUrl": "/playground/ordering/business/assets/default.png",
+          "radarDeviceStatus": {
+            "radarWorkingMode": "RADAR_MECHANICAL_SCAN"
+          },
+          "optoelectronicDeviceStatus": {
+            "trackingStatus": 1
+          },
+          "countermeasureExecuting": false,
+          "frequencyBands": [
+            {
+              "index": 7,
+              "display": "2.4GHz"
+            }
+          ]
+        },
+        "operation": {
+          "route": "/b-detect/countermeasure/tasks/start",
+          "data": {
+            "deviceIds": [
+              2004
+            ],
+            "frequencyBands": [
+              {
+                "display": "2.4GHz",
+                "index": 7
+              }
+            ],
+            "emissionDuration": 5
+          },
+          "headers": {
+            "X-Defence-Zone-Ids": "pilot-zone-501"
+          }
+        }
+      }
+    },
+    {
+      "name": "区域选择独占",
+      "pass": true,
+      "actual": "1 · 演练防区"
+    },
+    {
+      "name": "范围模式只返回范围",
+      "pass": true,
+      "actual": [
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range",
+        "range"
+      ]
+    },
+    {
+      "name": "轨迹模式选择真实GLSL折线",
+      "pass": true,
+      "actual": 1
+    },
+    {
+      "name": "飞机覆盖设备单击只派发飞机",
+      "pass": true,
+      "actual": "1 · 飞机701"
+    },
+    {
+      "name": "真实飞机SVG透明像素允许24设备穿透",
+      "pass": true,
+      "actual": {
+        "dx": -22,
+        "dy": 22,
+        "indices": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          1,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23
+        ]
+      }
+    },
+    {
+      "name": "透明位置真实鼠标回调同候选数组",
+      "pass": false,
+      "actual": 1
+    },
+    {
+      "name": "原地图片/独立名称/轨迹更新保留设备身份",
+      "pass": true,
+      "actual": {
+        "id": "icon_168_1796178420999",
+        "image": 120
+      }
+    },
+    {
+      "name": "图片事务最新请求优先",
+      "pass": true,
+      "actual": "同Entity连续两次请求"
+    },
+    {
+      "name": "异步乱序保持最新名称",
+      "pass": true,
+      "actual": "最新名称"
+    },
+    {
+      "name": "隐藏设备移除缓存与更新器",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "name": "移除后重建新实体",
+      "pass": true,
+      "actual": "icon_198_1796178424096"
+    },
+    {
+      "name": "解绑外部Entity仍在源集合",
+      "pass": true,
+      "actual": "源Entity保留"
+    },
+    {
+      "name": "三维恢复原生",
+      "pass": true,
+      "actual": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "scene-mode",
+        "issues": []
+      }
+    },
+    {
+      "name": "回二维恢复严格分层",
+      "pass": true,
+      "actual": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "关闭分层恢复原生",
+      "pass": true,
+      "actual": "native"
+    },
+    {
+      "name": "按需绘制保留动态范围时钟与轨迹刷新",
+      "pass": true,
+      "actual": {
+        "entities": 311,
+        "ownedRegistrations": 308,
+        "registrations": 308,
+        "canvases": 5,
+        "preRender": 1,
+        "postRender": 4
+      }
+    },
+    {
+      "name": "销毁后资源恢复Viewer基线",
+      "pass": true,
+      "actual": {
+        "baseline": {
+          "entities": 0,
+          "canvases": 1,
+          "preRender": 0,
+          "postRender": 2
+        },
+        "disposed": {
+          "entities": 0,
+          "ownedRegistrations": 0,
+          "registrations": 0,
+          "canvases": 1,
+          "preRender": 0,
+          "postRender": 2
+        }
+      }
+    },
+    {
+      "name": "业务控制网络请求为零",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "name": "浏览器无未处理异常",
+      "pass": true,
+      "actual": []
+    }
+  ],
+  "performance": {
+    "small": {
+      "duration": 5043.700000047684,
+      "count": 8,
+      "mode": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "frameIntervals": [
+        21.100000023841858,
+        24.200000047683716,
+        19.399999976158142,
+        25.299999952316284,
+        21.600000023841858,
+        18,
+        22.299999952316284,
+        19.700000047683716,
+        27.899999976158142,
+        16.100000023841858,
+        28.200000047683716,
+        24.699999928474426,
+        20.800000071525574,
+        25.299999952316284,
+        25.899999976158142,
+        19.100000023841858,
+        22.899999976158142,
+        17,
+        32.5,
+        17.100000023841858,
+        39.10000002384186,
+        14.399999976158142,
+        19.100000023841858,
+        24.699999928474426,
+        18.40000009536743,
+        26.59999990463257,
+        105.90000009536743,
+        16,
+        12.899999976158142,
+        15.299999952316284,
+        15.899999976158142,
+        18.300000071525574,
+        15.799999952316284,
+        18,
+        20.600000023841858,
+        19.799999952316284,
+        18.100000023841858,
+        21,
+        30.700000047683716,
+        21.5,
+        28.399999976158142,
+        18.100000023841858,
+        25.699999928474426,
+        17.800000071525574,
+        27.699999928474426,
+        17.100000023841858,
+        18.399999976158142,
+        22.90000009536743,
+        26.09999990463257,
+        26.100000023841858,
+        24.5,
+        28.899999976158142,
+        20.200000047683716,
+        17.799999952316284,
+        28.90000009536743,
+        26.59999990463257,
+        18.90000009536743,
+        21.199999928474426,
+        27.800000071525574,
+        24.899999976158142,
+        21.699999928474426,
+        32.40000009536743,
+        25.399999976158142,
+        20.299999952316284,
+        28,
+        20.200000047683716,
+        35.60000002384186,
+        21.399999976158142,
+        20.5,
+        25.899999976158142,
+        22.5,
+        24.100000023841858,
+        19.199999928474426,
+        24.800000071525574,
+        25.600000023841858,
+        29.699999928474426,
+        14.700000047683716,
+        15.799999952316284,
+        21,
+        24.399999976158142,
+        24.600000023841858,
+        22,
+        24.800000071525574,
+        20.699999928474426,
+        27.100000023841858,
+        21.600000023841858,
+        20.899999976158142,
+        24.899999976158142,
+        16.100000023841858,
+        23.299999952316284,
+        19.100000023841858,
+        20.600000023841858,
+        17.799999952316284,
+        27,
+        30,
+        23.600000023841858,
+        28.600000023841858,
+        40,
+        18.600000023841858,
+        22.600000023841858,
+        28.09999990463257,
+        34.60000002384186,
+        29.700000047683716,
+        36.39999997615814,
+        17.899999976158142,
+        48.60000002384186,
+        22.5,
+        23.100000023841858,
+        34.199999928474426,
+        33.90000009536743,
+        20.299999952316284,
+        19.299999952316284,
+        15.800000071525574,
+        18.100000023841858,
+        22.299999952316284,
+        27.200000047683716,
+        21.59999990463257,
+        17.600000023841858,
+        30.800000071525574,
+        24.59999990463257,
+        19.5,
+        19.800000071525574,
+        18,
+        33.199999928474426,
+        23.700000047683716,
+        21.299999952316284,
+        21.90000009536743,
+        25.399999976158142,
+        19.299999952316284,
+        25.800000071525574,
+        15.699999928474426,
+        22.100000023841858,
+        21.100000023841858,
+        18.799999952316284,
+        27,
+        21.100000023841858,
+        25.700000047683716,
+        17.59999990463257,
+        23.40000009536743,
+        23,
+        18.699999928474426,
+        25.899999976158142,
+        26,
+        25.5,
+        20,
+        29.300000071525574,
+        21.699999928474426,
+        24,
+        24.800000071525574,
+        18.299999952316284,
+        32.200000047683716,
+        28.899999976158142,
+        30.399999976158142,
+        36.300000071525574,
+        40.699999928474426,
+        26.5,
+        30.899999976158142,
+        30.100000023841858,
+        21.700000047683716,
+        25.799999952316284,
+        37.39999997615814,
+        23.40000009536743,
+        31.199999928474426,
+        26.899999976158142,
+        27.90000009536743,
+        22.899999976158142,
+        26.299999952316284,
+        34.89999997615814,
+        41.800000071525574,
+        17.600000023841858,
+        30.09999990463257,
+        36.200000047683716,
+        30,
+        26.899999976158142,
+        38.10000002384186,
+        25.200000047683716,
+        27.09999990463257,
+        29.600000023841858,
+        18.800000071525574,
+        31.5,
+        34.799999952316284,
+        29.5,
+        32.700000047683716,
+        23,
+        31.899999976158142,
+        34.5,
+        31.5,
+        22.799999952316284,
+        18.899999976158142,
+        19,
+        20.40000009536743,
+        23.399999976158142,
+        22.699999928474426,
+        17.5,
+        17.5,
+        28.800000071525574,
+        37.699999928474426,
+        34,
+        32.90000009536743,
+        23,
+        31.299999952316284,
+        24.5
+      ],
+      "pickLatency": [
+        0.6000000238418579,
+        0.8000000715255737,
+        0.8999999761581421,
+        0.3999999761581421,
+        0.6000000238418579,
+        0.5,
+        0.8000000715255737,
+        1.5999999046325684,
+        0.8000000715255737,
+        0.7999999523162842
+      ],
+      "refreshCPU": [
+        0.5999999046325684,
+        1.1999999284744263,
+        0.7000000476837158,
+        0.8999999761581421,
+        1,
+        0.6999999284744263,
+        1.1999999284744263,
+        1.7000000476837158,
+        2,
+        1.8000000715255737
+      ],
+      "summary": {
+        "frames": {
+          "samples": 202,
+          "median": 23.600000023841858,
+          "p95": 36.300000071525574,
+          "p99": 41.800000071525574,
+          "max": 105.90000009536743
+        },
+        "picks": {
+          "samples": 10,
+          "median": 0.7999999523162842,
+          "p95": 1.5999999046325684,
+          "p99": 1.5999999046325684,
+          "max": 1.5999999046325684
+        },
+        "refreshes": {
+          "samples": 10,
+          "median": 1,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        }
+      },
+      "resources": {
+        "entities": 311,
+        "ownedRegistrations": 308,
+        "registrations": 308,
+        "canvases": 5,
+        "preRender": 1,
+        "postRender": 4
+      }
+    },
+    "medium": {
+      "duration": 5034.100000023842,
+      "count": 100,
+      "mode": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "frameIntervals": [
+        26.800000071525574,
+        23.59999990463257,
+        21.100000023841858,
+        21.300000071525574,
+        21.59999990463257,
+        21.300000071525574,
+        21.5,
+        19.600000023841858,
+        19.399999976158142,
+        21.199999928474426,
+        21.300000071525574,
+        18.699999928474426,
+        21.800000071525574,
+        19.299999952316284,
+        17.300000071525574,
+        22.59999990463257,
+        20.600000023841858,
+        18.100000023841858,
+        20.100000023841858,
+        22.299999952316284,
+        22.200000047683716,
+        21.799999952316284,
+        23.800000071525574,
+        28.899999976158142,
+        24.799999952316284,
+        47.39999997615814,
+        33.60000002384186,
+        23,
+        20.800000071525574,
+        23.399999976158142,
+        23.699999928474426,
+        23.5,
+        23.700000047683716,
+        28.700000047683716,
+        23,
+        21.199999928474426,
+        22.600000023841858,
+        23.100000023841858,
+        25.899999976158142,
+        26,
+        33.89999997615814,
+        26.200000047683716,
+        22.899999976158142,
+        25.899999976158142,
+        46,
+        106.5,
+        19.300000071525574,
+        19.299999952316284,
+        31.5,
+        24.399999976158142,
+        21.600000023841858,
+        20.399999976158142,
+        23.800000071525574,
+        24,
+        22.299999952316284,
+        20.799999952316284,
+        20.5,
+        24.5,
+        24.40000009536743,
+        27.199999928474426,
+        32.300000071525574,
+        54.39999997615814,
+        76.60000002384186,
+        34.5,
+        172.59999990463257,
+        42.800000071525574,
+        29.299999952316284,
+        113,
+        28.399999976158142,
+        52.5,
+        61.60000002384186,
+        27,
+        22.700000047683716,
+        27.299999952316284,
+        22.899999976158142,
+        27.200000047683716,
+        33.200000047683716,
+        32.59999990463257,
+        30.700000047683716,
+        36.10000002384186,
+        39,
+        27.699999928474426,
+        58.700000047683716,
+        53.700000047683716,
+        23.59999990463257,
+        27.90000009536743,
+        40.09999990463257,
+        26,
+        26.800000071525574,
+        28.600000023841858,
+        31.59999990463257,
+        26.5,
+        25.90000009536743,
+        22.899999976158142,
+        29.399999976158142,
+        23.799999952316284,
+        24.200000047683716,
+        23.700000047683716,
+        48.299999952316284,
+        32.89999997615814,
+        28.100000023841858,
+        31,
+        38.200000047683716,
+        33.299999952316284,
+        37.39999997615814,
+        32.10000002384186,
+        30,
+        28.399999976158142,
+        23.200000047683716,
+        25.399999976158142,
+        23.399999976158142,
+        25,
+        20.5,
+        22.700000047683716,
+        22.199999928474426,
+        49,
+        37.800000071525574,
+        29.600000023841858,
+        22.699999928474426,
+        22.399999976158142,
+        25.300000071525574,
+        24.399999976158142,
+        27,
+        26.200000047683716,
+        22.59999990463257,
+        22.600000023841858,
+        23.300000071525574,
+        24.699999928474426,
+        25.700000047683716,
+        24.899999976158142,
+        22.399999976158142,
+        23.600000023841858,
+        23.700000047683716,
+        19.899999976158142,
+        34.89999997615814,
+        29.799999952316284,
+        22.90000009536743,
+        21.399999976158142,
+        23.399999976158142,
+        19.700000047683716,
+        18.699999928474426,
+        21.5,
+        22.899999976158142,
+        21.100000023841858,
+        22.5,
+        23.600000023841858,
+        25.299999952316284,
+        24.300000071525574,
+        24.699999928474426,
+        26.100000023841858,
+        26.5,
+        26.5,
+        22.800000071525574,
+        23.59999990463257,
+        24.200000047683716,
+        37.200000047683716,
+        32.5,
+        20.199999928474426,
+        22.5,
+        23,
+        25,
+        27.800000071525574,
+        32.199999928474426,
+        24,
+        22,
+        22.899999976158142,
+        23.40000009536743,
+        22.09999990463257,
+        23.40000009536743,
+        23.59999990463257,
+        22.5,
+        22.700000047683716,
+        16.600000023841858,
+        20.100000023841858,
+        20.699999928474426
+      ],
+      "pickLatency": [
+        1.3000000715255737,
+        1.5,
+        0.8999999761581421,
+        1.100000023841858,
+        1.3000000715255737,
+        1.2000000476837158,
+        1.600000023841858,
+        0.7999999523162842,
+        0.7999999523162842,
+        1.1999999284744263
+      ],
+      "refreshCPU": [
+        9,
+        8.200000047683716,
+        9,
+        9.5,
+        9.900000095367432,
+        7.399999976158142,
+        8,
+        7.100000023841858,
+        7.5,
+        6.399999976158142
+      ],
+      "summary": {
+        "frames": {
+          "samples": 175,
+          "median": 24,
+          "p95": 52.5,
+          "p99": 113,
+          "max": 172.59999990463257
+        },
+        "picks": {
+          "samples": 10,
+          "median": 1.1999999284744263,
+          "p95": 1.600000023841858,
+          "p99": 1.600000023841858,
+          "max": 1.600000023841858
+        },
+        "refreshes": {
+          "samples": 10,
+          "median": 8,
+          "p95": 9.900000095367432,
+          "p99": 9.900000095367432,
+          "max": 9.900000095367432
+        }
+      },
+      "resources": {
+        "entities": 495,
+        "ownedRegistrations": 492,
+        "registrations": 492,
+        "canvases": 5,
+        "preRender": 1,
+        "postRender": 4
+      }
+    }
+  },
+  "operations": {
+    "opto": [
+      {
+        "action": "tracking",
+        "selected": {
+          "id": 1003,
+          "deviceId": 2003,
+          "deviceNo": "SN-3003",
+          "registrationId": "REG-4003",
+          "deviceName": "光电3",
+          "categoryCode": "EOD",
+          "deviceModel": "MODEL-2",
+          "defenceZoneId": "pilot-zone-501",
+          "online": 1,
+          "status": 1,
+          "longitude": 116.391156,
+          "latitude": 39.907896,
+          "altitude": 0,
+          "detectionRange": 650,
+          "effectiveRange": 0,
+          "productIconUrl": "/playground/ordering/business/assets/default.png",
+          "radarDeviceStatus": {
+            "radarWorkingMode": "RADAR_MECHANICAL_SCAN"
+          },
+          "optoelectronicDeviceStatus": {
+            "trackingStatus": 1
+          },
+          "countermeasureExecuting": false,
+          "frequencyBands": [
+            {
+              "index": 7,
+              "display": "2.4GHz"
+            }
+          ]
+        },
+        "operation": {
+          "route": "/b-detect/optoelectronic/task/seize",
+          "data": {
+            "deviceId": 2003,
+            "missionId": "pilot-mission-701",
+            "missionType": 1
+          },
+          "headers": {
+            "X-Defence-Zone-Ids": "pilot-zone-501"
+          }
+        }
+      },
+      {
+        "action": "detail",
+        "selected": {
+          "id": 1003,
+          "deviceId": 2003,
+          "deviceNo": "SN-3003",
+          "registrationId": "REG-4003",
+          "deviceName": "光电3",
+          "categoryCode": "EOD",
+          "deviceModel": "MODEL-2",
+          "defenceZoneId": "pilot-zone-501",
+          "online": 1,
+          "status": 1,
+          "longitude": 116.391156,
+          "latitude": 39.907896,
+          "altitude": 0,
+          "detectionRange": 650,
+          "effectiveRange": 0,
+          "productIconUrl": "/playground/ordering/business/assets/default.png",
+          "radarDeviceStatus": {
+            "radarWorkingMode": "RADAR_MECHANICAL_SCAN"
+          },
+          "optoelectronicDeviceStatus": {
+            "trackingStatus": 1
+          },
+          "countermeasureExecuting": false,
+          "frequencyBands": [
+            {
+              "index": 7,
+              "display": "2.4GHz"
+            }
+          ]
+        },
+        "operation": {
+          "route": "/b-detect/optoelectronic/task/details",
+          "params": {
+            "deviceId": 2003
+          }
+        }
+      }
+    ],
+    "counter": {
+      "action": "counter",
+      "selected": {
+        "id": 1004,
+        "deviceId": 2004,
+        "deviceNo": "SN-3004",
+        "registrationId": "REG-4004",
+        "deviceName": "反制4",
+        "categoryCode": "JAM",
+        "deviceModel": "MODEL-3",
+        "defenceZoneId": "pilot-zone-501",
+        "online": 1,
+        "status": 2,
+        "longitude": 116.391156,
+        "latitude": 39.907896,
+        "altitude": 0,
+        "detectionRange": 0,
+        "effectiveRange": 450,
+        "productIconUrl": "/playground/ordering/business/assets/default.png",
+        "radarDeviceStatus": {
+          "radarWorkingMode": "RADAR_MECHANICAL_SCAN"
+        },
+        "optoelectronicDeviceStatus": {
+          "trackingStatus": 1
+        },
+        "countermeasureExecuting": false,
+        "frequencyBands": [
+          {
+            "index": 7,
+            "display": "2.4GHz"
+          }
+        ]
+      },
+      "operation": {
+        "route": "/b-detect/countermeasure/tasks/start",
+        "data": {
+          "deviceIds": [
+            2004
+          ],
+          "frequencyBands": [
+            {
+              "display": "2.4GHz",
+              "index": 7
+            }
+          ],
+          "emissionDuration": 5
+        },
+        "headers": {
+          "X-Defence-Zone-Ids": "pilot-zone-501"
+        }
+      }
+    }
+  }
+}

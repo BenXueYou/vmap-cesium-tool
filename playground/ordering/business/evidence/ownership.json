@@ -1,0 +1,37 @@
+{
+  "failed": [],
+  "external": {
+    "collection": true,
+    "parent": true,
+    "graphics": true,
+    "imageProperty": true,
+    "position": true
+  },
+  "shared": {
+    "phase": "draw-submitted",
+    "entityRetained": true,
+    "stillStrict": true
+  },
+  "beforeDestroy": {
+    "entities": 311,
+    "ownedRegistrations": 308,
+    "registrations": 308,
+    "canvases": 5,
+    "preRender": 1,
+    "postRender": 4
+  },
+  "baseline": {
+    "entities": 0,
+    "canvases": 1,
+    "preRender": 0,
+    "postRender": 2
+  },
+  "afterDestroy": {
+    "entities": 0,
+    "ownedRegistrations": 0,
+    "registrations": 0,
+    "canvases": 1,
+    "preRender": 0,
+    "postRender": 2
+  }
+}

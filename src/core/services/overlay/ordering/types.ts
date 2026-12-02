@@ -1,0 +1,78 @@
+import type * as Cesium from "cesium";
+
+export interface OverlayOrder {
+  layerOrder: number;
+  pickPriority: number;
+  orderIndex: number;
+}
+
+export interface OrderedEntityOptions extends Partial<OverlayOrder> {
+  /** 复合图形、备份纹理显式指定同一逻辑根。 */
+  root?: Cesium.Entity;
+  /** 不传时仅展示；priority 最高的命中组独占本次交互。 */
+  interaction?: { group: string; priority?: number; enabled?: boolean };
+}
+
+export interface OverlayOrderingOptions {
+  mode?: "native" | "strict-2d";
+  unsupported?: "error" | "native";
+  /** billboard 平面接受受限 Billboard/Label；几何平面内部保留原生 pass/zIndex，每平面一个 WebGL 上下文。 */
+  layers?: { layerOrder: number; kind: "billboard" | "geometry" }[];
+}
+
+export interface OrderedOverlay extends OverlayOrder {
+  entity: Cesium.Entity;
+  root: Cesium.Entity;
+  interaction?: OrderedEntityOptions["interaction"];
+}
+
+export interface OverlayOrderingStatus {
+  requested: "native" | "strict-2d";
+  effective: "native" | "strict-2d";
+  reason: "requested" | "active" | "scene-mode" | "unsupported" | "suspended";
+  issues: readonly string[];
+}
+
+export interface OrderedOverlayPick {
+  candidates: OrderedOverlay[];
+  /** complete 仅保证当前二维图标/文字投影候选；原生几何仍有引擎限制。 */
+  completeness: "complete" | "native-limited";
+  status: OverlayOrderingStatus;
+}
+
+export interface OrderedOverlayClick extends OrderedOverlayPick {
+  position: Cesium.Cartesian2;
+}
+
+export class OverlayOrderingCapabilityError extends Error {
+  constructor(readonly issues: readonly string[]) {
+    super(`二维分层不支持：${issues.join("；")}`);
+    this.name = "OverlayOrderingCapabilityError";
+  }
+}
+
+export function compareOverlayOrder(left: OverlayOrder, right: OverlayOrder): number {
+  return right.layerOrder - left.layerOrder
+    || right.pickPriority - left.pickPriority
+    || left.orderIndex - right.orderIndex;
+}
+
+/** 输入已排序；交互过滤不再次排序，卡片与回调共享同一索引。 */
+export function resolveOrderedInteraction(
+  entries: OrderedOverlay[],
+  groups: readonly string[] | null,
+): OrderedOverlay[] {
+  const eligible = entries.filter(({ interaction }) =>
+    interaction?.enabled !== false && !!interaction
+    && (groups === null || groups.includes(interaction.group)),
+  );
+  const priority = Math.max(...eligible.map(({ interaction }) =>
+    interaction?.priority ?? 0,
+  ));
+  const roots = new Set<Cesium.Entity>();
+  return eligible.filter((entry) => {
+    if ((entry.interaction?.priority ?? 0) !== priority || roots.has(entry.root)) return false;
+    roots.add(entry.root);
+    return true;
+  });
+}

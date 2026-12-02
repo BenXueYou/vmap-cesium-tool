@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-01T09:21:34.512Z",
+  "environment": {
+    "recordedAt": "2026-12-01T09:21:34.512Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 16,
+    "viewport": [
+      1280,
+      720
+    ],
+    "mapViewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "cesium": "1.134.1",
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "visibility": "visible",
+    "focused": true,
+    "measurement": "24图标/37独立Label和几何；真实帧属性/状态回归，画面另存截图"
+  },
+  "checks": [
+    {
+      "name": "独立Label进入strict",
+      "pass": true,
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "同坐标24个根、在线优先输入序",
+      "pass": true,
+      "evidence": [
+        "device-1",
+        "device-3",
+        "device-5",
+        "device-7",
+        "device-9",
+        "device-11",
+        "device-13",
+        "device-15",
+        "device-17",
+        "device-19",
+        "device-21",
+        "device-23",
+        "device-2",
+        "device-4",
+        "device-6",
+        "device-8",
+        "device-10",
+        "device-12",
+        "device-14",
+        "device-16",
+        "device-18",
+        "device-20",
+        "device-22",
+        "device-24"
+      ]
+    },
+    {
+      "name": "名称点击按根去重24项",
+      "pass": true
+    },
+    {
+      "name": "位置与CallbackProperty原引用保留",
+      "pass": true
+    },
+    {
+      "name": "Callback动态更新",
+      "pass": true
+    },
+    {
+      "name": "直接scale/pixelOffset更新保留",
+      "pass": true
+    },
+    {
+      "name": "直接Graphics.show隐藏后文字区域不命中",
+      "pass": true
+    },
+    {
+      "name": "直接Graphics.show恢复后文字区域命中",
+      "pass": true
+    },
+    {
+      "name": "超出字体子集整场回退",
+      "pass": true
+    },
+    {
+      "name": "修正字体后恢复strict",
+      "pass": true
+    },
+    {
+      "name": "全部Label隐藏",
+      "pass": true
+    },
+    {
+      "name": "按需绘制更新仍在strict",
+      "pass": true
+    },
+    {
+      "name": "解绑保留源Entity/Graphics/parent",
+      "pass": true
+    },
+    {
+      "name": "第二会话释放后第一会话仍有效",
+      "pass": true
+    },
+    {
+      "name": "三维恢复原生",
+      "pass": true
+    },
+    {
+      "name": "二维恢复分层",
+      "pass": true
+    },
+    {
+      "name": "资源释放",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "entities": 70,
+          "registrations": 68,
+          "canvases": 5,
+          "preRenderListeners": 1,
+          "postRenderListeners": 3,
+          "morphStartListeners": 2,
+          "morphCompleteListeners": 2,
+          "entityListeners": 0
+        },
+        "after": {
+          "entities": 0,
+          "registrations": 0,
+          "canvases": 1,
+          "preRenderListeners": 0,
+          "postRenderListeners": 2,
+          "morphStartListeners": 1,
+          "morphCompleteListeners": 0,
+          "entityListeners": 0
+        }
+      }
+    }
+  ],
+  "note": "属性与状态检查不替代人工截图；未通过项保留"
+}

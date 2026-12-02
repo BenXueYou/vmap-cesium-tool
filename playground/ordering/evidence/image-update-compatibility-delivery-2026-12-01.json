@@ -1,0 +1,633 @@
+{
+  "environment": {
+    "recordedAt": "2026-12-01T11:30:45.767Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 16,
+    "viewport": [
+      1280,
+      720
+    ],
+    "mapViewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "cesium": "1.134.1",
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "visibility": "visible",
+    "focused": true,
+    "measurement": "rAF/postRender CPU时间；不包含GPU完成时间。图标无独立Label，Label另作兼容阻塞验收。"
+  },
+  "before": {
+    "entities": 0,
+    "registrations": 0,
+    "canvases": 1,
+    "preRenderListeners": 0,
+    "postRenderListeners": 2,
+    "morphStartListeners": 1,
+    "morphCompleteListeners": 0,
+    "entityListeners": 0
+  },
+  "after": {
+    "entities": 0,
+    "registrations": 0,
+    "canvases": 1,
+    "preRenderListeners": 0,
+    "postRenderListeners": 2,
+    "morphStartListeners": 1,
+    "morphCompleteListeners": 0,
+    "entityListeners": 0
+  },
+  "results": [
+    {
+      "name": "重复OverlayService创建/销毁：mouseleave监听归零",
+      "result": "pass",
+      "evidence": {
+        "retained": 0
+      }
+    },
+    {
+      "name": "真实120×147合成图：Canvas",
+      "result": "pass",
+      "evidence": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "candidates": 1,
+        "sourceSize": [
+          120,
+          147
+        ]
+      }
+    },
+    {
+      "name": "真实120×147合成图：HTMLImageElement",
+      "result": "pass",
+      "evidence": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "candidates": 1,
+        "sourceSize": [
+          120,
+          147
+        ]
+      }
+    },
+    {
+      "name": "真实120×147合成图：string",
+      "result": "pass",
+      "evidence": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "candidates": 1,
+        "sourceSize": [
+          120,
+          147
+        ]
+      }
+    },
+    {
+      "name": "同Canvas原地清空+invalidate：透明像素穿透",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "同Canvas原地重绘+invalidate：恢复命中",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "异步换图仍保留原Entity",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "父子复合根去重",
+      "result": "pass",
+      "evidence": {
+        "candidates": [
+          "8084e7b9-9721-4bac-b4ec-7b671c20c51d"
+        ]
+      }
+    },
+    {
+      "name": "外部Entity解绑保留集合所有权/父子关系",
+      "result": "pass",
+      "evidence": {
+        "isShowing": true
+      }
+    },
+    {
+      "name": "独立Label/error",
+      "result": "pass",
+      "evidence": {
+        "error": "",
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "originalRetained": true
+      }
+    },
+    {
+      "name": "独立Label/native",
+      "result": "pass",
+      "evidence": {
+        "error": "",
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "originalRetained": true
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.eyeOffset",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "b86b1516-81bf-49ff-bc79-a4f383fc2c94：Billboard.eyeOffset"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.alignedAxis",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "b28c68e8-5193-41cf-88e4-1ca50a2daf91：Billboard.alignedAxis"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.heightReference",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "a36365f3-bfc6-4c05-b02b-4845c40ec70c：Billboard.heightReference"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.sizeInMeters",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "3b6802f0-f594-40f4-b929-66e7b1b440eb：Billboard.sizeInMeters"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.BASELINE",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "5e3823b4-327b-4cb3-a55c-d4775ea7cad3：Billboard.BASELINE"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.imageSubRegion",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "a73a70d2-a235-44f2-aed8-669d47e526fc：Billboard.imageSubRegion"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.distanceDisplayCondition",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "c9fb4f9b-f741-4c24-8dee-f9ef992583de：Billboard.distanceDisplayCondition"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.scaleByDistance",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "3ecbb927-3db7-49e6-a77d-78159494a25d：Billboard.scaleByDistance"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.translucencyByDistance",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "0d52da5f-7557-4471-b159-eeff4a69d20a：Billboard.translucencyByDistance"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：Billboard.pixelOffsetScaleByDistance",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "a7801dae-0d5d-4f16-8fb4-d7f5ba7966ec：Billboard.pixelOffsetScaleByDistance"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：point",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "4bc12ca5-972e-4486-ba7d-19f7044f08a6：point"
+        ]
+      }
+    },
+    {
+      "name": "显式不支持：model",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "d1c1862e-fdd0-469e-b2f7-3356aa8477c5：model"
+        ]
+      }
+    },
+    {
+      "name": "真实Circle Primitive根：显式整场回退",
+      "result": "unsupported",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "circle_1_1796124630555：几何平面仅接受 polygon/ellipse/rectangle/polyline"
+        ]
+      }
+    },
+    {
+      "name": "24台完全同坐标：全部候选及状态/输入顺序",
+      "result": "pass",
+      "evidence": {
+        "count": 24,
+        "completeness": "complete",
+        "firstIndexes": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "positionsUnchanged": true
+      }
+    },
+    {
+      "name": "1000台完全同坐标：全部候选及状态/输入顺序",
+      "result": "pass",
+      "evidence": {
+        "count": 1000,
+        "completeness": "complete",
+        "firstIndexes": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "positionsUnchanged": true
+      }
+    },
+    {
+      "name": "原业务私有ready备份/native",
+      "result": "pass",
+      "evidence": {
+        "frames": 120,
+        "applied": true,
+        "state": {
+          "uploading": false,
+          "pending": false,
+          "originalReady": true,
+          "fallbackReady": false
+        },
+        "status": {
+          "requested": "native",
+          "effective": "native",
+          "reason": "requested",
+          "issues": []
+        }
+      }
+    },
+    {
+      "name": "原业务私有ready备份/strict-2d",
+      "result": "blocked",
+      "evidence": {
+        "frames": 120,
+        "applied": false,
+        "state": {
+          "fallback": "3ebd2628-7680-4d2d-9f6c-fd4a8f1357ae",
+          "uploading": false,
+          "pending": true,
+          "originalReady": false,
+          "fallbackReady": false
+        },
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        }
+      }
+    },
+    {
+      "name": "适配业务图片替换/native",
+      "result": "pass",
+      "evidence": {
+        "state": {
+          "result": "native-ready-path",
+          "native": {
+            "uploading": false,
+            "pending": false,
+            "originalReady": true,
+            "fallbackReady": false
+          }
+        },
+        "status": {
+          "requested": "native",
+          "effective": "native",
+          "reason": "requested",
+          "issues": []
+        },
+        "entities": 1
+      }
+    },
+    {
+      "name": "适配业务图片替换/strict-2d",
+      "result": "pass",
+      "evidence": {
+        "state": {
+          "result": "draw-submitted"
+        },
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "entities": 1
+      }
+    },
+    {
+      "name": "旧默认OverlayService未启用ordering",
+      "result": "pass",
+      "evidence": {
+        "ordering": false
+      }
+    },
+    {
+      "name": "同Viewer Draw+Mark并行暂停",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "suspended",
+        "issues": []
+      }
+    },
+    {
+      "name": "Draw结束不会覆盖Mark暂停令牌",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "suspended",
+        "issues": []
+      }
+    },
+    {
+      "name": "最后工具结束恢复strict",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "多Overlay销毁保留外部Entity",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "范围0/10/20/30、96短圆弧和3波纹：源契约",
+      "result": "pass",
+      "evidence": {
+        "zIndex": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "entities": 296,
+        "dynamicRipples": 3,
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "warning": "同一geometry平面的视觉顺序仍遵循原生pass/zIndex；不能证明任意几何排序"
+      }
+    },
+    {
+      "name": "真实雷达8段动态扇形：保留源Property和贴地分类",
+      "result": "pass",
+      "evidence": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "bands": 8,
+        "warning": "仅实体扫描拖尾；完整雷达距离/角度Label另见专项验收"
+      }
+    },
+    {
+      "name": "三维显式回退",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "scene-mode",
+        "issues": []
+      }
+    },
+    {
+      "name": "回二维恢复并命中",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "requestRenderMode直接Entity更新",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "外部Entity显隐：隐藏不命中",
+      "result": "pass",
+      "evidence": {
+        "show": false
+      }
+    },
+    {
+      "name": "外部Entity显隐：恢复命中",
+      "result": "pass",
+      "evidence": {
+        "show": true
+      }
+    },
+    {
+      "name": "容器缩放1280×720：画布/投影/拾取一致",
+      "result": "pass",
+      "evidence": {
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 720,
+            "cssWidth": 1280,
+            "cssHeight": 720
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "cssWidth": 1280,
+            "cssHeight": 720
+          }
+        ],
+        "dpr": 1
+      }
+    },
+    {
+      "name": "热缓存30帧+24次拾取不回读",
+      "result": "pass",
+      "evidence": {
+        "reads": 0
+      }
+    },
+    {
+      "name": "失败图片显式整场回退",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "c2dd7828-6f3f-40aa-9ac0-49b116a9b9e9：图片加载失败，无有效像素"
+        ]
+      }
+    },
+    {
+      "name": "失败图片修复恢复",
+      "result": "pass",
+      "evidence": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      }
+    },
+    {
+      "name": "上下文分配与销毁后DOM画布",
+      "result": "pass",
+      "evidence": {
+        "observedDistinctContexts": {
+          "2d": 2133,
+          "webgl2": 2
+        },
+        "domCanvasesAfterCleanup": 1,
+        "limitation": "记录整个兼容矩阵观察到的不同context分配；不表示存活数/显存，不强制GC"
+      }
+    }
+  ],
+  "message": "兼容检查完成"
+}

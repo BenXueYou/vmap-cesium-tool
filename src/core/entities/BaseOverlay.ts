@@ -2,6 +2,7 @@ import * as Cesium from 'cesium';
 import type { Viewer, Entity } from 'cesium';
 import { coordinateService } from '../mapProviders/coordinates/CoordinateService';
 import type { CoordSystem } from '../mapProviders/coordinates/types';
+import type { OrderedEntityOptions } from '../services/overlay/ordering/types';
 
 /**
  * 覆盖物位置类型
@@ -30,6 +31,12 @@ export interface BaseOverlayOptions {
   selectable?: boolean;
   /** 屏幕拾取业务优先级，数值越大越优先（默认 0） */
   pickPriority?: number;
+  /** 显式登记到可选二维分层平面；旧调用方省略时保持原生。 */
+  layerOrder?: number;
+  /** 同优先级原始输入顺序；省略时采用登记顺序。 */
+  orderIndex?: number;
+  /** 通用交互资格，独立于显示层级。 */
+  interaction?: OrderedEntityOptions["interaction"];
   /** 自定义元数据 */
   metadata?: Record<string, any>;
   /** 兼容旧版图层分组键 */
@@ -68,6 +75,7 @@ export interface OverlayEntity extends Entity {
   _selectableInferred?: boolean;
   /** 屏幕拾取业务优先级 */
   _pickPriority?: number;
+  _orderingOptions?: OrderedEntityOptions;
   /** 高亮联动的实体集合 */
   _highlightEntities?: Entity[];
   /** 当前是否处于高亮状态 */
@@ -179,6 +187,14 @@ export abstract class BaseOverlay {
     (this.entity as OverlayEntity)._pickPriority = Number.isFinite(options.pickPriority)
       ? options.pickPriority
       : 0;
+    if (options.layerOrder !== undefined) {
+      (this.entity as OverlayEntity)._orderingOptions = {
+        layerOrder: options.layerOrder,
+        pickPriority: options.pickPriority,
+        orderIndex: options.orderIndex,
+        interaction: options.interaction,
+      };
+    }
   }
 
   /**

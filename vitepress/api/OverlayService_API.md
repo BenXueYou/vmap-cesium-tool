@@ -34,6 +34,7 @@ constructor(viewer: Viewer, options?: OverlayServiceOptions)
 
 ```ts
 interface OverlayServiceOptions {
+  ordering?: OverlayOrderingOptions;
   enableHoverHandler?: boolean;
   clickPickMinIntervalMs?: number;
   picking?: OverlayPickingOptions;
@@ -41,6 +42,9 @@ interface OverlayServiceOptions {
   onOverlayEditEnd?: (entity: Entity | null) => void;
 }
 ```
+
+`ordering` 为显式可选能力，省略时保持原默认行为。配置、公共接口及限制见
+[可选二维分层与统一点击](./OverlayOrdering_API.md)。
 
 ### OverlayPickingOptions
 
