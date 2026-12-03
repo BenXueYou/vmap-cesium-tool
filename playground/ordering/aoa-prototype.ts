@@ -71,6 +71,9 @@ let commits = 0;
 let cancelled = 0;
 let refreshing = false;
 let geometryViewer = upper;
+let cameraKey = "";
+let cameraRefreshes = 0;
+let lateCommits = 0;
 const refreshLatencies: number[] = [];
 const rasterTasks: Array<{ time: number; cpu: number }> = [];
 const frames: Array<{ time: number; cpu: number; visible: boolean }> = [];
@@ -172,6 +175,16 @@ function tick(time: number) {
   const start = performance.now();
   syncCamera();
   base.render();
+  const nextCameraKey = JSON.stringify([
+    ...Cesium.Matrix4.toArray(base.camera.viewMatrix),
+    ...Cesium.Matrix4.toArray(base.camera.frustum.projectionMatrix),
+    output.width,
+    output.height,
+  ]);
+  if (nextCameraKey !== cameraKey) {
+    cameraKey = nextCameraKey;
+    dirty = true;
+  }
   if (preparing && geometryViewer === upper) renderUpper();
   else if (mode === "native") {
     for (const unit of units) {
@@ -179,15 +192,19 @@ function tick(time: number) {
     }
     ctx.clearRect(0, 0, output.width, output.height);
     for (const unit of ordered()) paintIcon(ctx, unit);
-  } else if (dirty) compose();
-  if (mode === "continuous" && !preparing && !refreshing) {
+  }
+  if ((mode === "continuous" || dirty) && mode !== "native" && units.length && !preparing && !refreshing) {
     refreshing = true;
     const started = performance.now();
+    const capturedCameraKey = cameraKey;
     void (async () => {
       try {
         for (const unit of units) await cacheUnit(unit);
-        compose();
-        refreshLatencies.push(performance.now() - started);
+        if (capturedCameraKey === cameraKey) {
+          compose();
+          cameraRefreshes++;
+          refreshLatencies.push(performance.now() - started);
+        }
       } finally {
         refreshing = false;
       }
@@ -198,7 +215,7 @@ function tick(time: number) {
   frame = requestAnimationFrame(tick);
 }
 
-async function build(count: number, reverse = false, changed = false, fail = false, native = false) {
+async function build(count: number, reverse = false, changed = false, fail = false, native = false, delay = 0) {
   if (preparing) throw new Error("实验已有候选正在准备");
   preparing = true;
   mode = "cached";
@@ -257,9 +274,15 @@ async function build(count: number, reverse = false, changed = false, fail = fal
         prepareDirectionPair: (ids: string[], commit: () => void, failed: (error: unknown) => void) => {
           if (fail && index === 0) {
             queueMicrotask(() => failed(new Error("实验注入准备失败")));
+            setTimeout(() => { lateCommits++; commit(); }, 150);
             return () => { cancelled++; };
           }
-          return renderer.prepareDirectionPair(ids, commit, failed);
+          let timeout: ReturnType<typeof setTimeout> | undefined;
+          const dispose = renderer.prepareDirectionPair(ids, () => {
+            if (delay) timeout = setTimeout(commit, delay);
+            else commit();
+          }, failed);
+          return () => { dispose(); clearTimeout(timeout); };
         },
         onDirectionCommitted: () => resolve(),
         reportError: (_message: string, error: unknown) => reject(error),
@@ -440,7 +463,7 @@ const api = {
   },
   verifyUpdate: async () => {
     const previous = pixels();
-    const updating = build(2, false, true);
+    const updating = build(2, false, true, false, false, 200);
     const held = equals(previous);
     let observedFrames = 0;
     let corruptedFrames = 0;
@@ -467,28 +490,28 @@ const api = {
   },
   verifyFailure: async () => {
     const previous = pixels();
+    const previousCancelled = cancelled;
+    const previousLateCommits = lateCommits;
     let failed = false;
     try { await build(2, true, false, true); } catch { failed = true; }
-    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    await new Promise<void>((resolve) => setTimeout(resolve, 300));
     return {
-      pass: failed && equals(previous) && upper.scene.primitives.length === 6,
+      pass: failed && equals(previous) && upper.scene.primitives.length === 6 && cancelled > previousCancelled && lateCommits > previousLateCommits,
       failed,
       cancelled,
+      lateCommits,
       primitives: upper.scene.primitives.length,
     };
   },
   verifyCamera: async () => {
-    preparing = true;
-    try {
-      base.camera.setView({ destination: Cesium.Rectangle.fromDegrees(116.381, 39.893, 116.404, 39.907) });
-      base.render();
-      syncCamera();
-      for (const unit of units) await cacheUnit(unit);
-      compose();
-    } finally {
-      preparing = false;
+    const previousRefreshes = cameraRefreshes;
+    base.camera.setView({ destination: Cesium.Rectangle.fromDegrees(116.381, 39.893, 116.404, 39.907) });
+    const start = performance.now();
+    while (cameraRefreshes === previousRefreshes || refreshing || dirty) {
+      if (performance.now() - start > 5000) throw new Error("相机自动刷新超时");
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     }
-    return compareReference(["B", "A"]);
+    return { ...await compareReference(["B", "A"]), automaticRefreshes: cameraRefreshes - previousRefreshes };
   },
   verifyScale: async () => {
     await build(24, true);
