@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:00:17
+   Duration  332ms (transform 40ms, setup 0ms, import 60ms, tests 4ms, environment 0ms)
+

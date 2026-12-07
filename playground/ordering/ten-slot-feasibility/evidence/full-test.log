@@ -1,0 +1,421 @@
+
+> @xingm/vmap-cesium-toolbar@1.1.4 test C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x
+> vitest run
+
+
+ RUN  v4.1.10 C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x
+
+✔ enables the unattended indicator only when alarm levels 1, 2, and 3 are enabled (1.458ms)
+✔ requires area data regardless of area level or map visibility (3.6878ms)
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/alarmConfig.contract.test.ts (0 test)
+✔ creates a unified navigation envelope with opaque route context (2.0772ms)
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/optoelectronicMonitoring.contract.test.ts (0 test)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.4195
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.2799
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/infoWindow/__tests__/deviceSelector.browser.test.cjs (0 test)
+✔ 空坐标隐藏，截图中的远距离坐标保留但隐藏距离 (3.3467ms)
+✔ 非法坐标保留展示，但距离和交互禁用 (2.9937ms)
+✔ 坐标计算和上报距离任意一项超出50km，都隐藏距离 (0.4435ms)
+✔ 设备缺失或坐标无效时仍过滤上报距离，并保留坐标文本 (0.5372ms)
+✔ 距离空值不变成 0m，数值零保留，快照重复格式化不丢距离 (0.2251ms)
+✔ 实际组件过滤状态控制点击，合法坐标和身份参数保持原始来源 (2.6941ms)
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/uavLocationDisplay.contract.test.ts (0 test)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.3576
+✖ unattended follows current area request, failure, visibility and out-of-order responses (2.7029ms)
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/area/useLargeScreenAreaChain.contract.test.ts (0 test)
+✔ routes only discern type 8 discovery messages to the ADS-B map state (2.9251ms)
+✔ maps north-based ADS-B heading to Cesium billboard rotation (3.1629ms)
+✔ keeps ADS-B messages out of the flyer and alarm state paths (0.2939ms)
+✔ normalizes the backend flat stop message and removes only its ADS-B aircraft (0.9702ms)
+✔ preserves nested detection viewTime from realtime messages (0.3033ms)
+✔ keeps one map marker per serial number and replaces it with the latest ADS-B report (0.4057ms)
+✔ rejects invalid ADS-B coordinates without changing the last valid map state (0.3315ms)
+✔ renders the latest aircraft details with the required labels and units (0.7337ms)
+✔ keeps ADS-B-specific fields through realtime normalization for the aircraft popup (0.5725ms)
+✔ selecting aircraft opens only the current aircraft details (0.4156ms)
+✔ refreshes the open aircraft details with the latest report (0.2977ms)
+✔ hides selected ADS-B aircraft and restores cached marker without reopening details (0.3978ms)
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/adsb/adsBAircraft.contract.test.ts (0 test)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29.1231
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.3818
+
+✖ failing tests:
+
+test at playground\vmicro-app-detect-dashboard\src\pages\largeScreen\hooks\area\useLargeScreenAreaChain.contract.test.ts:15:34
+✖ unattended follows current area request, failure, visibility and out-of-order responses (2.7029ms)
+  TypeError: __vite_ssr_import_3__.SyntheticModule is not a constructor
+      at TestContext.<anonymous> (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/area/useLargeScreenAreaChain.contract.test.ts:20:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+✔ 在线优先，离线时间倒序，同值稳定且无效时间置后 (339.4699ms)
+✔ 打开期间实时重排，保留滚动位置，点击读取最新设备且只创建一次弹窗 (122.3101ms)
+✔ 成员删除自动移除，全部删除关闭；关闭和作用域销毁均停止监听 (126.8332ms)
+✔ 设备图层重绑保留选择器，清理图层仍关闭选择器 (39.1192ms)
+ ❯ playground/vmicro-app-detect-dashboard/scripts/device-selector.test.cjs (0 test)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 645.0506
+✔ AOA Entity登记设备层，Primitive兼容令牌删除前释放且不迁移源集合 (325.9544ms)
+✔ ADS-B新建显式使用设备层，更新保留高度、方向及原回调，停飞删除原标识 (294.8458ms)
+✔ 统一入口按根去重设备，保留四种标识与原点击参数，仅派发一次 (124.984ms)
+✔ 统一入口重绑读取最新设备数据；清理仍遵循选择器生命周期 (24.4513ms)
+✔ 轨迹聚焦复用同一命中结果，图标回调处理时不重复切换 (73.9179ms)
+✔ 图片适配在 strict 使用事务，切换 native 取消事务并登记原 ready 备份，恢复后先删备份 (34.3516ms)
+✔ 设备缓存、独立名称、online 兜底与原输入索引保留，手工范围删除前解绑 (329.4932ms)
+✔ 中心点选取器在Viewer已销毁时仍解绑原画布监听，不改变保存链路 (30.1029ms)
+ ❯ playground/vmicro-app-detect-dashboard/scripts/overlay-ordering.contract.test.cjs (0 test)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1258.0527
+✖ reproduce: an older overlapping response replaces the current device cache (320.0242ms)
+✖ reproduce: 25-second responses starve map updates for 24 simulated hours (629.7482ms)
+✖ reproduce: unrelated device events perpetually extend an old offline override (91.3452ms)
+✔ reproduce: reconnecting a device revives a pre-offline countermeasure status (123.6109ms)
+✖ reproduce: initial list failure prevents polling from starting (15.921ms)
+✔ reproduce: actual installed STOMP client never reconnects after socket loss (101.8638ms)
+✔ reproduce: a failed device or area request leaves the selected zone unsubscribed (67.4905ms)
+✖ reproduce: open device statistics make no further requests over 24 simulated hours (0.8548ms)
+✔ reproduce: canvas changes grow the installed Cesium cache after billboard removal (314.4511ms)
+✖ reproduce: an open device information window retains its online HTML after offline (266.5216ms)
+ ❯ playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs (0 test)
+stderr | playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ℹ tests 10
+ℹ suites 0
+ℹ pass 4
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2047.6346
+
+✖ failing tests:
+
+test at playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs:162:1
+✖ reproduce: an older overlapping response replaces the current device cache (320.0242ms)
+  TypeError: Cannot read properties of undefined (reading 'resolve')
+      at TestContext.<anonymous> (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:172:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs:182:1
+✖ reproduce: 25-second responses starve map updates for 24 simulated hours (629.7482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2161 !== 4321
+  
+      at TestContext.<anonymous> (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:195:12)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at Test.run (node:internal/test_runner/test:1208:7)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2161,
+    expected: 4321,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs:202:1
+✖ reproduce: unrelated device events perpetually extend an old offline override (91.3452ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:213:14)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at Test.run (node:internal/test_runner/test:1208:7)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs:238:1
+✖ reproduce: initial list failure prevents polling from starting (15.921ms)
+  TypeError: (0 , vue_1.onBeforeUnmount) is not a function
+      at Object.useLargeScreenMapBootstrap (C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x\playground\vmicro-app-detect-dashboard\src\pages\largeScreen\hooks\map\useLargeScreenMapBootstrap.ts:62:31)
+      at TestContext.<anonymous> (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:252:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs:338:1
+✖ reproduce: open device statistics make no further requests over 24 simulated hours (0.8548ms)
+  Error: ENOENT: no such file or directory, open 'C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x\playground\vmicro-app-detect-dashboard\src\pages\largeScreen\components\ScreenLeftReport.vue'
+      at Object.readFileSync (node:fs:441:20)
+      at load (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:68:26)
+      at C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:369:21
+      at EffectScope.run (C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x\playground\vmicro-app-detect-dashboard\node_modules\.pnpm\@vue+reactivity@3.5.26\node_modules\@vue\reactivity\dist\reactivity.cjs.js:85:16)
+      at TestContext.<anonymous> (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:369:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\WORKCODE\\组件开发\\vmap-cesium-tool\\vmap-cesium-tool_1.x\\playground\\vmicro-app-detect-dashboard\\src\\pages\\largeScreen\\components\\ScreenLeftReport.vue'
+  }
+
+test at playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs:414:1
+✖ reproduce: an open device information window retains its online HTML after offline (266.5216ms)
+  Error: Cannot find module '@/assets/icons/iconfs.png'
+  Require stack:
+  - C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x\playground\vmicro-app-detect-dashboard\.scratch\device-status-review\device-status.review.test.cjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1476:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1049:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1073:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1094:12)
+      at Module._load (node:internal/modules/cjs/loader:1262:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1576:12)
+      at require (node:internal/modules/helpers:153:16)
+      at localRequire (C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs:81:41)
+      at C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x\playground\vmicro-app-detect-dashboard\src\pages\largeScreen\hooks\infoWindow\useLargeScreenInfoWindowChain.ts:12:38 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'C:\\WORKCODE\\组件开发\\vmap-cesium-tool\\vmap-cesium-tool_1.x\\playground\\vmicro-app-detect-dashboard\\.scratch\\device-status-review\\device-status.review.test.cjs' ]
+  }
+✔ 轨迹点击、图标优先、空白恢复及处理器清理；仅淡化登记任务且保留原 alpha (105.2771ms)
+✔ 二维无人机屏幕图层覆盖画布，跟随位置和锁定尺寸，并在实体删除时清理 (55.4715ms)
+✔ 自适应冷启动、P95 最近秩、倍率与各方向上下限独立生效 (0.6882ms)
+✔ 学习正常原始速度后收紧水平门限；当前异常、重复和乱序不能污染历史 (1.718ms)
+✔ 高度按可信高度自适应，暂缓高度不进入速度历史；水平正常仍可提交 (0.3926ms)
+✔ 可信高度升降使用绝对速度，方向相反不抵消，门限由历史动态计算 (0.3763ms)
+✔ 低速历史后真实加速可用能力上限确认三点恢复，不学习跨段远跳 (0.5377ms)
+✔ 平飞后新高度可三点恢复，并重置旧速度历史 (0.3995ms)
+✔ 时间缺失、同时间量化及缺失高度不生成虚假速度；长中断清空历史 (0.5119ms)
+✔ 自适应状态任务隔离，关闭开关回退固定门限；配置拒绝无效窗口、倍率与上下限 (0.8575ms)
+✖ 用户 25 点真实上报回归：自适应保留全部点，仅在 262s/302s 接收空窗分段 (0.6573ms)
+﹣ 现场 22 点回放：保留全部水平点并比较 τ=1s/2s (0.1039ms) # SKIP
+✔ 样本副本：uiTime 优先、坐标边界、高度未知、协议负值与缺失标识 (0.44ms)
+✔ 正常 22 点合成轨迹不误删（不替代现场采集的 22 点） (0.5241ms)
+✔ 孤立远跳暂缓，回归原路线时丢弃，不推进可靠时间水位 (0.3459ms)
+✔ 连续三点确认持续偏移，按原顺序恢复并另起一段 (0.2753ms)
+✔ 候选超时不自动接受，容量有界，逆序候选不能确认 (0.6932ms)
+✔ 高度孤立折返不拖动水平位置，真实垂直升降不被水平静止误删 (0.3317ms)
+✔ 持续新高度三点确认后分段；首次可信高度与估算段不直连 (0.2422ms)
+✔ 重复与乱序不追加，同秒不同记录按时间精度判断，不使用零时间速度 (0.5006ms)
+✔ 未知时间不参与速度判断，不清空水位，恢复可靠时间时重建段 (0.4047ms)
+✔ 无可靠采样时间时，连续局部候选可保守恢复，但大步候选不能借接收时间计算速度 (0.465ms)
+✔ 连续重复消息仍更新接收水位，不能被误认为长时间断线 (0.3007ms)
+✔ 断线综合接收与采样间隔分段，一次采样时间跳变不等同断线 (0.2248ms)
+✔ 关闭清洗保留基础校验和时间水位，但不把每点都切成单点段 (0.1792ms)
+✔ Cesium 米制平滑 τ=1s 偏差不超过 3m，重置与未知时间不产生拖尾 (1.3805ms)
+✔ Cesium 米制平滑 τ=2s 偏差不超过 3m，重置与未知时间不产生拖尾 (0.3076ms)
+✔ 点击任务图标联动淡化其他轨迹，实时新增保留焦点，清理选中任务恢复 (468.8397ms)
+✔ 图标、轨迹末点、锁定刷新与飞手刷新使用同一已提交位置；点击保留原始数据 (287.1611ms)
+✔ 未知高度首点只绘图标，首次可信高度不画虚假垂线 (235.0453ms)
+✔ 持续远跳后创建独立实体，每任务跨段预算 600 点；滑动裁剪与图标末点一致 (342.7498ms)
+✔ 历史晚到不能覆盖实时末点；只保留可靠实时边界之前的历史，同时间实时优先 (222.8877ms)
+✔ clearMissionTrajectory 后历史晚到不能重画，同任务重建也不复用旧请求 (400.7654ms)
+ ❯ playground/vmicro-app-detect-dashboard/scripts/uav-trajectory.contract.test.cjs (0 test)
+✖ 光电设备纬度 90 不创建扇形，保留图标、虚线圈及正常设备 (4.8095ms)
+✖ 光电设备纬度 -90 不创建扇形，保留图标、虚线圈及正常设备 (2.2661ms)
+✖ 保持经纬度为零时跳过设备绘制的现有规则 (0.6666ms)
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/device/useLargeScreenDeviceRenderer.contract.test.ts (0 test)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35.982
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/aoa/largeScreenAoaOverlay.contract.test.ts (0 test)
+✔ clearTrajectoryLayer 后历史晚到不能重画，同任务重建也不复用旧请求 (229.3017ms)
+✔ 多个任务的可靠时间和候选隔离，配置切换清理并重建缓存 (232.5901ms)
+✔ 无在线字段的扫描不延长离线保护，快照在边界后纠正 (296.9812ms)
+✔ 请求期间的在线事件优先于慢快照 (112.354ms)
+✔ 慢轮询跳过重叠请求并提交，业务刷新合并且等待后续查询 (112.4756ms)
+✔ 清理后旧请求不能提交，待合并刷新结束等待 (77.7151ms)
+✔ A 到 B 再到 A 时拒绝最早的请求 (93.3474ms)
+✔ 已启动轮询在失败后保留状态并在下一轮恢复 (139.4579ms)
+✔ 事件类型优先且业务事件仅在显式携带在线值时更新 (60.0565ms)
+✔ 25 秒慢请求在模拟 24 小时内持续绘制且不并发 (608.3261ms)
+✔ 补刷新进行期间的新业务调用等待下一批，清理结束其等待 (125.0568ms)
+✔ 切防区时旧设备刷新结束不能启动旧区域查询或恢复旧订阅 (144.9981ms)
+✔ 区域请求期间 A 到 B 再到 A，旧区域响应不能提交、重绘或恢复旧流程 (160.0107ms)
+✔ 无业务事件回放时反制状态保持原列表判定，在线补丁后仍适用 (1214.6018ms)
+✔ 慢查询期间真实上线事件优先时，反制快照仍按原始取值判定 (350.7449ms)
+ ❯ playground/vmicro-app-detect-dashboard/scripts/device-status-refresh.test.cjs (0 test)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3532.1911
+✔ 开启模式：同设备多目标独立更新，跨记录不重复绘制 (91.1033ms)
+✔ 开启模式：补报定位清理所有设备且缓存不会复活，失去定位等待新观测 (1.3986ms)
+✔ 开启模式：准备期间补报坐标取消候选，迟到提交和停飞不影响其他目标 (1.4817ms)
+✔ 开启模式 renderer：填充、边界、射线全部 ready 后才一起显示，并释放监听 (4.3121ms)
+✔ 开启模式：配对报文或关联目标存在定位均不绘制，无定位按上报角度示意 (0.8215ms)
+✔ 开启模式：更新的有效候选替换未就绪候选，旧回调不得覆盖新目标 (0.4611ms)
+✔ creates both replacement entities before removing the old pair and renders once (1.1989ms)
+✔ failed replacement retains the old pair, rolls back partial creation and remains clearable (1.8065ms)
+✔ AOA Entity renderer uses matching coordinates and non-ground height, unique IDs and explicit rendering (2.8438ms)
+✔ real Entity collection retains the old pair when adding its replacement ray fails (2.1519ms)
+✔ associates only detection.featureId and follows late aircraft, movement and removal (0.9834ms)
+✔ matches existing aircraft and preserves pair coordinates after aircraft updates (0.5742ms)
+✔ rejects missing feature IDs and invalid aircraft coordinates (0.2505ms)
+✔ stop with only missionId clears all associated directions and cached observations (0.8932ms)
+✔ stop uses payload featureId without a cached mission and tolerates duplicate stops (0.3272ms)
+✔ draws an observation direction without requiring a target coordinate (0.4044ms)
+✔ forwards AOA and existing device events from the shared defence-event topic (0.3688ms)
+✔ keeps only the latest direction per device and record (0.373ms)
+✔ renders paired directions to the backend target coordinates without adding UAV icons (0.3867ms)
+✔ filters paired directions beyond 50 kilometers while retaining the 1 kilometer fallback (0.3411ms)
+✔ retains valid directions without pair target icons for invalid coordinates (0.6252ms)
+✔ ignores invalid direction data and isolates a failed observation from its paired sibling (0.2555ms)
+✔ clears all AOA map entities when the overlay lifecycle ends (0.347ms)
+✔ ignores late AOA messages from the previous defence zone after a zone switch (0.2226ms)
+✔ isolates renderer failures and continues processing later realtime events (0.4236ms)
+✔ 实时设备方向：坐标不生成扇形，缺少设备资料和角度也不绘制 (0.5219ms)
+✔ AOA 方位回调按 featureId/deviceId 传递 OBSERVATION 与 PAIR_UPDATE (1.4443ms)
+✔ 实时方向卡片读取 AOA 回退方位，主坐标存在时优先计算且清理停飞缓存 (0.7085ms)
+✔ 实时夹角：北东南西、无效坐标及重合点 (0.5326ms)
+✔ 开启模式：候选提交前重新校验定位，未触发同步也不能提交 (0.3506ms)
+✔ 开启模式：零度与三百六十度可绘制，无效角度取消候选且不再补绘 (0.4997ms)
+✔ 开启模式：无定位目标颜色更新及绘制失败重试保持有效 (1.0426ms)
+✔ 开启模式：featureId 晚到后关联定位并清理已有 AOA (0.8172ms)
+✔ 关闭模式：颜色跟随 display，配对坐标和记录维度保持不变 (0.8254ms)
+✔ 开启模式：地图未就绪的 AOA 观测在就绪后补绘，清空后不复活 (0.4328ms)
+✔ 同任务重建期间旧历史请求返回，不得写入新任务的实体或缓存 (230.4145ms)
+✔ 开启限幅平滑时图标与折线共用展示点，点击和 Store 仍使用原坐标 (240.6595ms)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 13 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/scripts/device-selector.test.cjs [ playground/vmicro-app-detect-dashboard/scripts/device-selector.test.cjs ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/scripts/device-selector.test.cjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/scripts/device-status-refresh.test.cjs [ playground/vmicro-app-detect-dashboard/scripts/device-status-refresh.test.cjs ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/scripts/device-status-refresh.test.cjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/scripts/overlay-ordering.contract.test.cjs [ playground/vmicro-app-detect-dashboard/scripts/overlay-ordering.contract.test.cjs ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/scripts/overlay-ordering.contract.test.cjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/scripts/uav-trajectory.contract.test.cjs [ playground/vmicro-app-detect-dashboard/scripts/uav-trajectory.contract.test.cjs ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/scripts/uav-trajectory.contract.test.cjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs [ playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/.scratch/device-status-review/device-status.review.test.cjs
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/alarmConfig.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/alarmConfig.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/alarmConfig.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/optoelectronicMonitoring.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/optoelectronicMonitoring.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/optoelectronicMonitoring.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/uavLocationDisplay.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/uavLocationDisplay.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/utils/uavLocationDisplay.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/adsb/adsBAircraft.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/adsb/adsBAircraft.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/adsb/adsBAircraft.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/area/useLargeScreenAreaChain.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/area/useLargeScreenAreaChain.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/area/useLargeScreenAreaChain.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/aoa/largeScreenAoaOverlay.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/aoa/largeScreenAoaOverlay.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/aoa/largeScreenAoaOverlay.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/device/useLargeScreenDeviceRenderer.contract.test.ts [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/device/useLargeScreenDeviceRenderer.contract.test.ts ]
+Error: No test suite found in file C:/WORKCODE/组件开发/vmap-cesium-tool/vmap-cesium-tool_1.x/playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/device/useLargeScreenDeviceRenderer.contract.test.ts
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/infoWindow/__tests__/deviceSelector.browser.test.cjs [ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/infoWindow/__tests__/deviceSelector.browser.test.cjs ]
+Error: Cannot find module 'playwright'
+Require stack:
+- C:\WORKCODE\组件开发\vmap-cesium-tool\vmap-cesium-tool_1.x\playground\vmicro-app-detect-dashboard\src\pages\largeScreen\hooks\infoWindow\__tests__\deviceSelector.browser.test.cjs
+ ❯ playground/vmicro-app-detect-dashboard/src/pages/largeScreen/hooks/infoWindow/__tests__/deviceSelector.browser.test.cjs:6:22
+      4| const { test } = require("node:test");
+      5| const ts = require("typescript");
+      6| const { chromium } = require("playwright");
+       |                      ^
+      7|
+      8| const root = path.resolve(__dirname, "../../../../../..");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  13 failed | 41 passed (54)
+      Tests  241 passed (241)
+   Start at  12:03:33
+   Duration  10.85s (transform 14.93s, setup 0ms, import 119.92s, tests 986ms, environment 20ms)
+
+ ELIFECYCLE  Test failed. See above for more details.

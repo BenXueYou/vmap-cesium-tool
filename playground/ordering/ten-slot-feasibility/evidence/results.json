@@ -1,0 +1,4955 @@
+{
+  "started": "2026-12-07T04:05:01.814Z",
+  "checks": [
+    {
+      "scenario": "icon-above",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 0.7490196078431381,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 7036,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            85,
+            0,
+            170,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            128
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          85,
+          0,
+          170,
+          191.25
+        ],
+        [
+          255,
+          0,
+          0,
+          127.5
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              72,
+              12,
+              144,
+              255
+            ],
+            [
+              144,
+              24,
+              32,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              63,
+              191,
+              255
+            ],
+            [
+              255,
+              127,
+              127,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              64,
+              0,
+              128,
+              255
+            ],
+            [
+              128,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 72,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-above",
+      "reverse": true,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 0.7490196078431381,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 7036,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            85,
+            0,
+            170,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            128
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          85,
+          0,
+          170,
+          191.25
+        ],
+        [
+          255,
+          0,
+          0,
+          127.5
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              72,
+              12,
+              144,
+              255
+            ],
+            [
+              144,
+              24,
+              32,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              63,
+              191,
+              255
+            ],
+            [
+              255,
+              127,
+              127,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              64,
+              0,
+              128,
+              255
+            ],
+            [
+              128,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 113,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-below",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 7036,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            128,
+            0,
+            127,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            170,
+            0,
+            85,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            128
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          127.5,
+          0,
+          127.5,
+          255
+        ],
+        [
+          170,
+          0,
+          85,
+          191.25
+        ],
+        [
+          255,
+          0,
+          0,
+          127.5
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              128,
+              0,
+              127,
+              255
+            ],
+            [
+              136,
+              12,
+              80,
+              255
+            ],
+            [
+              144,
+              24,
+              32,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              128,
+              0,
+              127,
+              255
+            ],
+            [
+              191,
+              63,
+              127,
+              255
+            ],
+            [
+              255,
+              127,
+              127,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              128,
+              0,
+              127,
+              255
+            ],
+            [
+              128,
+              0,
+              64,
+              255
+            ],
+            [
+              128,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 154,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-below",
+      "reverse": true,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 7036,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            128,
+            0,
+            127,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            170,
+            0,
+            85,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            128
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          127.5,
+          0,
+          127.5,
+          255
+        ],
+        [
+          170,
+          0,
+          85,
+          191.25
+        ],
+        [
+          255,
+          0,
+          0,
+          127.5
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              128,
+              0,
+              127,
+              255
+            ],
+            [
+              136,
+              12,
+              80,
+              255
+            ],
+            [
+              144,
+              24,
+              32,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              128,
+              0,
+              127,
+              255
+            ],
+            [
+              191,
+              63,
+              127,
+              255
+            ],
+            [
+              255,
+              127,
+              127,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              128,
+              0,
+              127,
+              255
+            ],
+            [
+              128,
+              0,
+              64,
+              255
+            ],
+            [
+              128,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 195,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "geometry-layers",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 76414,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "B-fill",
+          "showing": true,
+          "visiblePixels": 59904,
+          "probes": [
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            128,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "B-border",
+          "showing": true,
+          "visiblePixels": 1980,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 26360,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        }
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              200,
+              140,
+              16,
+              255
+            ],
+            [
+              200,
+              140,
+              16,
+              255
+            ],
+            [
+              200,
+              140,
+              16,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              255,
+              191,
+              63,
+              255
+            ],
+            [
+              255,
+              191,
+              63,
+              255
+            ],
+            [
+              255,
+              191,
+              63,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              192,
+              128,
+              0,
+              255
+            ],
+            [
+              192,
+              128,
+              0,
+              255
+            ],
+            [
+              192,
+              128,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 4,
+        "occupiedSlots": 4,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 251,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "geometry-layers",
+      "reverse": true,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 76414,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "B-fill",
+          "showing": true,
+          "visiblePixels": 59904,
+          "probes": [
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            128,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "B-border",
+          "showing": true,
+          "visiblePixels": 1980,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 26360,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        }
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              200,
+              140,
+              16,
+              255
+            ],
+            [
+              200,
+              140,
+              16,
+              255
+            ],
+            [
+              200,
+              140,
+              16,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              255,
+              191,
+              63,
+              255
+            ],
+            [
+              255,
+              191,
+              63,
+              255
+            ],
+            [
+              255,
+              191,
+              63,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              192,
+              128,
+              0,
+              255
+            ],
+            [
+              192,
+              128,
+              0,
+              255
+            ],
+            [
+              192,
+              128,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 4,
+        "occupiedSlots": 4,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 305,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "shared-borders",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 76414,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "B-fill",
+          "showing": true,
+          "visiblePixels": 59904,
+          "probes": [
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            128,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "B-border",
+          "showing": true,
+          "visiblePixels": 1980,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 26360,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            170,
+            0,
+            192
+          ]
+        }
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              200,
+              140,
+              16,
+              255
+            ],
+            [
+              200,
+              140,
+              16,
+              255
+            ],
+            [
+              200,
+              140,
+              16,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              255,
+              191,
+              63,
+              255
+            ],
+            [
+              255,
+              191,
+              63,
+              255
+            ],
+            [
+              255,
+              191,
+              63,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              192,
+              128,
+              0,
+              255
+            ],
+            [
+              192,
+              128,
+              0,
+              255
+            ],
+            [
+              192,
+              128,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 1,
+        "members": 4,
+        "occupiedSlots": 2,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 359,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "shared-borders",
+      "reverse": true,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 76414,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "B-fill",
+          "showing": true,
+          "visiblePixels": 59904,
+          "probes": [
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ],
+            [
+              255,
+              255,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            128,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "B-border",
+          "showing": true,
+          "visiblePixels": 1980,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 26360,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            85,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            85,
+            0,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            85,
+            0,
+            192
+          ]
+        }
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              200,
+              76,
+              16,
+              255
+            ],
+            [
+              200,
+              76,
+              16,
+              255
+            ],
+            [
+              200,
+              76,
+              16,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              255,
+              127,
+              63,
+              255
+            ],
+            [
+              255,
+              127,
+              63,
+              255
+            ],
+            [
+              255,
+              127,
+              63,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              192,
+              64,
+              0,
+              255
+            ],
+            [
+              192,
+              64,
+              0,
+              255
+            ],
+            [
+              192,
+              64,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 1,
+        "members": 4,
+        "occupiedSlots": 2,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 413,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "overflow",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 76414,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "next-fill",
+          "showing": true,
+          "visiblePixels": 59904,
+          "probes": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "black": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            0,
+            255
+          ]
+        },
+        {
+          "id": "next-border",
+          "showing": true,
+          "visiblePixels": 1980,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 26360,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ]
+        }
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 5,
+        "occupiedSlots": 5,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 480,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "overflow",
+      "reverse": true,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 76414,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "next-fill",
+          "showing": true,
+          "visiblePixels": 59904,
+          "probes": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "black": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            0,
+            255
+          ]
+        },
+        {
+          "id": "next-border",
+          "showing": true,
+          "visiblePixels": 1980,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 26360,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ]
+        }
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 5,
+        "occupiedSlots": 5,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 547,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-above",
+      "reverse": false,
+      "alpha": 0,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 7836,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 0,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 0,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            128
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          127.5
+        ],
+        [
+          255,
+          0,
+          0,
+          0
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              16,
+              24,
+              160,
+              255
+            ],
+            [
+              32,
+              48,
+              64,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              127,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              128,
+              255
+            ],
+            [
+              0,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 588,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-above",
+      "reverse": false,
+      "alpha": 0.2,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 1,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              51
+            ],
+            [
+              255,
+              0,
+              0,
+              51
+            ],
+            [
+              255,
+              0,
+              0,
+              51
+            ]
+          ],
+          "black": [
+            51,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            204,
+            204,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 6940,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            42,
+            0,
+            213,
+            153
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            51
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          42.5,
+          0,
+          212.5,
+          153
+        ],
+        [
+          255,
+          0,
+          0,
+          51
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              37,
+              19,
+              153,
+              255
+            ],
+            [
+              76,
+              38,
+              51,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              102,
+              230,
+              255
+            ],
+            [
+              255,
+              204,
+              204,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              25,
+              0,
+              128,
+              255
+            ],
+            [
+              51,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 629,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-above",
+      "reverse": false,
+      "alpha": 1,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 0,
+      "pass": true,
+      "scalarPass": true,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              255
+            ],
+            [
+              255,
+              0,
+              0,
+              255
+            ],
+            [
+              255,
+              0,
+              0,
+              255
+            ]
+          ],
+          "black": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 7036,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            127,
+            0,
+            128,
+            255
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            255
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          127.5,
+          0,
+          127.5,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              0,
+              128,
+              255
+            ],
+            [
+              255,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              0,
+              128,
+              255
+            ],
+            [
+              255,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              127,
+              0,
+              128,
+              255
+            ],
+            [
+              255,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 670,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-above",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "direct",
+      "differentPixels": 36956,
+      "visiblePixels": 40736,
+      "maximum": 63.74901960784314,
+      "pass": false,
+      "scalarPass": false,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              128
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            127,
+            127,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 39936,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            42,
+            0,
+            170,
+            192
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            128,
+            0,
+            0,
+            128
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          85,
+          0,
+          170,
+          191.25
+        ],
+        [
+          255,
+          0,
+          0,
+          127.5
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              40,
+              12,
+              144,
+              255
+            ],
+            [
+              80,
+              24,
+              32,
+              255
+            ]
+          ],
+          "pass": false
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              95,
+              63,
+              191,
+              255
+            ],
+            [
+              191,
+              127,
+              127,
+              255
+            ]
+          ],
+          "pass": false
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              32,
+              0,
+              128,
+              255
+            ],
+            [
+              64,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": false
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 708,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    },
+    {
+      "scenario": "icon-above",
+      "reverse": false,
+      "alpha": 0.5,
+      "method": "matte",
+      "differentPixels": 0,
+      "visiblePixels": 40736,
+      "maximum": 0,
+      "pass": false,
+      "scalarPass": false,
+      "isolated": [
+        {
+          "id": "A-fill",
+          "showing": true,
+          "visiblePixels": 39936,
+          "probes": [
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ],
+            [
+              255,
+              0,
+              0,
+              128
+            ]
+          ],
+          "black": [
+            128,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            127,
+            127,
+            255
+          ]
+        },
+        {
+          "id": "A-border",
+          "showing": true,
+          "visiblePixels": 1596,
+          "probes": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "white": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "icon",
+          "projected": {
+            "x": 320,
+            "y": 240.0000000013386
+          },
+          "showing": true,
+          "visiblePixels": 6240,
+          "probes": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              85
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "black": [
+            0,
+            0,
+            128,
+            255
+          ],
+          "white": [
+            191,
+            191,
+            255,
+            255
+          ]
+        }
+      ],
+      "negativeControlDifferentPixels": 7036,
+      "probes": [
+        {
+          "x": 288,
+          "y": 240.0000000013386,
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "x": 320,
+          "y": 240.0000000013386,
+          "rgba": [
+            128,
+            0,
+            128,
+            170
+          ]
+        },
+        {
+          "x": 352,
+          "y": 240.0000000013386,
+          "rgba": [
+            255,
+            0,
+            0,
+            128
+          ]
+        }
+      ],
+      "expectedProbes": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          85,
+          0,
+          170,
+          191.25
+        ],
+        [
+          255,
+          0,
+          0,
+          127.5
+        ]
+      ],
+      "backdrops": [
+        {
+          "background": "#203040",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              95,
+              16,
+              106,
+              255
+            ],
+            [
+              144,
+              24,
+              32,
+              255
+            ]
+          ],
+          "pass": false
+        },
+        {
+          "background": "#ffffff",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              170,
+              85,
+              170,
+              255
+            ],
+            [
+              255,
+              127,
+              127,
+              255
+            ]
+          ],
+          "pass": false
+        },
+        {
+          "background": "#000000",
+          "observed": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              85,
+              0,
+              85,
+              255
+            ],
+            [
+              128,
+              0,
+              0,
+              255
+            ]
+          ],
+          "pass": false
+        }
+      ],
+      "resources": {
+        "logicalLayers": 2,
+        "members": 3,
+        "occupiedSlots": 3,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 72,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "layers": 1,
+      "mode": "idle",
+      "members": 3,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 0.900000000372529,
+        "p95": 1.099999999627471,
+        "maximum": 1.099999999627471
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 16.700000000000728,
+        "p95": 17.400000000000546,
+        "maximum": 17.400000000000546
+      },
+      "renderPasses": 0,
+      "resources": {
+        "logicalLayers": 1,
+        "members": 3,
+        "occupiedSlots": 2,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 731,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 1,
+      "mode": "redraw",
+      "members": 3,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 25.5,
+        "p95": 33.59999999962747,
+        "maximum": 33.59999999962747
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 33.30000000000018,
+        "p95": 33.600000000000364,
+        "maximum": 33.600000000000364
+      },
+      "renderPasses": 120,
+      "resources": {
+        "logicalLayers": 1,
+        "members": 3,
+        "occupiedSlots": 2,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 874,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 1,
+      "mode": "camera",
+      "members": 3,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 26.59999999962747,
+        "p95": 40.40000000037253,
+        "maximum": 40.40000000037253
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 33.29999999999927,
+        "p95": 50.100000000000364,
+        "maximum": 50.100000000000364
+      },
+      "renderPasses": 120,
+      "resources": {
+        "logicalLayers": 1,
+        "members": 3,
+        "occupiedSlots": 2,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 1017,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 4,
+      "mode": "idle",
+      "members": 12,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 0.7999999988824129,
+        "p95": 1.400000000372529,
+        "maximum": 1.400000000372529
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 16.700000000000728,
+        "p95": 17.100000000000364,
+        "maximum": 17.100000000000364
+      },
+      "renderPasses": 0,
+      "resources": {
+        "logicalLayers": 4,
+        "members": 12,
+        "occupiedSlots": 8,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 1106,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 4,
+      "mode": "redraw",
+      "members": 12,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 103.80000000074506,
+        "p95": 121.60000000149012,
+        "maximum": 121.60000000149012
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 100.19999999999891,
+        "p95": 116.89999999999964,
+        "maximum": 116.89999999999964
+      },
+      "renderPasses": 480,
+      "resources": {
+        "logicalLayers": 4,
+        "members": 12,
+        "occupiedSlots": 8,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 1672,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 4,
+      "mode": "camera",
+      "members": 12,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 103.30000000074506,
+        "p95": 119.79999999888241,
+        "maximum": 119.79999999888241
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 100.10000000000036,
+        "p95": 117,
+        "maximum": 117
+      },
+      "renderPasses": 480,
+      "resources": {
+        "logicalLayers": 4,
+        "members": 12,
+        "occupiedSlots": 8,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 2238,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 12,
+      "mode": "idle",
+      "members": 36,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 0.7999999988824129,
+        "p95": 1.099999999627471,
+        "maximum": 1.099999999627471
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 16.700000000000728,
+        "p95": 17.400000000001455,
+        "maximum": 17.400000000001455
+      },
+      "renderPasses": 0,
+      "resources": {
+        "logicalLayers": 12,
+        "members": 36,
+        "occupiedSlots": 24,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 2499,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 12,
+      "mode": "redraw",
+      "members": 36,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 322.5,
+        "p95": 365,
+        "maximum": 365
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 317.1000000000022,
+        "p95": 367,
+        "maximum": 367
+      },
+      "renderPasses": 1440,
+      "resources": {
+        "logicalLayers": 12,
+        "members": 36,
+        "occupiedSlots": 24,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 4193,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    },
+    {
+      "layers": 12,
+      "mode": "camera",
+      "members": 36,
+      "visible": "visible",
+      "cpuMs": {
+        "samples": 20,
+        "median": 313.09999999962747,
+        "p95": 333.2000000011176,
+        "maximum": 333.2000000011176
+      },
+      "frameIntervalMs": {
+        "samples": 20,
+        "median": 316.99999999999636,
+        "p95": 333.8000000000029,
+        "maximum": 333.8000000000029
+      },
+      "renderPasses": 1440,
+      "resources": {
+        "logicalLayers": 12,
+        "members": 36,
+        "occupiedSlots": 24,
+        "viewers": 2,
+        "attachedCanvases": 3,
+        "detachedCanvases": 4,
+        "canvasBackingBytesRGBA": 8601600,
+        "renders": 5887,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 8
+      },
+      "contexts": {
+        "created": 2,
+        "live": 2,
+        "lost": 0
+      }
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cesium": "1.134.1",
+    "dpr": 1,
+    "viewport": {
+      "width": 640,
+      "height": 480
+    },
+    "drawingBuffer": {
+      "width": 640,
+      "height": 480
+    },
+    "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "contextAttributes": {
+      "alpha": true,
+      "antialias": false,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": true,
+      "stencil": true,
+      "xrCompatible": false
+    },
+    "orderIndependentTranslucency": false
+  },
+  "directTransparentPass": false,
+  "cleanup": {
+    "afterDestroy": {
+      "viewersDestroyed": true,
+      "contextsLost": [
+        true,
+        true
+      ],
+      "resources": {
+        "logicalLayers": 0,
+        "members": 0,
+        "occupiedSlots": 0,
+        "viewers": 0,
+        "attachedCanvases": 0,
+        "detachedCanvases": 0,
+        "canvasBackingBytesRGBA": 0,
+        "renders": 5887,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 1
+      }
+    },
+    "recreatedPass": true,
+    "finalResources": {
+      "logicalLayers": 0,
+      "members": 0,
+      "occupiedSlots": 0,
+      "viewers": 0,
+      "attachedCanvases": 0,
+      "detachedCanvases": 0,
+      "canvasBackingBytesRGBA": 0,
+      "renders": 41,
+      "fixtureCanvases": 0,
+      "fixtureCanvasBytesRGBA": 0,
+      "totalCanvases": 0
+    }
+  },
+  "finalContexts": {
+    "created": 4,
+    "live": 0,
+    "lost": 4
+  },
+  "oitPass": false,
+  "oitCleanup": {
+    "afterDestroy": {
+      "viewersDestroyed": true,
+      "contextsLost": [
+        true,
+        true
+      ],
+      "resources": {
+        "logicalLayers": 0,
+        "members": 0,
+        "occupiedSlots": 0,
+        "viewers": 0,
+        "attachedCanvases": 0,
+        "detachedCanvases": 0,
+        "canvasBackingBytesRGBA": 0,
+        "renders": 72,
+        "fixtureCanvases": 1,
+        "fixtureCanvasBytesRGBA": 36864,
+        "totalCanvases": 1
+      }
+    },
+    "recreatedPass": false,
+    "finalResources": {
+      "logicalLayers": 0,
+      "members": 0,
+      "occupiedSlots": 0,
+      "viewers": 0,
+      "attachedCanvases": 0,
+      "detachedCanvases": 0,
+      "canvasBackingBytesRGBA": 0,
+      "renders": 43,
+      "fixtureCanvases": 0,
+      "fixtureCanvasBytesRGBA": 0,
+      "totalCanvases": 0
+    }
+  },
+  "oitFinalContexts": {
+    "created": 4,
+    "live": 0,
+    "lost": 4
+  },
+  "pass": true,
+  "loadedSources": [
+    {
+      "path": "/playground/ordering/ten-slot-feasibility/main.ts",
+      "sha256": "487cbd90a9c3edf8363c2254a875dd0b8e4b20f8f55f8b15710b6dacc1d22fae"
+    },
+    {
+      "path": "/playground/ordering/ten-slot-feasibility/experiment.ts",
+      "sha256": "28f6691b86f59930dbbe0442393f5ef9804c6534498be76864907e36951940a0"
+    },
+    {
+      "path": "/playground/ordering/ten-slot-feasibility/slotKey.ts",
+      "sha256": "0b7a675e4f3a0c734dc4574052cb1d8b24bd4b1444c6cf6ea353078128a274cc"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayService.ts",
+      "sha256": "8ca5c86328e090c8480dc593c086ed89a0a968d3eb4d0ba9ce0e3bd09ec6e3ac"
+    },
+    {
+      "path": "/src/core/entities/Label.ts",
+      "sha256": "6514966992e55197033c3bff0f59d7b49a9d3bd43d0747879565bf7789d7bc67"
+    },
+    {
+      "path": "/src/core/entities/Icon.ts",
+      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
+    },
+    {
+      "path": "/src/core/entities/Marker.ts",
+      "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
+    },
+    {
+      "path": "/src/core/entities/Polyline.ts",
+      "sha256": "853c62722d7d566c53cef5e8f3fdee503aeb5eac1a203d8ddb65a0d484df10db"
+    },
+    {
+      "path": "/src/core/entities/SVG.ts",
+      "sha256": "e76cc42ef763f22c693fec146fb4678cd82bce16b153801ad3ed7e6c379eed3c"
+    },
+    {
+      "path": "/src/core/entities/InfoWindow.ts",
+      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
+    },
+    {
+      "path": "/src/core/entities/Rectangle.ts",
+      "sha256": "57123fad5f889820eead30e5eacffc140cfa583d61396723ddb2079abdfc5c73"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayPickResolver.ts",
+      "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
+    },
+    {
+      "path": "/src/core/entities/Ring.ts",
+      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
+    },
+    {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/utils/PickGovernor.ts",
+      "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/index.ts",
+      "sha256": "0d9c2cbe42cbeaffc6605d4c826673420a543682728c9f97e5bac5843d4cac57"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+    },
+    {
+      "path": "/src/utils/selfIntersection.ts",
+      "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
+    },
+    {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "808c88d00fea1a6c77be963afb0c7f5eb5f0c9fd06e568a2994f3736b50d099b"
+    },
+    {
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
+    },
+    {
+      "path": "/src/core/entities/BaseOverlay.ts",
+      "sha256": "b191c6fbd3efd9259aaf7eef8af399e810bc6f1f60b09512cf96f8f70c68282e"
+    },
+    {
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "4e99d2fe69ccfd308ade2547f1b98ab281fe1c3ae96a7d00c39ee9792a464599"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+    },
+    {
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+    },
+    {
+      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
+      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
+      "path": "/src/i18n/en-US.ts",
+      "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
+      "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
+      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
+      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
+      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/transform.ts",
+      "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/bd09.ts",
+      "sha256": "e52aeb2ca5d4af5e015066a98d9fe7f7a67d1839b0921134994208c54518ded8"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/gcj02.ts",
+      "sha256": "cbd129fc5978340d40c4574ddbda031715381ca3424a36a766dd75bd96c00dce"
+    },
+    {
+      "path": "/playground/ordering/ten-slot-feasibility/main.ts",
+      "sha256": "487cbd90a9c3edf8363c2254a875dd0b8e4b20f8f55f8b15710b6dacc1d22fae"
+    },
+    {
+      "path": "/playground/ordering/ten-slot-feasibility/experiment.ts",
+      "sha256": "28f6691b86f59930dbbe0442393f5ef9804c6534498be76864907e36951940a0"
+    },
+    {
+      "path": "/playground/ordering/ten-slot-feasibility/slotKey.ts",
+      "sha256": "0b7a675e4f3a0c734dc4574052cb1d8b24bd4b1444c6cf6ea353078128a274cc"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayService.ts",
+      "sha256": "8ca5c86328e090c8480dc593c086ed89a0a968d3eb4d0ba9ce0e3bd09ec6e3ac"
+    },
+    {
+      "path": "/src/core/entities/Marker.ts",
+      "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
+    },
+    {
+      "path": "/src/core/entities/SVG.ts",
+      "sha256": "e76cc42ef763f22c693fec146fb4678cd82bce16b153801ad3ed7e6c379eed3c"
+    },
+    {
+      "path": "/src/core/entities/Label.ts",
+      "sha256": "6514966992e55197033c3bff0f59d7b49a9d3bd43d0747879565bf7789d7bc67"
+    },
+    {
+      "path": "/src/core/entities/Icon.ts",
+      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
+    },
+    {
+      "path": "/src/core/entities/Polyline.ts",
+      "sha256": "853c62722d7d566c53cef5e8f3fdee503aeb5eac1a203d8ddb65a0d484df10db"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayPickResolver.ts",
+      "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
+    },
+    {
+      "path": "/src/utils/PickGovernor.ts",
+      "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
+    },
+    {
+      "path": "/src/core/entities/Ring.ts",
+      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
+    },
+    {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/core/entities/InfoWindow.ts",
+      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
+    },
+    {
+      "path": "/src/core/entities/Rectangle.ts",
+      "sha256": "57123fad5f889820eead30e5eacffc140cfa583d61396723ddb2079abdfc5c73"
+    },
+    {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "808c88d00fea1a6c77be963afb0c7f5eb5f0c9fd06e568a2994f3736b50d099b"
+    },
+    {
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
+    },
+    {
+      "path": "/src/utils/selfIntersection.ts",
+      "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/index.ts",
+      "sha256": "0d9c2cbe42cbeaffc6605d4c826673420a543682728c9f97e5bac5843d4cac57"
+    },
+    {
+      "path": "/src/core/entities/BaseOverlay.ts",
+      "sha256": "b191c6fbd3efd9259aaf7eef8af399e810bc6f1f60b09512cf96f8f70c68282e"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+    },
+    {
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+    },
+    {
+      "path": "/src/i18n/en-US.ts",
+      "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
+    },
+    {
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+    },
+    {
+      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
+      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
+      "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "4e99d2fe69ccfd308ade2547f1b98ab281fe1c3ae96a7d00c39ee9792a464599"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
+      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
+      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/transform.ts",
+      "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
+      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/bd09.ts",
+      "sha256": "e52aeb2ca5d4af5e015066a98d9fe7f7a67d1839b0921134994208c54518ded8"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/gcj02.ts",
+      "sha256": "cbd129fc5978340d40c4574ddbda031715381ca3424a36a766dd75bd96c00dce"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
+    }
+  ]
+}
