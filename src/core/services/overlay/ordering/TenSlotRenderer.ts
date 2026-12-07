@@ -87,7 +87,12 @@ export class TenSlotRenderer {
       if (replacement) mirror.billboard.image = new Cesium.ConstantProperty(replacement);
       return [{ mirror, slot: 0, scale: mirror.billboard.scale }];
     }
-    if (!source.rectangle) throw new Error("仅接入 Icon 与普通 Rectangle");
+    if (source.point) {
+      const mirror = make();
+      mirror.point = source.point.clone();
+      return [{ mirror, slot: 0, scale: undefined }];
+    }
+    if (!source.rectangle) throw new Error("覆盖物类型尚未接入统一分层");
     return [0, 1].map(slot => {
       const mirror = make();
       mirror.rectangle = source.rectangle!.clone();

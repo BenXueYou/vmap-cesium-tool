@@ -1,0 +1,10 @@
+import { OverlayService, Marker } from "../../../dist/index";
+import { Cartesian2, type Viewer } from "cesium";
+declare const viewer: Viewer;
+const service = new OverlayService(viewer);
+const marker: Marker = service.addMarker({ position: [120, 30, 123], layerOrder: 0, pixelSize: 20, selectable: true });
+marker.update({ color: "#ff00ff", outlineWidth: 3 });
+marker.setPosition([120, 30, 456]);
+service.setOverlayOrder(marker.id, { layerOrder: -1, pickPriority: 0.5 });
+service.pickOverlays(new Cartesian2(0, 0));
+marker.remove();

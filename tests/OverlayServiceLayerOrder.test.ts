@@ -129,11 +129,23 @@ describe("OverlayService logical layer contract", () => {
     remove();
   });
 
-  it("reports externally removed sources and unknown types without claiming visual support", () => {
+  it("routes an opted-in Marker through unified layers when a legacy session already exists", () => {
+    const service = fixture(true);
+    const marker = service.addMarker({ position: [120, 30], layerOrder: 0, selectable: true });
+    const status = service.getOrdering()!.getStatus();
+    expect(status.objects?.find(value => value.id === marker.id)?.reasons).toEqual([]);
+    expect(status.legacy?.reason).toBe("requested");
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([marker.getEntity()]);
+  });
+
+  it("accepts Marker Point without a second ordering configuration and reports external source removal", () => {
     const service = fixture();
     const point = service.addMarker({ position: [120, 30], layerOrder: 0 });
     expect(service.getOrdering()!.getStatus().objects?.find(object => object.id === point.id)?.reasons)
-      .toEqual(["type-not-integrated"]);
+      .toEqual([]);
+    point.getEntity().entityCollection!.remove(point.getEntity());
+    expect(service.getOrdering()!.getStatus().objects?.find(object => object.id === point.id)?.reasons)
+      .toEqual(["source-removed"]);
     point.remove();
     expect(service.getOrdering()!.getStatus().objects).toEqual([]);
   });
@@ -143,6 +155,57 @@ describe("OverlayService logical layer contract", () => {
       .toEqual([-10, -1, -1, -1, 0]);
     expect(layerSlot(900719925474098, 9)).toBe(9007199254740989);
     expect(() => layerSlot(900719925474099, 0)).toThrow(RangeError);
+  });
+
+  it("preserves Marker source, height, defaults, eligibility and cleanup while mixing layers", () => {
+    const service = fixture();
+    const marker = service.addMarker({ id: "marker", position: [120, 30, 123], layerOrder: -1 });
+    const root = marker.getEntity(), graphics = root.point!, position = root.position;
+    expect(service.getOverlay(marker.id)).toBe(marker);
+    expect(marker.getStyle()).toMatchObject({ pixelSize: 10, outlineWidth: 2, heightReference: Cesium.HeightReference.NONE });
+    expect(root.position!.getValue(Cesium.JulianDate.now())).toEqual(Cesium.Cartesian3.fromDegrees(120, 30, 123));
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates).toEqual([]);
+    service.setOverlaySelectable(marker.id, true);
+    const icon = service.addIcon({ image: "icon.png", position: [120, 30], layerOrder: 0, selectable: true });
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([icon.getEntity(), root]);
+    marker.update({ pixelSize: 24, color: "#00ff00", outlineWidth: 4 });
+    expect(root.point).toBe(graphics);
+    expect(root.position).toBe(position);
+    expect(marker.getStyle()).toMatchObject({ pixelSize: 24, color: Cesium.Color.LIME, outlineWidth: 4 });
+    expect(() => service.setOverlayOrder(marker.id, { layerOrder: NaN })).toThrow(RangeError);
+    expect(service.getOrdering()!.entries.find(value => value.root === root)!.layerOrder).toBe(-1);
+    marker.remove(); marker.remove();
+    expect(service.getOverlay(marker.id)).toBeUndefined();
+    expect(service.getOrdering()!.entries.map(value => value.root)).toEqual([icon.getEntity()]);
+  });
+
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER])("rejects invalid Marker layer %s without residue", layerOrder => {
+    const service = fixture();
+    expect(() => service.addMarker({ id: "invalid-marker", position: [120, 30], layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+  });
+
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "keeps Marker eligibility independent of opting into layers: %j", eligibility => {
+      const service = fixture();
+      const old = service.addMarker({ id: "old", position: [120, 30], ...eligibility });
+      const layered = service.addMarker({ id: "layered", position: [120, 30], layerOrder: 0, ...eligibility });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(old.getEntity())).toBe(roots.includes(layered.getEntity()));
+    },
+  );
+
+  it("reports extra Marker graphics and keeps interaction enabled/group filters", () => {
+    const service = fixture();
+    const disabled = service.addMarker({ position: [120, 30], layerOrder: 4, selectable: true, interaction: { group: "hidden", enabled: false } });
+    const marker = service.addMarker({ position: [120, 30], layerOrder: 0, selectable: true, interaction: { group: "shown" } });
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([marker.getEntity()]);
+    service.getOrdering()!.setInteractionGroups(["hidden"]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates).toEqual([]);
+    service.getOrdering()!.setInteractionGroups(null);
+    marker.getEntity().label = new Cesium.LabelGraphics({ text: "extra" });
+    expect(service.getOrdering()!.getStatus().objects!.find(value => value.id === marker.id)!.reasons).toEqual(["extra-graphics"]);
+    disabled.remove();
   });
 
   it("updates an ordinary Rectangle material without replacing its geometry or other source properties", () => {

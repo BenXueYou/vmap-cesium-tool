@@ -3,6 +3,11 @@ export const iconProperties = [
   "show", "image", "width", "height", "scale", "rotation", "pixelOffset", "eyeOffset",
   "horizontalOrigin", "verticalOrigin", "heightReference", "disableDepthTestDistance", "color",
 ] as const;
+/** Point fill and outline are one native screen-space glyph in slot 0. */
+export const pointProperties = [
+  "show", "pixelSize", "color", "outlineColor", "outlineWidth", "heightReference",
+  "scaleByDistance", "translucencyByDistance", "distanceDisplayCondition", "disableDepthTestDistance",
+] as const;
 export const entityGraphics = [
   "billboard", "box", "corridor", "cylinder", "ellipse", "ellipsoid", "label", "model", "path",
   "plane", "point", "polygon", "polyline", "polylineVolume", "rectangle", "tileset", "wall",

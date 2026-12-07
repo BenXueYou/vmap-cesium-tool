@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import { validateLayerOrder } from "./LayerOrder";
-import { entityGraphics, iconProperties, rectangleProperties } from "./LayerGraphics";
+import { entityGraphics, iconProperties, pointProperties, rectangleProperties } from "./LayerGraphics";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
@@ -17,6 +17,10 @@ interface RecordEntry {
   rasters: LayerRaster[];
   removers: (() => void)[];
   failure?: string;
+  captureRollback?: () => (restore: () => void) => void;
+  pointSnapshot?: { graphics: Cesium.PointGraphics; values: Cesium.PointGraphics; position: Cesium.PositionProperty | undefined; show: boolean;
+    constants: { property: Cesium.ConstantProperty | Cesium.ConstantPositionProperty; value: any; referenceFrame?: Cesium.ReferenceFrame }[];
+    restoreState?: (restore: () => void) => void };
 }
 
 /** Viewer-wide coordinator; legacy plane sessions keep their own rendering rules. */
@@ -41,7 +45,8 @@ class TenSlotOrdering {
   private lastStatus = "";
   private runtimeFailure?: string;
   private committing = false;
-  private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement> };
+  private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement>;
+    points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>> };
 
   constructor(readonly viewer: Cesium.Viewer) {
     this.imageUpdates = new OrderedImageUpdates(() => {
@@ -67,7 +72,7 @@ class TenSlotOrdering {
     this.request();
   }
 
-  attach(owner: symbol, overlay: BaseOverlay, configuration: OrderedEntityOptions): () => void {
+  attach(owner: symbol, overlay: BaseOverlay, configuration: OrderedEntityOptions, captureRollback?: RecordEntry["captureRollback"]): () => void {
     const root = overlay.getEntity();
     if (this.records.has(root)) throw new Error("覆盖物已登记");
     validateLayerOrder(configuration);
@@ -78,7 +83,7 @@ class TenSlotOrdering {
         pickPriority: configuration.pickPriority ?? 0, orderIndex: configuration.orderIndex ?? this.sequence++,
         interaction: configuration.interaction && { ...configuration.interaction },
       },
-      version: 1, captured: 0, rasters: [], removers: [],
+      version: 1, captured: 0, rasters: [], removers: [], captureRollback,
     };
     const bind = () => {
       record.removers.splice(0).forEach(remove => remove());
@@ -118,6 +123,8 @@ class TenSlotOrdering {
     }
     validateLayerOrder(next);
     record.requested = next;
+    record.failure = undefined;
+    this.runtimeFailure = undefined;
     // No re-capture for interaction/order metadata. Geometry snapshots stay valid.
     if (!this.canRender()) record.active = { ...record.requested };
     this.revision++; this.request();
@@ -126,8 +133,11 @@ class TenSlotOrdering {
 
   private issues(record: RecordEntry): string[] {
     const root = record.overlay.getEntity() as OverlayEntity;
-    if ((root._overlayType === "icon" || root._overlayType === "rectangle")
+    if ((root._overlayType === "icon" || root._overlayType === "rectangle" || root._overlayType === "marker")
       && !this.viewer.entities.contains(root)) return ["source-removed"];
+    if (root._overlayType === "marker" && root.point) {
+      return entityGraphics.some(key => key !== "point" && root[key]) ? ["extra-graphics"] : [];
+    }
     if (root._overlayType === "icon" && root.billboard) {
       const reasons: string[] = [];
       // Extra graphics injected on the public Entity are never silently hidden.
@@ -208,9 +218,31 @@ class TenSlotOrdering {
   }
   private rollback(record: RecordEntry, reason: string): void {
     record.failure = reason;
+    this.revision++;
     if (record.active) {
       record.requested = { ...record.active };
       (record.requested.root as OverlayEntity)._pickPriority = record.active.pickPriority;
+    }
+    // Marker style/position changes use the original public object. Restore its
+    // committed properties as well as its pixels if preparing/publishing fails.
+    const snapshot = record.pointSnapshot;
+    if (snapshot) {
+      this.committing = true;
+      try {
+        const restore = () => {
+          const root = record.requested.root;
+          snapshot.constants.forEach(({ property, value, referenceFrame }) => {
+            if (property instanceof Cesium.ConstantPositionProperty) property.setValue(value, referenceFrame);
+            else property.setValue(value);
+          });
+          root.point = snapshot.graphics;
+          pointProperties.forEach(key => { snapshot.graphics[key] = snapshot.values[key]; });
+          root.position = snapshot.position;
+          root.show = snapshot.show;
+        };
+        if (snapshot.restoreState) snapshot.restoreState(restore);
+        else restore();
+      } finally { this.committing = false; }
     }
   }
 
@@ -237,6 +269,7 @@ class TenSlotOrdering {
           ready.prepared.forEach((rasters, record) => {
             this.disposeRasters(record.rasters); record.rasters = rasters;
             record.captured = record.version; record.active = { ...record.requested };
+            if (ready.points.has(record)) record.pointSnapshot = ready.points.get(record);
           });
           this.committing = true;
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
@@ -269,7 +302,13 @@ class TenSlotOrdering {
         record.rasters.forEach(raster => { raster.entry = { ...record.active! }; });
       });
     } catch (error) {
-      metadata.forEach(record => this.rollback(record, "draw-failed"));
+      // A pending Point mutation may still be using its old raster here.
+      // It belongs to the failed transaction even before re-capture completes.
+      const changedOrder = metadata.filter(record => record.active && (
+        record.active.layerOrder !== record.requested.layerOrder || record.active.pickPriority !== record.requested.pickPriority
+        || record.active.orderIndex !== record.requested.orderIndex));
+      const affected = new Set([...changedOrder, ...[...this.records.values()].filter(record => record.pointSnapshot && record.version !== record.captured)]);
+      affected.forEach(record => this.rollback(record, "draw-failed"));
       this.runtimeFailure = `draw-failed:${String(error)}`;
     }
     this.renderer?.show();
@@ -286,10 +325,11 @@ class TenSlotOrdering {
       // Dynamic properties are evaluated at one frozen logical time per capture.
       this.records.forEach(record => {
         const entity = record.requested.entity;
-        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | undefined, keys: readonly string[]) =>
+        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | undefined, keys: readonly string[]) =>
           !!graphics && keys.some(key => (graphics as unknown as Record<string, Cesium.Property | undefined>)[key]?.isConstant === false);
         if (!this.busy && !this.ready && (entity.availability || entity.position?.isConstant === false
           || entity.orientation?.isConstant === false || dynamicGraphics(entity.billboard, iconProperties)
+          || dynamicGraphics(entity.point, pointProperties)
           || dynamicGraphics(entity.rectangle, rectangleProperties))) this.invalidate(record);
       });
       this.lastTime = Cesium.JulianDate.clone(time);
@@ -306,14 +346,26 @@ class TenSlotOrdering {
     const revision = this.revision, time = Cesium.JulianDate.clone(this.viewer.clock.currentTime);
     const cancelled = () => this.destroyed || this.revision !== revision || !this.canRender();
     const prepared = new Map<RecordEntry, LayerRaster[]>();
+    const points = new Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>();
     try {
       this.renderer ??= new TenSlotRenderer(this.viewer);
       const replacements = this.imageUpdates.ready(time);
       for (const record of pending) {
+        const root = record.requested.root;
+        if ((root as OverlayEntity)._overlayType === "marker" && root.point) {
+          const constants = [...pointProperties.map(key => root.point![key]), root.position]
+            .filter((property): property is Cesium.ConstantProperty | Cesium.ConstantPositionProperty =>
+              property instanceof Cesium.ConstantProperty || property instanceof Cesium.ConstantPositionProperty)
+            .map(property => property instanceof Cesium.ConstantPositionProperty
+              ? { property, value: property.getValueInReferenceFrame(time, property.referenceFrame), referenceFrame: property.referenceFrame }
+              : { property, value: property.getValue(time) });
+          points.set(record, { graphics: root.point, values: root.point.clone(), position: root.position, show: root.show, constants,
+            restoreState: record.captureRollback?.() });
+        }
         prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root)));
       }
       if (cancelled()) throw new Error("分层准备已失效");
-      this.ready = { revision, prepared, replacements };
+      this.ready = { revision, prepared, replacements, points };
     } catch (error) {
       prepared.forEach(rasters => this.disposeRasters(rasters));
       if (!cancelled()) {
@@ -365,8 +417,8 @@ class TenSlotOrdering {
     return {
       get entries() { return self.entries(owner); },
       getStatus: () => self.status(),
-      attachOverlay(overlay: BaseOverlay, options: OrderedEntityOptions) {
-        const detach = self.attach(owner, overlay, options); cleanups.add(detach);
+      attachOverlay(overlay: BaseOverlay, options: OrderedEntityOptions, captureRollback?: RecordEntry["captureRollback"]) {
+        const detach = self.attach(owner, overlay, options, captureRollback); cleanups.add(detach);
         return () => { cleanups.delete(detach); detach(); };
       },
       setOverlayOrder: (entity: Cesium.Entity, order: Partial<OverlayOrder>) => self.setOrder(owner, entity, order),

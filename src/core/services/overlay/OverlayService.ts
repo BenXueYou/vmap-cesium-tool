@@ -423,10 +423,21 @@ export class OverlayService {
     }
     try {
       const configuration = rootEntity._orderingOptions;
-      if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle')) {
+      if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
+        || rootEntity._overlayType === 'marker')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
-        this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration));
+        this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
+          const root = overlay.getEntity();
+          const snapshot = this.highlightCache.get(root);
+          const point = snapshot?.point && { ...snapshot.point,
+            color: snapshot.point.color && Cesium.Color.clone(snapshot.point.color),
+            outlineColor: snapshot.point.outlineColor && Cesium.Color.clone(snapshot.point.outlineColor) };
+          return restore => this.withStyleMutationTrackingSuspended(() => {
+            restore();
+            if (snapshot) this.highlightCache.set(root, { ...snapshot, point });
+          });
+        }));
       }
       this.bindOverlayEntities(id, overlay);
     } catch (error) {
