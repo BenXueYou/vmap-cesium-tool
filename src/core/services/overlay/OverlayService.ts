@@ -424,18 +424,22 @@ export class OverlayService {
     try {
       const configuration = rootEntity._orderingOptions;
       if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
-        || rootEntity._overlayType === 'marker')) {
+        || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
+          const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const root = overlay.getEntity();
           const snapshot = this.highlightCache.get(root);
           const point = snapshot?.point && { ...snapshot.point,
             color: snapshot.point.color && Cesium.Color.clone(snapshot.point.color),
             outlineColor: snapshot.point.outlineColor && Cesium.Color.clone(snapshot.point.outlineColor) };
+          const billboard = snapshot?.billboard && { ...snapshot.billboard,
+            color: snapshot.billboard.color && Cesium.Color.clone(snapshot.billboard.color) };
           return restore => this.withStyleMutationTrackingSuspended(() => {
             restore();
-            if (snapshot) this.highlightCache.set(root, { ...snapshot, point });
+            restoreSvg?.();
+            if (snapshot) this.highlightCache.set(root, { ...snapshot, point, billboard });
           });
         }));
       }
@@ -3153,6 +3157,10 @@ export class OverlayService {
       if (entity.billboard) {
         if (snapshot.billboard?.color) {
           entity.billboard.color = new Cesium.ConstantProperty(snapshot.billboard.color);
+        } else if (entity._overlayType === 'svg' && entity._orderingOptions) {
+          // An uncoloured SVG uses Cesium's white tint. Restore that original
+          // absence after selection, including a failed in-selection update.
+          entity.billboard.color = undefined;
         }
         if (snapshot.billboard?.scale !== undefined) {
           entity.billboard.scale = new Cesium.ConstantProperty(snapshot.billboard.scale);

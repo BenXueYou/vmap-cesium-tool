@@ -34,6 +34,41 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid SVG layer %s without residue", layerOrder => {
+    const service = fixture();
+    expect(() => service.addSvg({ id: "invalid", position: [120, 30], svg: "<svg/>", layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+  });
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "preserves SVG eligibility when opting into layer zero: %j", eligibility => {
+      const service = fixture();
+      const old = service.addSvg({ position: [120, 30], svg: "<svg/>", ...eligibility });
+      const layered = service.addSvg({ position: [120, 30], svg: "<svg/>", layerOrder: 0, ...eligibility });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(old.getEntity())).toBe(roots.includes(layered.getEntity()));
+    },
+  );
+  it("keeps SVG filters, unsupported-property and external-removal states observable", () => {
+    const service = fixture();
+    const svg = service.addSvg({ position: [120, 30], svg: "<svg/>", layerOrder: 0, selectable: true, interaction: { group: "svg" } });
+    service.getOrdering()!.setInteractionGroups(["other"]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates).toEqual([]);
+    service.getOrdering()!.setInteractionGroups(null);
+    svg.getEntity().billboard!.sizeInMeters = new Cesium.ConstantProperty(true);
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-property:billboard.sizeInMeters"]);
+    svg.getEntity().entityCollection!.remove(svg.getEntity());
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["source-removed"]);
+  });
+  it.each([false, true])("accepts SVG without internal configuration with legacy session %s", legacy => {
+    const service = fixture(legacy);
+    const svg = service.addSvg({ id: "svg", position: [120, 30], svg: '<svg xmlns="http://www.w3.org/2000/svg"/>', layerOrder: -1, selectable: true });
+    expect(service.getOverlay("svg")).toBe(svg);
+    expect(service.getOrdering()!.getStatus().objects?.find(value => value.id === svg.id)?.reasons).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([svg.getEntity()]);
+    svg.remove(); svg.remove();
+    expect(service.getOverlay("svg")).toBeUndefined();
+    expect(service.getOrdering()!.entries).toEqual([]);
+  });
   it("automatically registers an ordinary Rectangle at a negative layer without changing its return interface", () => {
     const service = fixture();
     const rectangle = service.addRectangle({

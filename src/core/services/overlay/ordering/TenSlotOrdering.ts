@@ -17,6 +17,8 @@ interface RecordEntry {
   rasters: LayerRaster[];
   removers: (() => void)[];
   failure?: string;
+  imageRequest?: symbol;
+  svgSnapshot?: { restore: () => void };
   captureRollback?: () => (restore: () => void) => void;
   pointSnapshot?: { graphics: Cesium.PointGraphics; values: Cesium.PointGraphics; position: Cesium.PositionProperty | undefined; show: boolean;
     constants: { property: Cesium.ConstantProperty | Cesium.ConstantPositionProperty; value: any; referenceFrame?: Cesium.ReferenceFrame }[];
@@ -46,7 +48,8 @@ class TenSlotOrdering {
   private runtimeFailure?: string;
   private committing = false;
   private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement>;
-    points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>> };
+    points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>;
+    svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>> };
 
   constructor(readonly viewer: Cesium.Viewer) {
     this.imageUpdates = new OrderedImageUpdates(() => {
@@ -133,12 +136,12 @@ class TenSlotOrdering {
 
   private issues(record: RecordEntry): string[] {
     const root = record.overlay.getEntity() as OverlayEntity;
-    if ((root._overlayType === "icon" || root._overlayType === "rectangle" || root._overlayType === "marker")
+    if ((root._overlayType === "icon" || root._overlayType === "svg" || root._overlayType === "rectangle" || root._overlayType === "marker")
       && !this.viewer.entities.contains(root)) return ["source-removed"];
     if (root._overlayType === "marker" && root.point) {
       return entityGraphics.some(key => key !== "point" && root[key]) ? ["extra-graphics"] : [];
     }
-    if (root._overlayType === "icon" && root.billboard) {
+    if ((root._overlayType === "icon" || root._overlayType === "svg") && root.billboard) {
       const reasons: string[] = [];
       // Extra graphics injected on the public Entity are never silently hidden.
       if (entityGraphics.some(key => key !== "billboard" && root[key])) reasons.push("extra-graphics");
@@ -174,7 +177,7 @@ class TenSlotOrdering {
     const objects = [...this.records.values()].map(record => ({
       id: record.requested.root.id,
       phase: this.issues(record).length || record.failure ? "fallback"
-        : sameOrder(record) && record.captured === record.version ? "active" : "preparing",
+        : !record.imageRequest && sameOrder(record) && record.captured === record.version ? "active" : "preparing",
       configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
       effective: record.active && { layerOrder: record.active.layerOrder, pickPriority: record.active.pickPriority, orderIndex: record.active.orderIndex },
       reasons: [...this.issues(record), ...(record.failure ? [record.failure] : [])],
@@ -219,6 +222,11 @@ class TenSlotOrdering {
   private rollback(record: RecordEntry, reason: string): void {
     record.failure = reason;
     this.revision++;
+    if (record.svgSnapshot) {
+      this.committing = true;
+      try { record.svgSnapshot.restore(); }
+      finally { this.committing = false; }
+    }
     if (record.active) {
       record.requested = { ...record.active };
       (record.requested.root as OverlayEntity)._pickPriority = record.active.pickPriority;
@@ -270,6 +278,7 @@ class TenSlotOrdering {
             this.disposeRasters(record.rasters); record.rasters = rasters;
             record.captured = record.version; record.active = { ...record.requested };
             if (ready.points.has(record)) record.pointSnapshot = ready.points.get(record);
+            if (ready.svgs.has(record)) record.svgSnapshot = ready.svgs.get(record);
           });
           this.committing = true;
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
@@ -307,7 +316,7 @@ class TenSlotOrdering {
       const changedOrder = metadata.filter(record => record.active && (
         record.active.layerOrder !== record.requested.layerOrder || record.active.pickPriority !== record.requested.pickPriority
         || record.active.orderIndex !== record.requested.orderIndex));
-      const affected = new Set([...changedOrder, ...[...this.records.values()].filter(record => record.pointSnapshot && record.version !== record.captured)]);
+      const affected = new Set([...changedOrder, ...[...this.records.values()].filter(record => (record.pointSnapshot || record.svgSnapshot) && record.version !== record.captured)]);
       affected.forEach(record => this.rollback(record, "draw-failed"));
       this.runtimeFailure = `draw-failed:${String(error)}`;
     }
@@ -347,11 +356,36 @@ class TenSlotOrdering {
     const cancelled = () => this.destroyed || this.revision !== revision || !this.canRender();
     const prepared = new Map<RecordEntry, LayerRaster[]>();
     const points = new Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>();
+    const svgs = new Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>();
     try {
       this.renderer ??= new TenSlotRenderer(this.viewer);
       const replacements = this.imageUpdates.ready(time);
       for (const record of pending) {
         const root = record.requested.root;
+        if ((root as OverlayEntity)._overlayType === "svg" && root.billboard) {
+          const graphics = root.billboard, values = graphics.clone(), position = root.position, show = root.show;
+          const replacement = replacements.get(root);
+          if (replacement) values.image = new Cesium.ConstantProperty(replacement);
+          const constants = [...iconProperties.map(key => graphics[key]), position]
+            .filter((property): property is Cesium.ConstantProperty | Cesium.ConstantPositionProperty =>
+              property instanceof Cesium.ConstantProperty || property instanceof Cesium.ConstantPositionProperty)
+            .map(property => property instanceof Cesium.ConstantPositionProperty
+              ? { property, value: property.getValueInReferenceFrame(time, property.referenceFrame), frame: property.referenceFrame }
+              : { property, value: property.getValue(time), frame: undefined });
+          const restoreState = record.captureRollback?.();
+          svgs.set(record, { restore: () => {
+            const restore = () => {
+              constants.forEach(({ property, value, frame }) => {
+                if (property instanceof Cesium.ConstantPositionProperty) property.setValue(value, frame);
+                else property.setValue(value);
+              });
+              root.billboard = graphics;
+              iconProperties.forEach(key => { graphics[key] = values[key]; });
+              root.position = position; root.show = show;
+            };
+            if (restoreState) restoreState(restore); else restore();
+          } });
+        }
         if ((root as OverlayEntity)._overlayType === "marker" && root.point) {
           const constants = [...pointProperties.map(key => root.point![key]), root.position]
             .filter((property): property is Cesium.ConstantProperty | Cesium.ConstantPositionProperty =>
@@ -365,7 +399,7 @@ class TenSlotOrdering {
         prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root)));
       }
       if (cancelled()) throw new Error("分层准备已失效");
-      this.ready = { revision, prepared, replacements, points };
+      this.ready = { revision, prepared, replacements, points, svgs };
     } catch (error) {
       prepared.forEach(rasters => this.disposeRasters(rasters));
       if (!cancelled()) {
@@ -428,8 +462,21 @@ class TenSlotOrdering {
       pick: (position: Cesium.Cartesian2, reason: "click" | "hover") => self.pick(position, reason),
       invalidateImage(entity: Cesium.Entity) { const record = self.records.get(entity); if (record?.owner === owner) self.invalidate(record); },
       replaceImage(entity: Cesium.Entity, image: OrderedImageInput, options?: { signal?: AbortSignal }) {
-        if (self.records.get(entity)?.owner !== owner) throw new Error("只能替换本会话实体图片");
-        return self.imageUpdates.request(entity, image, self.viewer.clock.currentTime, options?.signal);
+        const record = self.records.get(entity);
+        if (record?.owner !== owner) throw new Error("只能替换本会话实体图片");
+        const token = Symbol(); record.imageRequest = token; record.failure = undefined;
+        self.notify();
+        return self.imageUpdates.request(entity, image, self.viewer.clock.currentTime, options?.signal).then(result => {
+          if (record.imageRequest === token) { record.imageRequest = undefined; self.notify(); }
+          return result;
+        }, error => {
+          if (record.imageRequest === token) {
+            record.imageRequest = undefined;
+            if (error.code === "prepare") record.failure = "prepare-failed";
+            self.request(); self.notify();
+          }
+          throw error;
+        });
       },
       setMode(mode: "native" | "strict-2d") { self.mode = mode; self.invalidate(); },
       setInteractionGroups(groups: readonly string[] | null) { self.groups = groups && [...groups]; self.request(); },

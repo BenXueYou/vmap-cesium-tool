@@ -52,6 +52,12 @@ export interface SvgOptions extends BaseOverlayOptions {
 export class SVG extends BaseOverlay {
   private svgOptions: SvgOptions;
 
+  /** @internal Restore the last committed options alongside the renderer's source snapshot. */
+  captureOrderingRollback(): () => void {
+    const options = this.svgOptions;
+    return () => { this.svgOptions = options; };
+  }
+
   constructor(viewer: Viewer, options: SvgOptions) {
     super(viewer, options);
     this.svgOptions = options;
