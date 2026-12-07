@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-07T10:25:54.831Z",
+  "started": "2026-12-07T10:37:49.202Z",
   "errors": [],
   "checks": [
     {
@@ -1900,7 +1900,7 @@
         ],
         "resources": {
           "auxiliaryViewers": 1,
-          "captures": 55
+          "captures": 65
         }
       },
       "candidates": [
@@ -1960,7 +1960,7 @@
         ],
         "resources": {
           "auxiliaryViewers": 1,
-          "captures": 56
+          "captures": 66
         }
       },
       "candidates": [
@@ -2074,7 +2074,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 87
+            "captures": 97
           }
         },
         "candidates": [
@@ -2181,7 +2181,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 87
+            "captures": 97
           }
         },
         "candidates": [
@@ -2299,7 +2299,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 92
+            "captures": 102
           }
         },
         "candidates": [
@@ -2406,7 +2406,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 92
+            "captures": 102
           }
         },
         "candidates": [
@@ -2461,20 +2461,20 @@
       "sha256": "68b682c728b225f4e815d7dff08da2d487d7a460a5b521c73dcf4c3fd47cf908"
     },
     {
-      "path": "/src/core/entities/InfoWindow.ts",
-      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
-    },
-    {
       "path": "/src/core/entities/Polyline.ts",
       "sha256": "853c62722d7d566c53cef5e8f3fdee503aeb5eac1a203d8ddb65a0d484df10db"
     },
     {
-      "path": "/src/core/entities/Polygon.ts",
-      "sha256": "808c88d00fea1a6c77be963afb0c7f5eb5f0c9fd06e568a2994f3736b50d099b"
+      "path": "/src/core/entities/InfoWindow.ts",
+      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
     },
     {
       "path": "/src/core/entities/Rectangle.ts",
       "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
+    },
+    {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "808c88d00fea1a6c77be963afb0c7f5eb5f0c9fd06e568a2994f3736b50d099b"
     },
     {
       "path": "/src/core/entities/Circle.ts",
@@ -2493,10 +2493,6 @@
       "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
     },
     {
-      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
-      "sha256": "a53413d3ab2a46f331a199eb031f3a6d941aed659eb446d20f536d12a795374c"
-    },
-    {
       "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
       "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
     },
@@ -2513,12 +2509,16 @@
       "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
     },
     {
-      "path": "/src/core/services/draw/measurementThemeResolver.ts",
-      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "7090897e9b360ce913060b482419b7afb124ef86394c9fdca4cfefe022b13255"
     },
     {
       "path": "/src/core/services/overlay/ordering/index.ts",
       "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
     },
     {
       "path": "/src/core/entities/BaseOverlay.ts",
@@ -2533,20 +2533,20 @@
       "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
     },
     {
-      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
-      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
-    },
-    {
       "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
       "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
     },
     {
-      "path": "/src/i18n/zh-CN.ts",
-      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
     },
     {
       "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
       "sha256": "85dc458f623cdad7b4b074ac686cdfbfa52220ad8d143582def7cb7e6446a57f"
+    },
+    {
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
     },
     {
       "path": "/src/i18n/en-US.ts",
@@ -2557,16 +2557,16 @@
       "sha256": "52cf606e1ac2c710f5e70da189d467a0b506f0a6efab6bfcaac64784df6c506e"
     },
     {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
       "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
       "sha256": "5b07e6e31b4c9dd0456f8c443e88aed48390b4792a7002b009f4569ccd2d0ae8"
     },
     {
       "path": "/src/core/services/overlay/ordering/types.ts",
       "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
-      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
     },
     {
       "path": "/src/core/services/draw/labels/measurementCanvas.ts",
@@ -2589,12 +2589,12 @@
       "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
     },
     {
-      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
-      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
-    },
-    {
       "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
       "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
     },
     {
       "path": "/src/core/mapProviders/coordinates/bd09.ts",
@@ -2827,6 +2827,331 @@
       255
     ]
   },
+  "order": {
+    "center": {
+      "x": 320,
+      "y": 240.0000000013386
+    },
+    "solid": {
+      "x": 340,
+      "y": 240.0000000013386
+    },
+    "status": {
+      "requested": "strict-2d",
+      "effective": "strict-2d",
+      "reason": "active",
+      "issues": [],
+      "phase": "active",
+      "guarantees": {
+        "crossLayer": true,
+        "sharedSlots": true,
+        "hitCompleteness": "complete"
+      },
+      "objects": [
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": -2,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": -2,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "reasons": []
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 59
+      }
+    },
+    "candidates": [
+      "marker",
+      "icon",
+      "rectangle",
+      "svg"
+    ],
+    "hole": [
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "selected": null,
+    "clicks": [],
+    "callbacks": [],
+    "pixel": [
+      0,
+      255,
+      255,
+      255
+    ]
+  },
+  "orderFailure": {
+    "before": {
+      "center": {
+        "x": 320,
+        "y": 240.0000000013386
+      },
+      "solid": {
+        "x": 340,
+        "y": 240.0000000013386
+      },
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 1000,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 1000,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 100,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 100,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 3,
+              "pickPriority": -100,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": -100,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 64
+        }
+      },
+      "candidates": [
+        "svg",
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "hole": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "selected": null,
+      "clicks": [],
+      "callbacks": []
+    },
+    "after": {
+      "center": {
+        "x": 320,
+        "y": 240.0000000013386
+      },
+      "solid": {
+        "x": 340,
+        "y": 240.0000000013386
+      },
+      "status": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "svg:draw-failed",
+          "draw-failed:Error: injected-order-failure"
+        ],
+        "phase": "fallback",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 1000,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 1000,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 100,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 100,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "fallback",
+            "configured": {
+              "layerOrder": 3,
+              "pickPriority": -100,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": -100,
+              "orderIndex": 4
+            },
+            "reasons": [
+              "draw-failed"
+            ]
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 64
+        }
+      },
+      "candidates": [
+        "svg",
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "hole": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "selected": null,
+      "clicks": [],
+      "callbacks": []
+    },
+    "pixel": [
+      255,
+      255,
+      0,
+      255
+    ]
+  },
   "content": {
     "center": {
       "x": 320,
@@ -2911,7 +3236,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 62
+        "captures": 72
       }
     },
     "candidates": [
@@ -3012,7 +3337,7 @@
         ],
         "resources": {
           "auxiliaryViewers": 1,
-          "captures": 61
+          "captures": 71
         }
       },
       "candidates": [
@@ -3121,7 +3446,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 68
+        "captures": 78
       }
     },
     "candidates": [
@@ -3229,7 +3554,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 75
+        "captures": 85
       }
     },
     "candidates": [
@@ -3293,7 +3618,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 75
+        "captures": 85
       }
     },
     "candidates": [],
@@ -3335,7 +3660,7 @@
         ],
         "resources": {
           "auxiliaryViewers": 1,
-          "captures": 75
+          "captures": 85
         }
       },
       "candidates": [],
@@ -3429,7 +3754,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 82
+        "captures": 92
       }
     },
     "candidates": [
@@ -3568,7 +3893,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 98
+        "captures": 108
       }
     },
     "candidates": [
@@ -3669,7 +3994,7 @@
         ],
         "resources": {
           "auxiliaryViewers": 1,
-          "captures": 97
+          "captures": 107
         }
       },
       "candidates": [
@@ -3783,7 +4108,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 98
+        "captures": 108
       }
     },
     "candidates": [
@@ -3884,7 +4209,7 @@
         ],
         "resources": {
           "auxiliaryViewers": 1,
-          "captures": 98
+          "captures": 108
         }
       },
       "candidates": [
@@ -3995,7 +4320,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 104
+        "captures": 114
       }
     },
     "candidates": [
@@ -4013,6 +4338,236 @@
     "clicks": [],
     "callbacks": [],
     "first": "superseded",
+    "pixel": [
+      255,
+      0,
+      255,
+      255
+    ]
+  },
+  "replacementRollback": {
+    "center": {
+      "x": 320,
+      "y": 240.0000000013386
+    },
+    "solid": {
+      "x": 340,
+      "y": 240.0000000013386
+    },
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "svg:prepare-failed",
+        "prepare-failed:Error: image-size"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "prepare-failed"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 120
+      }
+    },
+    "candidates": [
+      "svg",
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "hole": [
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "selected": null,
+    "clicks": [],
+    "callbacks": [],
+    "sameImage": true,
+    "sameValue": true,
+    "pixel": [
+      255,
+      0,
+      255,
+      255
+    ]
+  },
+  "inPlace": {
+    "center": {
+      "x": 320,
+      "y": 240.0000000013386
+    },
+    "solid": {
+      "x": 340,
+      "y": 240.0000000013386
+    },
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "svg:prepare-failed",
+        "prepare-failed:Error: image-size"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "prepare-failed"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 126
+      }
+    },
+    "candidates": [
+      "svg",
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "hole": [
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "selected": null,
+    "clicks": [],
+    "callbacks": [],
+    "sameImage": true,
+    "sameValue": true,
     "pixel": [
       255,
       0,
@@ -4095,7 +4650,125 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 109
+        "captures": 131
+      }
+    },
+    "candidates": [
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "hole": [
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "selected": null,
+    "clicks": [],
+    "callbacks": [],
+    "pixel": [
+      0,
+      255,
+      255,
+      255
+    ]
+  },
+  "external": {
+    "result": "detached",
+    "ids": [
+      "rectangle",
+      "icon",
+      "marker",
+      "svg"
+    ],
+    "center": {
+      "x": 320,
+      "y": 240.0000000013386
+    },
+    "solid": {
+      "x": 340,
+      "y": 240.0000000013386
+    },
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "svg:source-removed"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 1000,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 100,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": -100,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "source-removed"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 136
       }
     },
     "candidates": [
@@ -4202,7 +4875,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 115
+        "captures": 142
       }
     },
     "candidates": [
@@ -4310,7 +4983,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 116
+        "captures": 143
       }
     },
     "candidates": [
@@ -4431,7 +5104,7 @@
       ],
       "resources": {
         "auxiliaryViewers": 1,
-        "captures": 127
+        "captures": 154
       }
     },
     "candidates": [
@@ -4458,5 +5131,5 @@
     "canvases": 0
   },
   "pass": true,
-  "finished": "2026-12-07T10:26:15.580Z"
+  "finished": "2026-12-07T10:38:15.695Z"
 }

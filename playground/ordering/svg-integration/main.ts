@@ -118,6 +118,26 @@ const api = {
     return { before, after: report(), restored: { graphics: root.billboard === graphics, image: graphics.image === image,
       width: graphics.width === width, position: root.position === position, options: svg.getSvg() === oldSvg } };
   },
+  async replacementRollback(inPlace = false) {
+    await setup(); await service.getOrdering()!.replaceImage(svg.getEntity(), url(content("#ff00ff"))); await settled();
+    const property = svg.getEntity().billboard!.image;
+    const value = property!.getValue(viewer.clock.currentTime);
+    if (inPlace) (property as Cesium.ConstantProperty).setValue(url('<svg invalid'));
+    else svg.update({ svg: '<svg invalid' });
+    await settled("fallback");
+    return { ...report(), sameImage: svg.getEntity().billboard!.image === property,
+      sameValue: svg.getEntity().billboard!.image!.getValue(viewer.clock.currentTime) === value };
+  },
+  async orderFailure() {
+    await setup(); const before = report(), original = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (...args: any[]) {
+      if (args[0] instanceof HTMLCanvasElement && args[0].width < 100 && this.canvas.width === 640) throw new Error("injected-order-failure");
+      return original.apply(this, args as any);
+    };
+    try { service.setOverlayOrder(svg.id, { layerOrder: -2 }); await settled("fallback"); }
+    finally { CanvasRenderingContext2D.prototype.drawImage = original; }
+    return { before, after: report() };
+  },
   async replace(color = "#ff00ff", fail = false) {
     const old = svg.getEntity().billboard!.image;
     const promise = service.getOrdering()!.replaceImage(svg.getEntity(), fail ? url('<svg invalid') : url(content(color)));
@@ -134,10 +154,10 @@ const api = {
     await second; await settled(); await pause(700);
     return { ...report(), first: await first };
   },
-  async detached(destroy = false) {
+  async detached(destroy = false, external = false) {
     await setup(); const delayed = new Image(); delayed.src = "/delayed.svg?detached";
     const promise = service.getOrdering()!.replaceImage(svg.getEntity(), delayed).then(() => "committed", error => error.code);
-    if (destroy) service.destroy(); else { svg.remove(); svg.remove(); }
+    if (destroy) service.destroy(); else if (external) viewer.entities.remove(svg.getEntity()); else { svg.remove(); svg.remove(); }
     const result = await promise; await pause(700);
     return { result, ids: service.getAllOverlayIds(), ...(destroy ? {} : report()) };
   },

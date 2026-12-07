@@ -18,7 +18,7 @@ interface RecordEntry {
   removers: (() => void)[];
   failure?: string;
   imageRequest?: symbol;
-  svgSnapshot?: { restore: () => void };
+  svgSnapshot?: { restore: () => void; commitImage: () => void };
   captureRollback?: () => (restore: () => void) => void;
   pointSnapshot?: { graphics: Cesium.PointGraphics; values: Cesium.PointGraphics; position: Cesium.PositionProperty | undefined; show: boolean;
     constants: { property: Cesium.ConstantProperty | Cesium.ConstantPositionProperty; value: any; referenceFrame?: Cesium.ReferenceFrame }[];
@@ -98,10 +98,15 @@ class TenSlotOrdering {
     this.records.set(root, record);
     bind();
     const unsubscribe = overlay.onMembersChanged(bind);
+    const removeCollectionListener = this.viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
+      if (!removed.includes(root)) return;
+      this.imageUpdates.cancel(root, "detached");
+      this.invalidate(record);
+    });
     return () => {
       if (this.records.get(root) !== record) return;
       this.mask.restore();
-      unsubscribe(); record.removers.forEach(remove => remove());
+      unsubscribe(); removeCollectionListener(); record.removers.forEach(remove => remove());
       this.imageUpdates.cancel(root, "detached");
       this.disposeRasters(record.rasters);
       this.records.delete(root);
@@ -283,6 +288,7 @@ class TenSlotOrdering {
           this.committing = true;
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
           finally { this.committing = false; }
+          ready.svgs.forEach(snapshot => snapshot.commitImage());
         } catch (error) {
           ready.prepared.forEach((rasters, record) => {
             this.disposeRasters(rasters); this.rollback(record, "draw-failed");
@@ -373,7 +379,12 @@ class TenSlotOrdering {
               ? { property, value: property.getValueInReferenceFrame(time, property.referenceFrame), frame: property.referenceFrame }
               : { property, value: property.getValue(time), frame: undefined });
           const restoreState = record.captureRollback?.();
-          svgs.set(record, { restore: () => {
+          svgs.set(record, { commitImage: () => {
+            values.image = graphics.image;
+            if (graphics.image instanceof Cesium.ConstantProperty) {
+              constants.push({ property: graphics.image, value: graphics.image.getValue(time), frame: undefined });
+            }
+          }, restore: () => {
             const restore = () => {
               constants.forEach(({ property, value, frame }) => {
                 if (property instanceof Cesium.ConstantPositionProperty) property.setValue(value, frame);

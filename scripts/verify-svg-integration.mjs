@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { screenshotPixels } from "./ordering-png.mjs";
@@ -19,7 +19,9 @@ page.on("response", response => {
 await page.route("**/delayed.svg?*", async route => { await new Promise(resolve => setTimeout(resolve, 500)); await route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="red"/></svg>' }); });
 const call = (method, ...args) => page.evaluate(({ method, args }) => window.svgOrdering[method](...args), { method, args });
 async function screen(name, location, expected) {
-  const bytes = await page.screenshot(); await writeFile(path.join(evidence, `${name}.png`), bytes);
+  const bytes = await page.screenshot();
+  await writeFile(path.join(evidence, `${name}.tmp.png`), bytes);
+  await rename(path.join(evidence, `${name}.tmp.png`), path.join(evidence, `${name}.png`));
   const actual = screenshotPixels(bytes).pixel(location.x, location.y);
   if (expected) expected.forEach((value, i) => assert.ok(Math.abs(value - actual[i]) <= 4, `${name}: ${actual} expected ${expected}`));
   return actual;
@@ -52,6 +54,11 @@ try {
   const priority = await call("priority"); assert.equal(priority.after.candidates[0], "svg");
   results.priority = { ...priority, pixel: await screen("priority", priority.after.solid, [255, 255, 0]) };
   const disabled = await call("eligible", false); assert.ok(!disabled.candidates.includes("svg")); await call("eligible", true);
+  await call("setup"); const order = await call("order", -2); assert.equal(order.candidates[0], "marker");
+  results.order = { ...order, pixel: await screen("order-below", order.solid, [0, 255, 255]) }; await click(order.solid, "marker");
+  const orderFailure = await call("orderFailure"); assert.deepEqual(orderFailure.before.candidates, orderFailure.after.candidates);
+  assert.equal(orderFailure.after.status.objects.find(value => value.id === "svg").configured.layerOrder, 3);
+  results.orderFailure = { ...orderFailure, pixel: await screen("order-failed", orderFailure.after.solid, [255, 255, 0]) };
   for (const reverse of [false, true]) {
     const result = await call("legacy", reverse); assert.deepEqual(result.candidates, ["svg", "legacy"]); assert.deepEqual(result.hole, ["legacy"]);
     results.checks.push({ name: `legacy-${reverse}`, ...result, pixel: await screen(`legacy-${reverse}`, result.solid, [255, 255, 0]) });
@@ -65,7 +72,6 @@ try {
   const initial = await call("initialFailure"); assert.equal(initial.preparing.status.phase, "preparing");
   assert.ok(initial.status.objects[0].reasons.includes("prepare-failed")); results.initialFailure = initial;
   const selected = await call("selectedFailure"); assert.equal(selected.sameRoot, true);
-  await writeFile(path.join(evidence, "selected-debug.json"), JSON.stringify(selected, null, 2));
   assert.equal(selected.cleared.scale, 1); assert.equal(selected.restored.scale, selected.before.scale);
   results.selected = { ...selected, pixel: await screen("failed-selection-cleared", selected.solid, [255, 255, 0]) };
   for (const draw of [false, true]) {
@@ -79,8 +85,15 @@ try {
   results.replaceFailed = { ...failed, pixel: await screen("replace-failed", failed.solid, [255, 0, 255]) };
   const race = await call("race"); assert.equal(race.first, "superseded");
   results.race = { ...race, pixel: await screen("late-result", race.solid, [255, 0, 255]) };
+  const replacementRollback = await call("replacementRollback"); assert.equal(replacementRollback.sameImage, true);
+  results.replacementRollback = { ...replacementRollback, pixel: await screen("replacement-rollback", replacementRollback.solid, [255, 0, 255]) };
+  const inPlace = await call("replacementRollback", true); assert.ok(inPlace.sameImage && inPlace.sameValue);
+  results.inPlace = { ...inPlace, pixel: await screen("replacement-in-place-rollback", inPlace.solid, [255, 0, 255]) };
   const removed = await call("detached"); assert.equal(removed.result, "detached"); assert.ok(!removed.ids.includes("svg"));
   results.removed = { ...removed, pixel: await screen("detached", removed.solid, [0, 255, 255]) };
+  const external = await call("detached", false, true); assert.equal(external.result, "detached");
+  assert.ok(external.status.objects.find(value => value.id === "svg").reasons.includes("source-removed"));
+  results.external = { ...external, pixel: await screen("external-removed", external.solid, [0, 255, 255]) };
   await call("setup"); const styled = await call("style"); results.styled = { ...styled, pixel: await screen("style", styled.solid, [255, 0, 255]) };
   const moved = await call("move"); assert.ok(!moved.candidates.includes("svg"));
   const destination = { x: moved.destination.x + 20, y: moved.destination.y };
@@ -94,4 +107,9 @@ try {
   results.cleanup = await call("cleanup"); assert.equal(results.cleanup.canvases, 0);
   assert.deepEqual(results.errors, []); await Promise.all(reads); results.pass = true;
 } catch (error) { results.pass = false; results.failure = String(error.stack ?? error); throw error; }
-finally { results.finished = new Date().toISOString(); await writeFile(path.join(evidence, "results.json"), JSON.stringify(results, null, 2)); await browser.close(); }
+finally {
+  results.finished = new Date().toISOString();
+  await writeFile(path.join(evidence, "results.tmp.json"), JSON.stringify(results, null, 2));
+  await rename(path.join(evidence, "results.tmp.json"), path.join(evidence, "results.json"));
+  await browser.close();
+}
