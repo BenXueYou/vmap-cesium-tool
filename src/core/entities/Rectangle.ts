@@ -47,6 +47,10 @@ export interface RectangleOptions extends BaseOverlayOptions {
  * ```
  */
 export class Rectangle extends BaseOverlay {
+  getMembers(): readonly Entity[] {
+    if (this.destroyed) return [];
+    return this.innerEntity ? [this.entity, this.innerEntity] : [this.entity];
+  }
   private rectangleOptions: RectangleOptions;
   private innerEntity?: Entity;
 
@@ -253,6 +257,7 @@ export class Rectangle extends BaseOverlay {
       } else {
         this.entity.rectangle = this.createRectangleGraphics(options as RectangleOptions);
       }
+      this.notifyMembersChanged();
       return;
     }
     

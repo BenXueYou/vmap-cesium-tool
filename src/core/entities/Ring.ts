@@ -65,6 +65,10 @@ export interface RingOptions extends BaseOverlayOptions {
  * ```
  */
 export class Ring extends BaseOverlay {
+  getMembers(): readonly Entity[] {
+    if (this.destroyed) return [];
+    return this.innerEntity ? [this.entity, this.innerEntity] : [this.entity];
+  }
   private ringOptions: RingOptions;
   private innerEntity?: Entity;
 
@@ -230,6 +234,7 @@ export class Ring extends BaseOverlay {
       } else if (options.showInnerLine && !this.innerEntity) {
         this.rebuildInnerLine();
       }
+      this.notifyMembersChanged();
     }
 
     // 更新位置和半径

@@ -135,6 +135,39 @@ export abstract class BaseOverlay {
   /** 是否已销毁 */
   protected destroyed = false;
 
+  private readonly membershipListeners = new Set<() => void>();
+
+  /** 当前组成实体；根实体保持为 getEntity() 返回的原对象。 */
+  getMembers(): readonly Entity[] {
+    return this.destroyed ? [] : [this.entity];
+  }
+
+  /** 保留既有字符串拾取别名，由覆盖物统一描述，服务不推断后端命名。 */
+  getPickIds(registrationId = this.getId()): readonly string[] {
+    if (this.destroyed) return [];
+    const id = registrationId;
+    return [id, `${id}__fill`, `${id}__border`, `${id}__outer`];
+  }
+
+  /** 供服务跟踪成员新增、替换和移除，无需调用者登记内部实体。 */
+  onMembersChanged(listener: () => void): () => void {
+    this.membershipListeners.add(listener);
+    return () => { this.membershipListeners.delete(listener); };
+  }
+
+  protected notifyMembersChanged(): void {
+    this.membershipListeners.forEach((listener) => listener());
+  }
+
+  protected finishRemoval(): void {
+    this.destroyed = true;
+    try {
+      this.notifyMembersChanged();
+    } finally {
+      this.membershipListeners.clear();
+    }
+  }
+
   /**
    * Viewer 是否仍可访问
    */
@@ -294,7 +327,7 @@ export abstract class BaseOverlay {
     
     try {
       if (!this.isViewerAvailable()) {
-        this.destroyed = true;
+        this.finishRemoval();
         return;
       }
       // 从 Viewer 中移除 Entity
@@ -305,7 +338,7 @@ export abstract class BaseOverlay {
       console.warn('[BaseOverlay] remove failed:', e);
     }
     
-    this.destroyed = true;
+    this.finishRemoval();
   }
 
   /**

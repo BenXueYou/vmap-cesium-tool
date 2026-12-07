@@ -128,6 +128,10 @@ class CirclePrimitiveManager {
  * ```
  */
 export class Circle extends BaseOverlay {
+  getMembers(): readonly Entity[] {
+    if (this.destroyed) return [];
+    return this.innerEntity ? [this.entity, this.innerEntity] : [this.entity];
+  }
   private static primitiveManagers = new WeakMap<Viewer, CirclePrimitiveManager>();
 
   private circleOptions: CircleOptions;
@@ -565,6 +569,7 @@ export class Circle extends BaseOverlay {
       } else {
         this.entity.ellipse = this.createEllipseGraphics(options as CircleOptions);
       }
+      this.notifyMembersChanged();
       return;
     }
     
@@ -759,7 +764,7 @@ export class Circle extends BaseOverlay {
       }
 
       this.innerEntity = undefined;
-      this.destroyed = true;
+      this.finishRemoval();
       return;
     }
     

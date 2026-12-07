@@ -32,6 +32,8 @@ function createService(roots: FakeRoot[]) {
   service.viewer = { scene: {} };
   service.overlays = overlays;
   service.entityOverlayMap = new Map();
+  service.membershipBindings = new Map();
+  service.pickIdOverlayMap = new Map();
   service.creationOrderById = new Map(roots.map((root, index) => [root.id, index + 1]));
   service.clickHighlightTargets = [];
   service.hoverHighlightTargets = [];
@@ -211,6 +213,10 @@ describe('OverlayService selection flow', () => {
     const service = createService([]);
     const firstOverlay = {
       getEntity: () => original,
+      getId: () => original.id,
+      getMembers: () => [original],
+      getPickIds: () => [original.id, `${original.id}__fill`],
+      onMembersChanged: () => () => {},
       remove: vi.fn(),
     };
     const secondOverlay = {

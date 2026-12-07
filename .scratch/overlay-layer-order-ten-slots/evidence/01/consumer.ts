@@ -1,0 +1,14 @@
+import { OverlayService, Circle, Polygon, Rectangle, Ring } from '../../../../dist/index';
+import type { Viewer, Entity } from 'cesium';
+declare const viewer: Viewer;
+const service = new OverlayService(viewer);
+const ring: Ring = service.addRing({ position: [120, 30], radius: 100 });
+const root: Entity = ring.getEntity();
+const members: readonly Entity[] = ring.getMembers();
+const off: () => void = ring.onMembersChanged(() => {});
+ring.update({ showInnerLine: false });
+service.setOverlayVisible(ring.id, false);
+off();
+ring.destroy();
+declare const shapes: (Circle | Polygon | Rectangle)[];
+shapes.forEach(shape => shape.getMembers());

@@ -92,6 +92,10 @@ class PolygonPrimitiveManager {
 }
 
 export class Polygon extends BaseOverlay {
+  getMembers(): readonly Entity[] {
+    if (this.destroyed) return [];
+    return this.borderEntity ? [this.entity, this.borderEntity] : [this.entity];
+  }
   private static primitiveManagers = new WeakMap<Viewer, PolygonPrimitiveManager>();
 
   private polygonOptions: PolygonOptions;
@@ -605,7 +609,7 @@ export class Polygon extends BaseOverlay {
         // ignore
       }
       this.borderEntity = undefined;
-      this.destroyed = true;
+      this.finishRemoval();
       return;
     }
 

@@ -288,6 +288,14 @@ export class OverlayService {
   private viewer: Viewer;
   private overlays: Map<string, OverlayInstance> = new Map();
   private entityOverlayMap: Map<Entity, OverlayInstance> = new Map();
+  private readonly pickIdOverlayMap = new Map<string, Set<OverlayInstance>>();
+  private readonly membershipBindings = new Map<OverlayInstance, {
+    id: string;
+    members: readonly Entity[];
+    unsubscribe: () => void;
+    detachers: Map<Entity, () => void>;
+    pickIds: readonly string[];
+  }>();
   private options: Required<Omit<OverlayServiceOptions, 'ordering'>>;
   private ordering?: OverlayOrderingSession;
   private readonly orderedDetachers = new Map<string, () => void>();
@@ -418,27 +426,12 @@ export class OverlayService {
     if (!Number.isFinite(rootEntity._pickPriority)) {
       rootEntity._pickPriority = 0;
     }
-    this.bindOverlayEntities(overlay);
-    const configuration = rootEntity._orderingOptions;
-    if (this.ordering && configuration) {
-      const detachers: (() => void)[] = [];
-      try {
-        this.collectOverlayEntities(rootEntity).forEach((entity) => {
-          detachers.push(this.ordering!.attachOrderedEntity(entity, { ...configuration, root: rootEntity }));
-        });
-      } catch (error) {
-        detachers.forEach((detach) =>
-          detach(),
-        );
-        this.unbindOverlayEntities(overlay);
-        this.overlays.delete(id);
-        this.creationOrderById.delete(id);
-        overlay.remove();
-        throw error;
-      }
-      this.orderedDetachers.set(id, () => detachers.forEach((detach) =>
-        detach(),
-      ));
+    try {
+      this.bindOverlayEntities(id, overlay);
+    } catch (error) {
+      this.unregisterOverlay(id);
+      overlay.remove();
+      throw error;
     }
   }
 
@@ -446,8 +439,8 @@ export class OverlayService {
    * 注销覆盖物
    */
   unregisterOverlay(id: string): void {
-    this.orderedDetachers.get(id)?.();
-    this.orderedDetachers.delete(id);
+    this.orderedDetachers?.get(id)?.();
+    this.orderedDetachers?.delete(id);
     const overlay = this.overlays.get(id);
     if (overlay) {
       this.unbindOverlayEntities(overlay);
@@ -2475,33 +2468,98 @@ export class OverlayService {
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   }
 
-  private bindOverlayEntities(overlay: OverlayInstance): void {
+  private bindOverlayEntities(id: string, overlay: OverlayInstance): void {
+    const binding = {
+      id,
+      members: [] as readonly Entity[],
+      unsubscribe: () => {},
+      detachers: new Map<Entity, () => void>(),
+      pickIds: [] as readonly string[],
+    };
+    this.membershipBindings.set(overlay, binding);
+    this.orderedDetachers?.set(id, () => {
+      binding.detachers.forEach((detach) => detach());
+      binding.detachers.clear();
+    });
+    binding.unsubscribe = overlay.onMembersChanged(() => {
+      if (overlay.isDestroyed()) {
+        this.clearSelectionForOverlay(id, 'removed');
+        this.clearOverlayHighlightState(overlay);
+        this.unregisterOverlay(id);
+      } else {
+        this.syncOverlayEntities(overlay);
+      }
+    });
+    this.syncOverlayEntities(overlay);
+  }
+
+  private syncOverlayEntities(overlay: OverlayInstance): void {
+    const binding = this.membershipBindings.get(overlay)!;
     const rootEntity = overlay.getEntity() as OverlayEntity;
-    const entities = this.collectOverlayEntities(rootEntity);
+    const entities = overlay.getMembers();
+    const configuration = this.ordering?.entries.find((entry) => entry.entity === rootEntity)
+      ?? rootEntity._orderingOptions;
+    const addedDetachers = new Map<Entity, () => void>();
+    try {
+      if (this.ordering && configuration) {
+        entities.forEach((entity) => {
+          if (!binding.detachers.has(entity)) {
+            addedDetachers.set(entity, this.ordering!.attachOrderedEntity(entity, {
+              ...configuration, root: rootEntity,
+            }));
+          }
+        });
+      }
+    } catch (error) {
+      addedDetachers.forEach((detach) => detach());
+      throw error;
+    }
+    addedDetachers.forEach((detach, entity) => binding.detachers.set(entity, detach));
+    binding.members.forEach((entity) => {
+      if (!entities.includes(entity)) {
+        binding.detachers.get(entity)?.();
+        binding.detachers.delete(entity);
+        this.entityOverlayMap.delete(entity);
+        delete (entity as OverlayEntity)._overlayId;
+      }
+    });
     entities.forEach((entity) => {
       this.entityOverlayMap.set(entity, overlay);
       (entity as OverlayEntity)._overlayId = rootEntity.id;
     });
-
-    rootEntity._highlightEntities = entities;
+    binding.members = entities;
+    this.unbindOverlayPickIds(overlay, binding.pickIds);
+    binding.pickIds = overlay.getPickIds(binding.id);
+    binding.pickIds.forEach((pickId) => {
+      const owners = this.pickIdOverlayMap.get(pickId) ?? new Set<OverlayInstance>();
+      owners.add(overlay);
+      this.pickIdOverlayMap.set(pickId, owners);
+    });
+    rootEntity._highlightEntities = [...entities];
   }
 
   private unbindOverlayEntities(overlay: OverlayInstance): void {
-    const rootEntity = overlay.getEntity() as OverlayEntity;
-    this.collectOverlayEntities(rootEntity).forEach((entity) => {
+    const binding = this.membershipBindings?.get(overlay);
+    binding?.unsubscribe();
+    if (binding) this.unbindOverlayPickIds(overlay, binding.pickIds);
+    binding?.members.forEach((entity) => {
       this.entityOverlayMap.delete(entity);
+      delete (entity as OverlayEntity)._overlayId;
+    });
+    this.membershipBindings?.delete(overlay);
+  }
+
+  private unbindOverlayPickIds(overlay: OverlayInstance, pickIds: readonly string[]): void {
+    pickIds.forEach((pickId) => {
+      const owners = this.pickIdOverlayMap.get(pickId);
+      owners?.delete(overlay);
+      if (!owners?.size) this.pickIdOverlayMap.delete(pickId);
     });
   }
 
   private collectOverlayEntities(rootEntity: OverlayEntity): Entity[] {
-    const entities: Entity[] = [rootEntity];
-    if (rootEntity._borderEntity) {
-      entities.push(rootEntity._borderEntity);
-    }
-    if (rootEntity._innerEntity) {
-      entities.push(rootEntity._innerEntity);
-    }
-    return entities;
+    const overlay = this.entityOverlayMap.get(rootEntity);
+    return [...((overlay && this.membershipBindings?.get(overlay)?.members) ?? [rootEntity])];
   }
 
   private pickOverlayEntity(
@@ -2609,15 +2667,8 @@ export class OverlayService {
       return direct.getEntity() as OverlayEntity;
     }
 
-    const rootId = id.replace(/__(fill|border|outer)$/, '');
-    if (rootId !== id) {
-      const root = this.overlays.get(rootId);
-      if (root) {
-        return root.getEntity() as OverlayEntity;
-      }
-    }
-
-    return null;
+    const overlay = this.pickIdOverlayMap.get(id)?.values().next().value;
+    return overlay?.getEntity() as OverlayEntity ?? null;
   }
 
   private resolveOverlayEntity(entityOrId: OverlayEntity | Entity | string): OverlayEntity | null {
@@ -3351,6 +3402,7 @@ export class OverlayService {
     this.clickHandler = null;
     this.hoverHandler?.destroy();
     this.hoverHandler = null;
+    this.overlays.forEach((overlay) => this.unbindOverlayEntities(overlay));
     this.entityOverlayMap.clear();
     try {
       if (typeof this.viewer?.isDestroyed === 'function' && this.viewer.isDestroyed()) {
