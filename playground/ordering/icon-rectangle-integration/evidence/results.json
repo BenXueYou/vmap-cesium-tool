@@ -1,0 +1,1305 @@
+{
+  "started": "2026-12-07T05:27:29.406Z",
+  "errors": [],
+  "probes": [
+    {
+      "mode": "none",
+      "during": {
+        "entity": true,
+        "coordinates": true,
+        "material": true,
+        "showProperty": true,
+        "sourceShow": true,
+        "childParent": true,
+        "sourceCollection": true,
+        "legacyCollection": true,
+        "legacyShowing": true
+      },
+      "changes": [],
+      "probes": [
+        {
+          "actual": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "actual": [
+            82,
+            3,
+            164,
+            255
+          ],
+          "expected": [
+            72,
+            12,
+            144,
+            255
+          ]
+        },
+        {
+          "actual": [
+            200,
+            12,
+            16,
+            255
+          ],
+          "expected": [
+            144,
+            24,
+            32,
+            255
+          ]
+        }
+      ],
+      "legacyChildNativePixel": [
+        16,
+        24,
+        160,
+        255
+      ]
+    },
+    {
+      "mode": "graphics",
+      "during": {
+        "entity": true,
+        "coordinates": true,
+        "material": true,
+        "showProperty": false,
+        "sourceShow": true,
+        "childParent": true,
+        "sourceCollection": true,
+        "legacyCollection": true,
+        "legacyShowing": true
+      },
+      "changes": [
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        }
+      ],
+      "probes": [
+        {
+          "actual": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "actual": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "expected": [
+            72,
+            12,
+            144,
+            255
+          ]
+        },
+        {
+          "actual": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "expected": [
+            144,
+            24,
+            32,
+            255
+          ]
+        }
+      ],
+      "legacyChildNativePixel": [
+        16,
+        24,
+        160,
+        255
+      ]
+    },
+    {
+      "mode": "entity-update",
+      "during": {
+        "entity": true,
+        "coordinates": true,
+        "material": true,
+        "showProperty": true,
+        "sourceShow": true,
+        "childParent": true,
+        "sourceCollection": true,
+        "legacyCollection": true,
+        "legacyShowing": true
+      },
+      "changes": [
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "show",
+          "showing": true,
+          "sourceProperty": true
+        }
+      ],
+      "probes": [
+        {
+          "actual": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "actual": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "expected": [
+            72,
+            12,
+            144,
+            255
+          ]
+        },
+        {
+          "actual": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "expected": [
+            144,
+            24,
+            32,
+            255
+          ]
+        }
+      ],
+      "legacyChildNativePixel": [
+        32,
+        48,
+        64,
+        255
+      ]
+    },
+    {
+      "mode": "graphics-update",
+      "during": {
+        "entity": true,
+        "coordinates": true,
+        "material": true,
+        "showProperty": true,
+        "sourceShow": true,
+        "childParent": true,
+        "sourceCollection": true,
+        "legacyCollection": true,
+        "legacyShowing": true
+      },
+      "changes": [
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": false
+        },
+        {
+          "target": "source-rectangle",
+          "property": "rectangle",
+          "showing": true,
+          "sourceProperty": true
+        }
+      ],
+      "probes": [
+        {
+          "actual": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "actual": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "expected": [
+            72,
+            12,
+            144,
+            255
+          ]
+        },
+        {
+          "actual": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "expected": [
+            144,
+            24,
+            32,
+            255
+          ]
+        }
+      ],
+      "legacyChildNativePixel": [
+        16,
+        24,
+        160,
+        255
+      ]
+    },
+    {
+      "mode": "collection-update",
+      "during": {
+        "entity": true,
+        "coordinates": true,
+        "material": true,
+        "showProperty": true,
+        "sourceShow": true,
+        "childParent": true,
+        "sourceCollection": true,
+        "legacyCollection": true,
+        "legacyShowing": true
+      },
+      "changes": [
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": false,
+          "sourceProperty": true
+        },
+        {
+          "target": "source-rectangle",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        },
+        {
+          "target": "legacy-child",
+          "property": "isShowing",
+          "showing": true,
+          "sourceProperty": true
+        }
+      ],
+      "probes": [
+        {
+          "actual": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "actual": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "expected": [
+            72,
+            12,
+            144,
+            255
+          ]
+        },
+        {
+          "actual": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "expected": [
+            144,
+            24,
+            32,
+            255
+          ]
+        }
+      ],
+      "legacyChildNativePixel": [
+        32,
+        48,
+        64,
+        255
+      ]
+    },
+    {
+      "mode": "render-instances",
+      "during": {
+        "entity": true,
+        "coordinates": true,
+        "material": true,
+        "showProperty": true,
+        "sourceShow": true,
+        "childParent": true,
+        "sourceCollection": true,
+        "legacyCollection": true,
+        "legacyShowing": true
+      },
+      "changes": [],
+      "probes": [
+        {
+          "actual": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "expected": [
+            0,
+            0,
+            255,
+            255
+          ]
+        },
+        {
+          "actual": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "expected": [
+            72,
+            12,
+            144,
+            255
+          ]
+        },
+        {
+          "actual": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "expected": [
+            144,
+            24,
+            32,
+            255
+          ]
+        }
+      ],
+      "legacyChildNativePixel": [
+        16,
+        24,
+        160,
+        255
+      ]
+    }
+  ],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "dpr": 1
+  },
+  "publicEntry": {
+    "registered": [
+      "source-rectangle",
+      "source-icon",
+      "legacy-child"
+    ],
+    "orderingAvailable": false,
+    "pickError": "Error: 请通过 OverlayServiceOptions.ordering 显式启用分层接口"
+  },
+  "click": {
+    "expected": "source-icon",
+    "actual": "source-rectangle"
+  },
+  "restored": {
+    "entity": true,
+    "coordinates": true,
+    "material": true,
+    "showProperty": true,
+    "sourceShow": true,
+    "childParent": true,
+    "sourceCollection": true,
+    "legacyCollection": true,
+    "legacyShowing": true
+  },
+  "cleanup": {
+    "sourceServiceIds": [],
+    "viewersDestroyed": true,
+    "attachedCanvases": 0,
+    "imageWidth": 0
+  },
+  "experimentCompleted": true
+}

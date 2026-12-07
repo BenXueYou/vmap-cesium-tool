@@ -3,6 +3,7 @@ import type { Viewer, Entity } from 'cesium';
 import { coordinateService } from '../mapProviders/coordinates/CoordinateService';
 import type { CoordSystem } from '../mapProviders/coordinates/types';
 import type { OrderedEntityOptions } from '../services/overlay/ordering/types';
+import { validateLayerOrder } from '../services/overlay/ordering/LayerOrder';
 
 /**
  * 覆盖物位置类型
@@ -31,7 +32,7 @@ export interface BaseOverlayOptions {
   selectable?: boolean;
   /** 屏幕拾取业务优先级，数值越大越优先（默认 0） */
   pickPriority?: number;
-  /** 显式登记到可选二维分层平面；旧调用方省略时保持原生。 */
+  /** 显式启用该对象的二维逻辑层契约；零和负层有效，省略时保持旧行为。 */
   layerOrder?: number;
   /** 同优先级原始输入顺序；省略时采用登记顺序。 */
   orderIndex?: number;
@@ -185,6 +186,7 @@ export abstract class BaseOverlay {
    * @param options - 基础配置选项
    */
   constructor(viewer: Viewer, options: BaseOverlayOptions = {}) {
+    if (options.layerOrder !== undefined) validateLayerOrder(options);
     this.viewer = viewer;
     this.options = {
       show: true,

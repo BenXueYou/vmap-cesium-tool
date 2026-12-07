@@ -1,0 +1,238 @@
+import * as Cesium from "cesium";
+import type { OrderedOverlay } from "./types";
+import { layerSlot } from "./LayerOrder";
+
+export interface LayerRaster {
+  entry: OrderedOverlay;
+  slot: number;
+  image: HTMLCanvasElement;
+  x: number;
+  y: number;
+  alpha: Uint8ClampedArray;
+}
+
+function surface() {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("无法创建二维合成表面");
+  return { canvas, context };
+}
+
+/** A single reusable auxiliary Viewer for all logical layers and members. */
+export class TenSlotRenderer {
+  readonly output = surface();
+  private readonly staging = surface();
+  private readonly black = surface();
+  private readonly white = surface();
+  private readonly recovered = surface();
+  private readonly host = document.createElement("div");
+  private readonly worker: Cesium.Viewer;
+  private destroyed = false;
+  captures = 0;
+
+  constructor(private readonly base: Cesium.Viewer) {
+    Object.assign(this.host.style, { position: "absolute", inset: "0", visibility: "hidden", pointerEvents: "none" });
+    base.container.append(this.host);
+    this.worker = new Cesium.Viewer(this.host, {
+      baseLayer: false, skyBox: false, skyAtmosphere: false,
+      baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false,
+      navigationHelpButton: false, fullscreenButton: false, animation: false, timeline: false,
+      infoBox: false, selectionIndicator: false, useDefaultRenderLoop: false,
+      sceneMode: Cesium.SceneMode.SCENE2D, mapProjection: base.scene.mapProjection,
+      orderIndependentTranslucency: false,
+      contextOptions: { webgl: { alpha: false, preserveDrawingBuffer: true, antialias: false } },
+    });
+    this.worker.clock.shouldAnimate = false;
+    this.worker.clock.multiplier = 0;
+    const scene = this.worker.scene;
+    scene.globe.showGroundAtmosphere = false;
+    scene.fog.enabled = false;
+    scene.postProcessStages.fxaa.enabled = false;
+    scene.highDynamicRange = false;
+    if (scene.sun) scene.sun.show = false;
+    if (scene.moon) scene.moon.show = false;
+    scene.screenSpaceCameraController.enableInputs = false;
+    Object.assign(this.output.canvas.style, {
+      position: "absolute", inset: "0", width: "100%", height: "100%",
+      pointerEvents: "none", zIndex: "100",
+    });
+    // Existing InfoWindow uses BASE_Z_INDEX=1000; keep geographic output below it.
+    base.container.append(this.output.canvas);
+  }
+
+  private sync(time: Cesium.JulianDate): void {
+    this.worker.resize();
+    Cesium.Cartesian3.clone(this.base.camera.position, this.worker.camera.position);
+    Cesium.Cartesian3.clone(this.base.camera.direction, this.worker.camera.direction);
+    Cesium.Cartesian3.clone(this.base.camera.up, this.worker.camera.up);
+    Cesium.Cartesian3.clone(this.base.camera.right, this.worker.camera.right);
+    this.worker.camera.frustum = this.base.camera.frustum.clone();
+    this.worker.clock.currentTime = Cesium.JulianDate.clone(time);
+    for (const value of [this.staging, this.black, this.white, this.recovered]) {
+      if (value.canvas.width !== this.worker.canvas.width) value.canvas.width = this.worker.canvas.width;
+      if (value.canvas.height !== this.worker.canvas.height) value.canvas.height = this.worker.canvas.height;
+    }
+  }
+
+  /** Snapshots go only to auxiliary entities; source references and ownership stay intact. */
+  private mirrors(entry: OrderedOverlay, replacement?: HTMLCanvasElement) {
+    const source = entry.entity;
+    const make = () => new Cesium.Entity({
+      position: source.position, orientation: source.orientation, availability: source.availability,
+      show: source.isShowing && entry.root.isShowing,
+    });
+    if (source.billboard) {
+      const mirror = make();
+      mirror.billboard = source.billboard.clone();
+      if (replacement) mirror.billboard.image = new Cesium.ConstantProperty(replacement);
+      return [{ mirror, slot: 0, scale: mirror.billboard.scale }];
+    }
+    if (!source.rectangle) throw new Error("仅接入 Icon 与普通 Rectangle");
+    return [0, 1].map(slot => {
+      const mirror = make();
+      mirror.rectangle = source.rectangle!.clone();
+      if (slot === 0) mirror.rectangle.outline = new Cesium.ConstantProperty(false);
+      else mirror.rectangle.fill = new Cesium.ConstantProperty(false);
+      return { mirror, slot, scale: undefined };
+    });
+  }
+
+  private render(time: Cesium.JulianDate): void {
+    this.worker.clock.currentTime = Cesium.JulianDate.clone(time);
+    this.worker.render();
+  }
+
+  private async snapshotImage(input: unknown, cancelled: () => boolean): Promise<HTMLCanvasElement> {
+    let image: HTMLCanvasElement | HTMLImageElement;
+    if (typeof input === "string") {
+      image = new Image();
+      image.crossOrigin = "anonymous";
+      image.src = input;
+    } else if (input instanceof HTMLCanvasElement || input instanceof HTMLImageElement) image = input;
+    else throw new Error("unsupported-image");
+    const start = performance.now();
+    while (image instanceof HTMLImageElement && !image.complete) {
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      if (cancelled() || this.destroyed) throw new Error("分层准备已失效");
+      if (performance.now() - start > 15000) throw new Error("image-timeout");
+    }
+    const width = image instanceof HTMLImageElement ? image.naturalWidth : image.width;
+    const height = image instanceof HTMLImageElement ? image.naturalHeight : image.height;
+    if (!width || !height || width > 8192 || height > 8192 || width * height > 16777216) throw new Error("image-size");
+    const snapshot = document.createElement("canvas");
+    snapshot.width = width; snapshot.height = height;
+    const context = snapshot.getContext("2d", { willReadFrequently: true })!;
+    context.drawImage(image, 0, 0);
+    context.getImageData(0, 0, width, height); // Fail tainted/undecodable images before commit.
+    return snapshot;
+  }
+
+  async capture(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean, replacement?: HTMLCanvasElement): Promise<LayerRaster[]> {
+    this.sync(time);
+    const image = entry.entity.billboard
+      ? await this.snapshotImage(replacement ?? entry.entity.billboard.image?.getValue(time), cancelled) : undefined;
+    const members = this.mirrors(entry, image);
+    members.forEach(({ mirror }) => this.worker.entities.add(mirror));
+    const choose = (selected: typeof members[number]) => members.forEach(member => {
+      if (member.mirror.billboard) {
+        member.mirror.billboard.scale = member === selected ? member.scale : new Cesium.ConstantProperty(0);
+      } else member.mirror.show = member === selected && entry.entity.isShowing && entry.root.isShowing;
+    });
+    const rasters: LayerRaster[] = [];
+    try {
+      for (const member of members) {
+        choose(member);
+        const start = performance.now();
+        let readyFrames = 0;
+        while (readyFrames < 4) {
+          await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+          if (this.destroyed || cancelled()) throw new Error("分层准备已失效");
+          this.render(time);
+          const cluster = this.worker.dataSourceDisplay.defaultDataSource.clustering as unknown as { ready: boolean };
+          readyFrames = this.worker.dataSourceDisplay.update(time) && (!member.mirror.billboard || cluster.ready)
+            ? readyFrames + 1 : 0;
+          if (performance.now() - start > 15000) throw new Error("辅助场景资源准备超时");
+        }
+        rasters.push(this.captureMember(entry, member.slot, time));
+      }
+      return rasters;
+    } catch (error) {
+      rasters.forEach(raster => { raster.image.width = raster.image.height = 0; });
+      throw error;
+    } finally {
+      if (!this.destroyed) members.forEach(({ mirror }) => this.worker.entities.remove(mirror));
+      if (image) image.width = image.height = 0;
+    }
+  }
+
+  private captureMember(entry: OrderedOverlay, slot: number, time: Cesium.JulianDate): LayerRaster {
+    const scene = this.worker.scene;
+    scene.globe.translucency.enabled = false;
+    for (const [target, background] of [[this.black, Cesium.Color.BLACK], [this.white, Cesium.Color.WHITE]] as const) {
+      scene.backgroundColor = background;
+      scene.globe.baseColor = background;
+      this.render(time);
+      target.context.drawImage(this.worker.canvas, 0, 0);
+    }
+    this.captures++;
+    const { width, height } = this.black.canvas;
+    const b = this.black.context.getImageData(0, 0, width, height);
+    const w = this.white.context.getImageData(0, 0, width, height).data;
+    const pixels = this.recovered.context.createImageData(width, height);
+    let left = width, top = height, right = -1, bottom = -1;
+    for (let i = 0; i < b.data.length; i += 4) {
+      const alpha = Math.max(0, Math.min(255, 255 - (
+        w[i] - b.data[i] + w[i + 1] - b.data[i + 1] + w[i + 2] - b.data[i + 2]
+      ) / 3));
+      pixels.data[i + 3] = alpha;
+      for (let c = 0; c < 3; c++) pixels.data[i + c] = alpha ? Math.min(255, b.data[i + c] * 255 / alpha) : 0;
+      if (pixels.data[i + 3]) {
+        const x = (i / 4) % width, y = Math.floor(i / 4 / width);
+        left = Math.min(left, x); top = Math.min(top, y);
+        right = Math.max(right, x); bottom = Math.max(bottom, y);
+      }
+    }
+    this.recovered.context.putImageData(pixels, 0, 0);
+    const image = document.createElement("canvas");
+    image.width = Math.max(0, right - left + 1); image.height = Math.max(0, bottom - top + 1);
+    let alpha = new Uint8ClampedArray();
+    if (image.width && image.height) {
+      const target = image.getContext("2d")!;
+      target.drawImage(this.recovered.canvas, left, top, image.width, image.height, 0, 0, image.width, image.height);
+      alpha = target.getImageData(0, 0, image.width, image.height).data;
+    }
+    return { entry: { ...entry }, slot, image, x: left, y: top, alpha };
+  }
+
+  publish(rasters: readonly LayerRaster[]): void {
+    const target = this.staging;
+    target.context.clearRect(0, 0, target.canvas.width, target.canvas.height);
+    [...rasters].sort((a, b) =>
+      layerSlot(a.entry.layerOrder, a.slot) - layerSlot(b.entry.layerOrder, b.slot)
+      || a.entry.orderIndex - b.entry.orderIndex,
+    ).forEach(raster => {
+      if (raster.image.width && raster.image.height) target.context.drawImage(raster.image, raster.x, raster.y);
+    });
+    // Commit only after all drawing succeeds. A failed resize/draw leaves the
+    // complete previous screen canvas attached and its hit snapshots untouched.
+    target.canvas.style.cssText = this.output.canvas.style.cssText;
+    const previous = { ...this.output };
+    this.output.canvas.replaceWith(target.canvas);
+    this.output.canvas = target.canvas;
+    this.output.context = target.context;
+    target.canvas = previous.canvas;
+    target.context = previous.context;
+  }
+
+  hide(): void { this.output.canvas.style.display = "none"; }
+  show(): void { this.output.canvas.style.display = ""; }
+  destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.worker.destroy();
+    this.host.remove(); this.output.canvas.remove();
+    for (const value of [this.output, this.staging, this.black, this.white, this.recovered]) {
+      value.canvas.width = value.canvas.height = 0;
+    }
+  }
+}

@@ -242,7 +242,10 @@ export class Rectangle extends BaseOverlay {
     const wasThick = !!(this.entity as any)._isRing;
     const isThickNow = ringThickness && ringThickness > 1;
     
-    if (wasThick !== isThickNow) {
+    // The new ordinary-rectangle contract keeps its original Graphics/Property
+    // graph on partial style updates. Preserve the legacy transition path.
+    const keepOrderedOrdinary = this.options.layerOrder !== undefined && !wasThick && !isThickNow;
+    if (!keepOrderedOrdinary && wasThick !== isThickNow) {
       // 需要重建，先清理旧实体
       if (this.innerEntity) {
         this.viewer.entities.remove(this.innerEntity);

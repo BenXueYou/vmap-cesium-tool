@@ -14,6 +14,7 @@ export type {
   OverlayOrder,
   OrderedEntityOptions,
   OrderedOverlay,
+  NativeOverlayPick,
   OrderedOverlayPick,
   OrderedOverlayClick,
   OverlayOrderingOptions,

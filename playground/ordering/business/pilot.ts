@@ -262,7 +262,10 @@ export function createBusinessPilot(
       hideWhenOutOfView: true,
     });
   }
-  const offClick = ordering.onOverlayClick(({ candidates }) => {
+  const offClick = ordering.onOverlayClick(({ candidates: entries }) => {
+    const candidates = entries.filter((entry): entry is OrderedOverlay =>
+      entry.layerOrder !== undefined,
+    );
     onCandidates(candidates);
     notify(candidates.length ? `已选中${candidates.length}个对象` : "此处没有对象");
     if (candidates.length === 1) open(candidates[0]);

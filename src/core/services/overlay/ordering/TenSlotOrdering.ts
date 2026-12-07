@@ -1,0 +1,417 @@
+import * as Cesium from "cesium";
+import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
+import { validateLayerOrder } from "./LayerOrder";
+import { entityGraphics, iconProperties, rectangleProperties } from "./LayerGraphics";
+import { SourceInstanceMask } from "./SourceInstanceMask";
+import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
+import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
+import { compareOverlayOrder, type OrderedEntityOptions, type OrderedOverlay, type OrderedOverlayClick, type OverlayOrder, type OverlayOrderingStatus } from "./types";
+
+interface RecordEntry {
+  owner: symbol;
+  overlay: BaseOverlay;
+  requested: OrderedOverlay;
+  active?: OrderedOverlay;
+  version: number;
+  captured: number;
+  rasters: LayerRaster[];
+  removers: (() => void)[];
+  failure?: string;
+}
+
+/** Viewer-wide coordinator; legacy plane sessions keep their own rendering rules. */
+class TenSlotOrdering {
+  private readonly records = new Map<Cesium.Entity, RecordEntry>();
+  private renderer?: TenSlotRenderer;
+  private readonly mask = new SourceInstanceMask();
+  private readonly owners = new Set<symbol>();
+  private readonly removers: (() => void)[];
+  private readonly suspensions = new Set<symbol>();
+  private readonly imageUpdates: OrderedImageUpdates;
+  private readonly listeners = new Set<(status: OverlayOrderingStatus) => void>();
+  private sequence = 0;
+  private revision = 0;
+  private busy = false;
+  private destroyed = false;
+  private mode: "native" | "strict-2d" = "strict-2d";
+  private groups: readonly string[] | null = null;
+  private camera = "";
+  private publishedCamera = "";
+  private lastTime?: Cesium.JulianDate;
+  private lastStatus = "";
+  private runtimeFailure?: string;
+  private committing = false;
+  private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement> };
+
+  constructor(readonly viewer: Cesium.Viewer) {
+    this.imageUpdates = new OrderedImageUpdates(() => {
+      this.imageUpdates.ready(this.viewer.clock.currentTime).forEach((_, entity) => {
+        const record = this.records.get(entity);
+        if (record) this.invalidate(record);
+      });
+    });
+    this.removers = [
+      viewer.scene.preRender.addEventListener(() => this.beforeFrame()),
+      viewer.scene.postRender.addEventListener(() => { this.mask.restore(); this.afterFrame(); }),
+      viewer.scene.morphStart.addEventListener(() => { this.mask.restore(); this.renderer?.hide(); }),
+    ];
+  }
+
+  join(owner: symbol): void { this.owners.add(owner); }
+  private request(): void { if (!this.destroyed && !this.viewer.isDestroyed()) this.viewer.scene.requestRender(); }
+  private invalidate(record?: RecordEntry): void {
+    if (record) { record.version++; record.failure = undefined; }
+    else this.records.forEach(value => { value.version++; value.failure = undefined; });
+    this.runtimeFailure = undefined;
+    this.revision++;
+    this.request();
+  }
+
+  attach(owner: symbol, overlay: BaseOverlay, configuration: OrderedEntityOptions): () => void {
+    const root = overlay.getEntity();
+    if (this.records.has(root)) throw new Error("覆盖物已登记");
+    validateLayerOrder(configuration);
+    const record: RecordEntry = {
+      owner, overlay,
+      requested: {
+        entity: root, root, layerOrder: configuration.layerOrder!,
+        pickPriority: configuration.pickPriority ?? 0, orderIndex: configuration.orderIndex ?? this.sequence++,
+        interaction: configuration.interaction && { ...configuration.interaction },
+      },
+      version: 1, captured: 0, rasters: [], removers: [],
+    };
+    const bind = () => {
+      record.removers.splice(0).forEach(remove => remove());
+      overlay.getMembers().forEach(entity => {
+        record.removers.push(entity.definitionChanged.addEventListener(() => { if (!this.committing) this.invalidate(record); }));
+      });
+      this.invalidate(record);
+    };
+    this.records.set(root, record);
+    bind();
+    const unsubscribe = overlay.onMembersChanged(bind);
+    return () => {
+      if (this.records.get(root) !== record) return;
+      this.mask.restore();
+      unsubscribe(); record.removers.forEach(remove => remove());
+      this.imageUpdates.cancel(root, "detached");
+      this.disposeRasters(record.rasters);
+      this.records.delete(root);
+      this.revision++;
+      this.renderer?.publish(this.rasters());
+      this.request();
+    };
+  }
+
+  entries(owner: symbol): OrderedOverlay[] {
+    return [...this.records.values()].filter(record => record.owner === owner)
+      .flatMap(record => record.overlay.getMembers().map(entity => ({ ...record.requested, entity })));
+  }
+
+  setOrder(owner: symbol, entity: Cesium.Entity, order: Partial<OverlayOrder>): boolean {
+    const record = [...this.records.values()].find(record => record.owner === owner
+      && (record.requested.root === entity || record.overlay.getMembers().includes(entity)));
+    if (!record) return false;
+    const next = { ...record.requested };
+    for (const key of ["layerOrder", "pickPriority", "orderIndex"] as const) {
+      if (order[key] !== undefined) next[key] = order[key]!;
+    }
+    validateLayerOrder(next);
+    record.requested = next;
+    // No re-capture for interaction/order metadata. Geometry snapshots stay valid.
+    if (!this.canRender()) record.active = { ...record.requested };
+    this.revision++; this.request();
+    return true;
+  }
+
+  private issues(record: RecordEntry): string[] {
+    const root = record.overlay.getEntity() as OverlayEntity;
+    if ((root._overlayType === "icon" || root._overlayType === "rectangle")
+      && !this.viewer.entities.contains(root)) return ["source-removed"];
+    if (root._overlayType === "icon" && root.billboard) {
+      const reasons: string[] = [];
+      // Extra graphics injected on the public Entity are never silently hidden.
+      if (entityGraphics.some(key => key !== "billboard" && root[key])) reasons.push("extra-graphics");
+      for (const property of ["imageSubRegion", "alignedAxis", "distanceDisplayCondition", "scaleByDistance",
+        "translucencyByDistance", "pixelOffsetScaleByDistance", "sizeInMeters", "splitDirection"] as const) {
+        if (root.billboard[property] !== undefined) reasons.push(`unsupported-property:billboard.${property}`);
+      }
+      return reasons;
+    }
+    if (root._overlayType === "rectangle" && root.rectangle && record.overlay.getMembers().length === 1) {
+      const reasons: string[] = [];
+      if (entityGraphics.some(key => key !== "rectangle" && root[key])) reasons.push("extra-graphics");
+      for (const property of ["distanceDisplayCondition", "classificationType", "shadows"] as const) {
+        if (root.rectangle[property] !== undefined) reasons.push(`unsupported-property:rectangle.${property}`);
+      }
+      return reasons;
+    }
+    return ["type-not-integrated"];
+  }
+
+  private canRender(): boolean {
+    return this.mode === "strict-2d" && !this.suspensions.size
+      && this.viewer.scene.mode === Cesium.SceneMode.SCENE2D
+      && !this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled
+      && (!this.viewer.terrainProvider || this.viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider);
+  }
+
+  status(): OverlayOrderingStatus {
+    const sameOrder = (record: RecordEntry) => record.active
+      && record.active.layerOrder === record.requested.layerOrder
+      && record.active.pickPriority === record.requested.pickPriority
+      && record.active.orderIndex === record.requested.orderIndex;
+    const objects = [...this.records.values()].map(record => ({
+      id: record.requested.root.id,
+      phase: this.issues(record).length || record.failure ? "fallback"
+        : sameOrder(record) && record.captured === record.version ? "active" : "preparing",
+      configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
+      effective: record.active && { layerOrder: record.active.layerOrder, pickPriority: record.active.pickPriority, orderIndex: record.active.orderIndex },
+      reasons: [...this.issues(record), ...(record.failure ? [record.failure] : [])],
+    }));
+    const environmentReasons = [
+      ...(this.viewer.terrainProvider && !(this.viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider) ? ["terrain-not-supported"] : []),
+      ...(this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled ? ["source-clustering-unsupported"] : []),
+    ];
+    const unsupported = objects.some(object => object.reasons.length) || !!this.runtimeFailure || !!environmentReasons.length;
+    const active = this.canRender() && !unsupported && this.publishedCamera === this.camera
+      && objects.every(object => object.phase === "active");
+    const reason = this.mode === "native" ? "requested"
+      : this.suspensions.size ? "suspended"
+        : this.viewer.scene.mode !== Cesium.SceneMode.SCENE2D ? "scene-mode"
+          : unsupported ? "unsupported" : active ? "active" : "preparing";
+    return {
+      requested: this.mode, effective: active ? "strict-2d" : "native", reason,
+      issues: objects.flatMap(object => object.reasons.map(reason => `${object.id}:${reason}`))
+        .concat(this.runtimeFailure ? [this.runtimeFailure] : [], environmentReasons),
+      phase: active ? "active" : this.canRender() && !unsupported ? "preparing" : "fallback",
+      guarantees: { crossLayer: active, sharedSlots: active, hitCompleteness: active ? "complete" : "native-limited" },
+      objects, resources: { auxiliaryViewers: this.renderer ? 1 : 0, captures: this.renderer?.captures ?? 0 },
+    };
+  }
+
+  private notify(): void {
+    const status = this.status(), key = JSON.stringify(status);
+    if (key === this.lastStatus) return;
+    this.lastStatus = key;
+    this.listeners.forEach(listener => listener(status));
+  }
+
+  private rasters(): LayerRaster[] {
+    const time = this.viewer.clock.currentTime;
+    return [...this.records.values()].filter(record => !this.issues(record).length
+      && record.requested.root.isShowing && record.requested.root.isAvailable(time))
+      .flatMap(record => record.rasters);
+  }
+  private disposeRasters(rasters: readonly LayerRaster[]): void {
+    rasters.forEach(({ image }) => { image.width = image.height = 0; });
+  }
+  private rollback(record: RecordEntry, reason: string): void {
+    record.failure = reason;
+    if (record.active) {
+      record.requested = { ...record.active };
+      (record.requested.root as OverlayEntity)._pickPriority = record.active.pickPriority;
+    }
+  }
+
+  private beforeFrame(): void {
+    this.mask.restore();
+    if (!this.canRender()) { this.renderer?.hide(); this.notify(); return; }
+    const camera = JSON.stringify([
+      this.viewer.camera.position, this.viewer.camera.direction, this.viewer.camera.up,
+      this.viewer.camera.frustum, this.viewer.canvas.width, this.viewer.canvas.height,
+    ]);
+    if (camera !== this.camera) { this.camera = camera; this.invalidate(); }
+    if (this.ready) {
+      const ready = this.ready;
+      this.ready = undefined;
+      const current = this.imageUpdates.ready(this.viewer.clock.currentTime);
+      const imagesValid = [...ready.replacements].every(([entity, image]) => current.get(entity) === image);
+      if (ready.revision === this.revision && imagesValid) {
+        try {
+          const candidate = [...this.records.values()].filter(record => !this.issues(record).length
+            && record.requested.root.isShowing && record.requested.root.isAvailable(this.viewer.clock.currentTime))
+            .flatMap(record => ready.prepared.get(record) ?? record.rasters);
+          this.renderer!.publish(candidate);
+          this.publishedCamera = this.camera;
+          ready.prepared.forEach((rasters, record) => {
+            this.disposeRasters(record.rasters); record.rasters = rasters;
+            record.captured = record.version; record.active = { ...record.requested };
+          });
+          this.committing = true;
+          try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
+          finally { this.committing = false; }
+        } catch (error) {
+          ready.prepared.forEach((rasters, record) => {
+            this.disposeRasters(rasters); this.rollback(record, "draw-failed");
+          });
+          ready.replacements.forEach((_, entity) => this.imageUpdates.cancel(entity, "draw"));
+          this.runtimeFailure = `draw-failed:${String(error)}`;
+        }
+      } else ready.prepared.forEach(rasters => this.disposeRasters(rasters));
+    }
+    if (this.publishedCamera !== this.camera) {
+      this.renderer?.hide();
+      this.notify();
+      return;
+    }
+    // Metadata/order changes reuse snapshots, but publish before committing pick
+    // metadata so Canvas failure retains the complete previous order.
+    const metadata = [...this.records.values()].filter(record => record.active && record.captured === record.version);
+    try {
+      const candidate = this.rasters().map(raster => {
+        const record = this.records.get(raster.entry.root);
+        return record && metadata.includes(record) ? { ...raster, entry: { ...record.requested } } : raster;
+      });
+      this.renderer?.publish(candidate);
+      metadata.forEach(record => {
+        record.active = { ...record.requested };
+        record.rasters.forEach(raster => { raster.entry = { ...record.active! }; });
+      });
+    } catch (error) {
+      metadata.forEach(record => this.rollback(record, "draw-failed"));
+      this.runtimeFailure = `draw-failed:${String(error)}`;
+    }
+    this.renderer?.show();
+    const sources = new Set([...this.records.values()].filter(record => !this.issues(record).length && record.active && record.rasters.length)
+      .flatMap(record => [...record.overlay.getMembers()]));
+    this.mask.apply(this.viewer.scene, sources);
+    this.notify();
+  }
+
+  private afterFrame(): void {
+    if (this.destroyed || !this.canRender()) return;
+    const time = this.viewer.clock.currentTime;
+    if (!this.lastTime || !Cesium.JulianDate.equals(time, this.lastTime)) {
+      // Dynamic properties are evaluated at one frozen logical time per capture.
+      this.records.forEach(record => {
+        const entity = record.requested.entity;
+        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | undefined, keys: readonly string[]) =>
+          !!graphics && keys.some(key => (graphics as unknown as Record<string, Cesium.Property | undefined>)[key]?.isConstant === false);
+        if (!this.busy && !this.ready && (entity.availability || entity.position?.isConstant === false
+          || entity.orientation?.isConstant === false || dynamicGraphics(entity.billboard, iconProperties)
+          || dynamicGraphics(entity.rectangle, rectangleProperties))) this.invalidate(record);
+      });
+      this.lastTime = Cesium.JulianDate.clone(time);
+    }
+    this.notify();
+    if (!this.busy && !this.ready) void this.prepare();
+  }
+
+  private async prepare(): Promise<void> {
+    const pending = [...this.records.values()].filter(record => !this.issues(record).length && !record.failure
+      && record.version !== record.captured);
+    if (!pending.length) return;
+    this.busy = true;
+    const revision = this.revision, time = Cesium.JulianDate.clone(this.viewer.clock.currentTime);
+    const cancelled = () => this.destroyed || this.revision !== revision || !this.canRender();
+    const prepared = new Map<RecordEntry, LayerRaster[]>();
+    try {
+      this.renderer ??= new TenSlotRenderer(this.viewer);
+      const replacements = this.imageUpdates.ready(time);
+      for (const record of pending) {
+        prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root)));
+      }
+      if (cancelled()) throw new Error("分层准备已失效");
+      this.ready = { revision, prepared, replacements };
+    } catch (error) {
+      prepared.forEach(rasters => this.disposeRasters(rasters));
+      if (!cancelled()) {
+        pending.forEach(record => this.rollback(record, "prepare-failed"));
+        this.runtimeFailure = `prepare-failed:${String(error)}`;
+        pending.forEach(record => this.imageUpdates.cancel(record.requested.root, "draw"));
+        this.notify();
+      }
+    } finally {
+      this.busy = false;
+      this.request();
+    }
+  }
+
+  pick(position: Cesium.Cartesian2, reason: "click" | "hover" = "click"): OrderedOverlay[] {
+    if (this.suspensions.size) return [];
+    const time = this.viewer.clock.currentTime, roots = new Set<Cesium.Entity>();
+    if (this.canRender() && this.publishedCamera === this.camera) {
+      const sx = this.viewer.canvas.width / this.viewer.canvas.clientWidth;
+      const sy = this.viewer.canvas.height / this.viewer.canvas.clientHeight;
+      this.rasters().forEach(raster => {
+        const x = Math.floor(position.x * sx) - raster.x, y = Math.floor(position.y * sy) - raster.y;
+        if (x >= 0 && y >= 0 && x < raster.image.width && y < raster.image.height
+          && raster.alpha[(y * raster.image.width + x) * 4 + 3] > 0) roots.add(raster.entry.root);
+      });
+    }
+    // Native fallback is explicit; no complete-hit guarantee is inferred from drillPick.
+    let native: { id?: Cesium.Entity }[] = [];
+    try { native = this.viewer.scene.drillPick(position); } catch { /* engine fallback */ }
+    this.records.forEach(record => {
+      if ((!this.canRender() || this.issues(record).length || this.publishedCamera !== this.camera || !record.active || !record.rasters.length)
+        && native.some(pick => record.overlay.getMembers().includes(pick.id!))) roots.add(record.requested.root);
+    });
+    return [...this.records.values()].filter(record => {
+      const root = record.requested.root as OverlayEntity;
+      const interaction = record.requested.interaction;
+      return roots.has(root) && root.isShowing && root.isAvailable(time)
+        && this.viewer.entities.contains(root)
+        && interaction?.enabled !== false
+        && (this.groups === null || !!interaction && this.groups.includes(interaction.group))
+        && (reason === "hover" ? !!root._hoverHighlight : root._selectable ?? !!root._selectableInferred);
+    }).map(record => ({ ...(record.active ?? record.requested) })).sort(compareOverlayOrder);
+  }
+
+  session(owner: symbol) {
+    this.join(owner);
+    const self = this, cleanups = new Set<() => void>();
+    let disposed = false;
+    return {
+      get entries() { return self.entries(owner); },
+      getStatus: () => self.status(),
+      attachOverlay(overlay: BaseOverlay, options: OrderedEntityOptions) {
+        const detach = self.attach(owner, overlay, options); cleanups.add(detach);
+        return () => { cleanups.delete(detach); detach(); };
+      },
+      setOverlayOrder: (entity: Cesium.Entity, order: Partial<OverlayOrder>) => self.setOrder(owner, entity, order),
+      pickOverlays: (position: Cesium.Cartesian2) => ({
+        candidates: self.pick(position), completeness: self.status().guarantees?.hitCompleteness ?? "native-limited", status: self.status(),
+      }),
+      pick: (position: Cesium.Cartesian2, reason: "click" | "hover") => self.pick(position, reason),
+      invalidateImage(entity: Cesium.Entity) { const record = self.records.get(entity); if (record?.owner === owner) self.invalidate(record); },
+      replaceImage(entity: Cesium.Entity, image: OrderedImageInput, options?: { signal?: AbortSignal }) {
+        if (self.records.get(entity)?.owner !== owner) throw new Error("只能替换本会话实体图片");
+        return self.imageUpdates.request(entity, image, self.viewer.clock.currentTime, options?.signal);
+      },
+      setMode(mode: "native" | "strict-2d") { self.mode = mode; self.invalidate(); },
+      setInteractionGroups(groups: readonly string[] | null) { self.groups = groups && [...groups]; self.request(); },
+      onStatusChange(listener: (status: OverlayOrderingStatus) => void) {
+        self.listeners.add(listener); listener(self.status());
+        const remove = () => { self.listeners.delete(listener); };
+        cleanups.add(remove);
+        return () => { cleanups.delete(remove); remove(); };
+      },
+      suspend() {
+        const token = Symbol(); self.suspensions.add(token); self.mask.restore(); self.renderer?.hide();
+        const release = () => { if (self.suspensions.delete(token)) self.invalidate(); };
+        cleanups.add(release);
+        return () => { cleanups.delete(release); release(); };
+      },
+      destroy() {
+        if (disposed) return;
+        disposed = true; cleanups.forEach(remove => remove()); cleanups.clear();
+        self.owners.delete(owner);
+        if (self.owners.size) return;
+        self.destroyed = true; self.revision++; self.mask.restore();
+        self.ready?.prepared.forEach(rasters => self.disposeRasters(rasters));
+        self.ready = undefined;
+        self.removers.forEach(remove => remove()); self.renderer?.destroy(); self.listeners.clear();
+        coordinators.delete(self.viewer);
+      },
+    };
+  }
+}
+
+const coordinators = new WeakMap<Cesium.Viewer, TenSlotOrdering>();
+export function createTenSlotOrdering(viewer: Cesium.Viewer) {
+  let coordinator = coordinators.get(viewer);
+  if (!coordinator) { coordinator = new TenSlotOrdering(viewer); coordinators.set(viewer, coordinator); }
+  return coordinator.session(Symbol());
+}
+export type TenSlotOrderingSession = ReturnType<typeof createTenSlotOrdering>;

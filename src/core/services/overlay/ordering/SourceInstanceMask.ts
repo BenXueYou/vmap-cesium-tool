@@ -1,0 +1,46 @@
+import * as Cesium from "cesium";
+
+/**
+ * Masks native render instances without replacing source Entity/Property objects.
+ * Discovery of EntityCluster/ordered-ground containers is version coupled.
+ * Writes use public Billboard.show / GeometryInstance attributes, never commands.
+ * Always restore after the frame (including before detaching/rebuilding).
+ */
+export class SourceInstanceMask {
+  private undo: (() => void)[] = [];
+
+  restore(): void {
+    this.undo.splice(0).reverse().forEach(restore => restore());
+  }
+
+  apply(scene: Cesium.Scene, sources: ReadonlySet<Cesium.Entity>): void {
+    this.restore();
+    const visit = (value: any): void => {
+      if (!value || value.isDestroyed?.()) return;
+      if (value instanceof Cesium.PrimitiveCollection || value instanceof Cesium.BillboardCollection) {
+        for (let i = 0; i < value.length; i++) visit(value.get(i));
+      } else if (value instanceof Cesium.Billboard) {
+        if (!sources.has(value.id)) return;
+        const show = value.show;
+        value.show = false;
+        this.undo.push(() => { value.show = show; });
+      } else if (value instanceof Cesium.GroundPrimitive || value instanceof Cesium.Primitive) {
+        if (!value.ready) return;
+        sources.forEach(source => {
+          const attributes = value.getGeometryInstanceAttributes(source);
+          if (!attributes?.show) return;
+          const show = attributes.show.slice();
+          attributes.show = Cesium.ShowGeometryInstanceAttribute.toValue(false);
+          this.undo.push(() => { if (!value.isDestroyed()) attributes.show = show; });
+        });
+      } else if (value instanceof Cesium.EntityCluster) {
+        // No public traversal exists for these two Cesium-owned containers.
+        visit((value as any)._billboardCollection);
+      } else if (Array.isArray(value._collectionsArray)) {
+        value._collectionsArray.forEach(visit);
+      }
+    };
+    visit(scene.primitives);
+    visit(scene.groundPrimitives);
+  }
+}

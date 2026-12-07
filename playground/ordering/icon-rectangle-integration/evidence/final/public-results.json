@@ -1,0 +1,3640 @@
+{
+  "started": "2026-12-07T06:28:12.820Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "above-forward",
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 6
+        }
+      }
+    },
+    {
+      "name": "above-reverse",
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 5
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 5
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 9
+        }
+      }
+    },
+    {
+      "name": "below-forward",
+      "probes": [
+        {
+          "pixel": [
+            128,
+            0,
+            127,
+            255
+          ],
+          "candidates": [
+            "rectangle",
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            136,
+            12,
+            80,
+            255
+          ],
+          "candidates": [
+            "rectangle",
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 20,
+              "orderIndex": 6
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 20,
+              "orderIndex": 6
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 0,
+              "orderIndex": 7
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 0,
+              "orderIndex": 7
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 12
+        }
+      }
+    },
+    {
+      "name": "below-reverse",
+      "probes": [
+        {
+          "pixel": [
+            128,
+            0,
+            127,
+            255
+          ],
+          "candidates": [
+            "rectangle",
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            136,
+            12,
+            80,
+            255
+          ],
+          "candidates": [
+            "rectangle",
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 0,
+              "orderIndex": 8
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 0,
+              "orderIndex": 8
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 20,
+              "orderIndex": 9
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 20,
+              "orderIndex": 9
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 15
+        }
+      }
+    },
+    {
+      "name": "shared-false",
+      "a": {
+        "location": {
+          "x": 400.00000000055775,
+          "y": 240.0000000013386
+        },
+        "colors": [
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            51,
+            238,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            51,
+            238,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            51,
+            238,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            51,
+            238,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            51,
+            238,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ]
+        ],
+        "screenColors": [
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            50,
+            226,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            50,
+            226,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            50,
+            226,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            50,
+            226,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            50,
+            226,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ]
+        ]
+      },
+      "b": {
+        "location": {
+          "x": 271.99999999912995,
+          "y": 240.0000000013386
+        },
+        "colors": [
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            238,
+            204,
+            239
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            238,
+            204,
+            239
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            238,
+            204,
+            239
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            238,
+            204,
+            239
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            238,
+            204,
+            239
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ],
+          [
+            255,
+            170,
+            0,
+            192
+          ]
+        ],
+        "screenColors": [
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            226,
+            195,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            226,
+            195,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            226,
+            195,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            226,
+            195,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            226,
+            195,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ],
+          [
+            200,
+            140,
+            16,
+            255
+          ]
+        ]
+      },
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "A",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          },
+          {
+            "id": "B",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 11
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 11
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 19
+        }
+      }
+    },
+    {
+      "name": "shared-true",
+      "a": {
+        "location": {
+          "x": 400.00000000055775,
+          "y": 240.0000000013386
+        },
+        "colors": [
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            51,
+            221,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            51,
+            221,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            51,
+            221,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            51,
+            221,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            51,
+            221,
+            0,
+            239
+          ],
+          [
+            37,
+            255,
+            0,
+            223
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ],
+          [
+            255,
+            255,
+            0,
+            128
+          ]
+        ],
+        "screenColors": [
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            50,
+            210,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            50,
+            210,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            50,
+            210,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            50,
+            210,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            50,
+            210,
+            4,
+            255
+          ],
+          [
+            36,
+            229,
+            8,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ],
+          [
+            144,
+            152,
+            32,
+            255
+          ]
+        ]
+      },
+      "b": {
+        "location": {
+          "x": 271.99999999912995,
+          "y": 240.0000000013386
+        },
+        "colors": [
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            221,
+            204,
+            239
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            221,
+            204,
+            239
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            221,
+            204,
+            239
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            221,
+            204,
+            239
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            0,
+            0,
+            128
+          ],
+          [
+            37,
+            218,
+            218,
+            223
+          ],
+          [
+            51,
+            221,
+            204,
+            239
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ],
+          [
+            255,
+            85,
+            0,
+            192
+          ]
+        ],
+        "screenColors": [
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            210,
+            195,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            210,
+            195,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            210,
+            195,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            210,
+            195,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            144,
+            24,
+            32,
+            255
+          ],
+          [
+            36,
+            197,
+            199,
+            255
+          ],
+          [
+            50,
+            210,
+            195,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ],
+          [
+            200,
+            76,
+            16,
+            255
+          ]
+        ]
+      },
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "B",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 12
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 12
+            },
+            "reasons": []
+          },
+          {
+            "id": "A",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 13
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 13
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 23
+        }
+      }
+    },
+    {
+      "name": "alpha-0",
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            16,
+            24,
+            160,
+            255
+          ],
+          "candidates": [
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 14
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 14
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 15
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 15
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 26
+        }
+      },
+      "screenPixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          16,
+          24,
+          160,
+          255
+        ],
+        [
+          32,
+          48,
+          64,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "alpha-0.2",
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            38,
+            19,
+            154,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            77,
+            38,
+            51,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 16
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 16
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 17
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 17
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 29
+        }
+      },
+      "screenPixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          38,
+          19,
+          153,
+          255
+        ],
+        [
+          77,
+          38,
+          51,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "alpha-1",
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            127,
+            0,
+            128,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            255,
+            0,
+            0,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 18
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 18
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 19
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 19
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 32
+        }
+      },
+      "screenPixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          127,
+          0,
+          128,
+          255
+        ],
+        [
+          255,
+          0,
+          0,
+          255
+        ]
+      ]
+    }
+  ],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "dpr": 1,
+    "width": 640,
+    "height": 480
+  },
+  "priority": {
+    "before": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 20,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 20,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 25.5,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 25.5,
+              "orderIndex": 2
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 35
+        }
+      }
+    },
+    "after": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "rectangle",
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "rectangle",
+            "icon"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 20,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 20,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": -12.5,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": -12.5,
+              "orderIndex": 2
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 35
+        }
+      }
+    }
+  },
+  "legacy": {
+    "probes": [
+      {
+        "pixel": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "candidates": [
+          "icon",
+          "legacy"
+        ]
+      },
+      {
+        "pixel": [
+          72,
+          12,
+          144,
+          255
+        ],
+        "candidates": [
+          "icon",
+          "legacy"
+        ]
+      },
+      {
+        "pixel": [
+          144,
+          24,
+          32,
+          255
+        ],
+        "candidates": [
+          "legacy"
+        ]
+      }
+    ],
+    "status": {
+      "requested": "strict-2d",
+      "effective": "strict-2d",
+      "reason": "active",
+      "issues": [],
+      "phase": "active",
+      "guarantees": {
+        "crossLayer": true,
+        "sharedSlots": true,
+        "hitCompleteness": "complete"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": -99,
+            "pickPriority": 0,
+            "orderIndex": 23
+          },
+          "effective": {
+            "layerOrder": -99,
+            "pickPriority": 0,
+            "orderIndex": 23
+          },
+          "reasons": []
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 38
+      }
+    }
+  },
+  "updates": {
+    "preserved": {
+      "material": true,
+      "coordinates": true,
+      "parent": true,
+      "entity": true,
+      "image": true,
+      "changes": []
+    },
+    "transaction": "draw-submitted",
+    "before": 41,
+    "after": 42,
+    "changed": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 25
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 25
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 42
+        }
+      }
+    },
+    "failure": {
+      "rejected": true,
+      "sameSource": true,
+      "report": {
+        "probes": [
+          {
+            "pixel": [
+              0,
+              255,
+              0,
+              255
+            ],
+            "candidates": [
+              "icon",
+              "rectangle"
+            ]
+          },
+          {
+            "pixel": [
+              0,
+              255,
+              0,
+              255
+            ],
+            "candidates": [
+              "icon",
+              "rectangle"
+            ]
+          },
+          {
+            "pixel": [
+              0,
+              255,
+              0,
+              255
+            ],
+            "candidates": [
+              "icon",
+              "rectangle"
+            ]
+          }
+        ],
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 20,
+                "orderIndex": 24
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 20,
+                "orderIndex": 24
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 0,
+                "orderIndex": 25
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 0,
+                "orderIndex": 25
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 42
+          }
+        }
+      }
+    },
+    "moved": {
+      "probes": [
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 25
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 25
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 45
+        }
+      }
+    },
+    "hidden": {
+      "probes": [
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 25
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 25
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 46
+        }
+      }
+    },
+    "removed": {
+      "probes": [
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        },
+        {
+          "pixel": [
+            32,
+            48,
+            64,
+            255
+          ],
+          "candidates": []
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 24
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 47
+        }
+      }
+    }
+  },
+  "cancellation": {
+    "code": "cancelled",
+    "sourcePreserved": true,
+    "before": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 26
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 26
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 27
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 27
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 50
+        }
+      }
+    },
+    "after": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 26
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 26
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 27
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 27
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 52
+        }
+      }
+    }
+  },
+  "dynamic": {
+    "before": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 28
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 28
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 29
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 29
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 56
+        }
+      }
+    },
+    "after": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            16,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 28
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 28
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 29
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 29
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 57
+        }
+      }
+    },
+    "sameProperty": true,
+    "captureDelta": 1
+  },
+  "idle": {
+    "before": 57,
+    "after": 57
+  },
+  "drawingFailure": {
+    "code": "draw",
+    "sourcePreserved": true,
+    "before": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 30
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 30
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 31
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 31
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 60
+        }
+      }
+    },
+    "after": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "icon:draw-failed",
+          "draw-failed:Error: injected-canvas-failure"
+        ],
+        "phase": "fallback",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 30
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 30
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "fallback",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 31
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 31
+            },
+            "reasons": [
+              "draw-failed"
+            ]
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 61
+        }
+      }
+    }
+  },
+  "camera": {
+    "preparing": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "preparing",
+      "issues": [],
+      "phase": "preparing",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "rectangle",
+          "phase": "preparing",
+          "configured": {
+            "layerOrder": -1,
+            "pickPriority": 20,
+            "orderIndex": 32
+          },
+          "effective": {
+            "layerOrder": -1,
+            "pickPriority": 20,
+            "orderIndex": 32
+          },
+          "reasons": []
+        },
+        {
+          "id": "icon",
+          "phase": "preparing",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 33
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 33
+          },
+          "reasons": []
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 64
+      }
+    },
+    "hidden": true,
+    "complete": {
+      "probes": [
+        {
+          "pixel": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            72,
+            12,
+            144,
+            255
+          ],
+          "candidates": [
+            "icon",
+            "rectangle"
+          ]
+        },
+        {
+          "pixel": [
+            144,
+            24,
+            32,
+            255
+          ],
+          "candidates": [
+            "rectangle"
+          ]
+        }
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 32
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 20,
+              "orderIndex": 32
+            },
+            "reasons": []
+          },
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 33
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 0,
+              "orderIndex": 33
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 67
+        }
+      }
+    }
+  },
+  "unsupported": {
+    "probes": [
+      {
+        "pixel": [
+          128,
+          0,
+          127,
+          255
+        ],
+        "candidates": [
+          "icon",
+          "rectangle"
+        ]
+      },
+      {
+        "pixel": [
+          136,
+          12,
+          80,
+          255
+        ],
+        "candidates": [
+          "icon",
+          "rectangle"
+        ]
+      },
+      {
+        "pixel": [
+          144,
+          24,
+          32,
+          255
+        ],
+        "candidates": [
+          "rectangle"
+        ]
+      }
+    ],
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "icon:unsupported-property:billboard.distanceDisplayCondition"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": -1,
+            "pickPriority": 20,
+            "orderIndex": 34
+          },
+          "effective": {
+            "layerOrder": -1,
+            "pickPriority": 20,
+            "orderIndex": 34
+          },
+          "reasons": []
+        },
+        {
+          "id": "icon",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 35
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 0,
+            "orderIndex": 35
+          },
+          "reasons": [
+            "unsupported-property:billboard.distanceDisplayCondition"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 70
+      }
+    }
+  },
+  "cleanup": {
+    "viewerDestroyed": true,
+    "canvases": 0
+  },
+  "pass": true,
+  "loadedSources": [
+    {
+      "path": "/playground/ordering/icon-rectangle-integration/main.ts",
+      "sha256": "a8d407ef7399c9c4ae6f1ef6c65cbdd95f3b1c68b88af1b1b06cbc485fd8c4d8"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayService.ts",
+      "sha256": "a47db9524c5ab01e67a855c304d1b4000363ec2908b0eb3edf860edda6c490da"
+    },
+    {
+      "path": "/src/core/entities/SVG.ts",
+      "sha256": "e76cc42ef763f22c693fec146fb4678cd82bce16b153801ad3ed7e6c379eed3c"
+    },
+    {
+      "path": "/src/core/entities/Icon.ts",
+      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
+    },
+    {
+      "path": "/src/core/entities/Label.ts",
+      "sha256": "6514966992e55197033c3bff0f59d7b49a9d3bd43d0747879565bf7789d7bc67"
+    },
+    {
+      "path": "/src/core/entities/Marker.ts",
+      "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
+    },
+    {
+      "path": "/src/core/entities/Polyline.ts",
+      "sha256": "853c62722d7d566c53cef5e8f3fdee503aeb5eac1a203d8ddb65a0d484df10db"
+    },
+    {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayPickResolver.ts",
+      "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
+    },
+    {
+      "path": "/src/core/entities/Ring.ts",
+      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
+    },
+    {
+      "path": "/src/core/entities/InfoWindow.ts",
+      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
+      "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
+    },
+    {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "808c88d00fea1a6c77be963afb0c7f5eb5f0c9fd06e568a2994f3736b50d099b"
+    },
+    {
+      "path": "/src/core/entities/Rectangle.ts",
+      "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
+    },
+    {
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
+    },
+    {
+      "path": "/src/utils/PickGovernor.ts",
+      "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/index.ts",
+      "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
+    },
+    {
+      "path": "/src/utils/selfIntersection.ts",
+      "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "674b09604b75cc6238c991d0f5e02d8b60b717ee5ae6b4f45524243debde827f"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+    },
+    {
+      "path": "/src/core/entities/BaseOverlay.ts",
+      "sha256": "497a6506060e5aefe667ac0b2ef15d984748444d621c6557a7e27a8f23b9919f"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
+      "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+    },
+    {
+      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
+      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
+    },
+    {
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
+      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
+    },
+    {
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+    },
+    {
+      "path": "/src/i18n/en-US.ts",
+      "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
+      "sha256": "0185463f534f890e7d5b98574dd53b9f6351523d87cb7891ce388b8ab50d257b"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
+      "sha256": "a929b84de7c7d0cfc389cf1cc94b9cedd6d7aeda793b412ae07a34f4c98a4987"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
+      "sha256": "7d4a203ed50294d53ececee9c2ef7990c68d9d0fba7f1508d0ff6d21ac535b80"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
+      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
+      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/transform.ts",
+      "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/bd09.ts",
+      "sha256": "e52aeb2ca5d4af5e015066a98d9fe7f7a67d1839b0921134994208c54518ded8"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/gcj02.ts",
+      "sha256": "cbd129fc5978340d40c4574ddbda031715381ca3424a36a766dd75bd96c00dce"
+    }
+  ]
+}

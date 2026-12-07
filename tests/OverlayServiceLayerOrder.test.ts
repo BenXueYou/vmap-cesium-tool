@@ -1,0 +1,163 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as Cesium from "cesium";
+import { OverlayService } from "../src/core/services/overlay/OverlayService";
+import { layerSlot } from "../src/core/services/overlay/ordering/LayerOrder";
+
+vi.mock("cesium", async original => ({
+  ...await original<typeof Cesium>(),
+  ScreenSpaceEventHandler: class {
+    setInputAction() {}
+    destroy() {}
+  },
+}));
+const services: OverlayService[] = [];
+function fixture(legacyOrdering = false) {
+  const entities = new Cesium.EntityCollection();
+  const viewer = {
+    entities, isDestroyed: () => false,
+    clock: { currentTime: Cesium.JulianDate.now() },
+    scene: {
+      canvas: {}, primitives: new Cesium.PrimitiveCollection(),
+      mode: Cesium.SceneMode.SCENE3D,
+      preRender: new Cesium.Event(), postRender: new Cesium.Event(),
+      morphStart: new Cesium.Event(), morphComplete: new Cesium.Event(),
+      requestRender: vi.fn(), drillPick: () => entities.values.map(id => ({ id })),
+    },
+  };
+  const service = new OverlayService(viewer as unknown as Cesium.Viewer, {
+    enableHoverHandler: false,
+    ...(legacyOrdering ? { ordering: { mode: "native" as const } } : {}),
+  });
+  services.push(service);
+  return service;
+}
+afterEach(() => services.splice(0).forEach(service => service.destroy()));
+
+describe("OverlayService logical layer contract", () => {
+  it("automatically registers an ordinary Rectangle at a negative layer without changing its return interface", () => {
+    const service = fixture();
+    const rectangle = service.addRectangle({
+      id: "negative", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),
+      layerOrder: -1, selectable: true,
+    });
+    expect(service.getOverlay("negative")).toBe(rectangle);
+    expect(service.getOrdering()?.entries.map(entry => [entry.root, entry.layerOrder, entry.pickPriority]))
+      .toEqual([[rectangle.getEntity(), -1, 0]]);
+  });
+
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER, 900719925474099])(
+    "rejects invalid/unsafe layer %s before creating any source members", layerOrder => {
+      const service = fixture();
+      expect(() => service.addRectangle({
+        coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder, outlineWidth: 8,
+      })).toThrow(RangeError);
+      expect(service.getAllOverlayIds()).toEqual([]);
+    },
+  );
+
+  it("uses layers before finite fractional pickPriority and ignores group priority for new candidates", () => {
+    const service = fixture();
+    const a = service.addRectangle({
+      coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: -1,
+      selectable: true, pickPriority: 100, interaction: { group: "low", priority: 999 },
+    });
+    const b = service.addIcon({
+      position: [120, 30], image: "icon.png", layerOrder: 0, selectable: true,
+      pickPriority: -0.5, interaction: { group: "high", priority: -999 },
+    });
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(entry => entry.root))
+      .toEqual([b.getEntity(), a.getEntity()]);
+    expect(service.setOverlayOrder(a.id, { layerOrder: 1, pickPriority: 1.5 })).toBe(true);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(entry => entry.root))
+      .toEqual([a.getEntity(), b.getEntity()]);
+    expect(() => service.setOverlayOrder(a.id, { layerOrder: 2.5 })).toThrow(RangeError);
+    expect(service.getOrdering()!.entries.find(entry => entry.root === a.getEntity())?.layerOrder).toBe(1);
+  });
+
+  it("keeps selection eligibility, root deduplication and legacy fallback", () => {
+    const service = fixture();
+    const old = service.addRectangle({
+      coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), selectable: true,
+    });
+    const display = service.addIcon({ image: "icon.png", position: [120, 30], layerOrder: 100 });
+    const eligible = service.addIcon({
+      image: "icon.png", position: [120, 30], layerOrder: -100, selectable: true,
+    });
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(entry => entry.root))
+      .toEqual([eligible.getEntity(), old.getEntity()]);
+    service.setOverlaySelectable(eligible.id, false);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(entry => entry.root)).toEqual([old.getEntity()]);
+    expect(service.getOrdering()!.entries.map(entry => entry.root)).toContain(display.getEntity());
+  });
+
+  it("forgets all layer state on service removal and permits recreating the same id", () => {
+    const service = fixture();
+    service.addRectangle({
+      id: "reused", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 0,
+    });
+    service.removeAllOverlays();
+    expect(service.getOrdering()!.entries).toEqual([]);
+    expect(service.getOrdering()!.getStatus().objects).toEqual([]);
+    service.addIcon({ id: "reused", image: "icon.png", position: [120, 30], layerOrder: 1 });
+    expect(service.getOrdering()!.entries.map(entry => entry.root.id)).toEqual(["reused"]);
+  });
+
+  it("still updates legacy pickPriority after a new-contract object joined the service", () => {
+    const service = fixture();
+    const legacy = service.addRectangle({
+      coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), selectable: true,
+    });
+    service.addIcon({ image: "icon.png", position: [120, 30], layerOrder: 0 });
+    expect(service.setOverlayPickPriority(legacy.id, 4.5)).toBe(true);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(entry => entry.pickPriority)).toEqual([4.5]);
+  });
+
+  it("includes native legacy objects even when an explicit legacy ordering session exists", () => {
+    const service = fixture(true);
+    const legacy = service.addRectangle({
+      coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), selectable: true,
+    });
+    service.addIcon({ image: "icon.png", position: [120, 30], layerOrder: 0 });
+    const result = service.pickOverlays(new Cesium.Cartesian2());
+    expect(result.candidates.map(entry => entry.root)).toEqual([legacy.getEntity()]);
+    expect(result.candidates[0].layerOrder).toBeUndefined();
+    expect(service.getOrdering()!.getStatus().phase).toBe("fallback");
+    expect(service.getOrdering()!.getStatus().legacy?.reason).toBe("requested");
+    let observed: unknown;
+    const remove = service.getOrdering()!.onStatusChange(status => { observed = status; });
+    expect(observed).toEqual(service.getOrdering()!.getStatus());
+    remove();
+  });
+
+  it("reports externally removed sources and unknown types without claiming visual support", () => {
+    const service = fixture();
+    const point = service.addMarker({ position: [120, 30], layerOrder: 0 });
+    expect(service.getOrdering()!.getStatus().objects?.find(object => object.id === point.id)?.reasons)
+      .toEqual(["type-not-integrated"]);
+    point.remove();
+    expect(service.getOrdering()!.getStatus().objects).toEqual([]);
+  });
+
+  it("clamps only internal slot overflow and preserves adjacent logical layers", () => {
+    expect([layerSlot(-1, 0), layerSlot(-1, 9), layerSlot(-1, 10), layerSlot(-1, 27), layerSlot(0, 0)])
+      .toEqual([-10, -1, -1, -1, 0]);
+    expect(layerSlot(900719925474098, 9)).toBe(9007199254740989);
+    expect(() => layerSlot(900719925474099, 0)).toThrow(RangeError);
+  });
+
+  it("updates an ordinary Rectangle material without replacing its geometry or other source properties", () => {
+    const service = fixture();
+    const rectangle = service.addRectangle({
+      coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 0,
+      material: Cesium.Color.RED, outlineColor: Cesium.Color.GREEN,
+    });
+    const graphics = rectangle.getEntity().rectangle!;
+    const coordinates = graphics.coordinates, outlineColor = graphics.outlineColor;
+    rectangle.update({ material: Cesium.Color.YELLOW });
+    expect(rectangle.getEntity().rectangle).toBe(graphics);
+    expect(graphics.coordinates).toBe(coordinates);
+    expect(graphics.outlineColor).toBe(outlineColor);
+    expect((graphics.material as Cesium.ColorMaterialProperty).color!.getValue(Cesium.JulianDate.now()))
+      .toEqual(Cesium.Color.YELLOW);
+  });
+});

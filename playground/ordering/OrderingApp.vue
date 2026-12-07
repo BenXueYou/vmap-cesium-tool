@@ -119,7 +119,9 @@ function createSession(): void {
   editService = new OverlayService(viewer, { ordering: {}, enableHoverHandler: false });
   ordering.setInteractionGroups(["device", "aircraft"]);
   ordering.onOverlayClick(({ candidates: entries }) => {
-    candidates.value = entries;
+    candidates.value = entries.filter((entry): entry is OrderedOverlay =>
+      entry.layerOrder !== undefined,
+    );
     message.value = entries.length ? `命中${entries.length}个对象` : "此处没有对象";
   });
 }

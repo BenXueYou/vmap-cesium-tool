@@ -26,21 +26,43 @@ export interface OrderedOverlay extends OverlayOrder {
   interaction?: OrderedEntityOptions["interaction"];
 }
 
+/** Native candidates have no implicit logical layer. */
+export interface NativeOverlayPick {
+  entity: Cesium.Entity;
+  root: Cesium.Entity;
+  pickPriority: number;
+  orderIndex: number;
+  layerOrder?: undefined;
+  interaction?: OrderedEntityOptions["interaction"];
+}
+
 export interface OverlayOrderingStatus {
   requested: "native" | "strict-2d";
   effective: "native" | "strict-2d";
-  reason: "requested" | "active" | "scene-mode" | "unsupported" | "suspended";
+  reason: "requested" | "active" | "scene-mode" | "unsupported" | "suspended" | "preparing";
   issues: readonly string[];
+  phase?: "configured" | "preparing" | "active" | "fallback";
+  guarantees?: { crossLayer: boolean; sharedSlots: boolean; hitCompleteness: "complete" | "native-limited" };
+  objects?: readonly {
+    id: string;
+    phase: string;
+    configured: OverlayOrder;
+    effective?: OverlayOrder;
+    reasons: readonly string[];
+  }[];
+  resources?: { auxiliaryViewers: number; captures: number };
+  /** Existing plane-session status stays separately observable in mixed sessions. */
+  legacy?: OverlayOrderingStatus;
 }
 
-export interface OrderedOverlayPick {
-  candidates: OrderedOverlay[];
+export interface OrderedOverlayPick<TCandidate = OrderedOverlay | NativeOverlayPick> {
+  candidates: TCandidate[];
   /** complete 仅保证当前二维图标/文字投影候选；原生几何仍有引擎限制。 */
   completeness: "complete" | "native-limited";
   status: OverlayOrderingStatus;
 }
 
-export interface OrderedOverlayClick extends OrderedOverlayPick {
+export interface OrderedOverlayClick<TCandidate = OrderedOverlay | NativeOverlayPick> extends OrderedOverlayPick<TCandidate> {
   position: Cesium.Cartesian2;
 }
 

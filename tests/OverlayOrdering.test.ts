@@ -277,12 +277,12 @@ describe("正式二维分层接口", () => {
     expect(() => upper.addIcon({
       id: "unsupported",
       image: "image.png",
-      layerOrder: 40,
-      eyeOffset: new Cesium.Cartesian3(1, 0, 0),
-    })).toThrow(OverlayOrderingCapabilityError);
+      layerOrder: 40.5,
+    })).toThrow(RangeError);
     expect(entities.getById("unsupported")).toBeUndefined();
-    expect(state.handlers.length - before).toBe(1);
-    state.handlers.at(-1)!.callback!({ position: new Cesium.Cartesian2() });
+    const click = () => state.handlers.slice(before).filter(handler => !handler.destroyed)
+      .forEach(handler => handler.callback?.({ position: new Cesium.Cartesian2() }));
+    click();
     expect(highClick).toHaveBeenCalledOnce();
     expect(lowClick).not.toHaveBeenCalled();
     expect(upper.getSelectedOverlayId()).toBe("upper");
@@ -299,19 +299,19 @@ describe("正式二维分层接口", () => {
       onClick: highClick,
     });
     expect(upper.getOrdering()!.entries).toHaveLength(1);
-    state.handlers.at(-1)!.callback!({ position: new Cesium.Cartesian2() });
+    click();
     expect(highClick).toHaveBeenCalledTimes(2);
     expect(lowClick).not.toHaveBeenCalled();
     upper.destroy();
     expect(entities.values.map(({ id }) =>
       id,
     )).toEqual(["lower"]);
-    state.handlers.at(-1)!.callback!({ position: new Cesium.Cartesian2() });
+    click();
     expect(lowClick).toHaveBeenCalledOnce();
     lower.destroy();
-    expect(state.handlers.at(-1)!.destroyed).toBe(false);
+    expect(state.handlers[before].destroyed).toBe(false);
     controller.destroy();
-    expect(state.handlers.at(-1)!.destroyed).toBe(true);
+    expect(state.handlers[before].destroyed).toBe(true);
   });
   it("默认 native；24项不传16限制，稳定排序一次且根对象去重", () => {
     const { viewer, raw, entities } = fixture();
