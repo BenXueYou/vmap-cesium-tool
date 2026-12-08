@@ -34,6 +34,101 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([0, -2])("registers both thick Rectangle members under one eligible root at layer %s", layerOrder => {
+    const service = fixture();
+    const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),
+      outlineWidth: 8, layerOrder, selectable: true, interaction: { group: "rectangle", priority: -100 } });
+    const icon = service.addIcon({ position: [120, 30], image: "icon.png", layerOrder: layerOrder - 1,
+      selectable: true, pickPriority: 50, interaction: { group: "icon", priority: 100 } });
+    const root = rectangle.getEntity();
+    expect(service.getOverlay(rectangle.id)).toBe(rectangle);
+    expect(service.getOrdering()!.getStatus().objects!.find(value => value.id === rectangle.id)!.reasons).toEqual([]);
+    expect(service.getOrdering()!.entries.filter(value => value.root === root)).toHaveLength(2);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([root, icon.getEntity()]);
+  });
+  it("updates both Rectangle members and switches styles without losing coordinates or fill", () => {
+    const service = fixture();
+    const coordinates = Cesium.Rectangle.fromDegrees(120, 30, 121, 31);
+    const rectangle = service.addRectangle({ coordinates, material: "red", outlineColor: "yellow", outlineWidth: 8,
+      height: 20, clampToGround: false, layerOrder: 0 });
+    const root = rectangle.getEntity(), fill = rectangle.getMembers()[1];
+    rectangle.update({ material: "lime" });
+    rectangle.update({ outlineWidth: 16, height: 45, extrudedHeight: 28 });
+    expect(rectangle.getMembers()[1]).toBe(fill);
+    expect(fill.rectangle!.coordinates!.getValue().west).toBeGreaterThan(coordinates.west + 2e-6);
+    expect(fill.rectangle!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.LIME);
+    expect(fill.rectangle!.height!.getValue()).toBeCloseTo(45.1);
+    expect(root.polygon!.height!.getValue()).toBeCloseTo(45.1);
+    expect(fill.rectangle!.extrudedHeight!.getValue()).toBe(28);
+    const moved = Cesium.Rectangle.fromDegrees(122, 32, 123, 33);
+    rectangle.setCoordinates(moved);
+    rectangle.update({ outline: false });
+    expect(rectangle.getMembers()).toEqual([root]);
+    expect(root.polygon).toBeUndefined();
+    expect(root.rectangle!.coordinates!.getValue()).toEqual(moved);
+    expect(root.rectangle!.outline!.getValue()).toBe(false);
+    expect(root.rectangle!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.LIME);
+    expect(fill.entityCollection!.contains(fill)).toBe(false);
+    rectangle.update({ outline: true });
+    expect(rectangle.getMembers()).toHaveLength(2);
+    expect(rectangle.getCoordinates()).toEqual(moved);
+    rectangle.update({ outlineWidth: 1 });
+    expect(rectangle.getMembers()).toEqual([root]);
+    expect(root.polygon).toBeUndefined();
+    rectangle.remove();
+    rectangle.remove();
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()!.entries).toEqual([]);
+  });
+  it.each([0.5, NaN, Infinity, Number.MAX_SAFE_INTEGER])("rejects a thick Rectangle at invalid layer %s before creating either entity", layerOrder => {
+    const service = fixture();
+    const coordinates = Cesium.Rectangle.fromDegrees(120, 30, 121, 31);
+    const anchor = service.addRectangle({ id: "anchor", coordinates });
+    const collection = anchor.getEntity().entityCollection!;
+    expect(() => service.addRectangle({ id: "invalid", coordinates, outlineWidth: 8, layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual(["anchor"]);
+    expect(collection.values).toEqual([anchor.getEntity()]);
+    expect(service.getOrdering()).toBeUndefined();
+  });
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "preserves thick Rectangle interaction eligibility %j", eligibility => {
+      const service = fixture(true);
+      const options = { coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), outlineWidth: 8, ...eligibility };
+      const legacy = service.addRectangle(options);
+      const ordered = service.addRectangle({ ...options, layerOrder: -1 });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(ordered.getEntity())).toBe(roots.includes(legacy.getEntity()));
+      if (roots.length) expect(roots).toEqual([ordered.getEntity(), legacy.getEntity()]);
+    });
+  it("reports Rectangle options that the ordered Entity geometry cannot apply", () => {
+    const service = fixture();
+    service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), outlineWidth: 8, layerOrder: 0,
+      renderMode: "primitive", heightReference: Cesium.HeightReference.NONE });
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual([
+      "unsupported-property:rectangle.renderMode", "unsupported-property:rectangle.heightReference",
+    ]);
+  });
+  it("keeps the selected Rectangle and original style when a synchronous fill creation fails", () => {
+    const service = fixture();
+    const coordinates = Cesium.Rectangle.fromDegrees(120, 30, 121, 31);
+    const rectangle = service.addRectangle({ coordinates, layerOrder: 0, material: "red", outlineWidth: 1,
+      selectable: true, selectionHighlight: { color: "magenta", fillAlpha: 1 } });
+    service.selectOverlay(rectangle.id);
+    const root = rectangle.getEntity(), graphics = root.rectangle;
+    const failure = vi.spyOn(root.entityCollection!, "add").mockImplementationOnce(() => { throw new Error("fill creation failed"); });
+    try {
+      expect(() => rectangle.update({ outlineWidth: 8, material: "white" })).toThrow("fill creation failed");
+    } finally {
+      failure.mockRestore();
+    }
+    expect(rectangle.getMembers()).toEqual([root]);
+    expect(root.rectangle).toBe(graphics);
+    expect(root.polygon).toBeUndefined();
+    expect(service.getSelectedOverlayId()).toBe(rectangle.id);
+    service.clearSelection();
+    rectangle.update({ outlineWidth: 8 });
+    expect(rectangle.getMembers()[1].rectangle!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.RED);
+  });
   it.each([false, true])("preserves the complete Entity Circle when synchronous rebuild fails, selected=%s", selected => {
     const service = fixture();
     const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0,

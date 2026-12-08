@@ -1,5 +1,5 @@
 import * as Cesium from "cesium";
-import { ellipseProperties, polygonProperties, polylineProperties } from "./LayerGraphics";
+import { ellipseProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
 
 /** ConstantProperty does not recursively clone a PolygonHierarchy or Cartesian arrays. */
 function freeze(value: any): any {
@@ -14,9 +14,10 @@ function freeze(value: any): any {
 export function snapshotCompositeGeometryMembers(members: readonly Cesium.Entity[], time: Cesium.JulianDate): () => void {
   const restores = members.map(entity => {
     const polygon = entity.polygon, line = entity.polyline, ellipse = entity.ellipse, show = entity.show;
+    const rectangle = entity.rectangle;
     const position = entity.position;
-    const graphics = polygon ?? ellipse ?? line!;
-    const keys = polygon ? polygonProperties : ellipse ? ellipseProperties : polylineProperties;
+    const graphics = polygon ?? ellipse ?? rectangle ?? line!;
+    const keys = polygon ? polygonProperties : ellipse ? ellipseProperties : rectangle ? rectangleProperties : polylineProperties;
     const values = graphics.clone();
     const constants: (() => void)[] = [];
     const remember = (property: unknown) => {
@@ -41,7 +42,7 @@ export function snapshotCompositeGeometryMembers(members: readonly Cesium.Entity
     }
     return () => {
       constants.forEach(restore => restore());
-      entity.polygon = polygon; entity.ellipse = ellipse; entity.polyline = line;
+      entity.polygon = polygon; entity.ellipse = ellipse; entity.polyline = line; entity.rectangle = rectangle;
       entity.position = position;
       keys.forEach(key => Object.assign(graphics, { [key]: (values as unknown as Record<string, unknown>)[key] }));
       entity.show = show;

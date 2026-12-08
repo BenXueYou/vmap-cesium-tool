@@ -1,6 +1,7 @@
 import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import type { Circle } from "../../../entities/Circle";
+import type { Rectangle } from "../../../entities/Rectangle";
 import { validateLayerOrder } from "./LayerOrder";
 import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
 import { snapshotCompositeGeometryMembers } from "./CompositeGeometryOrderingSnapshot";
@@ -225,11 +226,30 @@ class TenSlotOrdering {
       }
       return reasons;
     }
-    if (root._overlayType === "rectangle" && root.rectangle && record.overlay.getMembers().length === 1) {
-      const reasons: string[] = [];
-      if (entityGraphics.some(key => key !== "rectangle" && root[key])) reasons.push("extra-graphics");
-      for (const property of ["distanceDisplayCondition", "classificationType", "shadows"] as const) {
-        if (root.rectangle[property] !== undefined) reasons.push(`unsupported-property:rectangle.${property}`);
+    if (root._overlayType === "rectangle" && (root.rectangle || root.polygon)) {
+      const reasons = [...(record.overlay as Rectangle).getOrderingLimitations()];
+      const thick = !!root.polygon;
+      const members = record.overlay.getMembers();
+      if (members.length !== (thick ? 2 : 1)) reasons.push("extra-members");
+      for (const member of members) {
+        const key = member === root && thick ? "polygon" : "rectangle";
+        if (!this.viewer.entities.contains(member)) reasons.push("member-removed");
+        const graphics = member[key];
+        if (!graphics || entityGraphics.some(name => name !== key && member[name])) {
+          reasons.push("extra-graphics");
+          continue;
+        }
+        for (const property of ["distanceDisplayCondition", "classificationType", "shadows"] as const) {
+          if (graphics[property] !== undefined) reasons.push(`unsupported-property:rectangle.${property}`);
+        }
+        if (member !== root && member.rectangle?.rotation !== undefined) {
+          reasons.push("unsupported-property:rectangle.rotation");
+        }
+        const material = graphics.material;
+        if (material && !(material instanceof Cesium.ColorMaterialProperty || material instanceof Cesium.GridMaterialProperty
+          || material instanceof Cesium.StripeMaterialProperty || material instanceof Cesium.CheckerboardMaterialProperty)) {
+          reasons.push("unsupported-material:rectangle.material");
+        }
       }
       return reasons;
     }
@@ -256,7 +276,7 @@ class TenSlotOrdering {
       if (record.version === record.captured && empty) reasons.push("empty-label");
       const active = record.active;
       const type = (record.requested.root as OverlayEntity)._overlayType;
-      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon" || type === "circle";
+      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon" || type === "circle" || type === "rectangle";
       const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
@@ -477,7 +497,8 @@ class TenSlotOrdering {
       for (const record of pending) {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
-        if (((root as OverlayEntity)._overlayType === "polygon" && root.polygon) || (root as OverlayEntity)._overlayType === "circle") {
+        const type = (root as OverlayEntity)._overlayType;
+        if ((type === "polygon" && root.polygon) || type === "circle" || type === "rectangle") {
           const restore = snapshotCompositeGeometryMembers(record.overlay.getMembers(), time);
           const restoreState = record.captureRollback?.();
           composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });

@@ -429,7 +429,7 @@ export class OverlayService {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
-          if (overlay instanceof Polygon || overlay instanceof Circle) return this.captureCompositeGeometryOrderingRollback(overlay);
+          if (overlay instanceof Polygon || overlay instanceof Circle || overlay instanceof Rectangle) return this.captureCompositeGeometryOrderingRollback(overlay);
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
           const restorePolyline = overlay instanceof Polyline ? overlay.captureOrderingRollback() : undefined;
@@ -473,7 +473,7 @@ export class OverlayService {
     }
   }
 
-  private captureCompositeGeometryOrderingRollback(overlay: Polygon | Circle): (restore: () => void) => boolean {
+  private captureCompositeGeometryOrderingRollback(overlay: Polygon | Circle | Rectangle): (restore: () => void) => boolean {
     const restoreOptions = overlay.captureOrderingRollback();
     const members = overlay.getMembers().map(member => {
       const entity = member as OverlayEntity;
@@ -482,7 +482,9 @@ export class OverlayService {
         polygon: snapshot.polygon && { ...snapshot.polygon,
           outlineColor: snapshot.polygon.outlineColor && Cesium.Color.clone(snapshot.polygon.outlineColor) },
         polyline: snapshot.polyline && { ...snapshot.polyline },
-        ellipse: snapshot.ellipse && { ...snapshot.ellipse } } };
+        ellipse: snapshot.ellipse && { ...snapshot.ellipse },
+        rectangle: snapshot.rectangle && { ...snapshot.rectangle,
+          outlineColor: snapshot.rectangle.outlineColor && Cesium.Color.clone(snapshot.rectangle.outlineColor) } } };
     });
     return restore => this.withStyleMutationTrackingSuspended(() => {
       restore();
@@ -491,7 +493,7 @@ export class OverlayService {
       members.forEach(({ entity, snapshot, highlight }) => {
         if (snapshot) this.highlightCache.set(entity, { ...snapshot,
           polygon: snapshot.polygon && { ...snapshot.polygon }, polyline: snapshot.polyline && { ...snapshot.polyline },
-          ellipse: snapshot.ellipse && { ...snapshot.ellipse } });
+          ellipse: snapshot.ellipse && { ...snapshot.ellipse }, rectangle: snapshot.rectangle && { ...snapshot.rectangle } });
         else this.highlightCache.delete(entity);
         const current = this.resolveActiveHighlightOptions(entity);
         if (JSON.stringify(current) === JSON.stringify(highlight)) return;
@@ -2670,15 +2672,16 @@ export class OverlayService {
       this.pickIdOverlayMap.set(pickId, owners);
     });
     rootEntity._highlightEntities = [...entities];
-    if (overlay instanceof Circle && rootEntity._orderingOptions) {
+    if ((overlay instanceof Circle || overlay instanceof Rectangle) && rootEntity._orderingOptions) {
       const cached = this.highlightCache.get(rootEntity);
-      if (cached && ((rootEntity.polygon && !cached.polygon) || (rootEntity.ellipse && !cached.ellipse))) {
+      if (cached && ((rootEntity.polygon && !cached.polygon) || (rootEntity.ellipse && !cached.ellipse)
+        || (rootEntity.rectangle && !cached.rectangle))) {
         this.highlightCache.delete(rootEntity);
         const highlight = this.resolveActiveHighlightOptions(rootEntity);
         if (highlight) this.applyEntityHighlight(rootEntity, highlight);
       }
     }
-    if ((overlay instanceof Polygon || overlay instanceof Circle) && rootEntity._orderingOptions) {
+    if ((overlay instanceof Polygon || overlay instanceof Circle || overlay instanceof Rectangle) && rootEntity._orderingOptions) {
       // A replacement border joins the current state through the same kernel
       // as pointer/API selection, retaining its own unhighlighted style cache.
       this.clickHighlightTargets = this.clickHighlightTargets.filter(entity => !removedMembers.includes(entity));

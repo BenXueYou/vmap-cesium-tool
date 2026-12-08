@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import type { OrderedOverlay } from "./types";
 import { layerSlot } from "./LayerOrder";
-import { ellipseProperties, polygonProperties, polylineProperties } from "./LayerGraphics";
+import { ellipseProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -111,28 +111,44 @@ export class TenSlotRenderer {
       }
       return { mirror, slot, scale: undefined };
     };
-    if ((source as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType === "circle") {
-      if (source.ellipse) return [ellipse(source, 0, true), ellipse(source, 1, true)];
-      const ring = make();
-      ring.polygon = source.polygon!.clone();
+    const type = (source as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType;
+    const polygon = () => {
+      const mirror = make();
+      mirror.polygon = source.polygon!.clone();
       polygonProperties.forEach(key => {
         if (key === "material") return;
-        const property = ring.polygon![key];
-        if (property?.isConstant === false) Object.assign(ring.polygon!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+        const property = mirror.polygon![key];
+        if (property?.isConstant === false) Object.assign(mirror.polygon!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
       });
-      return [{ mirror: ring, slot: 1, scale: undefined }, ...members.filter(member => member !== source).map(member => ellipse(member, 0, false))];
+      return { mirror, graphics: mirror.polygon };
+    };
+    const rectangle = (member: Cesium.Entity, slot: number, split: boolean) => {
+      const mirror = make(member);
+      mirror.rectangle = member.rectangle!.clone();
+      rectangleProperties.forEach(key => {
+        if (key === "material") return;
+        const property = mirror.rectangle![key];
+        if (property?.isConstant === false) Object.assign(mirror.rectangle!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+      });
+      if (split) {
+        if (slot === 0) mirror.rectangle.outline = new Cesium.ConstantProperty(false);
+        else mirror.rectangle.fill = new Cesium.ConstantProperty(false);
+      }
+      return { mirror, slot, scale: undefined };
+    };
+    if (type === "rectangle" && source.polygon) {
+      return [{ mirror: polygon().mirror, slot: 1, scale: undefined },
+        ...members.filter(member => member !== source).map(member => rectangle(member, 0, false))];
+    }
+    if (type === "circle") {
+      if (source.ellipse) return [ellipse(source, 0, true), ellipse(source, 1, true)];
+      return [{ mirror: polygon().mirror, slot: 1, scale: undefined }, ...members.filter(member => member !== source).map(member => ellipse(member, 0, false))];
     }
     if (source.polygon) {
       const parts = [0, 1].map(slot => {
-        const mirror = make();
-        mirror.polygon = source.polygon!.clone();
-        polygonProperties.forEach(key => {
-          if (key === "material") return;
-          const property = mirror.polygon![key];
-          if (property?.isConstant === false) Object.assign(mirror.polygon!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
-        });
-        if (slot === 0) mirror.polygon.outline = new Cesium.ConstantProperty(false);
-        else mirror.polygon.fill = new Cesium.ConstantProperty(false);
+        const { mirror, graphics } = polygon();
+        if (slot === 0) graphics.outline = new Cesium.ConstantProperty(false);
+        else graphics.fill = new Cesium.ConstantProperty(false);
         return { mirror, slot, scale: undefined };
       });
       members.filter(member => member !== source).forEach(member => parts.push(line(member, 1)));
@@ -158,13 +174,7 @@ export class TenSlotRenderer {
       return [line(source, 0)];
     }
     if (!source.rectangle) throw new Error("覆盖物类型尚未接入统一分层");
-    return [0, 1].map(slot => {
-      const mirror = make();
-      mirror.rectangle = source.rectangle!.clone();
-      if (slot === 0) mirror.rectangle.outline = new Cesium.ConstantProperty(false);
-      else mirror.rectangle.fill = new Cesium.ConstantProperty(false);
-      return { mirror, slot, scale: undefined };
-    });
+    return [rectangle(source, 0, true), rectangle(source, 1, true)];
   }
 
   private render(time: Cesium.JulianDate): void {

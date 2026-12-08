@@ -1,6 +1,6 @@
 import * as Cesium from 'cesium';
 import type { Viewer, Entity, Color, MaterialProperty, HeightReference } from 'cesium';
-import { BaseOverlay, type BaseOverlayOptions, type OverlayPosition } from './BaseOverlay';
+import { BaseOverlay, type BaseOverlayOptions, type OverlayEntity } from './BaseOverlay';
 
 /**
  * Rectangle 配置选项
@@ -61,7 +61,7 @@ export class Rectangle extends BaseOverlay {
     // 检查是否需要创建粗边框（环形）效果
     const ringThickness = (options.outlineWidth && options.outlineWidth > 1) ? options.outlineWidth : 0;
     
-    if (ringThickness && ringThickness > 1) {
+    if (ringThickness && (options.layerOrder === undefined || options.outline !== false)) {
       // 创建粗边框矩形（使用 polygon + hole 方式）
       this.createThickRectangle(options, ringThickness);
     } else {
@@ -77,12 +77,52 @@ export class Rectangle extends BaseOverlay {
    * 创建粗边框矩形（环形）
    */
   private createThickRectangle(options: RectangleOptions, ringThickness: number): void {
+    const { border, fill } = this.createThickGraphics(options, ringThickness);
+    const inner = this.viewer.entities.add({
+      rectangle: fill,
+      ...(this.options.layerOrder !== undefined ? { show: this.entity.show } : {}),
+    });
+    this.entity.polygon = border;
+    this.innerEntity = inner;
+    const root = this.entity as OverlayEntity & { _outerRectangle?: Cesium.Rectangle };
+    const member = inner as OverlayEntity;
+    const group = [root, member];
+    root._innerEntity = member;
+    root._isRing = true;
+    root._ringThickness = ringThickness;
+    root._outerRectangle = options.coordinates;
+    root._highlightEntities = group;
+    member._highlightEntities = group;
+    if (this.options.layerOrder !== undefined) {
+      member._onClick = root._onClick;
+      member._clickHighlight = root._clickHighlight;
+      member._selectionHighlight = root._selectionHighlight;
+      member._hoverHighlight = root._hoverHighlight;
+      return;
+    }
+    if (options.onClick) {
+      root._onClick = options.onClick;
+      member._onClick = options.onClick;
+    }
+    if (options.clickHighlight) {
+      root._clickHighlight = options.clickHighlight;
+      member._clickHighlight = options.clickHighlight;
+    }
+    if (options.selectionHighlight !== undefined) {
+      root._selectionHighlight = options.selectionHighlight;
+      member._selectionHighlight = options.selectionHighlight;
+    }
+    if (options.hoverHighlight) {
+      root._hoverHighlight = options.hoverHighlight;
+      member._hoverHighlight = options.hoverHighlight;
+    }
+  }
+
+  private createThickGraphics(options: RectangleOptions, ringThickness: number) {
     const clampToGround = options.clampToGround ?? true;
     const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
     const baseHeight = clampToGround ? 0 : (options.height ?? 0);
-    const heightReference = clampToGround
-      ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-      : (options.heightReference ?? Cesium.HeightReference.NONE);
+    const heightReference = this.thickHeightReference(options, groundHeightEpsilon);
     const ringHeight = clampToGround ? groundHeightEpsilon : (baseHeight + 0.1);
 
     // 计算外框和内框顶点
@@ -91,7 +131,7 @@ export class Rectangle extends BaseOverlay {
     const innerPositions = this.rectangleToPositions(innerRect, 0);
 
     // 创建外框（作为多边形带洞）
-    this.entity.polygon = new Cesium.PolygonGraphics({
+    const border = new Cesium.PolygonGraphics({
       hierarchy: new Cesium.PolygonHierarchy(outerPositions, [new Cesium.PolygonHierarchy(innerPositions)]),
       material: new Cesium.ColorMaterialProperty(
         this.resolveColor(options.outlineColor, Cesium.Color.BLACK)
@@ -103,43 +143,35 @@ export class Rectangle extends BaseOverlay {
     });
 
     // 创建内框填充
-    this.innerEntity = this.viewer.entities.add({
-      rectangle: {
-        coordinates: innerRect,
-        material: this.resolveMaterial(options.material),
-        outline: false,
-        heightReference,
-        ...(!clampToGround ? { height: ringHeight } : {}),
-        ...(clampToGround && ringHeight > 0 ? { height: ringHeight } : {}),
-        extrudedHeight: options.extrudedHeight,
-      },
+    const fill = new Cesium.RectangleGraphics({
+      coordinates: innerRect,
+      material: this.resolveMaterial(options.material),
+      outline: false,
+      heightReference,
+      ...(!clampToGround ? { height: ringHeight } : {}),
+      ...(clampToGround && ringHeight > 0 ? { height: ringHeight } : {}),
+      extrudedHeight: options.extrudedHeight,
     });
+    return { border, fill };
+  }
 
-    const root: any = this.entity as any;
-    const innerOverlay: any = this.innerEntity as any;
-    const group = [this.entity, this.innerEntity];
-    root._innerEntity = this.innerEntity;
-    root._isRing = true;
-    root._ringThickness = ringThickness;
-    root._outerRectangle = options.coordinates;
-    root._highlightEntities = group;
-    innerOverlay._highlightEntities = group;
-    if (options.onClick) {
-      root._onClick = options.onClick;
-      innerOverlay._onClick = options.onClick;
+  private thickHeightReference(options: RectangleOptions, groundHeightEpsilon: number): HeightReference {
+    if (options.clampToGround === false) return options.heightReference ?? Cesium.HeightReference.NONE;
+    return groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND;
+  }
+
+  /** Report compatibility options the native thick geometry cannot apply. */
+  getOrderingLimitations(): readonly string[] {
+    const options = this.rectangleOptions;
+    const reasons: string[] = [];
+    if (options.renderMode === 'primitive') reasons.push('unsupported-property:rectangle.renderMode');
+    if (this.innerEntity && options.heightReference !== undefined && options.clampToGround !== false) {
+      const epsilon = Math.max(0, Number(options.groundHeightEpsilon ?? 0));
+      if (options.heightReference !== this.thickHeightReference(options, epsilon)) {
+        reasons.push('unsupported-property:rectangle.heightReference');
+      }
     }
-    if (options.clickHighlight) {
-      root._clickHighlight = options.clickHighlight;
-      innerOverlay._clickHighlight = options.clickHighlight;
-    }
-    if (options.selectionHighlight !== undefined) {
-      root._selectionHighlight = options.selectionHighlight;
-      innerOverlay._selectionHighlight = options.selectionHighlight;
-    }
-    if (options.hoverHighlight) {
-      root._hoverHighlight = options.hoverHighlight;
-      innerOverlay._hoverHighlight = options.hoverHighlight;
-    }
+    return reasons;
   }
 
   /**
@@ -233,6 +265,10 @@ export class Rectangle extends BaseOverlay {
    */
   update(options: Partial<RectangleOptions>): void {
     if (this.destroyed) return;
+    if (this.options.layerOrder !== undefined) {
+      this.updateOrderedRectangle(options);
+      return;
+    }
     
     this.rectangleOptions = { ...this.rectangleOptions, ...options };
     
@@ -242,10 +278,7 @@ export class Rectangle extends BaseOverlay {
     const wasThick = !!(this.entity as any)._isRing;
     const isThickNow = ringThickness && ringThickness > 1;
     
-    // The new ordinary-rectangle contract keeps its original Graphics/Property
-    // graph on partial style updates. Preserve the legacy transition path.
-    const keepOrderedOrdinary = this.options.layerOrder !== undefined && !wasThick && !isThickNow;
-    if (!keepOrderedOrdinary && wasThick !== isThickNow) {
+    if (wasThick !== isThickNow) {
       // 需要重建，先清理旧实体
       if (this.innerEntity) {
         this.viewer.entities.remove(this.innerEntity);
@@ -310,12 +343,94 @@ export class Rectangle extends BaseOverlay {
     }
   }
 
+  private updateOrderedRectangle(options: Partial<RectangleOptions>): void {
+    const root = this.entity as OverlayEntity & { _outerRectangle?: Cesium.Rectangle };
+    const next = { ...this.rectangleOptions, ...options };
+    const width = next.outlineWidth ?? 1;
+    const thick = next.outline !== false && width > 1;
+    const wasThick = !!this.innerEntity;
+    const heightChanged = 'height' in options || 'heightReference' in options
+      || 'clampToGround' in options || 'groundHeightEpsilon' in options;
+    const geometryChanged = 'coordinates' in options || 'outlineWidth' in options || heightChanged;
+    if (!next.coordinates) throw new TypeError('Rectangle coordinates are required');
+
+    if (thick !== wasThick) {
+      if (thick) {
+        this.createThickRectangle(next, width);
+        root.rectangle = undefined;
+      } else {
+        root.rectangle = this.createRectangleGraphics(next);
+        root.polygon = undefined;
+        this.viewer.entities.remove(this.innerEntity!);
+        this.innerEntity = undefined;
+        delete root._innerEntity;
+        delete root._isRing;
+        delete root._ringThickness;
+        delete root._outerRectangle;
+        root._highlightEntities = [root];
+      }
+    } else if (thick) {
+      const border = root.polygon!;
+      const fill = this.innerEntity!.rectangle!;
+      if (geometryChanged) {
+        const graphics = this.createThickGraphics(next, width);
+        border.hierarchy = graphics.border.hierarchy;
+        fill.coordinates = graphics.fill.coordinates;
+        root._outerRectangle = next.coordinates;
+        root._ringThickness = width;
+        if (heightChanged) {
+          border.height = graphics.border.height;
+          border.heightReference = graphics.border.heightReference;
+          fill.height = graphics.fill.height;
+          fill.heightReference = graphics.fill.heightReference;
+        }
+      }
+      if ('material' in options) fill.material = this.resolveMaterial(next.material);
+      if ('outlineColor' in options) border.material = new Cesium.ColorMaterialProperty(this.resolveColor(next.outlineColor, Cesium.Color.BLACK));
+      if ('extrudedHeight' in options) fill.extrudedHeight = new Cesium.ConstantProperty(next.extrudedHeight);
+    } else {
+      const graphics = root.rectangle!;
+      const updated = this.createRectangleGraphics(next);
+      for (const key of ['coordinates', 'material', 'outline', 'outlineColor', 'outlineWidth', 'extrudedHeight'] as const) {
+        if (key in options) Object.assign(graphics, { [key]: updated[key] });
+      }
+      if (heightChanged) {
+        graphics.height = updated.height;
+        graphics.heightReference = updated.heightReference;
+      }
+    }
+    this.rectangleOptions = next;
+    if (options.show !== undefined) this.setVisible(options.show);
+    if (thick !== wasThick) this.notifyMembersChanged();
+  }
+
+  /** Restore the committed configuration and the original fill member. */
+  captureOrderingRollback(): () => void {
+    const options = this.rectangleOptions, inner = this.innerEntity;
+    const root = this.entity as OverlayEntity & { _outerRectangle?: Cesium.Rectangle };
+    const { _isRing, _ringThickness, _outerRectangle } = root;
+    return () => {
+      this.rectangleOptions = options;
+      root._isRing = _isRing;
+      root._ringThickness = _ringThickness;
+      root._outerRectangle = _outerRectangle;
+      root._innerEntity = inner;
+      if (this.innerEntity === inner) return;
+      if (this.innerEntity) this.viewer.entities.remove(this.innerEntity);
+      this.innerEntity = inner;
+      if (inner && !this.viewer.entities.contains(inner)) this.viewer.entities.add(inner);
+      root._highlightEntities = [...this.getMembers()];
+      this.notifyMembersChanged();
+    };
+  }
+
   /**
    * 更新坐标
    */
   setCoordinates(coordinates: Cesium.Rectangle): void {
     if (this.destroyed) return;
-    this.updateCoordinates(coordinates);
+    if (this.options.layerOrder !== undefined) this.updateOrderedRectangle({ coordinates });
+    else this.updateCoordinates(coordinates);
   }
 
   /**
@@ -329,9 +444,7 @@ export class Rectangle extends BaseOverlay {
       const groundHeightEpsilon = clampToGround ? Math.max(0, Number(this.rectangleOptions.groundHeightEpsilon ?? 0)) : 0;
       const baseHeight = clampToGround ? 0 : (this.rectangleOptions.height ?? 0);
       const ringHeight = clampToGround ? groundHeightEpsilon : (baseHeight + 0.1);
-      const heightReference = clampToGround
-        ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-        : (this.rectangleOptions.heightReference ?? Cesium.HeightReference.NONE);
+      const heightReference = this.thickHeightReference(this.rectangleOptions, groundHeightEpsilon);
 
       const outerPositions = this.rectangleToPositions(coordinates, 0);
       const innerRect = this.shrinkRectangle(coordinates, ringThickness);
