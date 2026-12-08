@@ -114,7 +114,9 @@ class TenSlotOrdering {
     bind();
     const unsubscribe = overlay.onMembersChanged(bind);
     const removeCollectionListener = this.viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
-      if (!removed.includes(root)) return;
+      const affected = removed.includes(root) || ((root as OverlayEntity)._overlayType === "ring"
+        && removed.some(entity => overlay.getMembers().includes(entity)));
+      if (!affected || this.records.get(root) !== record) return;
       this.imageUpdates.cancel(root, "detached");
       this.invalidate(record);
     });
@@ -482,6 +484,8 @@ class TenSlotOrdering {
           || dynamicGraphics(entity.polygon, polygonProperties)
           || dynamicGraphics(entity.ellipse, ellipseProperties)
           || record.overlay.getMembers().some(member => member.position?.isConstant === false || dynamicGraphics(member.ellipse, ellipseProperties))
+          || ((entity as OverlayEntity)._overlayType === "ring" && record.overlay.getMembers().some(member =>
+            member.availability || dynamicGraphics(member.polyline, polylineProperties)))
           || (entity.polygon && record.overlay.getMembers().some(member => dynamicGraphics(member.polyline, polylineProperties)))
           || dynamicGraphics(entity.rectangle, rectangleProperties)) this.invalidate(record);
       });

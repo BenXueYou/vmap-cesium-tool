@@ -65,6 +65,49 @@ describe("OverlayService logical layer contract", () => {
       expect(service.getOrdering()!.getStatus().objects!.find(value => value.id === ordered.id)?.reasons).toEqual([]);
     });
 
+  it("keeps a Ring intact when a child cannot be added and releases removed child properties", () => {
+    const service = fixture();
+    const ring = service.addRing({ position: [120, 30], radius: 100, color: "red", layerOrder: 0, showInnerLine: false });
+    const root = ring.getEntity(), collection = root.entityCollection!;
+    const unsubscribe = collection.collectionChanged.addEventListener((_collection, added) => {
+      if (added.some(entity => entity.parent === root)) throw new Error("child creation rejected");
+    });
+    try {
+      expect(() => ring.update({ showInnerLine: true, radius: 200 })).toThrow("child creation rejected");
+      expect(ring.getRadius()).toBe(100);
+      expect(collection.values).toEqual([root]);
+    } finally {
+      unsubscribe();
+    }
+
+    ring.setRadius(150);
+    const positions = root.polyline!.positions!;
+    const subscriptions = positions.definitionChanged.numberOfListeners;
+    for (let i = 0; i < 3; i++) {
+      ring.update({ showInnerLine: true });
+      ring.update({ showInnerLine: false });
+    }
+    expect(positions.definitionChanged.numberOfListeners).toBe(subscriptions);
+    ring.update({ color: undefined, radius: undefined });
+    ring.update({ glowPower: 0.6, segments: 48 });
+    const time = Cesium.JulianDate.now();
+    expect(root.polyline!.material!.getValue(time).color).toEqual(Cesium.Color.RED);
+    expect(root.polyline!.positions!.getValue(time)).toHaveLength(49);
+    expect(ring.getRadius()).toBe(150);
+  });
+
+  it("cleans the ordered Ring and child when its source Entity is removed externally", () => {
+    const service = fixture();
+    const ring = service.addRing({ position: [120, 30], radius: 100, layerOrder: 0, selectable: true });
+    const root = ring.getEntity(), collection = root.entityCollection!;
+    collection.remove(root);
+    expect(service.getOverlay(ring.id)).toBeUndefined();
+    expect(ring.getMembers()).toEqual([]);
+    expect(collection.values).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates).toEqual([]);
+    ring.remove();
+  });
+
   it.each([0, -2])("registers both thick Rectangle members under one eligible root at layer %s", layerOrder => {
     const service = fixture();
     const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),

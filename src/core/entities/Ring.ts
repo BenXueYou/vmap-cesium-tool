@@ -71,6 +71,7 @@ export class Ring extends BaseOverlay {
   }
   private ringOptions: RingOptions;
   private innerEntity?: Entity;
+  private stopTrackingRoot?: () => void;
 
   constructor(viewer: Viewer, options: RingOptions) {
     super(viewer, options);
@@ -80,7 +81,12 @@ export class Ring extends BaseOverlay {
     this.createRing(options);
     
     // 设置覆盖物类型标识
-    (this.entity as any)._overlayType = 'ring';
+    (this.entity as OverlayEntity)._overlayType = 'ring';
+    if (options.layerOrder !== undefined) {
+      this.stopTrackingRoot = viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
+        if (removed.includes(this.entity)) this.remove();
+      });
+    }
   }
 
   /**
@@ -109,17 +115,9 @@ export class Ring extends BaseOverlay {
       const innerWidth = Math.max(1, width - 2);
       const lineMaterial = this.createLineMaterial(options);
       
-      this.innerEntity = this.viewer.entities.add({
-        polyline: {
-          positions: ringPositions,
-          width: innerWidth,
-          material: lineMaterial,
-          clampToGround,
-          zIndex: 1,
-        },
+      this.innerEntity = this.addInnerLine({
+        positions: ringPositions, width: innerWidth, material: lineMaterial, clampToGround, zIndex: 1,
       });
-
-      if (options.layerOrder !== undefined) this.innerEntity.parent = this.entity;
       (this.entity as OverlayEntity)._innerEntity = this.innerEntity;
     }
 
@@ -129,6 +127,19 @@ export class Ring extends BaseOverlay {
     (this.entity as any)._ringSegments = segments;
     (this.entity as any)._ringGlowPower = glowPower;
     (this.entity as any)._groundHeightEpsilon = groundHeightEpsilon;
+  }
+
+  private addInnerLine(polyline: Cesium.PolylineGraphics.ConstructorOptions): Entity {
+    const inner = new Cesium.Entity({
+      parent: this.options.layerOrder !== undefined ? this.entity : undefined,
+      polyline,
+    });
+    try {
+      return this.viewer.entities.add(inner);
+    } catch (error) {
+      this.detachInner(inner);
+      throw error;
+    }
   }
 
   private geometry(options: RingOptions) {
@@ -305,7 +316,8 @@ export class Ring extends BaseOverlay {
 
   private updateOrdered(options: Partial<RingOptions>, main: Cesium.PolylineGraphics): void {
     // Prepare both strokes before publishing any changes or notifying membership listeners.
-    const next = { ...this.ringOptions, ...options, layerOrder: this.options.layerOrder };
+    const updates = Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined));
+    const next = { ...this.ringOptions, ...updates };
     const shape = options.position !== undefined || options.radius !== undefined || options.segments !== undefined
       || options.clampToGround !== undefined || options.groundHeightEpsilon !== undefined ? this.geometry(next) : undefined;
     const width = next.width ?? 8;
@@ -320,16 +332,9 @@ export class Ring extends BaseOverlay {
 
     let inner = visible ? previous : undefined;
     if (visible && !inner) {
-      inner = this.viewer.entities.add({
-        parent: this.entity,
-        polyline: {
-          positions: shape ? new Cesium.ConstantProperty(shape.ringPositions) : main.positions,
-          width: Math.max(1, width - 2),
-          clampToGround: shape ? new Cesium.ConstantProperty(shape.clampToGround) : main.clampToGround,
-          material,
-          zIndex: 1,
-        },
-      });
+      const { ringPositions, clampToGround } = shape ?? this.geometry(next);
+      inner = this.addInnerLine({ positions: ringPositions, width: Math.max(1, width - 2),
+        clampToGround, material, zIndex: 1 });
     }
 
     this.ringOptions = next;
@@ -341,8 +346,8 @@ export class Ring extends BaseOverlay {
       main.positions = new Cesium.ConstantProperty(shape.ringPositions);
       main.clampToGround = new Cesium.ConstantProperty(shape.clampToGround);
       if (line) {
-        line.positions = main.positions;
-        line.clampToGround = main.clampToGround;
+        line.positions = new Cesium.ConstantProperty(shape.ringPositions);
+        line.clampToGround = new Cesium.ConstantProperty(shape.clampToGround);
       }
       Object.assign(root, {
         _centerCartographic: shape.carto, _outerRadius: next.radius,
@@ -496,6 +501,9 @@ export class Ring extends BaseOverlay {
    */
   remove(): void {
     if (this.destroyed) return;
+
+    this.stopTrackingRoot?.();
+    this.stopTrackingRoot = undefined;
 
     // 移除内层实体
     if (this.innerEntity) {

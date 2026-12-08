@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { screenshotPixels } from "./ordering-png.mjs";
 
 const [playwright = "playwright", executablePath, baseUrl = "http://127.0.0.1:7896", output] = process.argv.slice(2);
 const evidence = new URL(output ?? "../playground/ordering/ring-integration/evidence/", import.meta.url);
@@ -17,7 +16,7 @@ const sameColor = (pixel, color) => colors[color].every((value, index) => Math.a
 async function sample(image, options) {
   const { distance, latitude, longitude, color, roots } = options;
   const point = await call("screen", distance, latitude ?? 30, longitude);
-  const rgba = image.pixel(...point);
+  const [rgba] = await screenshotPixels(image, [point]);
   if (color) assert.ok(sameColor(rgba, color), `${point}: ${rgba}, expected ${color}`);
   const pick = await call("pick", ...point);
   assert.equal(new Set(pick.roots).size, pick.roots.length);
@@ -31,13 +30,24 @@ async function sample(image, options) {
   return { point, rgba, pick, click: report.clicks.at(-1), callbacks: report.callbacks.slice(previous.callbacks.length) };
 }
 
+async function screenshotPixels(bytes, points) {
+  return page.evaluate(async ({ png, points }) => {
+    const bitmap = await createImageBitmap(await (await fetch(png)).blob());
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width; canvas.height = bitmap.height;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    return points.map(([x, y]) => [...context.getImageData(x, y, 1, 1).data]);
+  }, { png: "data:image/png;base64," + bytes.toString("base64"), points });
+}
+
 async function record(name, state, ...points) {
   const bytes = await page.screenshot();
   await writeFile(new URL(name + ".png", evidence), bytes);
-  const image = screenshotPixels(bytes);
   const scenario = { name, state: { ...state, clicks: undefined, callbacks: undefined }, samples: [] };
   result.scenarios.push(scenario);
-  for (const point of points) scenario.samples.push(await sample(image, point));
+  for (const point of points) scenario.samples.push(await sample(bytes, point));
   return scenario;
 }
 const ringPoint = { distance: 65, color: "yellow", roots: ["ring", "rectangle"] };
@@ -106,15 +116,16 @@ try {
     assert.equal(inner.type, mode === "stripe" ? "Stripe" : "PolylineDash");
     if (mode === "stripe") assert.equal(inner.material.repeat, 13);
     else assert.deepEqual([inner.material.dashLength, inner.material.dashPattern], [18, 43690]);
-    const screenshot = screenshotPixels(await page.screenshot());
+    const screenshot = await page.screenshot();
     // Probe the circumference for a solid stroke pixel and a transparent gap.
     const samples = await page.evaluate(() => Array.from({ length: 360 }, (_, degree) => {
       const angle = degree * Math.PI / 180;
       const distance = 65 * Math.cos(angle), latitude = 30 + 65 * Math.sin(angle) * 180 / (6378137 * Math.PI);
       return { distance, latitude, point: window.ringIntegration.screen(distance, latitude) };
     }));
+    const pixels = await screenshotPixels(screenshot, samples.map(sample => sample.point));
     const points = ["yellow", "green"].map(color => {
-      const match = samples.find(({ point }) => sameColor(screenshot.pixel(...point), color));
+      const match = samples.find((_, index) => sameColor(pixels[index], color));
       assert.ok(match, `Expected ${color} pixel for ${mode} at clamp=${clamp}`);
       return { distance: match.distance, latitude: match.latitude, color,
         roots: color === "yellow" ? ["ring", "rectangle"] : ["rectangle"] };
@@ -123,6 +134,12 @@ try {
     await call("clearSelection");
   }
 
+  state = await call("update", { lineStyle: "solid", lineColor: "yellow", color: "transparent" });
+  await record("dynamic-inner-shown", await call("dynamicInner", true), ringPoint);
+  await call("clearSelection");
+  await record("dynamic-inner-hidden", await call("dynamicInner", false), lowerPoint);
+
+  await call("setup", 0, false, true, "pair");
   state = await call("update", { lineStyle: "solid", lineColor: "yellow", width: 18, segments: 64, clampToGround: true, groundHeightEpsilon: 8 });
   height(state, 8);
   assert.deepEqual(state.members.map(member => member.positions), [65, 65]);
@@ -156,7 +173,7 @@ try {
   assert.ok(state.members.every(member => member.show));
   await record("shown", state, moved);
 
-  for (const kind of ["instance", "service", "pending"]) {
+  for (const kind of ["instance", "service", "pending", "external"]) {
     await call("setup", 1, false, true, "pair");
     state = await call("remove", kind);
     assert.equal(state.remainingMembers, 0); assert.deepEqual(state.members, []);

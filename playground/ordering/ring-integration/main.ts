@@ -130,11 +130,28 @@ const api = {
     } finally { CanvasRenderingContext2D.prototype.drawImage = original; }
     return report();
   },
+  async dynamicInner(visible: boolean) {
+    const time = viewer.clock.currentTime;
+    const inner = ring.getMembers()[1]!.polyline!;
+    if (visible) inner.show = new Cesium.CallbackProperty(
+      date => !!date && Cesium.JulianDate.secondsDifference(date, time) < 1, false,
+    );
+    else viewer.clock.currentTime = Cesium.JulianDate.addSeconds(time, 2, new Cesium.JulianDate());
+    await nextFrame();
+    await settled();
+    return report();
+  },
   async clearSelection(phase = "active") { service.clearSelection(); if (phase) await settled(phase); },
   commitMembers() { committed = [...ring.getMembers()]; return report(); },
-  async remove(kind: "instance" | "service" | "pending") {
+  async remove(kind: "instance" | "service" | "pending" | "external") {
     if (kind === "pending") { ring.update({ width: 26 }); await nextFrame(); }
     if (kind === "service") service.removeOverlay(ring.id);
+    if (kind === "external") {
+      viewer.entities.remove(ring.getEntity());
+      if (service.getOverlay(ring.id) || committed.some(member => viewer.entities.contains(member))) {
+        throw new Error("External source removal retained a Ring member");
+      }
+    }
     ring.remove(); ring.remove(); service.removeOverlay(ring.id);
     await settled();
     return { ...report(), remainingMembers: committed.filter(member => viewer.entities.contains(member)).length };
