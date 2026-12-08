@@ -2,13 +2,13 @@
 
 该接口已进入源码公共导出，本阶段未发布组件包。默认不启用。
 它提供受限的平面分层后端。第三阶段已增加当前机器的100/500/1000对象测量与兼容夹具，
-原始结果、测量口径和接入阻塞见 `playground/ordering/PHASE3.md`；不能作为生产性能承诺。
+历史试验页面、夹具及证据已于2026-12-08清理；历史测量不能作为生产性能承诺。
 最终源码的可见浏览器兼容复测45项：29通过、15明确不支持、1接入阻塞。
 100/500/1000台静态和更新负载分别测量；高频全量换图仍存在严重长帧，
 native 1000台换图还触发本机纹理图集上限。上述是第三阶段历史数据。
-独立Label已增加受限二维支持，最新能力和验收见 `playground/ordering/LABEL-SUPPORT.md`；
+独立Label已增加受限二维支持，能力范围见下文；
 原私有ready备份流程仍不能直接严格接入；显式迁移到下文“图片替换事务”后可使用独立严格路径。
-2026-12-01专项与可运行适配示例见仓库 `playground/ordering/IMAGE-UPDATES.md`。
+2026-12-01图片替换专项的试验适配示例已随测试页面清理，接口契约见下文。
 
 ## 适用能力
 
@@ -261,16 +261,15 @@ Canvas输入则在每次调用时冻结像素。
 提交只证明Canvas绘制命令已成功发出，屏外裁剪不代表用户已看见像素。
 
 native期间不能新建此事务，也不提供通用原生atlas ready通知。
-业务迁移示例 `playground/ordering/compatibilityFixtures.ts` 的 `adaptedBusinessImageUpdater`
-在native保留原 `businessImageUpdater` 的ready/parent流程，在strict调用本接口；
+业务适配时，应在native保留原图片更新器的ready/parent流程，在strict调用本接口；
 有效模式改变时取消旧分支并重放最新输入，dispose同时清理分支和状态订阅。
 所有updater须先dispose，再detach/删除实体，不能让原生备份与strict事务并行。
 业务实际待替换点为 `useLargeScreenDeviceRenderer.ts` 创建 `createDeviceBillboardImageUpdater` 的工厂调用，
 既有imageKey/缓存身份校验、copy Canvas、update/dispose调用和独立名称继续保留。
 业务仓库本轮只读，尚未实际接入。
 
-专项真实浏览器35项、兼容矩阵47项及同场24图标/37Label图片更新成本，
-见 `playground/ordering/IMAGE-UPDATES.md` 与同目录 `evidence/image-update-*`。
+专项历史验证包含真实浏览器35项、兼容矩阵47项及同场24图标/37Label图片更新成本；
+相关试验记录已清理，不能代替后续业务接入验证。
 事务引入一份待处理快照/alpha和每活跃图标平面一个额外屏幕缓冲；
 它修复ready等待路径，不解决高频全量换图容量问题。
 
