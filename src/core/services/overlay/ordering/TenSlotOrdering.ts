@@ -2,10 +2,12 @@ import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import type { Circle } from "../../../entities/Circle";
 import type { Rectangle } from "../../../entities/Rectangle";
+import type { Polygon } from "../../../entities/Polygon";
 import { validateLayerOrder } from "./LayerOrder";
 import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties, supportsAreaMaterial } from "./LayerGraphics";
 import { snapshotCompositeGeometryMembers } from "./CompositeGeometryOrderingSnapshot";
 import { SourceInstanceMask } from "./SourceInstanceMask";
+import { selectPolygonBackend } from "./OrderedPolygonPrimitives";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
 import { compareOverlayOrder, type OrderedEntityOptions, type OrderedOverlay, type OrderedOverlayClick, type OverlayOrder, type OverlayOrderingStatus } from "./types";
@@ -294,6 +296,12 @@ class TenSlotOrdering {
       const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
+      const backend = type === "polygon" && record.requested.root.polygon
+        ? selectPolygonBackend(record.overlay as Polygon, this.viewer.clock.currentTime) : undefined;
+      if (backend && !hasIssue) {
+        backend.effective = effective ? record.rasters[0]?.backend : "entity";
+        if (backend.selected === "primitive" && !this.canRender()) backend.reasons = [...backend.reasons, "native-scene"];
+      }
       return {
         id: record.requested.root.id,
         phase: reasons.length || (requiresSnapshot && !this.canRender()) ? "fallback"
@@ -301,6 +309,7 @@ class TenSlotOrdering {
         configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
         effective,
         reasons,
+        ...(backend && { backend }),
       };
     });
     const environmentReasons = [
@@ -575,7 +584,9 @@ class TenSlotOrdering {
           points.set(record, { graphics: root.point, values: root.point.clone(), position: root.position, show: root.show, constants,
             restoreState: record.captureRollback?.() });
         }
-        prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root), record.overlay.getMembers()));
+        const backend = type === "polygon" && root.polygon ? selectPolygonBackend(record.overlay as Polygon, time).selected : undefined;
+        prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root),
+          record.overlay.getMembers(), backend));
       }
       if (cancelled()) throw new Error("分层准备已失效");
       this.ready = { revision, prepared, replacements, points, svgs, labels, lines, composites, labelFailures };

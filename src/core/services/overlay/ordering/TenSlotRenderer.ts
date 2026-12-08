@@ -2,6 +2,7 @@ import * as Cesium from "cesium";
 import type { OrderedOverlay } from "./types";
 import { layerSlot } from "./LayerOrder";
 import { ellipseProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
+import { createOrderedPolygonParts } from "./OrderedPolygonPrimitives";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -11,6 +12,7 @@ export interface LayerRaster {
   y: number;
   alpha: Uint8ClampedArray;
   reason?: "empty-label";
+  backend?: "entity" | "primitive";
 }
 
 function surface() {
@@ -254,8 +256,10 @@ export class TenSlotRenderer {
     return true;
   }
 
-  async capture(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean, replacement?: HTMLCanvasElement, sources?: readonly Cesium.Entity[]): Promise<LayerRaster[]> {
+  async capture(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean, replacement?: HTMLCanvasElement,
+    sources?: readonly Cesium.Entity[], backend?: "entity" | "primitive"): Promise<LayerRaster[]> {
     this.sync(time);
+    if (backend === "primitive") return this.capturePolygonPrimitives(entry, time, cancelled, sources?.[1]);
     const image = entry.entity.billboard
       ? await this.snapshotImage(replacement ?? entry.entity.billboard.image?.getValue(time), cancelled) : undefined;
     const members = this.mirrors(entry, time, image, sources);
@@ -291,7 +295,7 @@ export class TenSlotRenderer {
             ? readyFrames + 1 : 0;
           if (performance.now() - start > 15000) throw new Error("辅助场景资源准备超时");
         }
-        rasters.push(this.captureMember(entry, member.slot, time));
+        rasters.push({ ...this.captureMember(entry, member.slot, time), backend });
       }
       return rasters;
     } catch (error) {
@@ -301,7 +305,7 @@ export class TenSlotRenderer {
       members.forEach(({ mirror }) => {
         if (!this.destroyed) this.worker.entities.remove(mirror);
         const type = (entry.root as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType;
-        if (type !== "rectangle" && type !== "ring") return;
+        if (type !== "rectangle" && type !== "ring" && type !== "polygon") return;
         if (mirror.polyline) polylineProperties.forEach(key => Object.assign(mirror.polyline!, { [key]: undefined }));
         // Cloned Graphics subscribe to source Properties even after the mirror
         // leaves the auxiliary collection. Release those subscriptions here.
@@ -313,6 +317,41 @@ export class TenSlotRenderer {
       });
       // The Cesium atlas can still have this image queued after a cancelled
       // capture. Let the atlas release the canvas after the upload.
+    }
+  }
+
+  private async capturePolygonPrimitives(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean,
+    border: Cesium.Entity | undefined): Promise<LayerRaster[]> {
+    // The worker's ground data is shared with Cesium's Entity ground geometry path.
+    await Promise.all([Cesium.GroundPrimitive.initializeTerrainHeights(), Cesium.GroundPolylinePrimitive.initializeTerrainHeights()]);
+    if (this.destroyed || cancelled()) throw new Error("分层准备已失效");
+    const scene = this.worker.scene;
+    const parts = createOrderedPolygonParts(entry.root, border, time);
+    const rasters: LayerRaster[] = [];
+    try {
+      for (const { primitive, slot } of parts) {
+        if (!primitive) {
+          const image = document.createElement("canvas");
+          image.width = image.height = 0;
+          rasters.push({ entry: { ...entry }, slot, image, x: 0, y: 0, alpha: new Uint8ClampedArray(), backend: "primitive" });
+          continue;
+        }
+        scene.groundPrimitives.add(primitive);
+        try {
+          this.render(time);
+          if (!primitive.ready) this.render(time);
+          if (!primitive.ready) throw new Error("polygon-primitive-not-ready");
+          rasters.push({ ...this.captureMember(entry, slot, time), backend: "primitive" });
+        } finally {
+          scene.groundPrimitives.remove(primitive);
+        }
+      }
+      return rasters;
+    } catch (error) {
+      rasters.forEach(raster => { raster.image.width = raster.image.height = 0; });
+      throw error;
+    } finally {
+      parts.forEach(({ primitive }) => { if (primitive && !primitive.isDestroyed()) primitive.destroy(); });
     }
   }
 

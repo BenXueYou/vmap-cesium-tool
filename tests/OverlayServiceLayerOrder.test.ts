@@ -391,6 +391,24 @@ describe("OverlayService logical layer contract", () => {
     expect(graphics.hierarchy!.getValue().holes[0]).toBe(hole);
     expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual([]);
   });
+  it.each(["entity", "primitive", "auto"] as const)(
+    "reports Polygon backend selection and native fallback for %s through the public session",
+    renderMode => {
+      const service = fixture(true);
+      const polygon = service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]],
+        material: Cesium.Color.RED.withAlpha(0.5), outlineWidth: 8, renderMode, layerOrder: -1, selectable: true });
+      const root = polygon.getEntity();
+      const state = () => service.getOrdering()!.getStatus().objects!.find(object => object.id === polygon.id)!;
+      expect(state().backend).toEqual({ requested: renderMode, selected: renderMode === "entity" ? "entity" : "primitive",
+        effective: "entity", reasons: renderMode === "entity" ? [] : ["native-scene"] });
+      expect(service.getOverlay(polygon.id)).toBe(polygon);
+      expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(candidate => candidate.root)).toEqual([root]);
+      polygon.update({ extrudedHeight: 35 });
+      expect(state().backend).toMatchObject({ requested: renderMode, selected: "entity", effective: "entity",
+        reasons: renderMode === "entity" ? [] : ["extruded-height"] });
+      expect(root.polygon?.extrudedHeight?.getValue()).toBe(35);
+    },
+  );
   it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid Polygon layer %s before creating members", layerOrder => {
     const service = fixture();
     expect(() => service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]],

@@ -4,6 +4,8 @@ import { BaseOverlay, type BaseOverlayOptions, type OverlayEntity, type OverlayP
 import { PolygonPrimitiveBatch } from './primitives/PolygonPrimitiveBatch';
 import { PolygonPrimitiveLayerStack } from './primitives/PolygonPrimitiveLayerStack';
 import { isMacPlatform } from '../../utils/PickGovernor';
+import { snapshotCompositeGeometryMembers } from '../services/overlay/ordering/CompositeGeometryOrderingSnapshot';
+import { isClosedPolygonSelfIntersecting } from '../../utils/selfIntersection';
 
 export interface PolygonOptions extends BaseOverlayOptions {
   positions: OverlayPosition[];
@@ -108,11 +110,12 @@ export class Polygon extends BaseOverlay {
     this.polygonOptions = { ...options };
 
     const renderMode = options.renderMode ?? 'auto';
-    if ((renderMode === 'primitive' || renderMode === 'auto') && this.canUsePrimitive(options)) {
+    if (options.layerOrder === undefined && renderMode !== 'entity' && this.canUsePrimitive(options)) {
       this.initPrimitivePolygon(options);
       return;
     }
 
+    if (options.layerOrder !== undefined) this.validateOrderedGeometry(options);
     this.entity.polygon = this.createPolygonGraphics(options);
 
     if (options.outlineWidth && options.outlineWidth > 1 && (options.layerOrder === undefined || options.outline !== false)) {
@@ -143,6 +146,11 @@ export class Polygon extends BaseOverlay {
     }
 
     (this.entity as any)._overlayType = 'polygon';
+  }
+
+  /** The ordered renderer uses these same source properties for both backends. */
+  getRequestedRenderMode(): NonNullable<PolygonOptions['renderMode']> {
+    return this.polygonOptions.renderMode ?? 'auto';
   }
 
   private static getPrimitiveManager(viewer: Viewer): PolygonPrimitiveManager {
@@ -429,7 +437,40 @@ export class Polygon extends BaseOverlay {
 
   update(options: Partial<PolygonOptions>): void {
     if (this.destroyed) return;
-    this.polygonOptions = { ...this.polygonOptions, ...options };
+    if (this.options.layerOrder !== undefined) {
+      const time = this.viewer.clock.currentTime;
+      const restore = snapshotCompositeGeometryMembers(this.getMembers(), time);
+      const restoreOptions = this.captureOrderingRollback();
+      try {
+        this.updatePolygon(options);
+      } catch (error) {
+        restore();
+        restoreOptions();
+        throw error;
+      }
+      return;
+    }
+    this.updatePolygon(options);
+  }
+
+  private validateOrderedGeometry(options: PolygonOptions): void {
+    const positions = options.positions?.map(position => this.toCartesian3(position));
+    const cartographics = positions?.map(position => position && Cesium.Cartographic.fromCartesian(position));
+    if (!positions || !cartographics || cartographics.some(position => !position || !Number.isFinite(position.height)
+      || !Number.isFinite(position.longitude) || !Number.isFinite(position.latitude))
+      || new Set(cartographics.map(position => `${position!.longitude}:${position!.latitude}`)).size < 3
+      || isClosedPolygonSelfIntersecting(positions as Cesium.Cartesian3[], { allowTouch: true })) {
+      throw new RangeError('Polygon requires at least three valid, non-self-intersecting vertices');
+    }
+  }
+
+  private updatePolygon(options: Partial<PolygonOptions>): void {
+    const next = { ...this.polygonOptions, ...options };
+    const ordered = this.options.layerOrder !== undefined;
+    if (ordered && ('positions' in options || 'clampToGround' in options || 'groundHeightEpsilon' in options)) {
+      this.validateOrderedGeometry(next);
+    }
+    this.polygonOptions = next;
 
     if (this.primitiveMode) {
       const root = this.getPrimitiveRoot();
@@ -472,14 +513,19 @@ export class Polygon extends BaseOverlay {
       return;
     }
 
-    if (options.positions !== undefined) {
-      const positions = options.positions.map((pos) => this.toCartesian3(pos)!);
+    if (options.positions !== undefined || ordered && ('clampToGround' in options || 'groundHeightEpsilon' in options)) {
+      const positions = next.positions.map((pos) => this.toCartesian3(pos)!);
       const clampToGround = this.polygonOptions.clampToGround ?? true;
       const groundHeightEpsilon = clampToGround ? Math.max(0, Number(this.polygonOptions.groundHeightEpsilon ?? 0)) : 0;
       const surfacePositions = this.elevatePositions(positions, 0);
       this.entity.polygon.hierarchy = new Cesium.ConstantProperty(new Cesium.PolygonHierarchy(surfacePositions));
 
-      if (clampToGround) {
+      if (ordered) {
+        this.entity.polygon.heightReference = new Cesium.ConstantProperty(next.heightReference ?? (
+          clampToGround ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
+            : Cesium.HeightReference.NONE));
+        this.entity.polygon.height = clampToGround && groundHeightEpsilon > 0 ? new Cesium.ConstantProperty(groundHeightEpsilon) : undefined;
+      } else if (clampToGround) {
         (this.entity.polygon as any).heightReference = new Cesium.ConstantProperty(
           groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND,
         );
@@ -497,9 +543,13 @@ export class Polygon extends BaseOverlay {
         if (closedPositions.length >= 2) closedPositions.push(borderPositions[0]);
         this.borderEntity.polyline.positions = new Cesium.ConstantProperty(closedPositions);
         (this.borderEntity.polyline as any).clampToGround = new Cesium.ConstantProperty(clampToGround);
+        if (ordered) this.borderEntity.polyline.zIndex = clampToGround ? new Cesium.ConstantProperty(1) : undefined;
       }
     }
 
+    if (ordered && 'heightReference' in options) {
+      this.entity.polygon.heightReference = this.createPolygonGraphics(next).heightReference;
+    }
     if (options.material !== undefined) {
       this.entity.polygon.material = this.resolveMaterial(options.material);
     }
@@ -522,8 +572,8 @@ export class Polygon extends BaseOverlay {
         this.borderEntity.polyline.width = new Cesium.ConstantProperty(options.outlineWidth);
       }
     }
-    if (options.extrudedHeight !== undefined) {
-      this.entity.polygon.extrudedHeight = new Cesium.ConstantProperty(options.extrudedHeight);
+    if (options.extrudedHeight !== undefined || ordered && 'extrudedHeight' in options) {
+      this.entity.polygon.extrudedHeight = options.extrudedHeight === undefined ? undefined : new Cesium.ConstantProperty(options.extrudedHeight);
     }
     if (options.show !== undefined) {
       this.entity.show = options.show;
@@ -532,10 +582,15 @@ export class Polygon extends BaseOverlay {
       }
     }
     this.syncOrderedBorder();
+    if (ordered && 'renderMode' in options) this.notifyMembersChanged();
   }
 
   setPositions(positions: OverlayPosition[]): void {
     if (this.destroyed) return;
+    if (this.options.layerOrder !== undefined) {
+      this.update({ positions: positions.slice() });
+      return;
+    }
     this.polygonOptions.positions = positions.slice();
     const cartesianPositions = positions.map((pos) => this.toCartesian3(pos)!);
 
