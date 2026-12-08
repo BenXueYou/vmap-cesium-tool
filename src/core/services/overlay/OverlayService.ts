@@ -667,7 +667,7 @@ export class OverlayService {
       return true;
     }
 
-    if (this.ordering || this.layerOrdering?.entries.some(entry => entry.root === root)) {
+    if (overlay instanceof InfoWindow || this.ordering || this.layerOrdering?.entries.some(entry => entry.root === root)) {
       this.setOverlayOrder(root, { pickPriority });
     }
     root._pickPriority = pickPriority;
@@ -687,6 +687,11 @@ export class OverlayService {
     const entity = typeof entityOrId === 'string'
       ? this.overlays.get(entityOrId)?.getEntity() : entityOrId;
     if (!entity) return false;
+    const overlay = this.overlays.get(entity.id);
+    if (overlay instanceof InfoWindow && overlay.getEntity() === entity) {
+      overlay.update(order);
+      return true;
+    }
     if (this.layerOrdering?.setOverlayOrder(entity, order)) {
       if (order.pickPriority !== undefined) (entity as OverlayEntity)._pickPriority = order.pickPriority;
       return true;
@@ -3681,9 +3686,14 @@ class InfoWindowFactory extends OverlayFactory<InfoWindow, InfoWindowOptions> {
   create(options: InfoWindowOptions): InfoWindow {
     const opts = { ...options, id: options.id || this.service.generateId('infowindow') };
     const infoWindow = new InfoWindow(this.viewer, opts);
-    this.viewer.entities.add(infoWindow.getEntity());
-    this.service.registerOverlay(opts.id!, infoWindow);
-    return infoWindow;
+    try {
+      this.viewer.entities.add(infoWindow.getEntity());
+      this.service.registerOverlay(opts.id, infoWindow);
+      return infoWindow;
+    } catch (error) {
+      infoWindow.remove();
+      throw error;
+    }
   }
 }
 

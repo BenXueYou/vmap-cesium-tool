@@ -69,7 +69,7 @@ export class TenSlotRenderer {
       position: "absolute", inset: "0", width: "100%", height: "100%",
       pointerEvents: "none", zIndex: "100",
     });
-    // Existing InfoWindow uses BASE_Z_INDEX=1000; keep geographic output below it.
+    // The independent InfoWindow DOM layer is above geographic output.
     base.container.append(this.output.canvas);
   }
 

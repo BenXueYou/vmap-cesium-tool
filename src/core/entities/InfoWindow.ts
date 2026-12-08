@@ -1,8 +1,12 @@
 import * as Cesium from 'cesium';
 import type { Viewer, Entity, Cartesian3 } from 'cesium';
-import { BaseOverlay, type BaseOverlayOptions, type OverlayPosition } from './BaseOverlay';
+import { BaseOverlay, type BaseOverlayOptions, type OverlayEntity, type OverlayPosition } from './BaseOverlay';
+import { attachInfoWindow } from './InfoWindowLayer';
+import { validateLayerOrder } from '../services/overlay/ordering/LayerOrder';
 
 export interface InfoWindowOptions extends BaseOverlayOptions {
+  /** 窗口之间的独立显示层级。省略时保留旧窗口顺序。 */
+  layerOrder?: number;
   content: string | HTMLElement;
   width?: number;
   height?: number;
@@ -39,20 +43,15 @@ export interface InfoWindowOptions extends BaseOverlayOptions {
 
 interface InternalInfoWindowData {
   domElement: HTMLElement;
-  options: InfoWindowOptions;
-  postRenderListener: Cesium.Event.RemoveCallback;
-  zIndex: number;
+  postRenderListener?: Cesium.Event.RemoveCallback;
+  layer: ReturnType<typeof attachInfoWindow>;
   arrowEl?: HTMLElement | null;
 }
 
-const BASE_Z_INDEX = 1000;
-const INFO_WINDOW_DATA_KEY = '_infoWindowData';
-
 export class InfoWindow extends BaseOverlay {
-  private static nextZIndex = BASE_Z_INDEX;
-
   private infoOptions: InfoWindowOptions;
   private readonly container: HTMLElement;
+  private readonly domListeners = new AbortController();
   private internalData?: InternalInfoWindowData;
   private isCameraMoving = false;
   private cameraMoveStartListener?: Cesium.Event.RemoveCallback;
@@ -64,43 +63,40 @@ export class InfoWindow extends BaseOverlay {
     this.infoOptions = this.mergeOptions(options);
 
     this.entity.position = new Cesium.ConstantPositionProperty(this.toCartesian3(this.infoOptions.position)!);
-    (this.entity as any)._overlayType = 'infoWindow';
+    const root = this.entity as OverlayEntity;
+    root._overlayType = 'infoWindow';
+    delete root._orderingOptions;
 
     const domElement = this.createDomElement(this.infoOptions, this.entity);
-    this.container.appendChild(domElement);
-
-    this.cameraMoveStartListener = this.viewer.camera.moveStart.addEventListener(() => {
-      this.isCameraMoving = true;
-    });
-    this.cameraMoveEndListener = this.viewer.camera.moveEnd.addEventListener(() => {
-      this.isCameraMoving = false;
-      this.updateDomPosition(true);
-    });
-
-    const interval = this.infoOptions.updateInterval ?? 0;
-    let last = 0;
-    const cameraListener = () => {
-      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-      if (!this.isCameraMoving && interval > 0 && now - last < interval) {
-        return;
-      }
-      last = now;
-      this.updateDomPosition(true);
-    };
-
-    const postRenderListener = this.viewer.scene.postRender.addEventListener(cameraListener);
-
+    const layer = attachInfoWindow(this.container, domElement, this.infoOptions.layerOrder);
     this.internalData = {
       domElement,
-      options: { ...this.infoOptions },
-      postRenderListener,
-      zIndex: ++InfoWindow.nextZIndex,
-      arrowEl: domElement.querySelector('.cesium-info-window-arrow') as HTMLElement | null,
+      layer,
+      arrowEl: domElement.querySelector<HTMLElement>('.cesium-info-window-arrow'),
     };
 
-    domElement.style.zIndex = String(this.internalData.zIndex);
-    (this.entity as any)[INFO_WINDOW_DATA_KEY] = this.internalData;
-    this.updateDomPosition(true);
+    try {
+      this.cameraMoveStartListener = this.viewer.camera.moveStart.addEventListener(() => {
+        this.isCameraMoving = true;
+      });
+      this.cameraMoveEndListener = this.viewer.camera.moveEnd.addEventListener(() => {
+        this.isCameraMoving = false;
+        this.updateDomPosition(true);
+      });
+
+      const interval = this.infoOptions.updateInterval ?? 0;
+      let last = 0;
+      this.internalData.postRenderListener = this.viewer.scene.postRender.addEventListener(() => {
+        const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        if (!this.isCameraMoving && interval > 0 && now - last < interval) return;
+        last = now;
+        this.updateDomPosition(true);
+      });
+      this.updateDomPosition(true);
+    } catch (error) {
+      this.remove();
+      throw error;
+    }
   }
 
   private mergeOptions(options: InfoWindowOptions): InfoWindowOptions {
@@ -121,6 +117,7 @@ export class InfoWindow extends BaseOverlay {
   }
 
   private createDomElement(options: InfoWindowOptions, entity: Entity): HTMLElement {
+    const document = this.container.ownerDocument;
     const el = document.createElement('div');
     el.className = options.className ?? 'cesium-info-window';
 
@@ -133,7 +130,6 @@ export class InfoWindow extends BaseOverlay {
       padding: '8px 12px',
       pointerEvents: 'auto',
       transform: 'translate(-50%, -100%)',
-      zIndex: String(BASE_Z_INDEX),
       maxWidth: '300px',
       wordBreak: 'break-word',
       display: 'none',
@@ -161,11 +157,20 @@ export class InfoWindow extends BaseOverlay {
     }
     el.appendChild(contentWrap);
 
-    el.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.cesium-info-window-close')) return;
-      this.bringToFront();
+    const { signal } = this.domListeners;
+    const isCloseClick = (event: MouseEvent) => !!(event.target as Element).closest?.('.cesium-info-window-close');
+    el.addEventListener('click', (event) => {
+      // Ordered windows still rise when interactive content stops bubbling.
+      if (this.infoOptions.layerOrder !== undefined && !isCloseClick(event)) {
+        this.internalData?.layer.bringToFront();
+      }
+    }, { capture: true, signal });
+    el.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (isCloseClick(event)) return;
+      if (this.infoOptions.layerOrder === undefined) this.internalData?.layer.bringToFront();
       options.onClick?.(entity);
-    });
+    }, { signal });
 
     if (options.closable) {
       const btn = document.createElement('button');
@@ -180,7 +185,7 @@ export class InfoWindow extends BaseOverlay {
         e.stopPropagation();
         this.hide();
         options.onClose?.(entity);
-      });
+      }, { signal });
       el.appendChild(btn);
     }
 
@@ -199,10 +204,10 @@ export class InfoWindow extends BaseOverlay {
     };
   }
 
-  private updateDomPosition(force = false): void {
+  private updateDomPosition(force = false, options = this.infoOptions): void {
     if (!this.internalData) return;
 
-    const { domElement, options, arrowEl } = this.internalData;
+    const { domElement, arrowEl } = this.internalData;
     const worldPos = this.entity.position?.getValue(this.viewer.clock.currentTime) as Cartesian3 | undefined;
     if (!worldPos || this.entity.show === false || options.show === false) {
       domElement.style.display = 'none';
@@ -460,26 +465,31 @@ export class InfoWindow extends BaseOverlay {
     }
   }
 
-  private bringToFront(): void {
-    if (!this.internalData) return;
-    this.internalData.zIndex = ++InfoWindow.nextZIndex;
-    this.internalData.domElement.style.zIndex = String(this.internalData.zIndex);
+  /** State of the DOM window stack. Visibility is available separately via isVisible(). */
+  getWindowOrderingStatus(): { phase: 'legacy' | 'active' | 'removed'; layerOrder?: number; pickPriority: number; orderIndex?: number } {
+    const { layerOrder, orderIndex } = this.infoOptions;
+    return {
+      phase: this.destroyed ? 'removed' : layerOrder === undefined ? 'legacy' : 'active',
+      layerOrder,
+      pickPriority: (this.entity as OverlayEntity)._pickPriority ?? 0,
+      orderIndex,
+    };
   }
 
   update(options: Partial<InfoWindowOptions>): void {
     if (this.destroyed || !this.internalData) return;
-    this.infoOptions = this.mergeOptions({ ...this.infoOptions, ...options });
-    this.internalData.options = { ...this.infoOptions };
+    validateLayerOrder(options);
+    const layerOrder = options.layerOrder ?? this.infoOptions.layerOrder;
+    const nextOptions = this.mergeOptions({ ...this.infoOptions, ...options, layerOrder });
 
     const { domElement } = this.internalData;
     if (options.content !== undefined) {
       const contentWrap = domElement.querySelector('.cesium-info-window-content') as HTMLElement | null;
       if (contentWrap) {
-        contentWrap.innerHTML = '';
         if (typeof options.content === 'string') {
           contentWrap.innerHTML = options.content;
         } else {
-          contentWrap.appendChild(options.content);
+          contentWrap.replaceChildren(options.content);
         }
       }
     }
@@ -500,7 +510,11 @@ export class InfoWindow extends BaseOverlay {
       this.entity.show = options.show;
     }
 
-    this.updateDomPosition(true);
+    this.updateDomPosition(true, nextOptions);
+    if (this.destroyed || !this.internalData) return;
+    this.internalData.layer.setLayerOrder(layerOrder);
+    this.infoOptions = nextOptions;
+    if (options.pickPriority !== undefined) (this.entity as OverlayEntity)._pickPriority = options.pickPriority;
   }
 
   setPosition(position: OverlayPosition): void {
@@ -520,7 +534,6 @@ export class InfoWindow extends BaseOverlay {
     this.entity.show = show;
     this.infoOptions.show = show;
     if (this.internalData) {
-      this.internalData.options.show = show;
       if (!show) {
         this.internalData.domElement.style.display = 'none';
       } else {
@@ -549,15 +562,12 @@ export class InfoWindow extends BaseOverlay {
       this.cameraMoveEndListener = undefined;
     }
 
-    if (this.internalData) {
-      this.internalData.postRenderListener();
-      if (this.container.contains(this.internalData.domElement)) {
-        this.container.removeChild(this.internalData.domElement);
-      }
-    }
-
-    super.remove();
+    const data = this.internalData;
     this.internalData = undefined;
+    this.domListeners.abort();
+    data?.postRenderListener?.();
+    data?.layer.remove();
+    super.remove();
   }
 
   getPosition(): [number, number] | null {
