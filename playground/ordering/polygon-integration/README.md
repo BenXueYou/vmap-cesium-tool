@@ -25,7 +25,7 @@ Polygon 的填充使用槽位 **0**，原生细描边和已有粗边框 Polyline
 | `show`、`setVisible` | 根和已有成员共同显隐；已验像素/候选同步、恢复、直接实例重复删除、服务删除、准备中删除和清理重建。 |
 | `id`、`metadata`、`layerKey`、`coordSystem` | 保留 BaseOverlay 的来源和默认值，无业务字段映射变更。ID/原对象检索和删除已验；浏览器使用 WGS84，其他坐标系及任意元数据未重验。 |
 | `selectable`、`onClick`、`clickHighlight` | 新旧资格逐项对照，不因 layerOrder 增加资格。真实鼠标验证根去重、公共候选/回调一致和新旧共存。原缺省值和判定条件保留。 |
-| `selectionHighlight`、`hoverHighlight` | 继续使用唯一 OverlayService 高亮/编辑内核。已验选择、选中时更新失败及取消后的原基础样式；真实 hover 与完整编辑手势留后续整合验收。 |
+| `selectionHighlight`、`hoverHighlight` | 继续使用唯一 OverlayService 高亮/编辑内核。已验选择、选中时细/粗边框替换和启停、新成员加入现有高亮及取消目标列表、更新失败及取消后的原基础样式；真实 hover 与完整编辑手势留后续整合验收。 |
 | `layerOrder`、`pickPriority`、`orderIndex`、`interaction` | 0/负层、非法输入无残留、跨层/同层/反向创建、整体成功/失败迁移均有公共测试或真实证据。同层 pickPriority 只改拾取、不改像素；interaction.priority 不抢占新候选。组过滤和 enabled 资格沿用协调器。 |
 | 直接 PolygonGraphics 其他属性 | 克隆并跟踪 show/hierarchy/height/heightReference/extrudedHeight/extrudedHeightReference/stRotation/granularity/fill/material/outline/outlineColor/outlineWidth/perPositionHeight/closeTop/closeBottom/arcType/shadows/distanceDisplayCondition/classificationType/zIndex/textureCoordinates。动态属性按固定逻辑时间取样。任意距离、分类、阴影和纹理坐标组合未逐项像素验收；二维椭球下的原生条件仍适用。 |
 | 额外 Graphics/未知成员/外部移除成员 | 明确报告 `extra-graphics` / `extra-members` / `member-removed`，不静默吞掉未适配组成部分。外部移除根时报告 `source-removed` 并取消其候选，整体删除使用原 Polygon/服务删除入口。 |
@@ -37,6 +37,7 @@ Polygon 的填充使用槽位 **0**，原生细描边和已有粗边框 Polyline
 ```powershell
 pnpm exec vite --config playground/ordering/svg-integration/vite.config.mjs
 node scripts/verify-polygon-integration.mjs <playwright路径> <Chrome路径> http://127.0.0.1:7896
+node scripts/verify-polygon-alpha-stress.mjs <playwright路径> <Chrome路径> http://127.0.0.1:7896
 pnpm exec vitest run tests/OverlayServiceLayerOrder.test.ts
 pnpm build
 pnpm exec vue-tsc --noEmit -p playground/ordering/polygon-integration/tsconfig.json
@@ -44,8 +45,12 @@ pnpm exec vue-tsc --noEmit -p playground/ordering/polygon-integration/tsconfig.j
 
 浏览器 PNG 是真实页面截图，点击使用真实鼠标输入；[结果](evidence/results.json)记录公共状态、候选、回调和实际加载源码哈希。环境为 Chrome 158/Cesium 1.134.1、640×480/DPR1、默认二维投影和椭球。共享边框截图直接展示 A 的边框穿过 B 的填充，反向创建仍成立；Icon/普通 Rectangle 混合同时检验填充及边框的跨层顺序。
 
-公共单文件 84 项、相关 6 文件 111 项通过。完整 `pnpm test`：42 个根组件文件、325 项通过，13 个既有嵌入 playground 套件失败（12 个不是 Vitest 套件、1 个缺少其本地 Playwright）。全仓类型仍 993 条既有诊断，src 和本票夹具无诊断；库构建、范围类型和生成 dist 声明消费者通过。日志在本地 `.scratch/overlay-layer-order-ten-slots/evidence/08-*.txt`。全仓检查没有通过。
+公共单文件 85 项、相关 6 文件 112 项通过。最终完整 `pnpm test`：42 个根组件文件、326 项通过，13 个既有嵌入 playground 套件失败（12 个不是 Vitest 套件、1 个缺少其本地 Playwright）。全仓类型仍 993 条既有诊断，src 和本票夹具无诊断；库构建、范围类型和生成 dist 声明消费者通过。日志在本地 `.scratch/overlay-layer-order-ten-slots/evidence/08-*-final.txt`。全仓检查没有通过。
 
 未验证：其他投影/DPR/浏览器、多服务浏览器、旧显式几何平面组合像素、任意高度/距离/分类/真实地形组合、外部闭包状态回滚、真实 hover/完整编辑手势、上下文恢复及容量。Primitive 和 auto 后端一致性属于 T12。本票不关闭父规格或其他票据。
 
-最终浏览器及双轴审查记录在完成后补入。
+最终 Polygon 浏览器于 2026-12-08 11:56:29（Asia/Shanghai）结束，pass=true、pageerror=0、清理后附着 canvas=0。Polyline、Marker、SVG、Label 完整浏览器回归均通过，结果分别在 [Polyline](evidence/regressions/polyline.json)、[Marker](evidence/regressions/marker.json)、[SVG](evidence/regressions/svg.json)、[Label](evidence/regressions/label.json)，对应截图保存在本地 tracker 的 08-*-regression 目录。
+
+扩展验收中曾出现一次 alpha=0 画面穿透但候选仍含 Polygon 的非稳定失败。最小回放、捕获诊断、60 轮透明度循环/180 次真实点击及后续完整正常回放均未复现；未通过修改命中阈值掩盖。已保留独立公共像素/点击压力脚本以便继续复验。最终[压力结果](evidence/alpha-stress.json)于 2026-12-08 11:59:04（Asia/Shanghai）结束，60 轮/180 次真实点击的像素、公共候选和回调均通过，pageerror=0、清理后canvas=0。该单次异常没有已确认根因，仍作为未稳定复现风险记录，不将压力回放通过表述为已修复未知根因。
+
+实现提交 `19b9f21`；独立双轴审查发现的选中成员替换回归由公共测试先红后绿，修复提交 `9d07f22`。完整审查记录见 [REVIEW.md](REVIEW.md)。

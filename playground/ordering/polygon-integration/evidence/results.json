@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-08T03:41:42.979Z",
+  "started": "2026-12-08T03:55:48.351Z",
   "environment": {
     "browser": "156.0.8078.4",
     "width": 640,
@@ -73,7 +73,7 @@
             "show": true
           },
           {
-            "id": "c07a8a91-6a89-4751-8973-7d0ce3259df6",
+            "id": "2358db32-7e4c-480b-bb41-817824249ce7",
             "show": true,
             "width": 10,
             "positions": [
@@ -262,7 +262,7 @@
             "show": true
           },
           {
-            "id": "6fcde95f-66e2-4816-883a-181aff7240bc",
+            "id": "094b4234-e7da-4b90-a9aa-9f4351924dbc",
             "show": true,
             "width": 10,
             "positions": [
@@ -451,7 +451,7 @@
             "show": true
           },
           {
-            "id": "523906c9-4721-4323-a0b0-00412bbac271",
+            "id": "92cdf447-5e2a-4e32-96d6-95de5fe9116a",
             "show": true,
             "width": 10,
             "positions": [
@@ -640,7 +640,7 @@
             "show": true
           },
           {
-            "id": "b41d72a3-3c84-4e93-9582-3589f709fed3",
+            "id": "675e2c4b-311f-4ab1-9127-49a1442417d4",
             "show": true,
             "width": 10,
             "positions": [
@@ -845,7 +845,7 @@
             "show": true
           },
           {
-            "id": "df9698eb-8e30-4947-8f05-71419d47cd7e",
+            "id": "2ae05620-87fa-4af5-8689-a331a9b4cdd0",
             "show": true,
             "width": 10,
             "positions": [
@@ -1045,7 +1045,7 @@
             "show": true
           },
           {
-            "id": "6a644f44-ae8d-4171-8092-633841722894",
+            "id": "238c4900-d9ca-4c28-8d75-adb60e34f470",
             "show": true,
             "width": 10,
             "positions": [
@@ -1245,7 +1245,7 @@
             "show": true
           },
           {
-            "id": "bb86eaad-fdfe-4b7b-bd3c-107686e3a41f",
+            "id": "f5eb1b42-bff1-40ea-90e5-a04e570ea7e7",
             "show": true,
             "width": 10,
             "positions": [
@@ -1445,7 +1445,7 @@
             "show": true
           },
           {
-            "id": "f537a88b-4ade-4e7c-a95d-962c9d4328c7",
+            "id": "696e9cdf-b05e-4fa1-aca1-0aa009676800",
             "show": true,
             "width": 10,
             "positions": [
@@ -1645,7 +1645,7 @@
             "show": true
           },
           {
-            "id": "c17daa72-c60c-4938-9801-893daba1a0d1",
+            "id": "985280e8-7b7e-42f5-8d0f-da168c582b39",
             "show": true,
             "width": 10,
             "positions": [
@@ -1845,7 +1845,7 @@
             "show": true
           },
           {
-            "id": "43b94b8d-fd62-410f-acab-f612047bb6c2",
+            "id": "25b275f0-b662-4298-a54c-39df633f7dc3",
             "show": true,
             "width": 10,
             "positions": [
@@ -2045,7 +2045,7 @@
             "show": true
           },
           {
-            "id": "2df51e36-c7b6-4284-95ab-8d1d8b37ea91",
+            "id": "39ba6ac3-62db-4dda-ae79-f7d245140f69",
             "show": true,
             "width": 10,
             "positions": [
@@ -2245,7 +2245,7 @@
             "show": true
           },
           {
-            "id": "8feaf9f2-ce86-4684-b162-a235aa92f6ca",
+            "id": "c3c57cb2-b88c-4ae3-96a7-0ab2c96b9b25",
             "show": true,
             "width": 10,
             "positions": [
@@ -2445,7 +2445,7 @@
             "show": true
           },
           {
-            "id": "c0edb99c-5136-4dd5-a0c9-a078516359b8",
+            "id": "39bdd69d-ec32-4234-b8d0-6d8024d2336c",
             "show": true,
             "width": 10,
             "positions": [
@@ -2645,7 +2645,7 @@
             "show": true
           },
           {
-            "id": "4f78020e-7628-481d-ad69-84ebda47a412",
+            "id": "69ac273a-6d8b-4e07-a653-fddaa8df80f1",
             "show": true,
             "width": 10,
             "positions": [
@@ -2845,7 +2845,7 @@
             "show": true
           },
           {
-            "id": "17ab037f-6469-4149-9548-fd704983c28d",
+            "id": "c900b120-686c-497c-af75-68609447f169",
             "show": true,
             "width": 10,
             "positions": [
@@ -3045,7 +3045,7 @@
             "show": true
           },
           {
-            "id": "389857dc-3c79-41e8-82ff-a116e7bb95c6",
+            "id": "799cd6bd-04e0-4a90-8d4d-1052dad1c289",
             "show": true,
             "width": 10,
             "positions": [
@@ -3250,7 +3250,7 @@
             "show": true
           },
           {
-            "id": "6c5caacf-09f0-404e-ae5a-4f80e3ac861e",
+            "id": "89cded89-792f-4bee-ba42-38238d5164f2",
             "show": true,
             "width": 10,
             "positions": [
@@ -3399,7 +3399,7 @@
             "show": true
           },
           {
-            "id": "36c69371-1547-4148-8353-5fc3f07cd7f5",
+            "id": "31f479e3-60b2-4f09-9e76-fcc0d7ab2ac2",
             "show": true,
             "width": 10,
             "positions": [
@@ -3548,7 +3548,7 @@
             "show": true
           },
           {
-            "id": "92de98a8-ce6c-468b-a84e-dcbd0cb5d650",
+            "id": "6ad5a8d7-8849-4462-8ef8-e09d62b95c51",
             "show": true,
             "width": 10,
             "positions": [
@@ -3697,7 +3697,7 @@
             "show": true
           },
           {
-            "id": "2bd93f1d-ff61-4ea5-9d4d-5ba0f287461a",
+            "id": "8dec767b-0430-4d53-9010-6839ea3ddc50",
             "show": true,
             "width": 10,
             "positions": [
@@ -3846,7 +3846,7 @@
             "show": true
           },
           {
-            "id": "8d0a1dad-ce27-4d79-95c3-163c9b5124a7",
+            "id": "711b1b37-4ef1-491f-ba46-51eaa2405c0f",
             "show": true,
             "width": 10,
             "positions": [
@@ -3995,7 +3995,7 @@
             "show": true
           },
           {
-            "id": "9425a6a1-e9b9-43f0-99a8-805ae1ba4f3e",
+            "id": "0ad245a0-3308-417b-ba33-a06db6b2a1c8",
             "show": true,
             "width": 10,
             "positions": [
@@ -4449,7 +4449,7 @@
             "show": true
           },
           {
-            "id": "bac8cfbc-ed94-4464-b8b6-d471863280ab",
+            "id": "7db696d5-6d8f-41fa-9ba7-c8ea04625c6f",
             "show": true,
             "width": 10,
             "positions": [
@@ -4947,7 +4947,7 @@
             "show": true
           },
           {
-            "id": "ed491157-89e8-4ba1-b1b9-96fb25e23ca0",
+            "id": "04b094ff-e876-4924-808d-c2d02faf36e2",
             "show": true,
             "width": 10,
             "positions": [
@@ -5197,7 +5197,7 @@
             "show": true
           },
           {
-            "id": "3ded9ddf-8211-4e0f-a414-0cdafe21c3b4",
+            "id": "21a02986-eec3-48b3-9bc6-722260927289",
             "show": true,
             "width": 14,
             "positions": [
@@ -5347,7 +5347,7 @@
             "show": true
           },
           {
-            "id": "515a4afe-6855-4c3f-959c-7c37672cb005",
+            "id": "0a70aa66-c09c-4a64-86f2-9adb536b966a",
             "show": true,
             "width": 10,
             "positions": [
@@ -5498,7 +5498,7 @@
             "show": true
           },
           {
-            "id": "515a4afe-6855-4c3f-959c-7c37672cb005",
+            "id": "0a70aa66-c09c-4a64-86f2-9adb536b966a",
             "show": true,
             "width": 10,
             "positions": [
@@ -5654,7 +5654,7 @@
             "show": true
           },
           {
-            "id": "515a4afe-6855-4c3f-959c-7c37672cb005",
+            "id": "0a70aa66-c09c-4a64-86f2-9adb536b966a",
             "show": true,
             "width": 10,
             "positions": [
@@ -5786,7 +5786,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 240
+            "captures": 243
           }
         },
         "center": {
@@ -5804,7 +5804,7 @@
             "show": true
           },
           {
-            "id": "272b3b5b-1e3a-4b50-acec-2aa3fafc4b95",
+            "id": "68459972-7a39-41cb-aacc-5a9c912b2061",
             "show": true,
             "width": 10,
             "positions": [
@@ -5929,7 +5929,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 250
+            "captures": 253
           }
         },
         "center": {
@@ -6045,7 +6045,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 259
+            "captures": 262
           }
         },
         "center": {
@@ -6064,7 +6064,297 @@
             "show": true
           },
           {
-            "id": "2c2ed9bc-2169-4ef5-9012-322169f310fd",
+            "id": "1674dedc-ec11-4773-b712-200412bf603f",
+            "show": true,
+            "width": 11,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": "polygon"
+      }
+    },
+    {
+      "name": "selected-member-replacement-and-rollback",
+      "selectedReplacement": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 279
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "d81f4990-1f31-4157-a966-c447d2cd239f",
+            "show": true,
+            "width": 11,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": "polygon"
+      },
+      "failedReplacement": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 287
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "5c2278bb-a111-41af-bd9f-17dcbe8093e2",
             "show": true,
             "width": 11,
             "positions": [
@@ -6184,7 +6474,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 268
+            "captures": 296
           }
         },
         "restored": {
@@ -6247,7 +6537,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 274
+            "captures": 302
           }
         }
       }
@@ -6300,7 +6590,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 280
+            "captures": 308
           }
         },
         "center": {
@@ -6390,7 +6680,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 286
+            "captures": 314
           }
         },
         "center": {
@@ -6495,7 +6785,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 292
+            "captures": 320
           }
         },
         "status": {
@@ -6543,7 +6833,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 292
+            "captures": 320
           }
         },
         "center": {
@@ -6647,7 +6937,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 298
+            "captures": 326
           }
         },
         "center": {
@@ -6665,7 +6955,7 @@
             "show": true
           },
           {
-            "id": "5c8ca60a-b49f-450c-b0be-cd8db264664d",
+            "id": "79f7e72a-6b5d-4b92-925d-c03c1b03d5f7",
             "show": true,
             "width": 10,
             "positions": [
@@ -6805,7 +7095,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 302
+            "captures": 330
           }
         },
         "center": {
@@ -6850,15 +7140,11 @@
   "sources": [
     {
       "path": "/src/core/services/overlay/OverlayService.ts",
-      "sha256": "02513759e4f6f6a55f72483a2a3da3cf84f3b3d599bb3447d88b94dd6f9e9b64"
+      "sha256": "70d314bf3afca15b869c59fe86c06d18c648dca726fc98f6abc92e4f9cd2b25d"
     },
     {
       "path": "/src/core/entities/Marker.ts",
       "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
-    },
-    {
-      "path": "/src/core/entities/Label.ts",
-      "sha256": "c6a3cf5e7745aaf0a8efd15961ac922fbef23c219f0334ff6eeff29c3f03f949"
     },
     {
       "path": "/src/core/entities/Icon.ts",
@@ -6869,8 +7155,8 @@
       "sha256": "68b682c728b225f4e815d7dff08da2d487d7a460a5b521c73dcf4c3fd47cf908"
     },
     {
-      "path": "/src/core/entities/Polygon.ts",
-      "sha256": "1e2ae32856958ece0019513095d41c10e3074d136455cd8a8906588437546d20"
+      "path": "/src/core/entities/Label.ts",
+      "sha256": "c6a3cf5e7745aaf0a8efd15961ac922fbef23c219f0334ff6eeff29c3f03f949"
     },
     {
       "path": "/src/core/entities/Polyline.ts",
@@ -6881,32 +7167,44 @@
       "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
     },
     {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "1e2ae32856958ece0019513095d41c10e3074d136455cd8a8906588437546d20"
+    },
+    {
       "path": "/src/core/entities/Rectangle.ts",
       "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
-    },
-    {
-      "path": "/src/core/entities/Circle.ts",
-      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
-    },
-    {
-      "path": "/src/core/entities/Ring.ts",
-      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
-    },
-    {
-      "path": "/src/i18n/index.ts",
-      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
     },
     {
       "path": "/src/core/services/overlay/OverlayPickResolver.ts",
       "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
     },
     {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/core/entities/Ring.ts",
+      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
+      "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
+    },
+    {
       "path": "/src/utils/PickGovernor.ts",
       "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
     },
     {
-      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
-      "sha256": "2a81b3ed073cc0fac1382e340c18169aaea4b6c47f277949334f2d23f74b477d"
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
     },
     {
       "path": "/src/core/services/overlay/ordering/index.ts",
@@ -6917,36 +7215,28 @@
       "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
     },
     {
-      "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
-      "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
-    },
-    {
-      "path": "/src/core/services/draw/measurementThemeResolver.ts",
-      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
     },
     {
       "path": "/src/core/entities/BaseOverlay.ts",
       "sha256": "497a6506060e5aefe667ac0b2ef15d984748444d621c6557a7e27a8f23b9919f"
     },
     {
-      "path": "/src/core/services/draw/labels/drawHint.ts",
-      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
-    },
-    {
-      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
-      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
-    },
-    {
       "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
       "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
     },
     {
-      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
-      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "2a81b3ed073cc0fac1382e340c18169aaea4b6c47f277949334f2d23f74b477d"
     },
     {
       "path": "/src/i18n/zh-CN.ts",
       "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+    },
+    {
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
     },
     {
       "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
@@ -6957,56 +7247,56 @@
       "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
     },
     {
-      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
-      "sha256": "7ab1562e0510205f9702e75df47d06f2946bb121309df4052c145b7321c8c59e"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
-      "sha256": "f4634281710369ea990747604ca14077a65948ee5258909b255e466234a3e901"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/PolygonOrderingSnapshot.ts",
-      "sha256": "2fb95de40212a8623a9774cba8c6c8075cb3e779350859524c814d55739907a8"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
-      "sha256": "1cfb5934aa79d0425d807d812c992ba0a86f5ac20cb38f31555c28e115874120"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/types.ts",
-      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
     },
     {
       "path": "/src/core/services/draw/labels/measurementCanvas.ts",
       "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
     },
     {
-      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
-      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
-    },
-    {
-      "path": "/src/core/services/draw/drawDefaults.ts",
-      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
     },
     {
       "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
       "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
     },
     {
-      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
-      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
+      "sha256": "7ab1562e0510205f9702e75df47d06f2946bb121309df4052c145b7321c8c59e"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/PolygonOrderingSnapshot.ts",
+      "sha256": "2fb95de40212a8623a9774cba8c6c8075cb3e779350859524c814d55739907a8"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
+      "sha256": "f4634281710369ea990747604ca14077a65948ee5258909b255e466234a3e901"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
+      "sha256": "1cfb5934aa79d0425d807d812c992ba0a86f5ac20cb38f31555c28e115874120"
     },
     {
       "path": "/src/core/mapProviders/coordinates/transform.ts",
       "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
     },
     {
-      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
-      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
-    },
-    {
       "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
       "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
     },
     {
       "path": "/src/core/mapProviders/coordinates/bd09.ts",
@@ -7024,5 +7314,5 @@
   "errors": [],
   "remainingCanvases": 0,
   "pass": true,
-  "finished": "2026-12-08T03:42:21.283Z"
+  "finished": "2026-12-08T03:56:29.006Z"
 }
