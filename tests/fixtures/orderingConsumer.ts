@@ -21,6 +21,12 @@ export function checkOrderingConsumer(viewer: Cesium.Viewer, image: HTMLCanvasEl
   });
   const polygonBackend = service.getOrdering()?.getStatus().objects?.find(object => object.id === polygon.id)?.backend;
   const selected: "entity" | "primitive" | undefined = polygonBackend?.selected;
+  const circle = service.addCircle({
+    position: [120, 30, 20], radius: 100, renderMode: "auto", layerOrder: -1, outlineWidth: 8,
+  });
+  circle.setRadius(120);
+  const circleBackend = service.getOrdering()?.getStatus().objects?.find(object => object.id === circle.id)?.backend;
+  const circleEffective: "entity" | "primitive" | undefined = circleBackend?.effective;
   const legacy = new CesiumOverlayService(viewer, { ordering: {} });
   const original: Cesium.Entity = legacy.addIcon({
     image,
@@ -42,6 +48,7 @@ export function checkOrderingConsumer(viewer: Cesium.Viewer, image: HTMLCanvasEl
     original,
     result,
     selected,
+    circleEffective,
     replace,
   };
 }

@@ -147,6 +147,15 @@ addRing(options: RingOptions): Ring
 - 自动绑定复合图形的 `_highlightEntities`
 - 自动纳入 hover / selection 拾取体系
 
+### Circle 的二维分层
+
+`addCircle` 接受 `layerOrder` 并返回原 `Circle` 实例。填充使用共享槽位 0，边框使用共享槽位 1。点中任一部分都会返回同一个圆根对象。
+
+- `renderMode: 'entity'` 使用 Entity 绘制。显式 `'primitive'` 和默认 `'auto'` 在严格二维中可用地面 Primitive 绘制无显式高度的纯色贴地圆，例如默认贴地的米制粗边框。
+- 原生椭圆的显式零高、原生薄边框、非贴地、高度偏移、拉伸和受支持的非纯色材质使用 Entity 绘制并继续参与十槽位排序。原生薄边框的显示受 Cesium 及平台线宽能力约束。
+- `getOrdering()?.getStatus().objects` 的 `backend` 显示请求、选型、当前绘制后端和原因。分层 Circle 的源 Entity 使用 Cesium 的细分规则，显式 `segments` 会报告 `unsupported-property:circle.segments`。省略 `layerOrder` 的原生 Primitive 批次继续应用 `segments`。
+- 运行时通过 `setOverlayOrder` 更新排序，通过 `Circle.update` 和实例方法更新几何、样式与显隐。可结合 `phase`、`effective`、`reasons` 与 `guarantees` 判断准备、失败和回退。
+
 ### Polygon 的二维分层
 
 `addPolygon` 接受零或负数在内的合法整数 `layerOrder`，并返回原有的 `Polygon` 实例。通过 `setOverlayOrder` 更新整组层序。填充使用槽位 0，边框使用槽位 1。填充和边框的公共拾取与点击都返回同一个根 Entity。

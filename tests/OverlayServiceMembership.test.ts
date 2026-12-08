@@ -198,13 +198,12 @@ describe('OverlayService composite membership through public operations', () => 
       interaction: { group: 'shapes' },
     };
     const overlay = kind === 'circle'
-      ? service.addCircle({ ...common, layerOrder: 20, position: [120, 30], radius: 100 })
+      ? service.addCircle({ ...common, position: [120, 30], radius: 100 })
       : service.addPolygon({ ...common, positions: [[120, 30], [120.01, 30], [120, 30.01]] });
     const root = overlay.getEntity();
     const entries = service.getOrdering()!.entries;
-    expect(entries).toHaveLength(kind === 'circle' ? 2 : 0);
+    expect(entries).toHaveLength(0);
     expect(entities.contains(root)).toBe(false);
-    expect(entries.every((entry) => entry.root === root)).toBe(true);
     expect(service.selectOverlay(overlay.getMembers()[1])).toBe(true);
     expect(service.getSelectedOverlay()).toBe(root);
     overlay.destroy();

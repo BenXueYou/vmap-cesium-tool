@@ -3730,12 +3730,20 @@ class RectangleFactory extends OverlayFactory<Rectangle, RectangleOptions> {
 class CircleFactory extends OverlayFactory<Circle, CircleOptions> {
   create(options: CircleOptions): Circle {
     const opts = { ...options, id: options.id || this.service.generateId('circle') };
-    const circle = new Circle(this.viewer, opts);
-    if ((circle.getEntity() as any)._overlayType !== 'circle-primitive') {
-      this.viewer.entities.add(circle.getEntity());
+    if (this.service.getOverlay(opts.id) || (options.layerOrder !== undefined && this.viewer.entities.getById(opts.id))) {
+      throw new Error(`[OverlayService] duplicate overlay id: ${opts.id}`);
     }
-    this.service.registerOverlay(opts.id!, circle);
-    return circle;
+    const circle = new Circle(this.viewer, opts);
+    try {
+      if ((circle.getEntity() as OverlayEntity)._overlayType !== 'circle-primitive') {
+        this.viewer.entities.add(circle.getEntity());
+      }
+      this.service.registerOverlay(opts.id, circle);
+      return circle;
+    } catch (error) {
+      circle.remove();
+      throw error;
+    }
   }
 }
 

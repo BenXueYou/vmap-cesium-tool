@@ -49,7 +49,7 @@ export interface OverlayOrderingStatus {
     configured: OverlayOrder;
     effective?: OverlayOrder;
     reasons: readonly string[];
-    /** Polygon renderer selection is independent of the ordering guarantee. */
+    /** Circle and Polygon renderer selection is independent of the ordering guarantee. */
     backend?: {
       requested: "auto" | "entity" | "primitive";
       selected: "entity" | "primitive";

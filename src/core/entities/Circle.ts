@@ -145,8 +145,10 @@ export class Circle extends BaseOverlay {
     this.circleOptions = options;
     const ringThickness = (options.outlineWidth && options.outlineWidth > 1) ? options.outlineWidth : 0;
     const renderMode = options.renderMode ?? 'auto';
+    const ordered = options.layerOrder !== undefined;
+    if (ordered) this.validateOrderedGeometry(options);
 
-    if ((renderMode === 'primitive' || renderMode === 'auto') && this.canUsePrimitive(options)) {
+    if (!ordered && renderMode !== 'entity' && this.canUsePrimitive(options)) {
       this.initPrimitiveCircle(options, ringThickness);
     } else if (ringThickness && ringThickness > 1 && !(options.layerOrder !== undefined && options.outline === false)) {
       // 创建粗边框圆形（使用双层椭圆方式）
@@ -159,6 +161,21 @@ export class Circle extends BaseOverlay {
     // 设置覆盖物类型标识
     if (!this.primitiveMode) {
       (this.entity as any)._overlayType = 'circle';
+    }
+  }
+
+  getRequestedRenderMode(): NonNullable<CircleOptions['renderMode']> {
+    return this.circleOptions.renderMode ?? 'auto';
+  }
+
+  private validateOrderedGeometry(options: CircleOptions): void {
+    const position = this.toCartesian3(options.position);
+    if (!position || ![position.x, position.y, position.z].every(Number.isFinite)
+      || !Cesium.Cartographic.fromCartesian(position)) {
+      throw new RangeError('Circle requires a finite center on or around the ellipsoid');
+    }
+    if (!Number.isFinite(options.radius) || options.radius <= 0) {
+      throw new RangeError('Circle requires a positive finite radius');
     }
   }
 
@@ -358,10 +375,9 @@ export class Circle extends BaseOverlay {
     const clampToGround = options.clampToGround ?? true;
     const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
     const baseHeight = clampToGround ? 0 : (carto.height ?? 0);
-    const heightReference = clampToGround
-      ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-      : (options.heightReference ?? Cesium.HeightReference.NONE);
+    const heightReference = this.getThickCircleHeightReference(options, groundHeightEpsilon);
     const ringHeight = clampToGround ? groundHeightEpsilon : (baseHeight + 0.1);
+    if (options.layerOrder !== undefined) this.entity.position = undefined;
 
     const outerRadius = options.radius;
     const innerRadius = Math.max(0, options.radius - ringThickness);
@@ -369,11 +385,13 @@ export class Circle extends BaseOverlay {
 
     // 生成外圆和内圆顶点
     const outerPositions = this.generateCirclePositions(carto, outerRadius, 0, segments);
-    const innerPositions = this.generateCirclePositions(carto, innerRadius, 0, segments);
+    const holes = innerRadius > 0 || options.layerOrder === undefined
+      ? [new Cesium.PolygonHierarchy(this.generateCirclePositions(carto, innerRadius, 0, segments))]
+      : [];
 
     // 创建外环（作为多边形带洞）
     this.entity.polygon = new Cesium.PolygonGraphics({
-      hierarchy: new Cesium.PolygonHierarchy(outerPositions, [new Cesium.PolygonHierarchy(innerPositions)]),
+      hierarchy: new Cesium.PolygonHierarchy(outerPositions, holes),
       material: new Cesium.ColorMaterialProperty(
         this.resolveColor(options.outlineColor, Cesium.Color.BLACK)
       ),
@@ -385,10 +403,11 @@ export class Circle extends BaseOverlay {
 
     // 创建内圆填充
     const surfacePosition = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, 0);
-    this.innerEntity = this.viewer.entities.add({
+    const inner = new Cesium.Entity({
       ...(options.layerOrder !== undefined ? { show: this.entity.show } : {}),
       position: surfacePosition,
       ellipse: {
+        ...(options.layerOrder !== undefined ? { show: innerRadius > 0 } : {}),
         semiMajorAxis: innerRadius,
         semiMinorAxis: innerRadius,
         material: this.resolveMaterial(options.material),
@@ -399,6 +418,15 @@ export class Circle extends BaseOverlay {
         extrudedHeight: options.extrudedHeight,
       },
     });
+    this.innerEntity = inner;
+    try {
+      this.viewer.entities.add(inner);
+    } catch (error) {
+      if (options.layerOrder !== undefined && this.viewer.entities.contains(inner)) {
+        this.viewer.entities.remove(inner);
+      }
+      throw error;
+    }
 
     const root: any = this.entity as any;
     const innerAny: any = this.innerEntity as any;
@@ -426,6 +454,13 @@ export class Circle extends BaseOverlay {
       root._hoverHighlight = this.circleOptions.hoverHighlight;
       innerAny._hoverHighlight = this.circleOptions.hoverHighlight;
     }
+  }
+
+  private getThickCircleHeightReference(options: CircleOptions, groundHeightEpsilon: number): HeightReference {
+    if (options.layerOrder !== undefined && options.heightReference !== undefined) return options.heightReference;
+    return (options.clampToGround ?? true)
+      ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
+      : (options.heightReference ?? Cesium.HeightReference.NONE);
   }
 
   /**
@@ -513,10 +548,11 @@ export class Circle extends BaseOverlay {
    */
   update(options: Partial<CircleOptions>): void {
     if (this.destroyed) return;
-    if (this.primitiveMode || this.circleOptions.layerOrder === undefined) {
+    if (this.options.layerOrder === undefined) {
       this.applyUpdate(options);
       return;
     }
+    this.validateOrderedGeometry({ ...this.circleOptions, ...options });
     const restoreState = this.captureOrderingRollback();
     const members = this.getMembers().map(entity => ({
       entity, position: entity.position, show: entity.show,
@@ -545,8 +581,9 @@ export class Circle extends BaseOverlay {
   }
 
   private applyUpdate(options: Partial<CircleOptions>): void {
-    
+    const previous = this.circleOptions;
     this.circleOptions = { ...this.circleOptions, ...options };
+    if (this.options.layerOrder !== undefined) this.circleOptions.layerOrder = this.options.layerOrder;
 
     if (this.primitiveMode) {
       const root = this.getPrimitiveRoot();
@@ -591,6 +628,8 @@ export class Circle extends BaseOverlay {
       : (geometryOptions.outlineWidth && geometryOptions.outlineWidth > 1) ? geometryOptions.outlineWidth : 0;
     const wasThick = !!(this.entity as any)._isRing;
     const isThickNow = ordered ? ringThickness > 1 : ringThickness && ringThickness > 1;
+    const updateHeight = ordered && ('clampToGround' in options || 'groundHeightEpsilon' in options
+      || 'heightReference' in options || 'extrudedHeight' in options);
     
     if (wasThick !== isThickNow) {
       // 需要重建
@@ -622,8 +661,11 @@ export class Circle extends BaseOverlay {
     if (isThickNow && this.entity.polygon) {
       // 更新粗边框圆形
       if (ordered && options.outlineWidth !== undefined) (this.entity as any)._ringThickness = ringThickness;
-      if (options.position !== undefined || options.radius !== undefined || (ordered && options.outlineWidth !== undefined)) {
+      if (options.position !== undefined || options.radius !== undefined || updateHeight || (ordered && options.outlineWidth !== undefined)) {
         this.updateGeometry();
+      }
+      if (updateHeight && this.innerEntity?.ellipse) {
+        Object.assign(this.innerEntity.ellipse, { extrudedHeight: this.circleOptions.extrudedHeight });
       }
       if (options.outlineColor !== undefined) {
         this.entity.polygon.material = new Cesium.ColorMaterialProperty(
@@ -635,14 +677,20 @@ export class Circle extends BaseOverlay {
       }
     } else if (this.entity.ellipse) {
       // 更新普通圆形
-      if (options.position !== undefined) {
-        const position = this.toCartesian3(options.position)!;
+      if (options.position !== undefined || updateHeight) {
+        const position = this.toCartesian3(ordered ? this.circleOptions.position : options.position)!;
         const carto = Cesium.Cartographic.fromCartesian(position);
         const clampToGround = this.circleOptions.clampToGround ?? true;
         const groundHeightEpsilon = clampToGround ? Math.max(0, Number(this.circleOptions.groundHeightEpsilon ?? 0)) : 0;
         const surfacePosition = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, 0);
         this.entity.position = new Cesium.ConstantPositionProperty(surfacePosition);
         this.entity.ellipse.height = new Cesium.ConstantProperty(clampToGround ? groundHeightEpsilon : (carto.height ?? 0));
+        if (updateHeight) Object.assign(this.entity.ellipse, {
+          heightReference: this.circleOptions.heightReference ?? (clampToGround
+            ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
+            : Cesium.HeightReference.NONE),
+          extrudedHeight: this.circleOptions.extrudedHeight,
+        });
       }
       if (options.radius !== undefined) {
         this.entity.ellipse.semiMajorAxis = new Cesium.ConstantProperty(options.radius);
@@ -671,6 +719,9 @@ export class Circle extends BaseOverlay {
         this.innerEntity.show = options.show;
       }
     }
+    if (ordered && (previous.renderMode !== this.circleOptions.renderMode || previous.segments !== this.circleOptions.segments)) {
+      this.notifyMembersChanged();
+    }
   }
 
   /**
@@ -688,19 +739,20 @@ export class Circle extends BaseOverlay {
     const groundHeightEpsilon = clampToGround ? Math.max(0, Number(this.circleOptions.groundHeightEpsilon ?? 0)) : 0;
     const baseHeight = clampToGround ? 0 : (carto.height ?? 0);
     const ringHeight = clampToGround ? groundHeightEpsilon : (baseHeight + 0.1);
-    const heightReference = clampToGround
-      ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-      : (this.circleOptions.heightReference ?? Cesium.HeightReference.NONE);
+    const heightReference = this.getThickCircleHeightReference(this.circleOptions, groundHeightEpsilon);
 
     const outerPositions = this.generateCirclePositions(carto, outerRadius, 0, segments);
-    const innerPositions = this.generateCirclePositions(carto, innerRadius, 0, segments);
+    const holes = innerRadius > 0 || this.options.layerOrder === undefined
+      ? [new Cesium.PolygonHierarchy(this.generateCirclePositions(carto, innerRadius, 0, segments))]
+      : [];
 
     if (this.entity.polygon) {
       this.entity.polygon.hierarchy = new Cesium.ConstantProperty(
-        new Cesium.PolygonHierarchy(outerPositions, [new Cesium.PolygonHierarchy(innerPositions)])
+        new Cesium.PolygonHierarchy(outerPositions, holes)
       );
       (this.entity.polygon as any).heightReference = new Cesium.ConstantProperty(heightReference);
-      (this.entity.polygon as any).height = ringHeight > 0 ? new Cesium.ConstantProperty(ringHeight) : undefined;
+      (this.entity.polygon as any).height = ringHeight > 0 || (this.options.layerOrder !== undefined && !clampToGround)
+        ? new Cesium.ConstantProperty(ringHeight) : undefined;
     }
 
     if (this.innerEntity?.ellipse) {
@@ -708,8 +760,10 @@ export class Circle extends BaseOverlay {
       this.innerEntity.position = new Cesium.ConstantPositionProperty(surfacePosition);
       this.innerEntity.ellipse.semiMajorAxis = new Cesium.ConstantProperty(innerRadius);
       this.innerEntity.ellipse.semiMinorAxis = new Cesium.ConstantProperty(innerRadius);
+      if (this.options.layerOrder !== undefined) this.innerEntity.ellipse.show = new Cesium.ConstantProperty(innerRadius > 0);
       (this.innerEntity.ellipse as any).heightReference = new Cesium.ConstantProperty(heightReference);
-      (this.innerEntity.ellipse as any).height = ringHeight > 0 ? new Cesium.ConstantProperty(ringHeight) : undefined;
+      this.innerEntity.ellipse.height = ringHeight > 0 || (this.options.layerOrder !== undefined && !clampToGround)
+        ? new Cesium.ConstantProperty(ringHeight) : undefined;
     }
 
     (this.entity as any)._outerRadius = outerRadius;
@@ -744,7 +798,8 @@ export class Circle extends BaseOverlay {
       }
       return null;
     }
-    const pos = this.entity.position?.getValue(Cesium.JulianDate.now());
+    const position = (this.options.layerOrder !== undefined ? this.innerEntity?.position : undefined) ?? this.entity.position;
+    const pos = position?.getValue(Cesium.JulianDate.now());
     if (pos) {
       return this.toLngLat(pos);
     }
@@ -772,10 +827,13 @@ export class Circle extends BaseOverlay {
     return () => {
       this.circleOptions = { ...options };
       keys.forEach(key => { if (metadata[key] === undefined) delete root[key]; else root[key] = metadata[key]; });
-      if (this.innerEntity === inner) return;
-      if (this.innerEntity) this.viewer.entities.remove(this.innerEntity);
+      const collection = this.viewer.entities;
+      if (this.innerEntity === inner && (!inner || collection.contains(inner))) return;
+      if (this.innerEntity && this.innerEntity !== inner && collection.contains(this.innerEntity)) {
+        collection.remove(this.innerEntity);
+      }
       this.innerEntity = inner;
-      if (inner && !this.viewer.entities.contains(inner)) this.viewer.entities.add(inner);
+      if (inner && !collection.contains(inner)) collection.add(inner);
       this.notifyMembersChanged();
     };
   }

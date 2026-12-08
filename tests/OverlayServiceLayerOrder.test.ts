@@ -272,10 +272,80 @@ describe("OverlayService logical layer contract", () => {
     circle.setRadius(120);
     expect(root.ellipse!.semiMajorAxis!.getValue()).toBe(120);
   });
+  it.each(["entity", "primitive", "auto"] as const)("reports ordered Circle backend selection for %s", renderMode => {
+    const service = fixture(true);
+    const circle = service.addCircle({ position: [120, 30], radius: 100, layerOrder: -1,
+      renderMode, outlineWidth: 8, material: "red", selectable: true });
+    const root = circle.getEntity();
+    const state = () => service.getOrdering()!.getStatus().objects!.find(object => object.id === circle.id)!;
+    expect(state().backend).toEqual({ requested: renderMode, selected: renderMode === "entity" ? "entity" : "primitive",
+      effective: "entity", reasons: renderMode === "entity" ? [] : ["native-scene"] });
+    expect(service.getOverlay(circle.id)).toBe(circle);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(candidate => candidate.root)).toEqual([root]);
+    circle.setPosition([120, 30, 125]);
+    circle.update({ clampToGround: false });
+    expect(circle.getPosition()?.[0]).toBeCloseTo(120);
+    expect(circle.getPosition()?.[1]).toBeCloseTo(30);
+    expect(circle.getMembers()[1].ellipse?.height?.getValue()).toBeCloseTo(125.1);
+    expect(state().backend).toMatchObject({ selected: "entity", effective: "entity",
+      reasons: renderMode === "entity" ? [] : ["height-or-clamp"] });
+  });
+
+  it.each(["add", "remove"])("rolls back an ordered Circle when its fill %s listener throws", operation => {
+    const service = fixture();
+    const circle = service.addCircle({ id: "circle", position: [120, 30], radius: 100, renderMode: "primitive",
+      layerOrder: 0, material: "red", outlineWidth: 8, outline: operation === "remove", selectable: true });
+    const original = [...circle.getMembers()];
+    const collection = circle.getEntity().entityCollection!;
+    const unsubscribe = collection.collectionChanged.addEventListener((_collection, added, removed) => {
+      if ((operation === "add" ? added : removed).some(entity => entity !== circle.getEntity())) {
+        throw new Error("fill mutation rejected");
+      }
+    });
+    try {
+      expect(() => circle.update({ outline: operation === "add", material: "blue" })).toThrow("fill mutation rejected");
+      expect(circle.getMembers()).toEqual(original);
+      expect(collection.values).toEqual(expect.arrayContaining(original));
+      expect(collection.values).toHaveLength(original.length);
+      expect(original.at(-1)!.ellipse?.material?.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.RED);
+    } finally {
+      unsubscribe();
+    }
+  });
+
   it("reports the existing Entity Circle segments limitation instead of claiming it is applied", () => {
     const service = fixture();
     service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0, segments: 64 });
     expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-property:circle.segments"]);
+  });
+  it.each(["primitive", "auto"] as const)("reports Circle segments and native-outline limits for %s", renderMode => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30], radius: 100, layerOrder: 0, renderMode, segments: 16 });
+    const state = () => service.getOrdering()!.getStatus().objects![0];
+    expect(state()).toMatchObject({ phase: "fallback", reasons: ["unsupported-property:circle.segments"],
+      backend: { requested: renderMode, selected: "entity", reasons: ["height-or-clamp", "native-outline"] } });
+    circle.update({ segments: undefined, outlineWidth: 8 });
+    expect(state()).toMatchObject({ reasons: [], backend: { requested: renderMode, selected: "primitive" } });
+    circle.update({ outlineWidth: 1 });
+    expect(state().backend).toMatchObject({ requested: renderMode, selected: "entity",
+      reasons: ["height-or-clamp", "native-outline"] });
+  });
+  it("reports the current ordered Circle center after switching to a thick border", () => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30], radius: 100, layerOrder: 0, renderMode: "primitive" });
+    circle.update({ outlineWidth: 8 });
+    circle.setPosition([121, 31]);
+    expect(circle.getPosition()?.[0]).toBeCloseTo(121);
+    expect(circle.getPosition()?.[1]).toBeCloseTo(31);
+    expect(circle.getEntity().position).toBeUndefined();
+  });
+  it("rejects duplicate ordered Circle ids without creating another fill", () => {
+    const service = fixture();
+    const options = { id: "circle", position: [120, 30] as [number, number], radius: 100, layerOrder: 0, outlineWidth: 8 };
+    const circle = service.addCircle(options);
+    expect(() => service.addCircle(options)).toThrow(/duplicate overlay id/);
+    expect(circle.getEntity().entityCollection!.values).toHaveLength(2);
+    expect(service.getOverlay(circle.id)).toBe(circle);
   });
   it("keeps new Circle fill members in the existing selection kernel", () => {
     const service = fixture();

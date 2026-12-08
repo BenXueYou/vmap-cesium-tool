@@ -1,6 +1,6 @@
 import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
-import type { Circle } from "../../../entities/Circle";
+import { Circle } from "../../../entities/Circle";
 import type { Rectangle } from "../../../entities/Rectangle";
 import { Polygon } from "../../../entities/Polygon";
 import { validateLayerOrder } from "./LayerOrder";
@@ -8,6 +8,7 @@ import { ellipseProperties, entityGraphics, iconProperties, labelProperties, poi
 import { snapshotCompositeGeometryMembers } from "./CompositeGeometryOrderingSnapshot";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { selectPolygonBackend } from "./OrderedPolygonPrimitives";
+import { selectCircleBackend } from "./OrderedCirclePrimitives";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
 import { compareOverlayOrder, type OrderedEntityOptions, type OrderedOverlay, type OrderedOverlayClick, type OverlayOrder, type OverlayOrderingStatus } from "./types";
@@ -296,8 +297,11 @@ class TenSlotOrdering {
       const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
+      const time = this.viewer.clock.currentTime;
       const backend = record.overlay instanceof Polygon && record.requested.root.polygon
-        ? selectPolygonBackend(record.overlay, this.viewer.clock.currentTime) : undefined;
+        ? selectPolygonBackend(record.overlay, time)
+        : record.overlay instanceof Circle && (record.requested.root.polygon || record.requested.root.ellipse)
+          ? selectCircleBackend(record.overlay, time) : undefined;
       if (backend && !hasIssue) {
         backend.effective = effective ? record.rasters[0]?.backend : "entity";
         if (backend.selected === "primitive" && !this.canRender()) backend.reasons = [...backend.reasons, "native-scene"];
@@ -396,12 +400,15 @@ class TenSlotOrdering {
       if (!(record.restorePolyline || record.restoreComposite) || record.version === record.captured || record.failure) return;
       const rectangle = (record.requested.root as OverlayEntity)._overlayType === "rectangle";
       const unsupported = this.issues(record).find(reason => reason.startsWith("unsupported-material:")
+        || reason === "unsupported-property:circle.segments"
         || rectangle && (reason === "unsupported-property:rectangle.renderMode" || reason === "unsupported-property:rectangle.heightReference"));
       if (unsupported) this.rollback(record, unsupported);
     });
     const camera = JSON.stringify([
-      this.viewer.camera.position, this.viewer.camera.direction, this.viewer.camera.up,
-      this.viewer.camera.frustum, this.viewer.canvas.width, this.viewer.canvas.height,
+      this.viewer.camera.position, this.viewer.camera.direction, this.viewer.camera.up, this.viewer.camera.right,
+      // Picking and rendering populate mutable caches on the Cesium frustum.
+      // Only the projection itself determines whether our screen rasters moved.
+      this.viewer.camera.frustum.projectionMatrix, this.viewer.canvas.width, this.viewer.canvas.height,
     ]);
     if (camera !== this.camera) { this.camera = camera; this.invalidate(); }
     if (this.ready) {
@@ -493,8 +500,8 @@ class TenSlotOrdering {
           || dynamicGraphics(entity.polygon, polygonProperties)
           || dynamicGraphics(entity.ellipse, ellipseProperties)
           || record.overlay.getMembers().some(member => member.position?.isConstant === false || dynamicGraphics(member.ellipse, ellipseProperties))
-          || ((entity as OverlayEntity)._overlayType === "ring" && record.overlay.getMembers().some(member =>
-            member.availability || dynamicGraphics(member.polyline, polylineProperties)))
+          || (((entity as OverlayEntity)._overlayType === "ring" || (entity as OverlayEntity)._overlayType === "circle")
+            && record.overlay.getMembers().some(member => member.availability || dynamicGraphics(member.polyline, polylineProperties)))
           || (entity.polygon && record.overlay.getMembers().some(member => dynamicGraphics(member.polyline, polylineProperties)))
           || dynamicGraphics(entity.rectangle, rectangleProperties)) this.invalidate(record);
       });
@@ -525,12 +532,13 @@ class TenSlotOrdering {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
         const type = (root as OverlayEntity)._overlayType;
-        if (record.overlay instanceof Polygon && root.polygon) {
+        const overlay = record.overlay;
+        if ((overlay instanceof Polygon && root.polygon) || (overlay instanceof Circle && (root.ellipse || root.polygon))) {
           try {
             const members = record.overlay.getMembers();
             const restore = snapshotCompositeGeometryMembers(members, time);
             const restoreState = record.captureRollback?.();
-            const backend = selectPolygonBackend(record.overlay, time);
+            const backend = overlay instanceof Circle ? selectCircleBackend(overlay, time) : selectPolygonBackend(overlay, time);
             prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, undefined, members, backend.selected));
             composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });
           } catch (error) {
@@ -539,7 +547,7 @@ class TenSlotOrdering {
           }
           continue;
         }
-        if (type === "circle" || type === "rectangle" || type === "ring") {
+        if (type === "rectangle" || type === "ring") {
           const restore = snapshotCompositeGeometryMembers(record.overlay.getMembers(), time);
           const restoreState = record.captureRollback?.();
           composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });
