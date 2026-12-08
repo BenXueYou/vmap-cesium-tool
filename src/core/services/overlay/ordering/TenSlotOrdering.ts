@@ -1,7 +1,8 @@
 import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
+import type { Circle } from "../../../entities/Circle";
 import { validateLayerOrder } from "./LayerOrder";
-import { entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
+import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
 import { snapshotPolygonMembers } from "./PolygonOrderingSnapshot";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
@@ -155,8 +156,25 @@ class TenSlotOrdering {
   private issues(record: RecordEntry): string[] {
     const root = record.overlay.getEntity() as OverlayEntity;
     if ((root._overlayType === "icon" || root._overlayType === "svg" || root._overlayType === "rectangle"
-      || root._overlayType === "marker" || root._overlayType === "label" || root._overlayType === "polyline" || root._overlayType === "polygon")
+      || root._overlayType === "marker" || root._overlayType === "label" || root._overlayType === "polyline" || root._overlayType === "polygon" || root._overlayType === "circle")
       && !this.viewer.entities.contains(root)) return ["source-removed"];
+    if (root._overlayType === "circle" && (root.ellipse || root.polygon)) {
+      const reasons = [...(record.overlay as Circle).getOrderingLimitations()];
+      const thick = !!root.polygon;
+      for (const member of record.overlay.getMembers()) {
+        const key = member === root && thick ? "polygon" : "ellipse";
+        if (member !== root && (member !== root._innerEntity || !thick)) reasons.push("extra-members");
+        if (!this.viewer.entities.contains(member)) reasons.push("member-removed");
+        if (!member[key] || entityGraphics.some(name => name !== key && member[name])) reasons.push("extra-graphics");
+        const material = member[key]?.material;
+        if (material && !(material instanceof Cesium.ColorMaterialProperty || material instanceof Cesium.GridMaterialProperty
+          || material instanceof Cesium.StripeMaterialProperty || material instanceof Cesium.CheckerboardMaterialProperty)) {
+          reasons.push("unsupported-material:circle.material");
+        }
+      }
+      if (thick && !record.overlay.getMembers().includes(root._innerEntity!)) reasons.push("extra-members");
+      return reasons;
+    }
     if (root._overlayType === "polygon" && root.polygon) {
       const reasons: string[] = [];
       if (entityGraphics.some(key => key !== "polygon" && root[key])) reasons.push("extra-graphics");
@@ -238,7 +256,7 @@ class TenSlotOrdering {
       if (record.version === record.captured && empty) reasons.push("empty-label");
       const active = record.active;
       const type = (record.requested.root as OverlayEntity)._overlayType;
-      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon";
+      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon" || type === "circle";
       const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
@@ -420,7 +438,7 @@ class TenSlotOrdering {
       // Dynamic properties are evaluated at one frozen logical time per capture.
       this.records.forEach(record => {
         const entity = record.requested.entity;
-        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | Cesium.LabelGraphics | Cesium.PolylineGraphics | Cesium.PolygonGraphics | undefined, keys: readonly string[]) =>
+        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | Cesium.LabelGraphics | Cesium.PolylineGraphics | Cesium.PolygonGraphics | Cesium.EllipseGraphics | undefined, keys: readonly string[]) =>
           !!graphics && keys.some(key => (graphics as unknown as Record<string, Cesium.Property | undefined>)[key]?.isConstant === false);
         if (entity.availability || entity.position?.isConstant === false
           || entity.orientation?.isConstant === false || dynamicGraphics(entity.billboard, iconProperties)
@@ -428,6 +446,8 @@ class TenSlotOrdering {
           || dynamicGraphics(entity.label, labelProperties)
           || dynamicGraphics(entity.polyline, polylineProperties)
           || dynamicGraphics(entity.polygon, polygonProperties)
+          || dynamicGraphics(entity.ellipse, ellipseProperties)
+          || record.overlay.getMembers().some(member => member.position?.isConstant === false || dynamicGraphics(member.ellipse, ellipseProperties))
           || (entity.polygon && record.overlay.getMembers().some(member => dynamicGraphics(member.polyline, polylineProperties)))
           || dynamicGraphics(entity.rectangle, rectangleProperties)) this.invalidate(record);
       });
@@ -457,7 +477,7 @@ class TenSlotOrdering {
       for (const record of pending) {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
-        if ((root as OverlayEntity)._overlayType === "polygon" && root.polygon) {
+        if (((root as OverlayEntity)._overlayType === "polygon" && root.polygon) || (root as OverlayEntity)._overlayType === "circle") {
           const restore = snapshotPolygonMembers(record.overlay.getMembers(), time);
           const restoreState = record.captureRollback?.();
           polygons.set(record, () => { if (restoreState) return restoreState(restore); restore(); });

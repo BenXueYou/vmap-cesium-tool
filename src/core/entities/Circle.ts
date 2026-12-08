@@ -147,7 +147,7 @@ export class Circle extends BaseOverlay {
 
     if ((renderMode === 'primitive' || renderMode === 'auto') && this.canUsePrimitive(options)) {
       this.initPrimitiveCircle(options, ringThickness);
-    } else if (ringThickness && ringThickness > 1) {
+    } else if (ringThickness && ringThickness > 1 && !(options.layerOrder !== undefined && options.outline === false)) {
       // 创建粗边框圆形（使用双层椭圆方式）
       this.createThickCircle(options, ringThickness);
     } else {
@@ -385,6 +385,7 @@ export class Circle extends BaseOverlay {
     // 创建内圆填充
     const surfacePosition = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, 0);
     this.innerEntity = this.viewer.entities.add({
+      ...(options.layerOrder !== undefined ? { show: this.entity.show } : {}),
       position: surfacePosition,
       ellipse: {
         semiMajorAxis: innerRadius,
@@ -551,9 +552,12 @@ export class Circle extends BaseOverlay {
       return;
     }
     
-    const ringThickness = (options.outlineWidth && options.outlineWidth > 1) ? options.outlineWidth : 0;
+    const ordered = this.circleOptions.layerOrder !== undefined;
+    const geometryOptions = ordered ? this.circleOptions : options as CircleOptions;
+    const ringThickness = (ordered && geometryOptions.outline === false) ? 0
+      : (geometryOptions.outlineWidth && geometryOptions.outlineWidth > 1) ? geometryOptions.outlineWidth : 0;
     const wasThick = !!(this.entity as any)._isRing;
-    const isThickNow = ringThickness && ringThickness > 1;
+    const isThickNow = ordered ? ringThickness > 1 : ringThickness && ringThickness > 1;
     
     if (wasThick !== isThickNow) {
       // 需要重建
@@ -563,19 +567,29 @@ export class Circle extends BaseOverlay {
       }
       this.entity.polygon = undefined;
       this.entity.ellipse = undefined;
+      if (ordered) {
+        const root = this.entity as any;
+        delete root._innerEntity;
+        delete root._isRing;
+        delete root._ringThickness;
+        delete root._outerRadius;
+        delete root._innerRadius;
+      }
       
       if (isThickNow) {
-        this.createThickCircle(options as CircleOptions, ringThickness);
+        this.createThickCircle(geometryOptions, ringThickness);
       } else {
-        this.entity.ellipse = this.createEllipseGraphics(options as CircleOptions);
+        this.entity.ellipse = this.createEllipseGraphics(geometryOptions);
       }
+      if (ordered) this.setVisible(options.show ?? this.entity.show);
       this.notifyMembersChanged();
       return;
     }
     
     if (isThickNow && this.entity.polygon) {
       // 更新粗边框圆形
-      if (options.position !== undefined || options.radius !== undefined) {
+      if (ordered && options.outlineWidth !== undefined) (this.entity as any)._ringThickness = ringThickness;
+      if (options.position !== undefined || options.radius !== undefined || (ordered && options.outlineWidth !== undefined)) {
         this.updateGeometry();
       }
       if (options.outlineColor !== undefined) {
@@ -711,6 +725,28 @@ export class Circle extends BaseOverlay {
     return this.circleOptions.radius;
   }
 
+  /** The compatibility segments option has never controlled Entity geometry. */
+  getOrderingLimitations(): readonly string[] {
+    return this.circleOptions.segments === undefined ? [] : ['unsupported-property:circle.segments'];
+  }
+
+  /** Restore the committed member identities as well as the configuration. */
+  captureOrderingRollback(): () => void {
+    const options = { ...this.circleOptions }, inner = this.innerEntity;
+    const root = this.entity as Entity & Record<string, any>;
+    const keys = ['_innerEntity', '_isRing', '_ringThickness', '_outerRadius', '_innerRadius'] as const;
+    const metadata = Object.fromEntries(keys.map(key => [key, root[key]]));
+    return () => {
+      this.circleOptions = { ...options };
+      keys.forEach(key => { if (metadata[key] === undefined) delete root[key]; else root[key] = metadata[key]; });
+      if (this.innerEntity === inner) return;
+      if (this.innerEntity) this.viewer.entities.remove(this.innerEntity);
+      this.innerEntity = inner;
+      if (inner && !this.viewer.entities.contains(inner)) this.viewer.entities.add(inner);
+      this.notifyMembersChanged();
+    };
+  }
+
   setPrimitiveVisible(entity: Entity, visible: boolean): void {
     if (!this.primitiveMode || !this.primitiveManager) return;
     this.primitiveManager.setVisible(entity as any, visible);
@@ -736,6 +772,7 @@ export class Circle extends BaseOverlay {
 
   setVisible(show: boolean): void {
     if (this.destroyed) return;
+    if (this.circleOptions.layerOrder !== undefined && this.innerEntity) this.innerEntity.show = show;
     if (this.primitiveMode) {
       this.entity.show = show;
       if (this.innerEntity) {

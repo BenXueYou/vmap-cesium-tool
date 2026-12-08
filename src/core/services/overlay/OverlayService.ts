@@ -425,11 +425,11 @@ export class OverlayService {
       const configuration = rootEntity._orderingOptions;
       if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
         || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg' || rootEntity._overlayType === 'label'
-        || rootEntity._overlayType === 'polyline' || rootEntity._overlayType === 'polygon')) {
+        || rootEntity._overlayType === 'polyline' || rootEntity._overlayType === 'polygon' || rootEntity._overlayType === 'circle')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
-          if (overlay instanceof Polygon) return this.capturePolygonOrderingRollback(overlay);
+          if (overlay instanceof Polygon || overlay instanceof Circle) return this.capturePolygonOrderingRollback(overlay);
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
           const restorePolyline = overlay instanceof Polyline ? overlay.captureOrderingRollback() : undefined;
@@ -473,7 +473,7 @@ export class OverlayService {
     }
   }
 
-  private capturePolygonOrderingRollback(overlay: Polygon): (restore: () => void) => boolean {
+  private capturePolygonOrderingRollback(overlay: Polygon | Circle): (restore: () => void) => boolean {
     const restoreOptions = overlay.captureOrderingRollback();
     const members = overlay.getMembers().map(member => {
       const entity = member as OverlayEntity;
@@ -481,7 +481,8 @@ export class OverlayService {
       return { entity, highlight: this.resolveActiveHighlightOptions(entity), snapshot: snapshot && { ...snapshot,
         polygon: snapshot.polygon && { ...snapshot.polygon,
           outlineColor: snapshot.polygon.outlineColor && Cesium.Color.clone(snapshot.polygon.outlineColor) },
-        polyline: snapshot.polyline && { ...snapshot.polyline } } };
+        polyline: snapshot.polyline && { ...snapshot.polyline },
+        ellipse: snapshot.ellipse && { ...snapshot.ellipse } } };
     });
     return restore => this.withStyleMutationTrackingSuspended(() => {
       restore();
@@ -489,7 +490,8 @@ export class OverlayService {
       let refresh = false;
       members.forEach(({ entity, snapshot, highlight }) => {
         if (snapshot) this.highlightCache.set(entity, { ...snapshot,
-          polygon: snapshot.polygon && { ...snapshot.polygon }, polyline: snapshot.polyline && { ...snapshot.polyline } });
+          polygon: snapshot.polygon && { ...snapshot.polygon }, polyline: snapshot.polyline && { ...snapshot.polyline },
+          ellipse: snapshot.ellipse && { ...snapshot.ellipse } });
         else this.highlightCache.delete(entity);
         const current = this.resolveActiveHighlightOptions(entity);
         if (JSON.stringify(current) === JSON.stringify(highlight)) return;
@@ -2668,7 +2670,15 @@ export class OverlayService {
       this.pickIdOverlayMap.set(pickId, owners);
     });
     rootEntity._highlightEntities = [...entities];
-    if (overlay instanceof Polygon && rootEntity._orderingOptions && rootEntity.polygon) {
+    if (overlay instanceof Circle && rootEntity._orderingOptions) {
+      const cached = this.highlightCache.get(rootEntity);
+      if (cached && ((rootEntity.polygon && !cached.polygon) || (rootEntity.ellipse && !cached.ellipse))) {
+        this.highlightCache.delete(rootEntity);
+        const highlight = this.resolveActiveHighlightOptions(rootEntity);
+        if (highlight) this.applyEntityHighlight(rootEntity, highlight);
+      }
+    }
+    if ((overlay instanceof Polygon || overlay instanceof Circle) && rootEntity._orderingOptions) {
       // A replacement border joins the current state through the same kernel
       // as pointer/API selection, retaining its own unhighlighted style cache.
       this.clickHighlightTargets = this.clickHighlightTargets.filter(entity => !removedMembers.includes(entity));

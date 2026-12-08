@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import type { OrderedOverlay } from "./types";
 import { layerSlot } from "./LayerOrder";
-import { polygonProperties, polylineProperties } from "./LayerGraphics";
+import { ellipseProperties, polygonProperties, polylineProperties } from "./LayerGraphics";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -82,7 +82,8 @@ export class TenSlotRenderer {
   private mirrors(entry: OrderedOverlay, time: Cesium.JulianDate, replacement?: HTMLCanvasElement, members: readonly Cesium.Entity[] = [entry.entity]) {
     const source = entry.entity;
     const make = (source = entry.entity) => new Cesium.Entity({
-      position: source.position, orientation: source.orientation, availability: source.availability,
+      position: source.position?.isConstant === false ? source.position.getValue(time) : source.position,
+      orientation: source.orientation, availability: source.availability,
       show: source.isShowing && entry.root.isShowing,
     });
     const line = (source: Cesium.Entity, slot: number) => {
@@ -96,6 +97,31 @@ export class TenSlotRenderer {
       });
       return { mirror, slot, scale: undefined };
     };
+    const ellipse = (source: Cesium.Entity, slot: number, split: boolean) => {
+      const mirror = make(source);
+      mirror.ellipse = source.ellipse!.clone();
+      ellipseProperties.forEach(key => {
+        if (key === "material") return;
+        const property = mirror.ellipse![key];
+        if (property?.isConstant === false) Object.assign(mirror.ellipse!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+      });
+      if (split) {
+        if (slot === 0) mirror.ellipse.outline = new Cesium.ConstantProperty(false);
+        else mirror.ellipse.fill = new Cesium.ConstantProperty(false);
+      }
+      return { mirror, slot, scale: undefined };
+    };
+    if ((source as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType === "circle") {
+      if (source.ellipse) return [ellipse(source, 0, true), ellipse(source, 1, true)];
+      const ring = make();
+      ring.polygon = source.polygon!.clone();
+      polygonProperties.forEach(key => {
+        if (key === "material") return;
+        const property = ring.polygon![key];
+        if (property?.isConstant === false) Object.assign(ring.polygon!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+      });
+      return [{ mirror: ring, slot: 1, scale: undefined }, ...members.filter(member => member !== source).map(member => ellipse(member, 0, false))];
+    }
     if (source.polygon) {
       const parts = [0, 1].map(slot => {
         const mirror = make();

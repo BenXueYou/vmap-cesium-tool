@@ -1,5 +1,5 @@
 import * as Cesium from "cesium";
-import { polygonProperties, polylineProperties } from "./LayerGraphics";
+import { ellipseProperties, polygonProperties, polylineProperties } from "./LayerGraphics";
 
 /** ConstantProperty does not recursively clone a PolygonHierarchy or Cartesian arrays. */
 function freeze(value: any): any {
@@ -13,9 +13,10 @@ function freeze(value: any): any {
 /** Capture both source graphics and their nested material properties, retaining identities. */
 export function snapshotPolygonMembers(members: readonly Cesium.Entity[], time: Cesium.JulianDate): () => void {
   const restores = members.map(entity => {
-    const polygon = entity.polygon, line = entity.polyline, show = entity.show;
-    const graphics = polygon ?? line!;
-    const keys = polygon ? polygonProperties : polylineProperties;
+    const polygon = entity.polygon, line = entity.polyline, ellipse = entity.ellipse, show = entity.show;
+    const position = entity.position;
+    const graphics = polygon ?? ellipse ?? line!;
+    const keys = polygon ? polygonProperties : ellipse ? ellipseProperties : polylineProperties;
     const values = graphics.clone();
     const constants: (() => void)[] = [];
     const remember = (property: unknown) => {
@@ -24,6 +25,10 @@ export function snapshotPolygonMembers(members: readonly Cesium.Entity[], time: 
       constants.push(() => property.setValue(value));
     };
     keys.forEach(key => remember((graphics as unknown as Record<string, unknown>)[key]));
+    if (position instanceof Cesium.ConstantPositionProperty) {
+      const frame = position.referenceFrame, value = position.getValueInReferenceFrame(time, frame);
+      constants.push(() => position.setValue(value, frame));
+    }
     for (const material of [graphics.material, line?.depthFailMaterial]) {
       if (!material) continue;
       const references: Record<string, unknown> = {};
@@ -36,7 +41,8 @@ export function snapshotPolygonMembers(members: readonly Cesium.Entity[], time: 
     }
     return () => {
       constants.forEach(restore => restore());
-      if (polygon) entity.polygon = polygon; else entity.polyline = line;
+      entity.polygon = polygon; entity.ellipse = ellipse; entity.polyline = line;
+      entity.position = position;
       keys.forEach(key => Object.assign(graphics, { [key]: (values as unknown as Record<string, unknown>)[key] }));
       entity.show = show;
     };

@@ -34,6 +34,93 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it("reports the existing Entity Circle segments limitation instead of claiming it is applied", () => {
+    const service = fixture();
+    service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0, segments: 64 });
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-property:circle.segments"]);
+  });
+  it("keeps new Circle fill members in the existing selection kernel", () => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0,
+      material: "red", outlineColor: "yellow", outlineWidth: 1, selectable: true, selectionHighlight: { color: "magenta", fillAlpha: 0.2 } });
+    service.selectOverlay(circle.id);
+    circle.update({ outlineWidth: 8 });
+    expect(circle.getEntity().polygon!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.MAGENTA.withAlpha(0.2));
+    const fill = circle.getMembers()[1].ellipse!;
+    expect(fill.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.MAGENTA.withAlpha(0.2));
+    service.clearSelection();
+    expect(circle.getEntity().polygon!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.YELLOW);
+    expect(fill.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.RED);
+    circle.setVisible(false);
+    expect(circle.getMembers().every(member => member.show === false)).toBe(true);
+  });
+  it.each([false, true])("normalizes Entity Circle hits with legacy ordering %s", legacy => {
+    const service = fixture(legacy);
+    const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", outlineWidth: 8,
+      layerOrder: -1, selectable: true, interaction: { group: "circle", priority: -999 } });
+    service.addIcon({ position: [120, 30], image: "icon.png", layerOrder: -2, selectable: true,
+      interaction: { group: "icon", priority: 999 } });
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates[0].root).toBe(circle.getEntity());
+    expect(service.getOrdering()!.getStatus().objects!.find(value => value.id === circle.id)!.reasons).toEqual([]);
+  });
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid Circle layer %s without members", layerOrder => {
+    const service = fixture();
+    expect(() => service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", outlineWidth: 8, layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()).toBeUndefined();
+  });
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "preserves Circle interaction eligibility %j", eligibility => {
+      const service = fixture();
+      const options = { position: [120, 30] as [number, number], radius: 100, renderMode: "entity" as const, ...eligibility };
+      const old = service.addCircle(options), circle = service.addCircle({ ...options, layerOrder: 0 });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(circle.getEntity())).toBe(roots.includes(old.getEntity()));
+    });
+  it("reports unsupported Circle material and source removal", () => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0,
+      material: new Cesium.ImageMaterialProperty({ image: "texture.png" }) });
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-material:circle.material"]);
+    circle.getEntity().entityCollection!.remove(circle.getEntity());
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["source-removed"]);
+  });
+  it("updates ordered Circle radius, center and boundary while retaining its root and current options", () => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30, 123], radius: 100, clampToGround: false,
+      renderMode: "entity", outlineWidth: 8, material: "red", outlineColor: "yellow", layerOrder: -2, selectable: true });
+    const root = circle.getEntity(), inner = circle.getMembers()[1];
+    circle.setRadius(120);
+    circle.setPosition([121, 31, 456]);
+    circle.update({ material: "lime" });
+    expect(circle.getEntity()).toBe(root);
+    expect(circle.getMembers()[1]).toBe(inner);
+    expect(inner.ellipse!.semiMajorAxis!.getValue()).toBe(112);
+    expect(inner.ellipse!.height!.getValue()).toBeCloseTo(456.1);
+    expect(inner.ellipse!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.LIME);
+    circle.update({ outlineWidth: 1 });
+    expect(circle.getMembers()).toEqual([root]);
+    expect(root.polygon).toBeUndefined();
+    expect(root.ellipse!.semiMajorAxis!.getValue()).toBe(120);
+    circle.update({ outlineWidth: 10 });
+    expect(circle.getMembers()).toHaveLength(2);
+    expect(service.getOrdering()!.entries.map(value => value.layerOrder)).toEqual([-2, -2]);
+    circle.update({ outline: false });
+    expect(circle.getMembers()).toEqual([root]);
+    circle.update({ outline: true });
+    expect(circle.getMembers()).toHaveLength(2);
+    circle.remove(); circle.remove();
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()!.entries).toEqual([]);
+  });
+  it.each([1, 8])("registers Entity Circle fill and boundary width %s through the original entry", outlineWidth => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30, 123], radius: 100, renderMode: "entity",
+      outlineWidth, layerOrder: 0, selectable: true });
+    expect(service.getOverlay(circle.id)).toBe(circle);
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([circle.getEntity()]);
+  });
   it("keeps selected Polygon replacement members in the existing highlight kernel", () => {
     const service = fixture();
     const polygon = service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]], renderMode: "entity",

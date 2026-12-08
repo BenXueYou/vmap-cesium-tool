@@ -36,3 +36,9 @@ export const polygonProperties = [
   "perPositionHeight", "closeTop", "closeBottom", "arcType", "shadows", "distanceDisplayCondition",
   "classificationType", "zIndex", "textureCoordinates",
 ] as const satisfies readonly (keyof import("cesium").PolygonGraphics)[];
+/** Circle keeps native ellipse geometry, height and granularity. */
+export const ellipseProperties = [
+  "show", "semiMajorAxis", "semiMinorAxis", "height", "heightReference", "extrudedHeight", "extrudedHeightReference",
+  "rotation", "stRotation", "granularity", "fill", "material", "outline", "outlineColor", "outlineWidth",
+  "numberOfVerticalLines", "shadows", "distanceDisplayCondition", "classificationType", "zIndex",
+] as const satisfies readonly (keyof import("cesium").EllipseGraphics)[];
