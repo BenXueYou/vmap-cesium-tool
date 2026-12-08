@@ -1,0 +1,3526 @@
+{
+  "environment": {
+    "browser": "158.0.8127.89",
+    "width": 640,
+    "height": 480,
+    "dpr": 1
+  },
+  "checks": [
+    {
+      "name": "mixed-3-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 6
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "icon",
+          "rectangle",
+          "svg",
+          "marker",
+          "label"
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 0,
+            "captures": 0
+          }
+        }
+      },
+      "point": [
+        318,
+        221
+      ],
+      "rgb": [
+        253,
+        255,
+        0,
+        255
+      ],
+      "solid": {
+        "roots": [
+          "label",
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "hole": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed--1-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 12
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "icon",
+          "rectangle",
+          "svg",
+          "marker",
+          "label"
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 6
+          }
+        }
+      },
+      "point": [
+        318,
+        221
+      ],
+      "rgb": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "solid": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle",
+          "label"
+        ],
+        "completeness": "native-limited"
+      },
+      "hole": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-0-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 18
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "icon",
+          "rectangle",
+          "svg",
+          "marker",
+          "label"
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 12
+          }
+        }
+      },
+      "point": [
+        318,
+        221
+      ],
+      "rgb": [
+        253,
+        255,
+        0,
+        255
+      ],
+      "solid": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle",
+          "label"
+        ],
+        "completeness": "native-limited"
+      },
+      "hole": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-3-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 24
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "label",
+          "marker",
+          "svg",
+          "rectangle",
+          "icon"
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 18
+          }
+        }
+      },
+      "point": [
+        318,
+        221
+      ],
+      "rgb": [
+        253,
+        255,
+        0,
+        255
+      ],
+      "solid": {
+        "roots": [
+          "label",
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "hole": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed--1-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 30
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "label",
+          "marker",
+          "svg",
+          "rectangle",
+          "icon"
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 24
+          }
+        }
+      },
+      "point": [
+        318,
+        221
+      ],
+      "rgb": [
+        0,
+        255,
+        255,
+        255
+      ],
+      "solid": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle",
+          "label"
+        ],
+        "completeness": "native-limited"
+      },
+      "hole": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-0-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 36
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "label",
+          "marker",
+          "svg",
+          "rectangle",
+          "icon"
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 30
+          }
+        }
+      },
+      "point": [
+        318,
+        221
+      ],
+      "rgb": [
+        253,
+        255,
+        0,
+        255
+      ],
+      "solid": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle",
+          "label"
+        ],
+        "completeness": "native-limited"
+      },
+      "hole": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "registration-false",
+      "picked": {
+        "roots": [
+          "label-0",
+          "label-1"
+        ],
+        "completeness": "native-limited"
+      },
+      "color": [
+        2,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "registration-true",
+      "picked": {
+        "roots": [
+          "label-0",
+          "label-1"
+        ],
+        "completeness": "native-limited"
+      },
+      "color": [
+        253,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "removed-false",
+      "removed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 99
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "Late",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "icon",
+          "rectangle",
+          "svg",
+          "marker"
+        ],
+        "preparing": {
+          "status": {
+            "requested": "strict-2d",
+            "effective": "native",
+            "reason": "preparing",
+            "issues": [],
+            "phase": "preparing",
+            "guarantees": {
+              "crossLayer": false,
+              "sharedSlots": false,
+              "hitCompleteness": "native-limited"
+            },
+            "objects": [
+              {
+                "id": "icon",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 0
+                },
+                "effective": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 0
+                },
+                "reasons": []
+              },
+              {
+                "id": "rectangle",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 0,
+                  "pickPriority": 0,
+                  "orderIndex": 1
+                },
+                "effective": {
+                  "layerOrder": 0,
+                  "pickPriority": 0,
+                  "orderIndex": 1
+                },
+                "reasons": []
+              },
+              {
+                "id": "svg",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 2
+                },
+                "effective": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 2
+                },
+                "reasons": []
+              },
+              {
+                "id": "marker",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 2,
+                  "pickPriority": 10,
+                  "orderIndex": 3
+                },
+                "effective": {
+                  "layerOrder": 2,
+                  "pickPriority": 10,
+                  "orderIndex": 3
+                },
+                "reasons": []
+              },
+              {
+                "id": "label",
+                "phase": "preparing",
+                "configured": {
+                  "layerOrder": 3,
+                  "pickPriority": 0,
+                  "orderIndex": 4
+                },
+                "effective": {
+                  "layerOrder": 3,
+                  "pickPriority": 0,
+                  "orderIndex": 4
+                },
+                "reasons": []
+              }
+            ],
+            "resources": {
+              "auxiliaryViewers": 1,
+              "captures": 99
+            }
+          },
+          "center": {
+            "roots": [
+              "marker",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "text": "Late",
+          "height": 123.00000000003018,
+          "font": "bold 52px Arial",
+          "scale": 1,
+          "clicks": [],
+          "callbacks": [],
+          "selected": null,
+          "ids": [
+            "icon",
+            "rectangle",
+            "svg",
+            "marker",
+            "label"
+          ]
+        }
+      }
+    },
+    {
+      "name": "removed-true",
+      "removed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "label:source-removed"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": [
+                "source-removed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 105
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "Late",
+        "height": 123.00000000003018,
+        "font": "bold 52px Arial",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "icon",
+          "rectangle",
+          "svg",
+          "marker",
+          "label"
+        ],
+        "preparing": {
+          "status": {
+            "requested": "strict-2d",
+            "effective": "native",
+            "reason": "preparing",
+            "issues": [],
+            "phase": "preparing",
+            "guarantees": {
+              "crossLayer": false,
+              "sharedSlots": false,
+              "hitCompleteness": "native-limited"
+            },
+            "objects": [
+              {
+                "id": "icon",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 0
+                },
+                "effective": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 0
+                },
+                "reasons": []
+              },
+              {
+                "id": "rectangle",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 0,
+                  "pickPriority": 0,
+                  "orderIndex": 1
+                },
+                "effective": {
+                  "layerOrder": 0,
+                  "pickPriority": 0,
+                  "orderIndex": 1
+                },
+                "reasons": []
+              },
+              {
+                "id": "svg",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 2
+                },
+                "effective": {
+                  "layerOrder": 1,
+                  "pickPriority": 0,
+                  "orderIndex": 2
+                },
+                "reasons": []
+              },
+              {
+                "id": "marker",
+                "phase": "active",
+                "configured": {
+                  "layerOrder": 2,
+                  "pickPriority": 10,
+                  "orderIndex": 3
+                },
+                "effective": {
+                  "layerOrder": 2,
+                  "pickPriority": 10,
+                  "orderIndex": 3
+                },
+                "reasons": []
+              },
+              {
+                "id": "label",
+                "phase": "preparing",
+                "configured": {
+                  "layerOrder": 3,
+                  "pickPriority": 0,
+                  "orderIndex": 4
+                },
+                "effective": {
+                  "layerOrder": 3,
+                  "pickPriority": 0,
+                  "orderIndex": 4
+                },
+                "reasons": []
+              }
+            ],
+            "resources": {
+              "auxiliaryViewers": 1,
+              "captures": 105
+            }
+          },
+          "center": {
+            "roots": [
+              "marker",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "text": "Late",
+          "height": 123.00000000003018,
+          "font": "bold 52px Arial",
+          "scale": 1,
+          "clicks": [],
+          "callbacks": [],
+          "selected": null,
+          "ids": [
+            "icon",
+            "rectangle",
+            "svg",
+            "marker",
+            "label"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "/src/core/services/overlay/OverlayService.ts",
+      "sha256": "ee06ab5fd8cb7aca706eae1692575c923bf5af2dc27a5ad2f7e84525071897f4"
+    },
+    {
+      "path": "/src/core/entities/Marker.ts",
+      "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
+    },
+    {
+      "path": "/src/core/entities/Label.ts",
+      "sha256": "c6a3cf5e7745aaf0a8efd15961ac922fbef23c219f0334ff6eeff29c3f03f949"
+    },
+    {
+      "path": "/src/core/entities/Icon.ts",
+      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
+    },
+    {
+      "path": "/src/core/entities/SVG.ts",
+      "sha256": "68b682c728b225f4e815d7dff08da2d487d7a460a5b521c73dcf4c3fd47cf908"
+    },
+    {
+      "path": "/src/core/entities/Polyline.ts",
+      "sha256": "892c3be15cbba3485f8e236dfed555ee661e6469a0ec216c9099966f2840512f"
+    },
+    {
+      "path": "/src/core/entities/InfoWindow.ts",
+      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
+    },
+    {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "808c88d00fea1a6c77be963afb0c7f5eb5f0c9fd06e568a2994f3736b50d099b"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayPickResolver.ts",
+      "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
+    },
+    {
+      "path": "/src/core/entities/Rectangle.ts",
+      "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
+    },
+    {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/core/entities/Ring.ts",
+      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
+      "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "5eebdf8b6ff06f43716cd8a35849e23e1f80cbeb280cd11b9367d573eb2965dc"
+    },
+    {
+      "path": "/src/utils/PickGovernor.ts",
+      "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
+    },
+    {
+      "path": "/src/utils/selfIntersection.ts",
+      "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/index.ts",
+      "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
+    },
+    {
+      "path": "/src/core/entities/BaseOverlay.ts",
+      "sha256": "497a6506060e5aefe667ac0b2ef15d984748444d621c6557a7e27a8f23b9919f"
+    },
+    {
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
+      "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
+    },
+    {
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+    },
+    {
+      "path": "/src/i18n/en-US.ts",
+      "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
+      "sha256": "f4634281710369ea990747604ca14077a65948ee5258909b255e466234a3e901"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
+      "sha256": "c7fad781c6721f5c669d6df36f4ba742084cf184995775de5181983802fd01cd"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
+      "sha256": "84a10f6bae0e298474a298b5c34eb3daa6aa3a85822f3b2796625b9877fd603b"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
+    },
+    {
+      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
+      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
+    },
+    {
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
+      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
+      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/transform.ts",
+      "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
+      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/bd09.ts",
+      "sha256": "e52aeb2ca5d4af5e015066a98d9fe7f7a67d1839b0921134994208c54518ded8"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/gcj02.ts",
+      "sha256": "cbd129fc5978340d40c4574ddbda031715381ca3424a36a766dd75bd96c00dce"
+    }
+  ],
+  "errors": [],
+  "underlying": {
+    "svgPixel": {
+      "roots": [
+        "icon",
+        "svg",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "icon": {
+      "roots": [
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "rectangle": {
+      "roots": [
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    }
+  },
+  "priority": {
+    "roots": [
+      "label",
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "completeness": "native-limited"
+  },
+  "ineligible": {
+    "roots": [
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "completeness": "native-limited"
+  },
+  "reordered": {
+    "roots": [
+      "marker",
+      "icon",
+      "rectangle",
+      "label"
+    ],
+    "completeness": "native-limited"
+  },
+  "legacy": {
+    "roots": [
+      "icon"
+    ],
+    "completeness": "native-limited"
+  },
+  "failure": {
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "label:prepare-failed:label-font-load-failed"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "reasons": []
+        },
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "label",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "prepare-failed:label-font-load-failed"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 47
+      }
+    },
+    "center": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "text": "O",
+    "height": 123.00000000003018,
+    "font": "bold 52px Arial",
+    "scale": 1,
+    "clicks": [],
+    "callbacks": [],
+    "selected": null,
+    "ids": [
+      "icon",
+      "rectangle",
+      "svg",
+      "marker",
+      "label"
+    ],
+    "preparing": {
+      "status": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "preparing",
+        "issues": [],
+        "phase": "preparing",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "label",
+            "phase": "preparing",
+            "configured": {
+              "layerOrder": -9,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 47
+        }
+      },
+      "center": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "text": "Failed",
+      "height": 0,
+      "font": "30px FailedFont",
+      "scale": 1,
+      "clicks": [],
+      "callbacks": [],
+      "selected": null,
+      "ids": [
+        "icon",
+        "rectangle",
+        "svg",
+        "marker",
+        "label"
+      ]
+    },
+    "sameGraphics": true,
+    "samePosition": true,
+    "pick": {
+      "roots": [
+        "label",
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    }
+  },
+  "drawFailure": {
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "label:draw-failed",
+        "draw-failed:Error: injected-label-publish-failure"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "reasons": []
+        },
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "label",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "draw-failed"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 54
+      }
+    },
+    "center": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "text": "O",
+    "height": 123.00000000003018,
+    "font": "bold 52px Arial",
+    "scale": 1,
+    "clicks": [],
+    "callbacks": [],
+    "selected": null,
+    "ids": [
+      "icon",
+      "rectangle",
+      "svg",
+      "marker",
+      "label"
+    ],
+    "injected": true,
+    "sameText": true,
+    "pick": {
+      "roots": [
+        "label",
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    }
+  },
+  "empty": {
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "label:empty-label"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "reasons": []
+        },
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "label",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "empty-label"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 54
+      }
+    },
+    "center": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "text": "",
+    "height": 123.00000000003018,
+    "font": "bold 52px Arial",
+    "scale": 1,
+    "clicks": [
+      [
+        "label",
+        "marker",
+        "icon",
+        "rectangle"
+      ]
+    ],
+    "callbacks": [
+      "label"
+    ],
+    "selected": "label",
+    "ids": [
+      "icon",
+      "rectangle",
+      "svg",
+      "marker",
+      "label"
+    ],
+    "pick": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    }
+  },
+  "whitespaceBackground": {
+    "roots": [
+      "label",
+      "marker",
+      "icon",
+      "rectangle"
+    ],
+    "completeness": "native-limited"
+  },
+  "font": {
+    "css": {
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "label",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 64
+        }
+      },
+      "center": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "text": "O",
+      "height": 123.00000000003018,
+      "font": "var(--label-font)",
+      "scale": 1,
+      "clicks": [],
+      "callbacks": [],
+      "selected": null,
+      "ids": [
+        "icon",
+        "rectangle",
+        "svg",
+        "marker",
+        "label"
+      ]
+    },
+    "loaded": {
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": [],
+        "phase": "active",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "label",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 65
+        }
+      },
+      "center": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "text": "O",
+      "height": 123.00000000003018,
+      "font": "52px TicketT06",
+      "scale": 1,
+      "clicks": [],
+      "callbacks": [],
+      "selected": null,
+      "ids": [
+        "icon",
+        "rectangle",
+        "svg",
+        "marker",
+        "label"
+      ],
+      "loadStatus": "loaded",
+      "preparing": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 10,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 4
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 64
+          }
+        },
+        "center": {
+          "roots": [
+            "marker",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "text": "O",
+        "height": 123.00000000003018,
+        "font": "52px TicketT06",
+        "scale": 1,
+        "clicks": [],
+        "callbacks": [],
+        "selected": null,
+        "ids": [
+          "icon",
+          "rectangle",
+          "svg",
+          "marker",
+          "label"
+        ]
+      }
+    }
+  },
+  "clock": {
+    "status": {
+      "requested": "strict-2d",
+      "effective": "strict-2d",
+      "reason": "active",
+      "issues": [],
+      "phase": "active",
+      "guarantees": {
+        "crossLayer": true,
+        "sharedSlots": true,
+        "hitCompleteness": "complete"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "reasons": []
+        },
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "label",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "reasons": []
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 73
+      }
+    },
+    "center": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "text": "O",
+    "height": 123.00000000003018,
+    "font": "bold 52px Arial",
+    "scale": 1,
+    "clicks": [],
+    "callbacks": [],
+    "selected": null,
+    "ids": [
+      "icon",
+      "rectangle",
+      "svg",
+      "marker",
+      "label"
+    ],
+    "sameProperty": true,
+    "pick": {
+      "roots": [
+        "label"
+      ],
+      "completeness": "native-limited"
+    }
+  },
+  "selection": {
+    "status": {
+      "requested": "strict-2d",
+      "effective": "native",
+      "reason": "unsupported",
+      "issues": [
+        "label:prepare-failed:label-font-load-failed"
+      ],
+      "phase": "fallback",
+      "guarantees": {
+        "crossLayer": false,
+        "sharedSlots": false,
+        "hitCompleteness": "native-limited"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "reasons": []
+        },
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "label",
+          "phase": "fallback",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "reasons": [
+            "prepare-failed:label-font-load-failed"
+          ]
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 80
+      }
+    },
+    "center": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "text": "O",
+    "height": 123.00000000003018,
+    "font": "bold 52px Arial",
+    "scale": 1,
+    "clicks": [
+      [
+        "label",
+        "marker",
+        "icon",
+        "rectangle"
+      ]
+    ],
+    "callbacks": [
+      "label"
+    ],
+    "selected": null,
+    "ids": [
+      "icon",
+      "rectangle",
+      "svg",
+      "marker",
+      "label"
+    ],
+    "preparing": {
+      "status": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "preparing",
+        "issues": [],
+        "phase": "preparing",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "label",
+            "phase": "preparing",
+            "configured": {
+              "layerOrder": -9,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 80
+        }
+      },
+      "center": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "text": "Failed",
+      "height": 0,
+      "font": "30px FailedFont",
+      "scale": 1,
+      "clicks": [
+        [
+          "label",
+          "marker",
+          "icon",
+          "rectangle"
+        ]
+      ],
+      "callbacks": [
+        "label"
+      ],
+      "selected": null,
+      "ids": [
+        "icon",
+        "rectangle",
+        "svg",
+        "marker",
+        "label"
+      ]
+    },
+    "sameGraphics": true,
+    "samePosition": true,
+    "refreshed": true
+  },
+  "updated": {
+    "status": {
+      "requested": "strict-2d",
+      "effective": "strict-2d",
+      "reason": "active",
+      "issues": [],
+      "phase": "active",
+      "guarantees": {
+        "crossLayer": true,
+        "sharedSlots": true,
+        "hitCompleteness": "complete"
+      },
+      "objects": [
+        {
+          "id": "icon",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 0
+          },
+          "reasons": []
+        },
+        {
+          "id": "rectangle",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "effective": {
+            "layerOrder": 0,
+            "pickPriority": 0,
+            "orderIndex": 1
+          },
+          "reasons": []
+        },
+        {
+          "id": "svg",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "effective": {
+            "layerOrder": 1,
+            "pickPriority": 0,
+            "orderIndex": 2
+          },
+          "reasons": []
+        },
+        {
+          "id": "marker",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "effective": {
+            "layerOrder": 2,
+            "pickPriority": 10,
+            "orderIndex": 3
+          },
+          "reasons": []
+        },
+        {
+          "id": "label",
+          "phase": "active",
+          "configured": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "effective": {
+            "layerOrder": 3,
+            "pickPriority": 0,
+            "orderIndex": 4
+          },
+          "reasons": []
+        }
+      ],
+      "resources": {
+        "auxiliaryViewers": 1,
+        "captures": 89
+      }
+    },
+    "center": {
+      "roots": [
+        "marker",
+        "icon",
+        "rectangle"
+      ],
+      "completeness": "native-limited"
+    },
+    "text": "II\nII",
+    "height": 455.99999999926706,
+    "font": "italic 32px monospace",
+    "scale": 1.4,
+    "clicks": [],
+    "callbacks": [],
+    "selected": null,
+    "ids": [
+      "icon",
+      "rectangle",
+      "svg",
+      "marker",
+      "label"
+    ],
+    "preparing": {
+      "status": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "preparing",
+        "issues": [],
+        "phase": "preparing",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "rectangle",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          },
+          {
+            "id": "svg",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          },
+          {
+            "id": "marker",
+            "phase": "active",
+            "configured": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "effective": {
+              "layerOrder": 2,
+              "pickPriority": 10,
+              "orderIndex": 3
+            },
+            "reasons": []
+          },
+          {
+            "id": "label",
+            "phase": "preparing",
+            "configured": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "effective": {
+              "layerOrder": 3,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 88
+        }
+      },
+      "center": {
+        "roots": [
+          "marker",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      },
+      "text": "II\nII",
+      "height": 455.99999999926706,
+      "font": "italic 32px monospace",
+      "scale": 1.4,
+      "clicks": [],
+      "callbacks": [],
+      "selected": null,
+      "ids": [
+        "icon",
+        "rectangle",
+        "svg",
+        "marker",
+        "label"
+      ]
+    },
+    "whitePixel": [
+      518,
+      204
+    ],
+    "background": [
+      492,
+      189
+    ],
+    "pick": {
+      "roots": [
+        "label"
+      ],
+      "completeness": "native-limited"
+    }
+  },
+  "remainingCanvases": 0,
+  "pass": true
+}

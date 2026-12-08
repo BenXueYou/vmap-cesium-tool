@@ -44,3 +44,11 @@ pnpm exec vue-tsc --noEmit -p playground/ordering/polyline-integration/tsconfig.
 PNG 是实际页面截图，点击使用 Playwright 的真实鼠标输入。结果记录状态、候选根、回调、源码哈希及清理画布数。[机器结果](evidence/results.json)。环境为 Chrome 158、Cesium 1.134.1、640×480/DPR1、默认二维投影与椭球。原生材质对照在主场景和捕获场景都关闭 OIT 的相同条件下进行，逐行对比材质颜色和边缘像素。准备期间实例删除及迟到捕获结果隔离也已验证。
 
 尚未验收：其他投影和 DPR、跨浏览器、多服务浏览器、旧显式几何平面组合像素、外部 CallbackProperty 闭包状态回滚、任意高度/分类/距离/深度组合、上下文恢复、容量及跨类型完整编辑手势。本票保留唯一编辑内核；跨类型完整编辑验收仍属后续票据。
+
+## 工程检查与审查
+
+- 公共单文件 67 项通过；Polyline 编辑、Mark 编辑、兼容适配、高亮和成员生命周期相关 6 文件/88 项通过。未增加第二套编辑实现。
+- 最终完整 `pnpm test`：根组件 42 文件/308 项通过，13 个既有嵌入 playground 套件仍加载失败（12 个不是 Vitest 套件、1 个缺少其本地 Playwright 依赖），全仓测试没有通过。
+- 全仓 `vue-tsc` 仍为 993 条既有诊断，本票目录和 src 无诊断；范围类型检查、库构建及生成 dist 声明消费者检查通过。原始日志在本地 `.scratch/overlay-layer-order-ten-slots/evidence/07-*.txt`。
+- 最终 Polyline 浏览器运行于 2026-12-08 11:03:26（Asia/Shanghai）结束，pass=true、pageerror=0、清理后附着 canvas=0。Marker、SVG、Label 的完整浏览器回归均通过，机器结果分别为 [Marker](evidence/regressions/marker.json)、[SVG](evidence/regressions/svg.json)、[Label](evidence/regressions/label.json)，对应截图保存在本地 tracker evidence 的 `07-*-regression-final` 目录。
+- [双轴审查](REVIEW.md)：Standards 无硬性违反（一个非阻断维护建议），Spec 发现的 P2 对象回退状态问题已修复并复验，两轴未解决阻断项均为 0。
