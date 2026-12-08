@@ -220,9 +220,10 @@ class OverlayOrderingManager {
     const key = JSON.stringify(status);
     if (this.lastStatus === key) return;
     this.lastStatus = key;
-    this.statusListeners.forEach((listener) =>
-      listener(status),
-    );
+    this.statusListeners.forEach(listener => {
+      try { listener(status); }
+      catch (error) { console.warn("[OverlayOrdering] status listener failed:", error); }
+    });
   }
 
   attach(owner: symbol, entity: Cesium.Entity, options: OrderedEntityOptions): () => void {
@@ -333,25 +334,30 @@ class OverlayOrderingManager {
         zIndex: String(index + 1),
       });
       host.append(plane.host);
-      plane.viewer = new Cesium.Viewer(plane.host, {
-        baseLayer: false,
-        skyBox: false,
-        skyAtmosphere: false,
-        baseLayerPicker: false,
-        geocoder: false,
-        homeButton: false,
-        sceneModePicker: false,
-        navigationHelpButton: false,
-        fullscreenButton: false,
-        animation: false,
-        timeline: false,
-        infoBox: false,
-        selectionIndicator: false,
-        sceneMode: Cesium.SceneMode.SCENE2D,
-        mapProjection: this.viewer.scene.mapProjection,
-        useDefaultRenderLoop: false,
-        contextOptions: { webgl: { alpha: false } },
-      });
+      try {
+        plane.viewer = new Cesium.Viewer(plane.host, {
+          baseLayer: false,
+          skyBox: false,
+          skyAtmosphere: false,
+          baseLayerPicker: false,
+          geocoder: false,
+          homeButton: false,
+          sceneModePicker: false,
+          navigationHelpButton: false,
+          fullscreenButton: false,
+          animation: false,
+          timeline: false,
+          infoBox: false,
+          selectionIndicator: false,
+          sceneMode: Cesium.SceneMode.SCENE2D,
+          mapProjection: this.viewer.scene.mapProjection,
+          useDefaultRenderLoop: false,
+          contextOptions: { webgl: { alpha: false } },
+        });
+      } catch (error) {
+        this.destroyPlane(layerOrder, plane);
+        throw error;
+      }
       const scene = plane.viewer.scene;
       const requestUpperRender = scene.requestRender.bind(scene);
       // 辅助场景的异步几何/纹理完成也唤醒主场景的 requestRender 模式。
@@ -383,6 +389,10 @@ class OverlayOrderingManager {
   private releaseUnusedPlane(layerOrder: number): void {
     const plane = this.planes.get(layerOrder);
     if (!plane || [...this.registrations.values()].some(({ entry }) => entry.layerOrder === layerOrder)) return;
+    this.destroyPlane(layerOrder, plane);
+  }
+
+  private destroyPlane(layerOrder: number, plane: Plane): void {
     this.planes.delete(layerOrder);
     plane.icons?.destroy();
     if (plane.viewer) destroyAuxiliaryViewer(plane.viewer);
@@ -678,7 +688,8 @@ class OverlayOrderingManager {
 
   onStatus(listener: (status: OverlayOrderingStatus) => void): () => void {
     this.statusListeners.add(listener);
-    listener(this.status());
+    try { listener(this.status()); }
+    catch (error) { this.statusListeners.delete(listener); throw error; }
     return () => { this.statusListeners.delete(listener); };
   }
 

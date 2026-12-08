@@ -98,7 +98,7 @@ ordering.destroy(); // 同时移除本会话订阅和暂停令牌，幂等
 直接更换 Graphics、Graphics.show 和其他 Property 会同步；
 解绑恢复被接管的原 Property，接管后明确更新的可见性保留最新值。
 也可用 `updateSourceVisibility(entity, property)` 同时更新实体上被接管 Graphics 的显示资格。
-**删除原实体前先 detach**，不得让登记继续引用已由业务移除的逻辑对象。
+可主动调用 detach。已登记 Entity 或逻辑根从登记时所在的 EntityCollection 移除时，会话自动解绑。
 同一 Entity 不允许重复登记；其他会话不能更新其顺序。
 `root` 为显式逻辑根，默认 entity；根和子实体/备份纹理分别登记，候选按根去重。
 备份必须使用与原对象一致的顺序及交互元数据。
@@ -169,6 +169,8 @@ status 表示模式/能力，不是所有几何纹理的 ready 保证。
 当同一 Viewer 有统一分层覆盖物时，OverlayService 共用一个点击处理器和同一份候选顺序。各服务的
 `onOverlayClick` 订阅都能读取该次候选，第一项由其所属服务处理选中与覆盖物自身的点击回调。
 仅有旧对象的服务也会参与混合拾取。独立的 `createOverlayOrdering` 会话继续提供旧平面候选及事件。
+混合候选的 `status` 描述统一分层。服务拥有旧会话时，`status.legacy` 与 `getStatus().legacy` 也提供旧会话状态。
+独立旧会话的状态从该会话查询。
 点击防抖和 selectable 继续生效；
 最高交互组不允许选中时不会穿透选择较低组。
 仅一个服务拥有某根实体，所以不会同时回调图标与底下设备。

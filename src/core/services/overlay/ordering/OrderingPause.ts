@@ -3,6 +3,13 @@ import type { Viewer } from "cesium";
 function createPauseState() {
   const tokens = new Set<symbol>();
   const listeners = new Set<(paused: boolean) => void>();
+  const notify = (paused: boolean) => {
+    for (const listener of [...listeners]) {
+      if (!listeners.has(listener)) continue;
+      try { listener(paused); }
+      catch (error) { console.warn("[OverlayOrdering] pause listener failed:", error); }
+    }
+  };
   return {
     get paused() { return tokens.size > 0; },
     listen(listener: (paused: boolean) => void) {
@@ -12,9 +19,9 @@ function createPauseState() {
     suspend() {
       const token = Symbol();
       tokens.add(token);
-      if (tokens.size === 1) listeners.forEach(listener => listener(true));
+      if (tokens.size === 1) notify(true);
       return () => {
-        if (tokens.delete(token) && !tokens.size) listeners.forEach(listener => listener(false));
+        if (tokens.delete(token) && !tokens.size) notify(false);
       };
     },
   };

@@ -290,8 +290,10 @@ export function mergeOverlayEditOptions(
  * ```
  */
 export class OverlayService {
-  private static readonly viewerServices = new WeakMap<Viewer, Set<OverlayService>>();
-  private static readonly viewerClickHandlers = new WeakMap<Viewer, Cesium.ScreenSpaceEventHandler>();
+  private static readonly viewerInteractions = new WeakMap<Viewer, {
+    services: Set<OverlayService>;
+    handler: Cesium.ScreenSpaceEventHandler;
+  }>();
   private static nextId = 1;
   private viewer: Viewer;
   private overlays: Map<string, OverlayInstance> = new Map();
@@ -401,9 +403,6 @@ export class OverlayService {
     }
     this.setupClickHandler();
     this.setupCameraHoverLifecycle();
-    let services = OverlayService.viewerServices.get(viewer);
-    if (!services) OverlayService.viewerServices.set(viewer, services = new Set());
-    services.add(this);
   }
 
   /**
@@ -718,7 +717,14 @@ export class OverlayService {
 
   pickOverlays(position: Cesium.Cartesian2) {
     const layers = findTenSlotOrdering(this.viewer);
-    return layers ? this.pickLayerOverlays(layers, position, 'click') : this.requireOrdering().pickOverlays(position);
+    if (!layers?.hasRegistrations() && this.ordering) return this.ordering.pickOverlays(position);
+    if (!layers) return this.requireOrdering().pickOverlays(position);
+    const result = this.pickLayerOverlays(layers, position, 'click');
+    return { ...result, status: this.withOwnedLegacyStatus(result.status) };
+  }
+
+  private withOwnedLegacyStatus(status: OrderedOverlayPick['status']) {
+    return this.ordering ? { ...status, legacy: this.ordering.getStatus() } : status;
   }
 
   onOverlayClick(listener: (event: OrderedOverlayClick) => void): () => void {
@@ -2635,21 +2641,25 @@ export class OverlayService {
    */
   private setupClickHandler(): void {
     const viewer = this.viewer;
-    if (OverlayService.viewerClickHandlers.has(viewer)) return;
+    const shared = OverlayService.viewerInteractions.get(viewer);
+    if (shared) {
+      shared.services.add(this);
+      return;
+    }
+    const services = new Set([this]);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
-    OverlayService.viewerClickHandlers.set(viewer, handler);
+    OverlayService.viewerInteractions.set(viewer, { services, handler });
     handler.setInputAction((click: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
       if (getOrderingPause(viewer).paused) return;
-      const services = OverlayService.viewerServices.get(viewer)!;
       const layers = findTenSlotOrdering(viewer);
-      if (layers) {
+      if (layers?.hasRegistrations()) {
         const service = services.values().next().value!;
         const result = service.pickLayerOverlays(layers, click.position, 'click');
         const winner = result.candidates[0]?.root as OverlayEntity | undefined;
         for (const service of [...services]) {
           if (!services.has(service)) continue;
-          service.emitOrderedClick(result, click.position);
-          service.selectPointerTarget(winner);
+          service.emitOrderedClick({ ...result, status: service.withOwnedLegacyStatus(result.status) }, click.position);
+          service.selectPointerTarget(() => winner);
         }
       } else {
         for (const service of [...services]) {
@@ -2662,27 +2672,29 @@ export class OverlayService {
   private handleLegacyPointerClick(position: Cesium.Cartesian2): void {
     const result = this.ordering?.pickOverlays(position);
     if (result) this.emitOrderedClick(result, position);
-    if (!this.isPointerSelectionInteractionAvailable()) return;
-    const now = Date.now();
-    if (now - this.lastClickPickAt < this.picking.clickDebounceMs) return;
-    this.lastClickPickAt = now;
-    const winner = result ? result.candidates[0]?.root as OverlayEntity | undefined : this.pickOverlayEntity(position, 'click');
-    this.handlePointerSelectionClick(winner && this.entityOverlayMap.has(winner) ? winner : null);
+    this.selectPointerTarget(() => result ? result.candidates[0]?.root as OverlayEntity | undefined : this.pickOverlayEntity(position, 'click'));
   }
 
   private emitOrderedClick(result: ReturnType<OverlayOrderingSession['pickOverlays']>, position: Cesium.Cartesian2): void {
-    this.layerClickListeners.forEach(listener => listener({
-      ...result, position, candidates: result.candidates.map(entry => ({
-        ...entry, interaction: entry.interaction && { ...entry.interaction },
-      })),
-    }));
+    this.layerClickListeners.forEach(listener => {
+      try {
+        listener({
+          ...result, position, candidates: result.candidates.map(entry => ({
+            ...entry, interaction: entry.interaction && { ...entry.interaction },
+          })),
+        });
+      } catch (error) {
+        console.warn('[OverlayService] ordering click listener failed:', error);
+      }
+    });
   }
 
-  private selectPointerTarget(winner?: OverlayEntity): void {
+  private selectPointerTarget(resolveTarget: () => OverlayEntity | null | undefined): void {
     if (!this.isPointerSelectionInteractionAvailable()) return;
     const now = Date.now();
     if (now - this.lastClickPickAt < this.picking.clickDebounceMs) return;
     this.lastClickPickAt = now;
+    const winner = resolveTarget();
     this.handlePointerSelectionClick(winner && this.entityOverlayMap.has(winner) ? winner : null);
   }
 
@@ -2811,7 +2823,7 @@ export class OverlayService {
   ): OverlayEntity | null {
     if (getOrderingPause(this.viewer).paused) return null;
     const layers = findTenSlotOrdering(this.viewer);
-    if (layers) {
+    if (layers?.hasRegistrations()) {
       const first = this.pickLayerOverlays(layers, windowPosition, reason).candidates[0]?.root as OverlayEntity | undefined;
       return first && this.entityOverlayMap.has(first) ? first : null;
     }
@@ -2843,9 +2855,9 @@ export class OverlayService {
   private pickLayerOverlays(layers: NonNullable<ReturnType<typeof findTenSlotOrdering>>,
     position: Cesium.Cartesian2, reason: 'click' | 'hover'): OrderedOverlayPick {
     const legacyOrdering = findLegacyOrdering(this.viewer);
-    const status = { ...layers.status(), ...(legacyOrdering && { legacy: legacyOrdering.status() }) };
+    const status = layers.status();
     if (status.reason === 'suspended') return { candidates: [], completeness: 'native-limited' as const, status };
-    const services = OverlayService.viewerServices.get(this.viewer) ?? [this];
+    const services = OverlayService.viewerInteractions.get(this.viewer)?.services ?? [this];
     const owners = [...services];
     const candidates = layers.pick(position, reason);
     const legacy = legacyOrdering?.pick(position);
@@ -2856,15 +2868,21 @@ export class OverlayService {
       return source.isShowing && source.isAvailable(this.viewer.clock.currentTime)
         && (reason === 'hover' ? !!source._hoverHighlight : !owner || owner.isOverlaySelectable(source));
     });
-    const native = resolveOverlayPickCandidates(this.safeDrillPick(position), {
+    // Use each owner's original pick footprint and limit for its native candidates.
+    const picksByFootprint = new Map<string, ReturnType<OverlayService['safeDrillPick']>>();
+    const nativePicks = owners.flatMap(service => {
+      const { drillLimit, pickWidth, pickHeight } = service.picking;
+      const footprint = `${drillLimit}/${pickWidth}/${pickHeight}`;
+      const picks = picksByFootprint.get(footprint) ?? service.safeDrillPick(position);
+      picksByFootprint.set(footprint, picks);
+      return picks.flatMap((picked, rank) => {
+        const resolved = service.resolvePickedOverlayRoot(picked);
+        return resolved ? [{ resolved, rank }] : [];
+      });
+    }).sort((left, right) => left.rank - right.rank);
+    const native = resolveOverlayPickCandidates(nativePicks, {
       reason,
-      resolveRoot: picked => {
-        for (const service of owners) {
-          const root = service.resolvePickedOverlayRoot(picked);
-          if (root) return root;
-        }
-        return null;
-      },
+      resolveRoot: pick => pick.resolved,
       isEligible: ({ root }, reason) => root.isShowing && root.isAvailable(this.viewer.clock.currentTime)
         && (reason === 'hover' ? !!root._hoverHighlight : this.isOverlaySelectable(root)),
     }).filter(candidate => !legacyRegistered.has(candidate.root)).map(candidate => ({
@@ -3659,12 +3677,11 @@ export class OverlayService {
    * 销毁服务
    */
   destroy(): void {
-    const services = OverlayService.viewerServices.get(this.viewer);
-    services?.delete(this);
-    if (services?.size === 0) {
-      OverlayService.viewerClickHandlers.get(this.viewer)?.destroy();
-      OverlayService.viewerClickHandlers.delete(this.viewer);
-      OverlayService.viewerServices.delete(this.viewer);
+    const shared = OverlayService.viewerInteractions.get(this.viewer);
+    shared?.services.delete(this);
+    if (shared?.services.size === 0) {
+      shared.handler.destroy();
+      OverlayService.viewerInteractions.delete(this.viewer);
     }
     if (this.overlayEditState) {
       const state = this.overlayEditState;

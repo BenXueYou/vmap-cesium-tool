@@ -19,7 +19,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 1,
+        "contextsLost": 0
       }
     },
     {
@@ -37,7 +39,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 1,
+        "contextsLost": 0
       }
     },
     {
@@ -71,7 +75,9 @@
         "cameraStart": 3,
         "cameraEnd": 3,
         "webgl": 2,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 2,
+        "contextsLost": 0
       }
     },
     {
@@ -139,6 +145,18 @@
       ]
     },
     {
+      "name": "reorder-during-pause-false",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
       "name": "paused-false",
       "value": []
     },
@@ -189,7 +207,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 2,
+        "contextsLost": 1
       }
     },
     {
@@ -223,7 +243,9 @@
         "cameraStart": 3,
         "cameraEnd": 3,
         "webgl": 2,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 3,
+        "contextsLost": 1
       }
     },
     {
@@ -291,6 +313,18 @@
       ]
     },
     {
+      "name": "reorder-during-pause-true",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
       "name": "paused-true",
       "value": []
     },
@@ -341,7 +375,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 3,
+        "contextsLost": 2
       }
     },
     {
@@ -357,7 +393,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 3,
+        "contextsLost": 2
       }
     },
     {
@@ -388,7 +426,7 @@
         "reason": "unsupported",
         "issues": [
           "initial:prepare-failed",
-          "prepare-failed:RuntimeError: The browser supports WebGL, but initialization failed.\nError\n    at new RuntimeError (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:10806:11)\n    at getWebGLContext (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:75150:11)\n    at new Context (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:74901:90)\n    at new Scene4 (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:230810:21)\n    at new CesiumWidget (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:236192:19)\n    at new Viewer (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:258923:24)\n    at new TenSlotRenderer (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotRenderer.ts?t=1796726041128:25:21)\n    at TenSlotOrdering.prepare (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726041128:532:25)\n    at TenSlotOrdering.afterFrame (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726041128:516:46)\n    at http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726041128:37:14"
+          "prepare-failed:RuntimeError: The browser supports WebGL, but initialization failed.\nError\n    at new RuntimeError (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:10806:11)\n    at getWebGLContext (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:75150:11)\n    at new Context (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:74901:90)\n    at new Scene4 (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:230810:21)\n    at new CesiumWidget (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:236192:19)\n    at new Viewer (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:258923:24)\n    at new TenSlotRenderer (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotRenderer.ts?t=1796726041128:25:21)\n    at TenSlotOrdering.prepare (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726720702:545:25)\n    at TenSlotOrdering.afterFrame (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726720702:529:46)\n    at http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726720702:37:14"
         ],
         "phase": "fallback",
         "guarantees": {
@@ -436,7 +474,9 @@
         "cameraStart": 1,
         "cameraEnd": 1,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 4,
+        "contextsLost": 3
       }
     },
     {
@@ -452,7 +492,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 4,
+        "contextsLost": 3
       }
     },
     {
@@ -464,6 +506,25 @@
     },
     {
       "name": "failed-replacement-preserves-frame",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "decoded-replacement-capture-failed",
+      "value": {
+        "result": "draw",
+        "sourcePreserved": true
+      }
+    },
+    {
+      "name": "capture-failure-preserves-frame",
       "value": {
         "center": [
           255,
@@ -557,7 +618,9 @@
         "cameraStart": 1,
         "cameraEnd": 1,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 5,
+        "contextsLost": 4
       }
     },
     {
@@ -573,7 +636,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 5,
+        "contextsLost": 4
       }
     },
     {
@@ -620,7 +685,9 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 6,
+        "contextsLost": 5
       }
     },
     {
@@ -655,7 +722,15 @@
         "cameraStart": 0,
         "cameraEnd": 0,
         "webgl": 1,
-        "detachedWebgl": 0
+        "detachedWebgl": 0,
+        "contextsCreated": 7,
+        "contextsLost": 6
+      }
+    },
+    {
+      "name": "viewer-destroyed",
+      "value": {
+        "attachedCanvases": 0
       }
     }
   ],

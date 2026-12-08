@@ -19,6 +19,14 @@ await page.addInitScript(() => {
     if (context && kind.startsWith("webgl")) window.contexts.add(context);
     return context;
   };
+  const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (source, ...args) {
+    if (window.rejectWorkerRead && [...window.contexts].slice(1)
+      .some(context => context.canvas === source && !context.isContextLost())) {
+      throw new Error("test: auxiliary capture rejected");
+    }
+    return drawImage.call(this, source, ...args);
+  };
 });
 
 const call = (method, ...args) => page.evaluate(({ method, args }) => window.sharedViewer[method](...args), { method, args });
@@ -38,7 +46,11 @@ async function resources(name) {
     for (let frame = 0; frame < 8; frame++) await new Promise(requestAnimationFrame);
   });
   const state = await loadState();
-  record(name, state);
+  const observed = await page.evaluate(() => ({
+    contextsCreated: window.contexts.size,
+    contextsLost: [...window.contexts].filter(context => context.isContextLost()).length,
+  }));
+  record(name, { ...state, ...observed });
   return state;
 }
 
@@ -106,10 +118,17 @@ try {
     await screenshot(`shared-slot-${reverse}`, reverse ? red : blue, true);
     await click(`same-slot-priority-${reverse}`, ["planes:external", "a:rect,icon,external,native", "b:rect,icon,external,native",
       "old:rect,icon,external,native", "click:rect"]);
+    await call("pause", "reorder", "a");
+    await call("order", "b", "rect", -3);
+    await call("resume", "reorder");
+    await call("settle", "b");
+    await screenshot(`reorder-during-pause-${reverse}`, red);
+    assert.deepEqual((await call("picks", "a")).slice(0, 2), [{ id: "icon", layer: -1 }, { id: "rect", layer: -3 }]);
     await call("pause", "legacy");
     await call("pause", "service", "a");
     assert.equal((await call("status", "b")).reason, "suspended");
     await click(`paused-${reverse}`, []);
+    await call("order", "b", "rect", 70);
     await call("resume", reverse ? "service" : "legacy");
     assert.equal((await call("status", "b")).reason, "suspended");
     if (reverse) {
@@ -120,7 +139,6 @@ try {
       await call("destroy", "a");
       await call("resume", "service");
     }
-    await call("order", "b", "rect", 70);
     await call("settle", "b");
     await screenshot(`survivor-${reverse}`, blue);
     await call("removeEntity", "rect");
@@ -173,6 +191,13 @@ try {
   record("failed-replacement", replacementFailure);
   assert.equal((await call("status", "a")).phase, "fallback");
   await screenshot("failed-replacement-preserves-frame", red);
+  const replacementUrl = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><path fill="lime" d="M0 0h180v180H0z"/></svg>');
+  await page.evaluate(() => { window.rejectWorkerRead = true; });
+  const captureFailure = await call("replace", "a", "icon", replacementUrl);
+  await page.evaluate(() => { window.rejectWorkerRead = false; });
+  assert.deepEqual(captureFailure, { result: "draw", sourcePreserved: true });
+  record("decoded-replacement-capture-failed", captureFailure);
+  await screenshot("capture-failure-preserves-frame", red);
   await call("icon", "a", "initial-bad-image", "", 100, "/t15-invalid.png");
   assert.equal((await call("settle", "b", "fallback", "initial-bad-image")).objects.find(object => object.id === "rect").phase, "active");
   await call("removeInstance", "a", "initial-bad-image");
@@ -224,7 +249,9 @@ try {
   await click("recreated-click", ["new:icon", "click:icon"]);
   await call("destroy", "new");
   assert.deepEqual(await resources("final-viewer-baseline"), bare);
-  assert.equal(await call("finish"), 0);
+  const attachedCanvases = await call("finish");
+  record("viewer-destroyed", { attachedCanvases });
+  assert.equal(attachedCanvases, 0);
   assert.deepEqual(result.errors, []);
   result.pass = true;
 } catch (error) {

@@ -152,6 +152,7 @@ class TenSlotOrdering {
   private discardRecordRasters(record: RecordEntry): void {
     this.disposeRasters(record.rasters);
     record.rasters = [];
+    record.active = undefined;
     if (this.ready) {
       this.ready.prepared.forEach(rasters => this.disposeRasters(rasters));
       this.ready = undefined;
@@ -181,6 +182,7 @@ class TenSlotOrdering {
   }
 
   hasRoot(entity: Cesium.Entity): boolean { return this.records.has(entity); }
+  hasRegistrations(): boolean { return this.records.size > 0; }
 
   setOrder(owner: symbol, entity: Cesium.Entity, order: Partial<OverlayOrder>): boolean {
     const record = [...this.records.values()].find(record => record.owner === owner
@@ -195,7 +197,6 @@ class TenSlotOrdering {
     record.failure = undefined;
     this.runtimeFailure = undefined;
     // No re-capture for interaction/order metadata. Geometry snapshots stay valid.
-    if (!this.canRender()) record.active = { ...record.requested };
     this.revision++; this.request();
     return true;
   }
@@ -360,6 +361,7 @@ class TenSlotOrdering {
       ...(this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled ? ["source-clustering-unsupported"] : []),
     ];
     const unsupported = objects.some(object => object.reasons.length) || !!this.runtimeFailure || !!environmentReasons.length;
+    const configured = !objects.length && !this.pause.paused && this.mode === "strict-2d";
     const active = this.canRender() && this.presented && !unsupported && this.publishedCamera === this.camera
       && objects.every(object => object.phase === "active");
     const reason = this.pause.paused ? "suspended"
@@ -370,7 +372,7 @@ class TenSlotOrdering {
       requested: this.mode, effective: active ? "strict-2d" : "native", reason,
       issues: objects.flatMap(object => object.reasons.map(reason => `${object.id}:${reason}`))
         .concat(this.runtimeFailure ? [this.runtimeFailure] : [], environmentReasons),
-      phase: active ? "active" : this.canRender() && !unsupported ? "preparing" : "fallback",
+      phase: configured ? "configured" : active ? "active" : this.canRender() && !unsupported ? "preparing" : "fallback",
       guarantees: { crossLayer: active, sharedSlots: active, hitCompleteness: active ? "complete" : "native-limited" },
       objects, resources: { auxiliaryViewers: this.renderer ? 1 : 0, captures: this.renderer?.captures ?? 0 },
     };
@@ -380,7 +382,10 @@ class TenSlotOrdering {
     const status = this.status(), key = JSON.stringify(status);
     if (key === this.lastStatus) return;
     this.lastStatus = key;
-    this.listeners.forEach(listener => listener(status));
+    this.listeners.forEach(listener => {
+      try { listener(status); }
+      catch (error) { console.warn("[OverlayOrdering] status listener failed:", error); }
+    });
   }
 
   private rasters(): LayerRaster[] {
@@ -473,7 +478,12 @@ class TenSlotOrdering {
             if (ready.composites.has(record)) record.restoreComposite = ready.composites.get(record);
           });
           this.committing = true;
-          try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
+          try {
+            ready.prepared.forEach((_rasters, record) => {
+              const root = record.requested.root;
+              if (ready.replacements.has(root)) this.imageUpdates.commit(root);
+            });
+          }
           finally { this.committing = false; }
           ready.svgs.forEach(snapshot => snapshot.commitImage());
           ready.captureFailures.forEach((reason, record) => {
@@ -764,7 +774,8 @@ class TenSlotOrdering {
         && interaction?.enabled !== false
         && (this.groups === null || !!interaction && this.groups.includes(interaction.group))
         && (reason === "hover" ? !!root._hoverHighlight : root._selectable ?? !!root._selectableInferred);
-    }).map(record => ({ ...(record.active ?? record.requested) })).sort(compareOverlayOrder);
+    }).map(record => ({ ...(this.canRender() && this.presented ? record.active ?? record.requested : record.requested) }))
+      .sort(compareOverlayOrder);
   }
 
   session(owner: symbol) {
@@ -812,9 +823,11 @@ class TenSlotOrdering {
       setInteractionGroups(groups: readonly string[] | null) { self.groups = groups && [...groups]; self.request(); },
       onStatusChange(listener: (status: OverlayOrderingStatus) => void) {
         assertAlive();
-        self.listeners.add(listener); listener(self.status());
         const remove = () => { self.listeners.delete(listener); };
         cleanups.add(remove);
+        self.listeners.add(listener);
+        try { listener(self.status()); }
+        catch (error) { cleanups.delete(remove); remove(); throw error; }
         return () => { cleanups.delete(remove); remove(); };
       },
       suspend() {

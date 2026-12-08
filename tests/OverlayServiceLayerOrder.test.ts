@@ -55,14 +55,37 @@ describe("OverlayService logical layer contract", () => {
     const top = second.addIcon({ id: "top", image: "icon.png", position: [120, 30], layerOrder: -4, onClick: layeredClick });
     const position = new Cesium.Cartesian2();
     const observer = vi.fn();
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const off = first.onOverlayClick(() => { throw new Error("subscriber failed"); });
     first.onOverlayClick(observer);
-    second.onOverlayClick(() => top.remove());
     clicks.forEach(click => click({ position }));
     expect(observer.mock.calls[0][0].candidates.map(({ root }: { root: Cesium.Entity }) => root))
       .toEqual([top.getEntity(), old.getEntity()]);
     expect(nativeClick).not.toHaveBeenCalled();
+    expect(layeredClick).toHaveBeenCalledOnce();
+    expect(warning).toHaveBeenCalled();
+    off();
+    warning.mockRestore();
+    top.remove();
     clicks.forEach(click => click({ position }));
     expect(nativeClick).toHaveBeenCalledOnce();
+    expect(observer).toHaveBeenCalledOnce();
+  });
+
+  it("uses the native owner's pick footprint regardless of which service handles the click", () => {
+    const viewer = sharedViewer();
+    const leader = fixture(false, viewer);
+    const owner = new OverlayService(viewer, { enableHoverHandler: false, picking: { pickWidth: 9 } });
+    services.push(owner);
+    const callback = vi.fn();
+    leader.addIcon({ id: "decorative", image: "icon.png", position: [120, 30], layerOrder: 0, selectable: false });
+    const legacy = owner.addRectangle({ id: "legacy", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), onClick: callback });
+    vi.spyOn(viewer.scene, "drillPick").mockImplementation((_position, _limit, width) => width === 9 ? [{ id: legacy.getEntity() }] : []);
+    const position = new Cesium.Cartesian2();
+    expect(leader.pickOverlays(position).candidates.map(entry => entry.root.id)).toEqual(["legacy"]);
+    expect(owner.pickOverlays(position).candidates.map(entry => entry.root.id)).toEqual(["legacy"]);
+    clicks.forEach(click => click({ position }));
+    expect(callback).toHaveBeenCalledOnce();
   });
 
   it.each([false, true])("shares nested pause tokens with the public plane session (destroy second: %s)", destroySecond => {
