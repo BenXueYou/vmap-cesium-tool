@@ -34,6 +34,37 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([0, -2])("automatically orders both Ring lines as one root at layer %s", layerOrder => {
+    const service = fixture();
+    const ring = service.addRing({ position: [120, 30], radius: 100, layerOrder, selectable: true,
+      interaction: { group: "ring", priority: -100 } });
+    const icon = service.addIcon({ position: [120, 30], image: "icon.png", layerOrder: layerOrder - 1,
+      selectable: true, pickPriority: 50, interaction: { group: "icon", priority: 100 } });
+    expect(service.getOverlay(ring.id)).toBe(ring);
+    expect(service.getOrdering()!.getStatus().objects!.find(value => value.id === ring.id)?.reasons).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root))
+      .toEqual([ring.getEntity(), icon.getEntity()]);
+  });
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER])("rejects invalid Ring layer %s before registration", layerOrder => {
+    const service = fixture();
+    expect(() => service.addRing({ id: "ring", position: [120, 30], radius: 100, layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()).toBeUndefined();
+    expect(service.addRing({ id: "ring", position: [120, 30], radius: 100, layerOrder: 0 }).getMembers()).toHaveLength(2);
+  });
+
+  it.each([{}, { selectable: false, onClick: () => {} }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "retains original Ring click eligibility %j with a legacy ordering session", eligibility => {
+      const service = fixture(true);
+      const options = { position: [120, 30] as [number, number], radius: 100, ...eligibility };
+      const legacy = service.addRing(options);
+      const ordered = service.addRing({ ...options, layerOrder: -1 });
+      const candidates = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      const selectable = eligibility.selectable ?? ("onClick" in eligibility || "clickHighlight" in eligibility);
+      expect(candidates).toEqual(selectable ? [ordered.getEntity(), legacy.getEntity()] : []);
+      expect(service.getOrdering()!.getStatus().objects!.find(value => value.id === ordered.id)?.reasons).toEqual([]);
+    });
+
   it.each([0, -2])("registers both thick Rectangle members under one eligible root at layer %s", layerOrder => {
     const service = fixture();
     const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),

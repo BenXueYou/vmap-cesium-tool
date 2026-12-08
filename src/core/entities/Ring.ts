@@ -1,6 +1,6 @@
 import * as Cesium from 'cesium';
 import type { Viewer, Entity, Color } from 'cesium';
-import { BaseOverlay, type BaseOverlayOptions, type OverlayPosition } from './BaseOverlay';
+import { BaseOverlay, type BaseOverlayOptions, type OverlayEntity, type OverlayPosition } from './BaseOverlay';
 
 /**
  * Ring 配置选项
@@ -87,25 +87,13 @@ export class Ring extends BaseOverlay {
    * 创建发光圆环
    */
   private createRing(options: RingOptions): void {
-    const position = this.toCartesian3(options.position)!;
-    const carto = Cesium.Cartographic.fromCartesian(position);
-    const clampToGround = options.clampToGround ?? true;
-    const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
-    const heightMeters = clampToGround ? groundHeightEpsilon : (carto.height ?? 0);
-    const segments = options.segments ?? 128;
+    const { carto, clampToGround, groundHeightEpsilon, segments, ringPositions } = this.geometry(options);
     const width = options.width ?? 8;
     const glowPower = Math.max(0, Math.min(options.glowPower ?? 0.25, 1));
     const showInnerLine = options.showInnerLine ?? true;
 
-    // 生成圆环顶点
-    const ringPositions = this.generateCirclePositions(carto, options.radius, heightMeters, segments);
-
     // 创建外层发光材质
-    const glowColor = this.resolveColor(options.color, Cesium.Color.CYAN);
-    const glowMaterial = new Cesium.PolylineGlowMaterialProperty({
-      color: glowColor,
-      glowPower,
-    });
+    const glowMaterial = this.glowMaterial(options);
 
     // 创建外层发光折线
     this.entity.polyline = new Cesium.PolylineGraphics({
@@ -131,7 +119,8 @@ export class Ring extends BaseOverlay {
         },
       });
 
-      (this.entity as any)._innerEntity = this.innerEntity;
+      if (options.layerOrder !== undefined) this.innerEntity.parent = this.entity;
+      (this.entity as OverlayEntity)._innerEntity = this.innerEntity;
     }
 
     // 保存元数据
@@ -140,6 +129,35 @@ export class Ring extends BaseOverlay {
     (this.entity as any)._ringSegments = segments;
     (this.entity as any)._ringGlowPower = glowPower;
     (this.entity as any)._groundHeightEpsilon = groundHeightEpsilon;
+  }
+
+  private geometry(options: RingOptions) {
+    const position = this.toCartesian3(options.position);
+    const carto = position && Cesium.Cartographic.fromCartesian(position);
+    const clampToGround = options.clampToGround ?? true;
+    const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
+    const heightMeters = clampToGround ? groundHeightEpsilon : (carto?.height ?? 0);
+    const segments = options.segments ?? 128;
+    if (options.layerOrder !== undefined
+      && (!carto || !Number.isFinite(carto.longitude) || !Number.isFinite(carto.latitude)
+        || !Number.isFinite(heightMeters) || !Number.isFinite(options.radius) || options.radius <= 0
+        || !Number.isSafeInteger(segments) || segments < 3)) {
+      throw new RangeError('Ring requires a finite center and height, a positive radius, and at least three integer segments');
+    }
+    const ringPositions = this.generateCirclePositions(carto!, options.radius, heightMeters, segments);
+    return { carto, clampToGround, groundHeightEpsilon, segments, ringPositions };
+  }
+
+  private glowMaterial(options: RingOptions): Cesium.PolylineGlowMaterialProperty {
+    const glowPower = Math.max(0, Math.min(options.glowPower ?? 0.25, 1));
+    const width = options.width ?? 8;
+    if (options.layerOrder !== undefined && (!Number.isFinite(glowPower) || !Number.isFinite(width) || width <= 0)) {
+      throw new RangeError('Ring requires a finite glow power and a positive width');
+    }
+    return new Cesium.PolylineGlowMaterialProperty({
+      color: this.resolveColor(options.color, Cesium.Color.CYAN),
+      glowPower,
+    });
   }
 
   /**
@@ -221,7 +239,11 @@ export class Ring extends BaseOverlay {
    * 更新 Ring 配置
    */
   update(options: Partial<RingOptions>): void {
-    if (this.destroyed || !this.entity.polyline) return;
+    if (this.destroyed || !this.entity.polyline || !this.isViewerAvailable()) return;
+    if (this.options.layerOrder !== undefined) {
+      this.updateOrdered(options, this.entity.polyline);
+      return;
+    }
 
     this.ringOptions = { ...this.ringOptions, ...options };
 
@@ -279,6 +301,99 @@ export class Ring extends BaseOverlay {
         this.innerEntity.show = options.show;
       }
     }
+  }
+
+  private updateOrdered(options: Partial<RingOptions>, main: Cesium.PolylineGraphics): void {
+    // Prepare both strokes before publishing any changes or notifying membership listeners.
+    const next = { ...this.ringOptions, ...options, layerOrder: this.options.layerOrder };
+    const shape = options.position !== undefined || options.radius !== undefined || options.segments !== undefined
+      || options.clampToGround !== undefined || options.groundHeightEpsilon !== undefined ? this.geometry(next) : undefined;
+    const width = next.width ?? 8;
+    if (!Number.isFinite(width) || width <= 0) throw new RangeError('Ring requires a positive width');
+    const glow = options.color !== undefined || options.glowPower !== undefined ? this.glowMaterial(next) : undefined;
+    const previous = this.innerEntity;
+    const visible = options.showInnerLine ?? !!previous;
+    const material = visible && (!previous || [
+      options.lineColor, options.lineStyle, options.lineMaterialMode, options.stripeRepeat,
+      options.dashLength, options.dashPattern, options.gapColor,
+    ].some(value => value !== undefined)) ? this.createLineMaterial(next) : undefined;
+
+    let inner = visible ? previous : undefined;
+    if (visible && !inner) {
+      inner = this.viewer.entities.add({
+        parent: this.entity,
+        polyline: {
+          positions: shape ? new Cesium.ConstantProperty(shape.ringPositions) : main.positions,
+          width: Math.max(1, width - 2),
+          clampToGround: shape ? new Cesium.ConstantProperty(shape.clampToGround) : main.clampToGround,
+          material,
+          zIndex: 1,
+        },
+      });
+    }
+
+    this.ringOptions = next;
+    this.innerEntity = inner;
+    const root = this.entity as OverlayEntity;
+    root._innerEntity = inner;
+    const line = inner?.polyline;
+    if (shape) {
+      main.positions = new Cesium.ConstantProperty(shape.ringPositions);
+      main.clampToGround = new Cesium.ConstantProperty(shape.clampToGround);
+      if (line) {
+        line.positions = main.positions;
+        line.clampToGround = main.clampToGround;
+      }
+      Object.assign(root, {
+        _centerCartographic: shape.carto, _outerRadius: next.radius,
+        _ringSegments: shape.segments, _groundHeightEpsilon: shape.groundHeightEpsilon,
+      });
+    }
+    if (options.width !== undefined) {
+      main.width = new Cesium.ConstantProperty(width);
+      if (line) line.width = new Cesium.ConstantProperty(Math.max(1, width - 2));
+    }
+    if (glow) {
+      main.material = glow;
+      Object.assign(root, { _ringGlowPower: glow.glowPower?.getValue(this.viewer.clock.currentTime) });
+    }
+    if (line && material && inner === previous) line.material = material;
+    if (options.show !== undefined) this.setVisible(options.show);
+    if (previous !== inner) {
+      if (previous) this.detachInner(previous);
+      this.notifyMembersChanged();
+    }
+  }
+
+  /** @internal Restore the committed options and member identity after capture fails. */
+  captureOrderingRollback(): () => void {
+    const options = this.ringOptions, inner = this.innerEntity;
+    const root = this.entity as OverlayEntity;
+    const metadata = root as OverlayEntity & {
+      _centerCartographic?: Cesium.Cartographic;
+      _outerRadius?: number;
+      _ringSegments?: number;
+      _groundHeightEpsilon?: number;
+      _ringGlowPower?: number;
+    };
+    const { _centerCartographic, _outerRadius, _ringSegments, _groundHeightEpsilon, _ringGlowPower } = metadata;
+    return () => {
+      this.ringOptions = options;
+      Object.assign(root, { _centerCartographic, _outerRadius, _ringSegments, _groundHeightEpsilon, _ringGlowPower });
+      if (this.innerEntity === inner) return;
+      if (this.innerEntity) this.detachInner(this.innerEntity);
+      this.innerEntity = root._innerEntity = inner;
+      if (inner) {
+        inner.parent = root;
+        if (!this.viewer.entities.contains(inner)) this.viewer.entities.add(inner);
+      }
+      this.notifyMembersChanged();
+    };
+  }
+
+  private detachInner(inner: Entity): void {
+    if (inner.parent === this.entity) inner.parent = undefined;
+    if (this.isViewerAvailable() && this.viewer.entities.contains(inner)) this.viewer.entities.remove(inner);
   }
 
   /**
@@ -384,8 +499,9 @@ export class Ring extends BaseOverlay {
 
     // 移除内层实体
     if (this.innerEntity) {
-      this.viewer.entities.remove(this.innerEntity);
+      this.detachInner(this.innerEntity);
       this.innerEntity = undefined;
+      (this.entity as OverlayEntity)._innerEntity = undefined;
     }
 
     // 调用父类方法移除 Entity

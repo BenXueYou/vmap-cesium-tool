@@ -425,11 +425,13 @@ export class OverlayService {
       const configuration = rootEntity._orderingOptions;
       if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
         || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg' || rootEntity._overlayType === 'label'
-        || rootEntity._overlayType === 'polyline' || rootEntity._overlayType === 'polygon' || rootEntity._overlayType === 'circle')) {
+        || rootEntity._overlayType === 'polyline' || rootEntity._overlayType === 'polygon' || rootEntity._overlayType === 'circle' || rootEntity._overlayType === 'ring')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
-          if (overlay instanceof Polygon || overlay instanceof Circle || overlay instanceof Rectangle) return this.captureCompositeGeometryOrderingRollback(overlay);
+          if (overlay instanceof Polygon || overlay instanceof Circle || overlay instanceof Rectangle || overlay instanceof Ring) {
+            return this.captureCompositeGeometryOrderingRollback(overlay);
+          }
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
           const restorePolyline = overlay instanceof Polyline ? overlay.captureOrderingRollback() : undefined;
@@ -473,7 +475,7 @@ export class OverlayService {
     }
   }
 
-  private captureCompositeGeometryOrderingRollback(overlay: Polygon | Circle | Rectangle): (restore: () => void) => boolean {
+  private captureCompositeGeometryOrderingRollback(overlay: Polygon | Circle | Rectangle | Ring): (restore: () => void) => boolean {
     const restoreOptions = overlay.captureOrderingRollback();
     const members = overlay.getMembers().map(member => {
       const entity = member as OverlayEntity;
@@ -2685,7 +2687,7 @@ export class OverlayService {
         if (highlight) this.applyEntityHighlight(rootEntity, highlight);
       }
     }
-    if ((overlay instanceof Polygon || overlay instanceof Circle || overlay instanceof Rectangle) && rootEntity._orderingOptions) {
+    if ((overlay instanceof Polygon || overlay instanceof Circle || overlay instanceof Rectangle || overlay instanceof Ring) && rootEntity._orderingOptions) {
       // A replacement border joins the current state through the same kernel
       // as pointer/API selection, retaining its own unhighlighted style cache.
       this.clickHighlightTargets = this.clickHighlightTargets.filter(entity => !removedMembers.includes(entity));
@@ -3733,8 +3735,13 @@ class RingFactory extends OverlayFactory<Ring, RingOptions> {
   create(options: RingOptions): Ring {
     const opts = { ...options, id: options.id || this.service.generateId('ring') };
     const ring = new Ring(this.viewer, opts);
-    this.viewer.entities.add(ring.getEntity());
-    this.service.registerOverlay(opts.id!, ring);
+    try {
+      this.viewer.entities.add(ring.getEntity());
+      this.service.registerOverlay(opts.id!, ring);
+    } catch (error) {
+      ring.remove();
+      throw error;
+    }
     return ring;
   }
 }

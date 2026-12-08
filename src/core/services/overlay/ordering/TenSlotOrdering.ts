@@ -157,7 +157,7 @@ class TenSlotOrdering {
   private issues(record: RecordEntry): string[] {
     const root = record.overlay.getEntity() as OverlayEntity;
     if ((root._overlayType === "icon" || root._overlayType === "svg" || root._overlayType === "rectangle"
-      || root._overlayType === "marker" || root._overlayType === "label" || root._overlayType === "polyline" || root._overlayType === "polygon" || root._overlayType === "circle")
+      || root._overlayType === "marker" || root._overlayType === "label" || root._overlayType === "polyline" || root._overlayType === "polygon" || root._overlayType === "circle" || root._overlayType === "ring")
       && !this.viewer.entities.contains(root)) return ["source-removed"];
     if (root._overlayType === "circle" && (root.ellipse || root.polygon)) {
       const reasons = [...(record.overlay as Circle).getOrderingLimitations()];
@@ -194,6 +194,20 @@ class TenSlotOrdering {
         reasons.push("unsupported-material:polygon.material");
       }
       return reasons;
+    }
+    if (root._overlayType === "ring") {
+      const reasons: string[] = [];
+      for (const member of record.overlay.getMembers()) {
+        if (!this.viewer.entities.contains(member)) reasons.push("member-removed");
+        if (!member.polyline || entityGraphics.some(key => key !== "polyline" && member[key])) reasons.push("extra-graphics");
+        for (const key of ["material", "depthFailMaterial"] as const) {
+          const material = member.polyline?.[key];
+          if (material && !(material instanceof Cesium.PolylineGlowMaterialProperty
+            || material instanceof Cesium.ColorMaterialProperty || material instanceof Cesium.StripeMaterialProperty
+            || material instanceof Cesium.PolylineDashMaterialProperty)) reasons.push(`unsupported-material:ring.${key}`);
+        }
+      }
+      return [...new Set(reasons)];
     }
     if (root._overlayType === "polyline" && root.polyline) {
       if (record.overlay.getMembers().length !== 1) return ["extra-members"];
@@ -274,7 +288,7 @@ class TenSlotOrdering {
       if (record.version === record.captured && empty) reasons.push("empty-label");
       const active = record.active;
       const type = (record.requested.root as OverlayEntity)._overlayType;
-      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon" || type === "circle" || type === "rectangle";
+      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon" || type === "circle" || type === "rectangle" || type === "ring";
       const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
@@ -498,7 +512,7 @@ class TenSlotOrdering {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
         const type = (root as OverlayEntity)._overlayType;
-        if ((type === "polygon" && root.polygon) || type === "circle" || type === "rectangle") {
+        if ((type === "polygon" && root.polygon) || type === "circle" || type === "rectangle" || type === "ring") {
           const restore = snapshotCompositeGeometryMembers(record.overlay.getMembers(), time);
           const restoreState = record.captureRollback?.();
           composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });

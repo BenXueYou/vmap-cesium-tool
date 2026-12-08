@@ -136,6 +136,10 @@ export class TenSlotRenderer {
       }
       return { mirror, slot, scale: undefined };
     };
+    if (type === "ring") {
+      // Both strokes are borders. The center stroke shares the glow's path and covers it.
+      return members.map(member => line(member, member === source ? 1 : 2));
+    }
     if (type === "rectangle" && source.polygon) {
       return [{ mirror: polygon().mirror, slot: 1, scale: undefined },
         ...members.filter(member => member !== source).map(member => rectangle(member, 0, false))];
@@ -296,7 +300,9 @@ export class TenSlotRenderer {
     } finally {
       members.forEach(({ mirror }) => {
         if (!this.destroyed) this.worker.entities.remove(mirror);
-        if ((entry.root as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType !== "rectangle") return;
+        const type = (entry.root as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType;
+        if (type !== "rectangle" && type !== "ring") return;
+        if (mirror.polyline) polylineProperties.forEach(key => Object.assign(mirror.polyline!, { [key]: undefined }));
         // Cloned Graphics subscribe to source Properties even after the mirror
         // leaves the auxiliary collection. Release those subscriptions here.
         if (mirror.rectangle) rectangleProperties.forEach(key => Object.assign(mirror.rectangle!, { [key]: undefined }));

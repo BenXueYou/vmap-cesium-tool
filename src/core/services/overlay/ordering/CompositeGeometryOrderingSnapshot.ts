@@ -34,7 +34,7 @@ export function snapshotCompositeGeometryMembers(members: readonly Cesium.Entity
     for (const material of [graphics.material, line?.depthFailMaterial]) {
       if (!material) continue;
       const references: Record<string, unknown> = {};
-      for (const key of ["color", "evenColor", "oddColor", "orientation", "repeat", "offset", "cellAlpha", "lineCount", "lineThickness", "lineOffset"]) {
+      for (const key of ["color", "evenColor", "oddColor", "orientation", "repeat", "offset", "cellAlpha", "lineCount", "lineThickness", "lineOffset", "gapColor", "dashLength", "dashPattern", "glowPower", "taperPower"]) {
         if (!(key in material)) continue;
         references[key] = (material as unknown as Record<string, unknown>)[key];
         remember(references[key]);
