@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-08T05:23:36.883Z",
+  "started": "2026-12-08T05:36:52.868Z",
   "environment": {
     "browser": "156.0.8078.4",
     "width": 640,
@@ -560,7 +560,7 @@
             }
           },
           {
-            "id": "038e8c5f-3884-42e6-95d9-e269b6879276",
+            "id": "f16a92b5-471f-495d-a9b4-3c0ebdbac475",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -651,7 +651,7 @@
             }
           },
           {
-            "id": "a8cbe4f0-709b-43f3-bde0-bd2d1414c243",
+            "id": "96c55de3-c571-44c5-bf05-81df52f31970",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -744,7 +744,7 @@
             }
           },
           {
-            "id": "59c13214-5fc0-4f53-baf9-189703d914d1",
+            "id": "d10f9d13-650e-4083-977c-ece150e8c0f8",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -834,7 +834,7 @@
             }
           },
           {
-            "id": "c5fee8bf-c1c8-40de-b1c6-65275d9a2ca3",
+            "id": "d74f5a1d-d7e0-4581-81f3-3f59bfcc5377",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -923,7 +923,7 @@
             }
           },
           {
-            "id": "7198c2fe-e9c3-4ed5-a9e7-7d6fb93cc7fb",
+            "id": "b2b1da6a-ea22-453b-b5ba-27ff3f7bf1cc",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -1014,7 +1014,7 @@
             }
           },
           {
-            "id": "952a078d-d7e0-45e1-b2a7-70205a13dcc5",
+            "id": "5cd0f430-79d1-4672-ad81-894ad03dab85",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -1683,7 +1683,7 @@
             }
           },
           {
-            "id": "62e44266-38dc-4cd4-be59-aec18509669f",
+            "id": "66263d6b-e62b-4277-ad3c-a1cb5aae05fe",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -1870,7 +1870,7 @@
             }
           },
           {
-            "id": "62e44266-38dc-4cd4-be59-aec18509669f",
+            "id": "66263d6b-e62b-4277-ad3c-a1cb5aae05fe",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -1974,7 +1974,7 @@
             }
           },
           {
-            "id": "e37bb1f5-b5ab-4373-ab44-1bb7f03e332c",
+            "id": "db0dc006-0636-45ce-a322-cadffa6ca64a",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2161,7 +2161,7 @@
             }
           },
           {
-            "id": "e37bb1f5-b5ab-4373-ab44-1bb7f03e332c",
+            "id": "db0dc006-0636-45ce-a322-cadffa6ca64a",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2264,7 +2264,7 @@
             }
           },
           {
-            "id": "3192b756-b94b-4cff-b253-b4891c29b457",
+            "id": "82903f71-65d7-486b-84ac-7b46f2e1f8ac",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2395,7 +2395,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 80
+            "captures": 76
           }
         },
         "center": {
@@ -2449,7 +2449,7 @@
             }
           },
           {
-            "id": "3192b756-b94b-4cff-b253-b4891c29b457",
+            "id": "82903f71-65d7-486b-84ac-7b46f2e1f8ac",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2518,7 +2518,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 84
+            "captures": 80
           }
         },
         "center": {
@@ -2551,7 +2551,7 @@
             }
           },
           {
-            "id": "3b5b0a0b-024e-4a25-b5c4-f71424f6fa37",
+            "id": "177bd90d-2f48-4543-9fc5-83ae29b2f14b",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2605,7 +2605,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 80
+            "captures": 76
           }
         }
       },
@@ -2682,7 +2682,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 84
+            "captures": 80
           }
         },
         "center": {
@@ -2736,7 +2736,7 @@
             }
           },
           {
-            "id": "3b5b0a0b-024e-4a25-b5c4-f71424f6fa37",
+            "id": "177bd90d-2f48-4543-9fc5-83ae29b2f14b",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2820,7 +2820,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 89
+            "captures": 85
           }
         },
         "center": {
@@ -2856,7 +2856,7 @@
             }
           },
           {
-            "id": "e46499f6-781d-4b93-aee4-0d19595992d6",
+            "id": "7fd097fd-2c67-4857-8835-05ecadc257bf",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -2921,7 +2921,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 84
+            "captures": 80
           }
         }
       },
@@ -2997,7 +2997,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 94
+            "captures": 90
           }
         },
         "center": {
@@ -3033,7 +3033,7 @@
             }
           },
           {
-            "id": "1fcf5411-174a-438a-ab12-67818bcaf91e",
+            "id": "243484d6-1c4e-48aa-97c6-8ad995591dfe",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -3098,7 +3098,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 89
+            "captures": 85
           }
         }
       },
@@ -3174,7 +3174,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 99
+            "captures": 95
           }
         },
         "center": {
@@ -3210,7 +3210,7 @@
             }
           },
           {
-            "id": "dabb0e07-92fd-42b2-b7b8-be2518138b83",
+            "id": "a30434b3-3bc6-4b70-b9cf-cc0e315635f7",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -3275,7 +3275,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 94
+            "captures": 90
           }
         }
       },
@@ -3351,7 +3351,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 104
+            "captures": 100
           }
         },
         "center": {
@@ -3387,7 +3387,7 @@
             }
           },
           {
-            "id": "87edd0e1-2cd2-43fa-9826-3e426dd85a05",
+            "id": "5d7694fe-f01d-4a5d-bb94-3bf1aa1ce41a",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -3452,7 +3452,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 99
+            "captures": 95
           }
         }
       },
@@ -3528,7 +3528,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 109
+            "captures": 105
           }
         },
         "center": {
@@ -3564,7 +3564,7 @@
             }
           },
           {
-            "id": "8c0a176e-376b-42d1-a96c-11ce18557e05",
+            "id": "cdc26662-3630-4141-b176-ec0cbf461c33",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -3629,7 +3629,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 104
+            "captures": 100
           }
         }
       },
@@ -3705,7 +3705,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 114
+            "captures": 110
           }
         },
         "center": {
@@ -3741,7 +3741,7 @@
             }
           },
           {
-            "id": "21e52949-cd4e-4af5-b856-d714c45c28ea",
+            "id": "867b9d80-8983-419c-82b8-bfdd4f0aa9f5",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -3806,7 +3806,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 109
+            "captures": 105
           }
         }
       },
@@ -3882,7 +3882,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 119
+            "captures": 115
           }
         },
         "center": {
@@ -3917,7 +3917,7 @@
             }
           },
           {
-            "id": "2d6f3a9c-6753-415e-a345-c6e1fb5fd359",
+            "id": "5c8b4e5b-ed28-44c4-9857-62904850b203",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -3981,7 +3981,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 114
+            "captures": 110
           }
         }
       },
@@ -4057,7 +4057,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 124
+            "captures": 120
           }
         },
         "center": {
@@ -4092,7 +4092,7 @@
             }
           },
           {
-            "id": "129ef077-3d53-4a47-8e52-5e7ccd0e77a5",
+            "id": "a03415ef-6737-4bd9-9f5b-cece9380e089",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -4156,7 +4156,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 119
+            "captures": 115
           }
         }
       },
@@ -4232,7 +4232,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 129
+            "captures": 125
           }
         },
         "center": {
@@ -4267,7 +4267,7 @@
             }
           },
           {
-            "id": "1a095aa4-9ffd-4fe1-9ccb-effae131fbf8",
+            "id": "4e952c6b-4d71-48c8-abf0-f8e8ab15604d",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -4331,7 +4331,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 124
+            "captures": 120
           }
         }
       },
@@ -4407,7 +4407,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 134
+            "captures": 130
           }
         },
         "center": {
@@ -4442,7 +4442,7 @@
             }
           },
           {
-            "id": "3c7f4483-12cf-4c00-a711-aecacd8c276f",
+            "id": "f7caeaf4-643d-4910-ad81-87890fd89d30",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -4506,7 +4506,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 129
+            "captures": 125
           }
         }
       },
@@ -4582,7 +4582,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 139
+            "captures": 135
           }
         },
         "center": {
@@ -4617,7 +4617,7 @@
             }
           },
           {
-            "id": "bc62711f-306d-429d-acbf-72419d855d9d",
+            "id": "02464c39-0cbf-4327-bef8-b913158a42cc",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -4681,7 +4681,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 134
+            "captures": 130
           }
         }
       },
@@ -4757,7 +4757,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 144
+            "captures": 140
           }
         },
         "center": {
@@ -4792,7 +4792,7 @@
             }
           },
           {
-            "id": "cbc7eaf1-b59b-4055-8573-8739448a4bdc",
+            "id": "0d14dc54-e0da-41db-b32f-f6617f2b5969",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -4856,7 +4856,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 139
+            "captures": 135
           }
         }
       },
@@ -4937,7 +4937,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 149
+            "captures": 145
           }
         },
         "center": {
@@ -4972,7 +4972,7 @@
             }
           },
           {
-            "id": "a0992445-eece-4794-ba80-619ff232248f",
+            "id": "ed560370-cd3a-4f0f-89ae-6bd276db9ad0",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5061,7 +5061,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 154
+            "captures": 150
           }
         },
         "center": {
@@ -5096,7 +5096,7 @@
             }
           },
           {
-            "id": "69dbbfdb-2fdf-4ae7-bd86-a9e0ec358d32",
+            "id": "5f80b0fd-53b2-433a-8bc1-72935ebf3a65",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5185,7 +5185,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 159
+            "captures": 155
           }
         },
         "center": {
@@ -5220,7 +5220,7 @@
             }
           },
           {
-            "id": "70cd3dde-b73e-4755-a04b-0f549cad4b00",
+            "id": "d2334108-5a55-4f4c-868a-4875c7cbb88a",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5309,7 +5309,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 164
+            "captures": 160
           }
         },
         "center": {
@@ -5344,7 +5344,7 @@
             }
           },
           {
-            "id": "b301af41-89d6-4d25-98f0-3ae7d521b413",
+            "id": "aec19705-01b9-432f-bf7c-2e54b6d5d884",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5433,7 +5433,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 169
+            "captures": 165
           }
         },
         "center": {
@@ -5468,7 +5468,7 @@
             }
           },
           {
-            "id": "850b569b-678b-4e40-88f8-93b15de7b560",
+            "id": "efa0e79a-3c45-41ca-939e-8593c0a29ef0",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5557,7 +5557,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 174
+            "captures": 170
           }
         },
         "center": {
@@ -5592,7 +5592,7 @@
             }
           },
           {
-            "id": "c4ece150-e5b4-4035-b303-12a8d6d88c23",
+            "id": "30ecf345-c27c-48da-87ac-4ca9d1394017",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5611,6 +5611,470 @@
           }
         ],
         "selected": null
+      }
+    },
+    {
+      "name": "sync-rollback-member-false",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "circle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 177
+          }
+        },
+        "center": {
+          "roots": [
+            "circle",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "radius": 70,
+        "position": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "circle"
+        ],
+        "identities": true,
+        "members": [
+          {
+            "id": "circle",
+            "show": true,
+            "ellipse": true,
+            "polygon": false,
+            "position": {
+              "x": -2764128.319646417,
+              "y": 4787610.688267582,
+              "z": 3170373.7353836363
+            },
+            "radius": 70,
+            "height": 0,
+            "color": {
+              "red": 1,
+              "green": 0,
+              "blue": 0,
+              "alpha": 1
+            }
+          }
+        ],
+        "selected": null,
+        "error": "Error: T09 synchronous member failure"
+      }
+    },
+    {
+      "name": "sync-rollback-geometry-false",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "circle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 184
+          }
+        },
+        "center": {
+          "roots": [
+            "circle",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "radius": 70,
+        "position": null,
+        "ids": [
+          "rectangle",
+          "icon",
+          "circle"
+        ],
+        "identities": true,
+        "members": [
+          {
+            "id": "circle",
+            "show": true,
+            "ellipse": false,
+            "polygon": true,
+            "color": {
+              "red": 1,
+              "green": 1,
+              "blue": 0,
+              "alpha": 1
+            }
+          },
+          {
+            "id": "a7c28d54-acc8-4adf-95f6-5ecd84c901ca",
+            "show": true,
+            "ellipse": true,
+            "polygon": false,
+            "position": {
+              "x": -2764128.319646417,
+              "y": 4787610.688267582,
+              "z": 3170373.7353836363
+            },
+            "radius": 60,
+            "color": {
+              "red": 1,
+              "green": 0,
+              "blue": 0,
+              "alpha": 1
+            }
+          }
+        ],
+        "selected": null,
+        "error": "DeveloperError: Expected longitude to be typeof number, actual typeof was undefined\nError\n    at new DeveloperError (http://127.0.0.1:7896/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=31f02acd:7487:11)\n    at Check.typeOf.number (http://127.0.0.1:7896/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=31f02acd:7542:11)\n    at Cartesian3.fromDegrees (http://127.0.0.1:7896/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=31f02acd:8317:24)\n    at Circle.toCartesian3 (http://127.0.0.1:7896/src/core/entities/BaseOverlay.ts:115:32)\n    at Circle.createEllipseGraphics (http://127.0.0.1:7896/src/core/entities/Circle.ts:324:27)\n    at Circle.applyUpdate (http://127.0.0.1:7896/src/core/entities/Circle.ts:484:36)\n    at Circle.update (http://127.0.0.1:7896/src/core/entities/Circle.ts:407:12)\n    at Object.synchronousFailure (http://127.0.0.1:7896/playground/ordering/circle-integration/main.ts:220:14)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:55)\n    at UtilityScript.evaluate (<anonymous>:313:16)"
+      }
+    },
+    {
+      "name": "sync-rollback-member-true",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "circle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 193
+          }
+        },
+        "center": {
+          "roots": [
+            "circle",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "radius": 70,
+        "position": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "circle"
+        ],
+        "identities": true,
+        "members": [
+          {
+            "id": "circle",
+            "show": true,
+            "ellipse": true,
+            "polygon": false,
+            "position": {
+              "x": -2764128.319646417,
+              "y": 4787610.688267582,
+              "z": 3170373.7353836363
+            },
+            "radius": 70,
+            "height": 0,
+            "color": {
+              "red": 1,
+              "green": 0,
+              "blue": 1,
+              "alpha": 1
+            }
+          }
+        ],
+        "selected": "circle",
+        "error": "Error: T09 synchronous member failure"
+      }
+    },
+    {
+      "name": "sync-rollback-geometry-true",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "circle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 204
+          }
+        },
+        "center": {
+          "roots": [
+            "circle",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "radius": 70,
+        "position": null,
+        "ids": [
+          "rectangle",
+          "icon",
+          "circle"
+        ],
+        "identities": true,
+        "members": [
+          {
+            "id": "circle",
+            "show": true,
+            "ellipse": false,
+            "polygon": true,
+            "color": {
+              "red": 1,
+              "green": 0,
+              "blue": 1,
+              "alpha": 1
+            }
+          },
+          {
+            "id": "f7f8b494-7b0f-4db5-9ef5-918bb399ed8b",
+            "show": true,
+            "ellipse": true,
+            "polygon": false,
+            "position": {
+              "x": -2764128.319646417,
+              "y": 4787610.688267582,
+              "z": 3170373.7353836363
+            },
+            "radius": 60,
+            "color": {
+              "red": 1,
+              "green": 0,
+              "blue": 1,
+              "alpha": 1
+            }
+          }
+        ],
+        "selected": "circle",
+        "error": "DeveloperError: Expected longitude to be typeof number, actual typeof was undefined\nError\n    at new DeveloperError (http://127.0.0.1:7896/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=31f02acd:7487:11)\n    at Check.typeOf.number (http://127.0.0.1:7896/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=31f02acd:7542:11)\n    at Cartesian3.fromDegrees (http://127.0.0.1:7896/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=31f02acd:8317:24)\n    at Circle.toCartesian3 (http://127.0.0.1:7896/src/core/entities/BaseOverlay.ts:115:32)\n    at Circle.createEllipseGraphics (http://127.0.0.1:7896/src/core/entities/Circle.ts:324:27)\n    at Circle.applyUpdate (http://127.0.0.1:7896/src/core/entities/Circle.ts:484:36)\n    at Circle.update (http://127.0.0.1:7896/src/core/entities/Circle.ts:407:12)\n    at Object.synchronousFailure (http://127.0.0.1:7896/playground/ordering/circle-integration/main.ts:220:14)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:55)\n    at UtilityScript.evaluate (<anonymous>:313:16)"
       }
     },
     {
@@ -5680,7 +6144,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 179
+            "captures": 211
           }
         },
         "center": {
@@ -5715,7 +6179,7 @@
             }
           },
           {
-            "id": "9c508dbb-f628-472c-9039-2138d66a1408",
+            "id": "8d3ffba3-4c0c-4fcd-a157-f7830cf45299",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5802,7 +6266,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 188
+            "captures": 220
           }
         },
         "center": {
@@ -5845,7 +6309,7 @@
             }
           },
           {
-            "id": "63a339d2-40c2-436c-811f-d0444d88f334",
+            "id": "5e225033-41fc-48f0-8a3c-ac77841bf10f",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -5932,7 +6396,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 193
+            "captures": 225
           }
         },
         "center": {
@@ -6046,7 +6510,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 198
+            "captures": 230
           }
         },
         "center": {
@@ -6089,7 +6553,7 @@
             }
           },
           {
-            "id": "e385efa4-1eac-4a0d-837a-f13ea4374355",
+            "id": "c48f47a8-bada-46ff-8275-fde048f37d33",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -6176,7 +6640,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 203
+            "captures": 235
           }
         },
         "center": {
@@ -6290,7 +6754,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 208
+            "captures": 240
           }
         },
         "center": {
@@ -6333,7 +6797,7 @@
             }
           },
           {
-            "id": "920d6f0f-fdf9-41a1-abdb-d8c3adab9570",
+            "id": "78245e76-c3e5-43d3-84c1-1aa5263f18bd",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -6428,7 +6892,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 208
+            "captures": 240
           }
         },
         "center": {
@@ -6471,7 +6935,7 @@
             }
           },
           {
-            "id": "920d6f0f-fdf9-41a1-abdb-d8c3adab9570",
+            "id": "78245e76-c3e5-43d3-84c1-1aa5263f18bd",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -6555,7 +7019,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 220
+            "captures": 252
           }
         },
         "center": {
@@ -6590,7 +7054,7 @@
             }
           },
           {
-            "id": "1136b22b-a6d3-43ee-990c-cd3299eafb04",
+            "id": "250a33b1-05bc-4319-9124-9a5bd8540bea",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -6679,7 +7143,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 227
+            "captures": 259
           }
         },
         "center": {
@@ -6713,7 +7177,7 @@
             }
           },
           {
-            "id": "dfdf0892-b828-4e71-8dbb-028e3b047976",
+            "id": "59997c37-356b-46a0-a001-2e67ca3aca6b",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -6801,7 +7265,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 232
+            "captures": 264
           }
         },
         "center": {
@@ -6836,7 +7300,7 @@
             }
           },
           {
-            "id": "c1e857a5-fd60-475e-b147-c7cd1a2ab1f6",
+            "id": "a594d4ff-edf1-45d6-b2aa-1c731450880a",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -6862,19 +7326,19 @@
       "state": {
         "status": {
           "requested": "strict-2d",
-          "effective": "strict-2d",
-          "reason": "active",
+          "effective": "native",
+          "reason": "preparing",
           "issues": [],
-          "phase": "active",
+          "phase": "preparing",
           "guarantees": {
-            "crossLayer": true,
-            "sharedSlots": true,
-            "hitCompleteness": "complete"
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
           },
           "objects": [
             {
               "id": "circle",
-              "phase": "active",
+              "phase": "preparing",
               "configured": {
                 "layerOrder": -3,
                 "pickPriority": 0,
@@ -6890,7 +7354,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 234
+            "captures": 266
           }
         },
         "center": {
@@ -6933,7 +7397,7 @@
             }
           },
           {
-            "id": "d375ae99-30c1-4f50-aa43-e566e33a4294",
+            "id": "f7bc226b-69b3-4301-9aef-31dfa91879f4",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -7017,7 +7481,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 243
+            "captures": 275
           }
         },
         "center": {
@@ -7112,7 +7576,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 259
+            "captures": 291
           }
         },
         "center": {
@@ -7188,7 +7652,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 271
+            "captures": 306
           }
         },
         "center": {
@@ -7264,7 +7728,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 277
+            "captures": 312
           }
         },
         "center": {
@@ -7349,7 +7813,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 282
+            "captures": 317
           }
         },
         "center": {
@@ -7383,7 +7847,7 @@
             }
           },
           {
-            "id": "75f8af10-4dbb-4f08-bbfd-2ad967b87ec3",
+            "id": "f503d964-73f2-421d-8feb-06dcb5922727",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -7462,7 +7926,7 @@
           ],
           "resources": {
             "auxiliaryViewers": 1,
-            "captures": 287
+            "captures": 322
           }
         },
         "center": {
@@ -7497,7 +7961,7 @@
             }
           },
           {
-            "id": "97d715b6-785e-497c-a942-d071e082b2ed",
+            "id": "0d664be0-af98-4772-9025-0a6d8b30c144",
             "show": true,
             "ellipse": true,
             "polygon": false,
@@ -7522,19 +7986,23 @@
   "sources": [
     {
       "path": "/src/core/services/overlay/OverlayService.ts",
-      "sha256": "51723c05257f12108ed51b65ca403d2dc0c467b5297227675182048d3875d1a9"
+      "sha256": "63e97c2d5151f2f1f5458d9b63a6a859ed4441cf8864062ce292086e57c5f1f9"
+    },
+    {
+      "path": "/src/core/entities/SVG.ts",
+      "sha256": "68b682c728b225f4e815d7dff08da2d487d7a460a5b521c73dcf4c3fd47cf908"
     },
     {
       "path": "/src/core/entities/Marker.ts",
       "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
     },
     {
-      "path": "/src/core/entities/Icon.ts",
-      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
-    },
-    {
       "path": "/src/core/entities/Label.ts",
       "sha256": "c6a3cf5e7745aaf0a8efd15961ac922fbef23c219f0334ff6eeff29c3f03f949"
+    },
+    {
+      "path": "/src/core/entities/Icon.ts",
+      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
     },
     {
       "path": "/src/core/entities/InfoWindow.ts",
@@ -7545,10 +8013,6 @@
       "sha256": "892c3be15cbba3485f8e236dfed555ee661e6469a0ec216c9099966f2840512f"
     },
     {
-      "path": "/src/core/entities/SVG.ts",
-      "sha256": "68b682c728b225f4e815d7dff08da2d487d7a460a5b521c73dcf4c3fd47cf908"
-    },
-    {
       "path": "/src/core/entities/Rectangle.ts",
       "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
     },
@@ -7557,16 +8021,24 @@
       "sha256": "1e2ae32856958ece0019513095d41c10e3074d136455cd8a8906588437546d20"
     },
     {
-      "path": "/src/i18n/index.ts",
-      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
-    },
-    {
       "path": "/src/core/entities/Ring.ts",
       "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
     },
     {
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "52885ce11af2d71f857b083fd533a4f1cdbb83a26d3eb490153e4eed7240b4c3"
+    },
+    {
       "path": "/src/core/services/overlay/OverlayPickResolver.ts",
       "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
+    },
+    {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "9fca96b7fcb80bcd736debc60adf9a2a03b3681b940f18c2a6b66aa0d6a4e396"
     },
     {
       "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
@@ -7577,12 +8049,12 @@
       "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
     },
     {
-      "path": "/src/core/services/draw/labels/drawHint.ts",
-      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
+      "path": "/src/core/services/overlay/ordering/index.ts",
+      "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
     },
     {
-      "path": "/src/core/entities/Circle.ts",
-      "sha256": "e46e771606c7ebd666f9611e90c86956c03b726c9d33deecc1427106dfed3144"
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
     },
     {
       "path": "/src/utils/selfIntersection.ts",
@@ -7593,12 +8065,8 @@
       "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
     },
     {
-      "path": "/src/core/services/overlay/ordering/index.ts",
-      "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
-      "sha256": "9a173747b731009a88879c333c47598662c801ff67135cc5bba2380889cebf16"
+      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
+      "sha256": "e60b6236bbfdab52ab36a6f20dfd369d0f48318784dc7479f4acbe466bb9eae0"
     },
     {
       "path": "/src/core/entities/BaseOverlay.ts",
@@ -7609,6 +8077,10 @@
       "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
     },
     {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+    },
+    {
       "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
       "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
     },
@@ -7617,68 +8089,64 @@
       "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
     },
     {
-      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
-      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
     },
     {
-      "path": "/src/core/services/overlay/ordering/types.ts",
-      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/PolygonOrderingSnapshot.ts",
-      "sha256": "9d52efa202f2f9ae36da6a8eb896b91947f9152d4839908559caad3883888681"
+      "path": "/src/core/services/overlay/ordering/CompositeGeometryOrderingSnapshot.ts",
+      "sha256": "8074e11bc0b6dc18b5407a573e3f0573f6eada57cfd1a676e78bfda764747b81"
     },
     {
       "path": "/src/i18n/en-US.ts",
       "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
     },
     {
-      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
-      "sha256": "e60b6236bbfdab52ab36a6f20dfd369d0f48318784dc7479f4acbe466bb9eae0"
+      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
+      "sha256": "f4634281710369ea990747604ca14077a65948ee5258909b255e466234a3e901"
     },
     {
-      "path": "/src/core/services/draw/drawDefaults.ts",
-      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
     },
     {
       "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
       "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
     },
     {
+      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
+      "sha256": "66e9249c0e0235b3a2baed462128b77273c3496336796804b90d51e58a252520"
+    },
+    {
       "path": "/src/core/services/draw/labels/measurementCanvas.ts",
       "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
     },
     {
-      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
-      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
-      "sha256": "f4634281710369ea990747604ca14077a65948ee5258909b255e466234a3e901"
-    },
-    {
-      "path": "/src/i18n/zh-CN.ts",
-      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
     },
     {
       "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
       "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
     },
     {
-      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
-      "sha256": "66e9249c0e0235b3a2baed462128b77273c3496336796804b90d51e58a252520"
+      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
+      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
+      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
     },
     {
       "path": "/src/core/mapProviders/coordinates/transform.ts",
       "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
     },
     {
-      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
-      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
-      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
+      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
     },
     {
       "path": "/src/core/mapProviders/coordinates/bd09.ts",
@@ -7687,10 +8155,6 @@
     {
       "path": "/src/core/mapProviders/coordinates/gcj02.ts",
       "sha256": "cbd129fc5978340d40c4574ddbda031715381ca3424a36a766dd75bd96c00dce"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
-      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
     }
   ],
   "errors": [],
@@ -7698,5 +8162,5 @@
     "canvases": 0
   },
   "pass": true,
-  "finished": "2026-12-08T05:24:20.213Z"
+  "finished": "2026-12-08T05:37:44.723Z"
 }

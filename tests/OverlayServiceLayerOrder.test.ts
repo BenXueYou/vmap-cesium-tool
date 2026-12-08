@@ -34,6 +34,23 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([false, true])("preserves the complete Entity Circle when synchronous rebuild fails, selected=%s", selected => {
+    const service = fixture();
+    const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0,
+      outlineWidth: 1, material: "red", selectable: true, selectionHighlight: { color: "magenta", fillAlpha: 1 } });
+    if (selected) service.selectOverlay(circle.id);
+    const root = circle.getEntity(), ellipse = root.ellipse;
+    expect(() => circle.update({ outlineWidth: 10, position: undefined })).toThrow();
+    expect(circle.getEntity()).toBe(root);
+    expect(root.ellipse).toBe(ellipse);
+    expect(root.polygon).toBeUndefined();
+    expect(circle.getMembers()).toEqual([root]);
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual([]);
+    if (selected) service.clearSelection();
+    expect(root.ellipse!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.RED);
+    circle.setRadius(120);
+    expect(root.ellipse!.semiMajorAxis!.getValue()).toBe(120);
+  });
   it("reports the existing Entity Circle segments limitation instead of claiming it is applied", () => {
     const service = fixture();
     service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0, segments: 64 });

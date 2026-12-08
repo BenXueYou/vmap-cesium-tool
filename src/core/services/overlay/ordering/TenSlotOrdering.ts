@@ -3,7 +3,7 @@ import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import type { Circle } from "../../../entities/Circle";
 import { validateLayerOrder } from "./LayerOrder";
 import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
-import { snapshotPolygonMembers } from "./PolygonOrderingSnapshot";
+import { snapshotCompositeGeometryMembers } from "./CompositeGeometryOrderingSnapshot";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
@@ -23,7 +23,7 @@ interface RecordEntry {
   svgSnapshot?: { restore: () => void; commitImage: () => void };
   restoreLabel?: () => boolean | void;
   restorePolyline?: () => boolean | void;
-  restorePolygon?: () => boolean | void;
+  restoreComposite?: () => boolean | void;
   refreshAfterRollback?: boolean;
   captureRollback?: () => (restore: () => void) => boolean | void;
   pointSnapshot?: { graphics: Cesium.PointGraphics; values: Cesium.PointGraphics; position: Cesium.PositionProperty | undefined; show: boolean;
@@ -57,7 +57,7 @@ class TenSlotOrdering {
     points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>;
     svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>;
     labels: Map<RecordEntry, () => boolean | void>; lines: Map<RecordEntry, () => boolean | void>;
-    polygons: Map<RecordEntry, () => boolean | void>;
+    composites: Map<RecordEntry, () => boolean | void>;
     labelFailures: Map<RecordEntry, string> };
 
   constructor(readonly viewer: Cesium.Viewer) {
@@ -311,7 +311,7 @@ class TenSlotOrdering {
     record.refreshAfterRollback = false;
     record.failure = reason;
     this.revision++;
-    const restoreGraphics: (() => boolean | void) | undefined = record.svgSnapshot?.restore ?? record.restoreLabel ?? record.restorePolyline ?? record.restorePolygon;
+    const restoreGraphics: (() => boolean | void) | undefined = record.svgSnapshot?.restore ?? record.restoreLabel ?? record.restorePolyline ?? record.restoreComposite;
     if (restoreGraphics) {
       this.committing = true;
       try {
@@ -350,7 +350,7 @@ class TenSlotOrdering {
     this.mask.restore();
     if (!this.canRender()) { this.renderer?.hide(); this.notify(); return; }
     this.records.forEach(record => {
-      if (!(record.restorePolyline || record.restorePolygon) || record.version === record.captured || record.failure) return;
+      if (!(record.restorePolyline || record.restoreComposite) || record.version === record.captured || record.failure) return;
       const unsupportedMaterial = this.issues(record).find(reason => reason.startsWith("unsupported-material:"));
       if (unsupportedMaterial) this.rollback(record, unsupportedMaterial);
     });
@@ -379,7 +379,7 @@ class TenSlotOrdering {
             if (ready.svgs.has(record)) record.svgSnapshot = ready.svgs.get(record);
             if (ready.labels.has(record)) record.restoreLabel = ready.labels.get(record);
             if (ready.lines.has(record)) record.restorePolyline = ready.lines.get(record);
-            if (ready.polygons.has(record)) record.restorePolygon = ready.polygons.get(record);
+            if (ready.composites.has(record)) record.restoreComposite = ready.composites.get(record);
           });
           this.committing = true;
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
@@ -420,7 +420,7 @@ class TenSlotOrdering {
       // A pending Point mutation may still be using its old raster here.
       // It belongs to the failed transaction even before re-capture completes.
       const affected = new Set([...metadata, ...[...this.records.values()].filter(record =>
-        (record.pointSnapshot || record.svgSnapshot || record.restoreLabel || record.restorePolyline || record.restorePolygon) && record.version !== record.captured)]);
+        (record.pointSnapshot || record.svgSnapshot || record.restoreLabel || record.restorePolyline || record.restoreComposite) && record.version !== record.captured)]);
       affected.forEach(record => this.rollback(record, "draw-failed"));
       this.runtimeFailure = `draw-failed:${String(error)}`;
     }
@@ -469,7 +469,7 @@ class TenSlotOrdering {
     const svgs = new Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>();
     const labels = new Map<RecordEntry, () => boolean | void>();
     const lines = new Map<RecordEntry, () => boolean | void>();
-    const polygons = new Map<RecordEntry, () => boolean | void>();
+    const composites = new Map<RecordEntry, () => boolean | void>();
     const labelFailures = new Map<RecordEntry, string>();
     try {
       this.renderer ??= new TenSlotRenderer(this.viewer);
@@ -478,9 +478,9 @@ class TenSlotOrdering {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
         if (((root as OverlayEntity)._overlayType === "polygon" && root.polygon) || (root as OverlayEntity)._overlayType === "circle") {
-          const restore = snapshotPolygonMembers(record.overlay.getMembers(), time);
+          const restore = snapshotCompositeGeometryMembers(record.overlay.getMembers(), time);
           const restoreState = record.captureRollback?.();
-          polygons.set(record, () => { if (restoreState) return restoreState(restore); restore(); });
+          composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });
         }
         if ((root as OverlayEntity)._overlayType === "polyline" && root.polyline) {
           lines.set(record, this.snapshotPolyline(record, root.polyline, time));
@@ -539,7 +539,7 @@ class TenSlotOrdering {
         prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root), record.overlay.getMembers()));
       }
       if (cancelled()) throw new Error("分层准备已失效");
-      this.ready = { revision, prepared, replacements, points, svgs, labels, lines, polygons, labelFailures };
+      this.ready = { revision, prepared, replacements, points, svgs, labels, lines, composites, labelFailures };
     } catch (error) {
       prepared.forEach(rasters => this.disposeRasters(rasters));
       if (!cancelled()) {

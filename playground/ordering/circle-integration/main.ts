@@ -94,6 +94,16 @@ const api = {
   async sameLayer() { service.setOverlayOrder("icon", { layerOrder: 0 }); service.setOverlayOrder(circle.id, { layerOrder: 0 }); await settled(); return report(); },
   async priority(pickPriority: number) { service.setOverlayOrder(circle.id, { pickPriority }); await settled(); return report(); },
   async visible(show: boolean) { circle.setVisible(show); await settled(); return report(); },
+  async synchronousFailure(kind: string) {
+    const add = Cesium.EntityCollection.prototype.add;
+    let error = "";
+    if (kind === "member") Cesium.EntityCollection.prototype.add = function () { throw new Error("T09 synchronous member failure"); };
+    try {
+      circle.update(kind === "member" ? { outlineWidth: 10 } : { outlineWidth: 1, position: [] as unknown as [number, number] });
+    } catch (failure) { error = String(failure); }
+    finally { Cesium.EntityCollection.prototype.add = add; }
+    await settled(); return { ...report(), error };
+  },
   async failed(kind: string) {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function () { throw new Error("T09 injected draw failure"); };

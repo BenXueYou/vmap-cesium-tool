@@ -97,6 +97,19 @@ try {
     assert.equal(failed.status.objects.find(object => object.id === "circle").effective.layerOrder, 3);
     results.checks.push({ name: "rollback-" + kind, failed });
   }
+  for (const highlighted of [false, true]) for (const kind of ["member", "geometry"]) {
+    await call("setup", 3, false, true, false, highlighted, kind === "member" ? 1 : 10);
+    if (highlighted) await call("selected", true);
+    const before = await screen(`sync-before-${kind}-${highlighted}`), failed = await call("synchronousFailure", kind);
+    const after = await screen(`sync-after-${kind}-${highlighted}`);
+    assert.ok(failed.error); assert.equal(failed.identities, true); assert.equal(failed.radius, 70);
+    assert.equal(failed.members.length, kind === "member" ? 1 : 2);
+    assert.deepEqual(after.pixel(320, 240), before.pixel(320, 240));
+    assert.deepEqual(after.pixel(427, 240), before.pixel(427, 240));
+    await click([320, 240], "circle");
+    if (highlighted) { await call("selected", false); await colorAt(await screen("sync-cleared-" + kind), 120, 30, red); }
+    results.checks.push({ name: `sync-rollback-${kind}-${highlighted}`, failed });
+  }
   await call("setup"); const unsupported = await call("unsupported");
   assert.ok(unsupported.status.objects.find(object => object.id === "circle").reasons.includes("unsupported-material:circle.material"));
   await colorAt(await screen("unsupported-rollback"), 120, 30, red); await click([320, 240], "circle");

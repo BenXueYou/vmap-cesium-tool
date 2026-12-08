@@ -1789,7 +1789,7 @@
   "sources": [
     {
       "path": "/src/core/services/overlay/OverlayService.ts",
-      "sha256": "51723c05257f12108ed51b65ca403d2dc0c467b5297227675182048d3875d1a9"
+      "sha256": "63e97c2d5151f2f1f5458d9b63a6a859ed4441cf8864062ce292086e57c5f1f9"
     },
     {
       "path": "/src/core/entities/Marker.ts",
@@ -1816,16 +1816,16 @@
       "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
     },
     {
-      "path": "/src/core/entities/Rectangle.ts",
-      "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
-    },
-    {
       "path": "/src/core/entities/Polygon.ts",
       "sha256": "1e2ae32856958ece0019513095d41c10e3074d136455cd8a8906588437546d20"
     },
     {
+      "path": "/src/core/entities/Rectangle.ts",
+      "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
+    },
+    {
       "path": "/src/core/entities/Circle.ts",
-      "sha256": "d78e608b493ba33860a4e903577b2dd1aac134edff27d9261b7734d10aa5aa55"
+      "sha256": "52885ce11af2d71f857b083fd533a4f1cdbb83a26d3eb490153e4eed7240b4c3"
     },
     {
       "path": "/src/core/entities/Ring.ts",
@@ -1840,12 +1840,20 @@
       "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
     },
     {
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "9fca96b7fcb80bcd736debc60adf9a2a03b3681b940f18c2a6b66aa0d6a4e396"
+    },
+    {
       "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
       "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
     },
     {
       "path": "/src/utils/PickGovernor.ts",
       "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
     },
     {
       "path": "/src/utils/selfIntersection.ts",
@@ -1856,20 +1864,16 @@
       "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
     },
     {
-      "path": "/src/core/services/draw/labels/drawHint.ts",
-      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
-      "sha256": "9a173747b731009a88879c333c47598662c801ff67135cc5bba2380889cebf16"
-    },
-    {
       "path": "/src/core/services/overlay/ordering/index.ts",
       "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
     },
     {
       "path": "/src/core/entities/BaseOverlay.ts",
       "sha256": "497a6506060e5aefe667ac0b2ef15d984748444d621c6557a7e27a8f23b9919f"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
+      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
     },
     {
       "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
@@ -1880,12 +1884,12 @@
       "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
     },
     {
-      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
-      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
-    },
-    {
       "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
       "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
+      "sha256": "e60b6236bbfdab52ab36a6f20dfd369d0f48318784dc7479f4acbe466bb9eae0"
     },
     {
       "path": "/src/i18n/zh-CN.ts",
@@ -1896,20 +1900,8 @@
       "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
     },
     {
-      "path": "/src/core/services/draw/drawDefaults.ts",
-      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
-    },
-    {
-      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
-      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
-      "sha256": "e60b6236bbfdab52ab36a6f20dfd369d0f48318784dc7479f4acbe466bb9eae0"
-    },
-    {
-      "path": "/src/core/services/overlay/ordering/PolygonOrderingSnapshot.ts",
-      "sha256": "9d52efa202f2f9ae36da6a8eb896b91947f9152d4839908559caad3883888681"
+      "path": "/src/core/services/overlay/ordering/CompositeGeometryOrderingSnapshot.ts",
+      "sha256": "8074e11bc0b6dc18b5407a573e3f0573f6eada57cfd1a676e78bfda764747b81"
     },
     {
       "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
@@ -1920,16 +1912,24 @@
       "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
     },
     {
+      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
+      "sha256": "66e9249c0e0235b3a2baed462128b77273c3496336796804b90d51e58a252520"
+    },
+    {
       "path": "/src/core/services/overlay/ordering/types.ts",
       "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
+    },
+    {
+      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
+      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
     },
     {
       "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
       "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
     },
     {
-      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
-      "sha256": "66e9249c0e0235b3a2baed462128b77273c3496336796804b90d51e58a252520"
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
     },
     {
       "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",

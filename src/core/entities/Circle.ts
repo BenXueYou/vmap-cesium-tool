@@ -3,6 +3,7 @@ import type { Viewer, Entity, Color, MaterialProperty, HeightReference } from 'c
 import { BaseOverlay, type BaseOverlayOptions, type OverlayPosition } from './BaseOverlay';
 import { CirclePrimitiveBatch } from './primitives/CirclePrimitiveBatch';
 import { CirclePrimitiveLayerStack } from './primitives/CirclePrimitiveLayerStack';
+import { ellipseProperties, polygonProperties } from '../services/overlay/ordering/LayerGraphics';
 
 /**
  * Circle 配置选项
@@ -512,6 +513,38 @@ export class Circle extends BaseOverlay {
    */
   update(options: Partial<CircleOptions>): void {
     if (this.destroyed) return;
+    if (this.primitiveMode || this.circleOptions.layerOrder === undefined) {
+      this.applyUpdate(options);
+      return;
+    }
+    const restoreState = this.captureOrderingRollback();
+    const members = this.getMembers().map(entity => ({
+      entity, position: entity.position, show: entity.show,
+      ellipse: entity.ellipse, ellipseValues: entity.ellipse?.clone(),
+      polygon: entity.polygon, polygonValues: entity.polygon?.clone(),
+    }));
+    try {
+      this.applyUpdate(options);
+    } catch (error) {
+      members.forEach(({ entity, position, show, ellipse, ellipseValues, polygon, polygonValues }) => {
+        // Avoid rewriting unchanged tracked material references: those writes
+        // are business style mutations to the existing highlight kernel.
+        if (ellipse) ellipseProperties.forEach(key => {
+          if (ellipse[key] !== ellipseValues![key]) Object.assign(ellipse, { [key]: ellipseValues![key] });
+        });
+        if (polygon) polygonProperties.forEach(key => {
+          if (polygon[key] !== polygonValues![key]) Object.assign(polygon, { [key]: polygonValues![key] });
+        });
+        entity.ellipse = ellipse; entity.polygon = polygon;
+        entity.position = position; entity.show = show;
+      });
+      restoreState();
+      this.notifyMembersChanged();
+      throw error;
+    }
+  }
+
+  private applyUpdate(options: Partial<CircleOptions>): void {
     
     this.circleOptions = { ...this.circleOptions, ...options };
 

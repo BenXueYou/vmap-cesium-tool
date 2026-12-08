@@ -11,7 +11,7 @@ function freeze(value: any): any {
 }
 
 /** Capture both source graphics and their nested material properties, retaining identities. */
-export function snapshotPolygonMembers(members: readonly Cesium.Entity[], time: Cesium.JulianDate): () => void {
+export function snapshotCompositeGeometryMembers(members: readonly Cesium.Entity[], time: Cesium.JulianDate): () => void {
   const restores = members.map(entity => {
     const polygon = entity.polygon, line = entity.polyline, ellipse = entity.ellipse, show = entity.show;
     const position = entity.position;

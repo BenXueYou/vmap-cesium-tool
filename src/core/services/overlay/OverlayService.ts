@@ -429,7 +429,7 @@ export class OverlayService {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
-          if (overlay instanceof Polygon || overlay instanceof Circle) return this.capturePolygonOrderingRollback(overlay);
+          if (overlay instanceof Polygon || overlay instanceof Circle) return this.captureCompositeGeometryOrderingRollback(overlay);
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
           const restorePolyline = overlay instanceof Polyline ? overlay.captureOrderingRollback() : undefined;
@@ -473,7 +473,7 @@ export class OverlayService {
     }
   }
 
-  private capturePolygonOrderingRollback(overlay: Polygon | Circle): (restore: () => void) => boolean {
+  private captureCompositeGeometryOrderingRollback(overlay: Polygon | Circle): (restore: () => void) => boolean {
     const restoreOptions = overlay.captureOrderingRollback();
     const members = overlay.getMembers().map(member => {
       const entity = member as OverlayEntity;
