@@ -1,6 +1,7 @@
 import * as Cesium from "cesium";
 import type { OrderedOverlay } from "./types";
 import { layerSlot } from "./LayerOrder";
+import { polylineProperties } from "./LayerGraphics";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -78,7 +79,7 @@ export class TenSlotRenderer {
   }
 
   /** Snapshots go only to auxiliary entities; source references and ownership stay intact. */
-  private mirrors(entry: OrderedOverlay, replacement?: HTMLCanvasElement) {
+  private mirrors(entry: OrderedOverlay, time: Cesium.JulianDate, replacement?: HTMLCanvasElement) {
     const source = entry.entity;
     const make = () => new Cesium.Entity({
       position: source.position, orientation: source.orientation, availability: source.availability,
@@ -103,6 +104,13 @@ export class TenSlotRenderer {
     if (source.polyline) {
       const mirror = make();
       mirror.polyline = source.polyline.clone();
+      // Dynamic line geometry is recreated on every update by Cesium. Freeze
+      // the snapshot at the captured time so readiness can converge.
+      polylineProperties.forEach(key => {
+        if (key === "material" || key === "depthFailMaterial") return;
+        const property = mirror.polyline![key];
+        if (property?.isConstant === false) Object.assign(mirror.polyline!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+      });
       return [{ mirror, slot: 0, scale: undefined }];
     }
     if (!source.rectangle) throw new Error("覆盖物类型尚未接入统一分层");
@@ -192,7 +200,7 @@ export class TenSlotRenderer {
     this.sync(time);
     const image = entry.entity.billboard
       ? await this.snapshotImage(replacement ?? entry.entity.billboard.image?.getValue(time), cancelled) : undefined;
-    const members = this.mirrors(entry, image);
+    const members = this.mirrors(entry, time, image);
     const choose = (selected: typeof members[number]) => members.forEach(member => {
       if (member.mirror.billboard) {
         member.mirror.billboard.scale = member === selected ? member.scale : new Cesium.ConstantProperty(0);

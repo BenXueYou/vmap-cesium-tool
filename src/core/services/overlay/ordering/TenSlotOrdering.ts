@@ -215,13 +215,14 @@ class TenSlotOrdering {
       if (record.failure) reasons.push(record.failure);
       if (record.version === record.captured && empty) reasons.push("empty-label");
       const active = record.active;
-      const label = (record.requested.root as OverlayEntity)._overlayType === "label";
-      const effective = active && (!label || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
+      const type = (record.requested.root as OverlayEntity)._overlayType;
+      const requiresSnapshot = type === "label" || type === "polyline";
+      const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
       return {
         id: record.requested.root.id,
-        phase: reasons.length || (label && !this.canRender()) ? "fallback"
+        phase: reasons.length || (requiresSnapshot && !this.canRender()) ? "fallback"
           : !record.imageRequest && sameOrder(record) && record.captured === record.version ? "active" : "preparing",
         configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
         effective,

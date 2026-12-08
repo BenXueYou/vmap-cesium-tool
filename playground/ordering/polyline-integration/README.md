@@ -12,7 +12,7 @@
 
 | 属性/入口 | 支持、条件及验证 |
 | --- | --- |
-| `positions`、`setPositions`、`getPositions` | 保留原坐标转换、顶点和高度。已验构造 123 米、更新/移动 456 米，移动后旧位置无旧线和旧候选。没有额外高度偏置。 |
+| `positions`、`setPositions`、`getPositions` | 保留原坐标转换、顶点和高度。已验构造 123 米、更新/移动 456 米、连续更新最终 789 米、动态 CallbackProperty 顶点与材质随时间共同更新，旧位置无旧线和旧候选。没有额外高度偏置。 |
 | `width` | 保留默认 2；已验 20→4、更新失败恢复 20，以及原地 ConstantProperty 改值回滚。渲染宽度遵循 Cesium 原生线宽与抗锯齿。 |
 | `material` | 支持 Color、PolylineArrow、PolylineDash、PolylineGlow、PolylineOutline 材质的原生副本。Dash/Outline/Glow 有真实像素与原生对照；Arrow 由同一原生路径处理，未单独做箭头像素验收。材质参数与透明度不改写。 |
 | 图片和自定义 MaterialProperty | 当前缺少资源就绪和可回滚状态适配，初次创建明确回退，原因 `unsupported-material:polyline.material` 或 `unsupported-material:polyline.depthFailMaterial`。已生效线更新为此类材质时保留旧线、旧源和命中，并报告原因。未声称图片/自定义材质排序已支持。 |
@@ -29,7 +29,7 @@
 | 直接 Graphics 属性 | 克隆并跟踪 `show/positions/width/granularity/material/depthFailMaterial/arcType/clampToGround/shadows/distanceDisplayCondition/classificationType/zIndex`。距离、弧线细分和动态 Property 使用同一固定逻辑时间取样；未逐组合做浏览器验收。阴影、深度失败材质和分类遵循二维椭球原生条件，不承诺 3D Tiles/真实地形效果。 |
 | 额外 Graphics/成员 | 报告 `extra-graphics` 或 `extra-members`，不静默隐藏。 |
 
-`getOrdering().getStatus()` 区分 preparing、active 和 fallback，给出 configured/effective、结构化原因、跨层/共享槽位保证及命中完整性。准备/发布失败分别报告 `prepare-failed`/`draw-failed`，保留旧生效顺序。新对象已提交 alpha 栅格的命中完整性为 complete；公共 `pickOverlays` 还汇总旧原生候选，整体保守返回 native-limited。三维、变形、暂停、聚类和非椭球地形沿用现有明确回退。
+`getOrdering().getStatus()` 区分 preparing、active 和 fallback，给出 configured/effective、结构化原因、跨层/共享槽位保证及命中完整性。准备/发布失败分别报告 `prepare-failed`/`draw-failed`，保留旧生效顺序。新对象已提交 alpha 栅格的命中完整性为 complete；公共 `pickOverlays` 还汇总旧原生候选，整体保守返回 native-limited。已验 native/strict-2d、暂停/重复恢复、二维/三维切换和相机变化时 Polyline 对象不继续声称旧快照有效，恢复后像素与点击重合。聚类和非椭球地形沿用现有明确回退。
 
 ## 复现与证据
 
@@ -41,6 +41,6 @@ pnpm build
 pnpm exec vue-tsc --noEmit -p playground/ordering/polyline-integration/tsconfig.json
 ```
 
-PNG 是实际页面截图，点击使用 Playwright 的真实鼠标输入。结果记录状态、候选根、回调、源码哈希及清理画布数。[机器结果](evidence/results.json)。环境为 Chrome 158、Cesium 1.134.1、640×480/DPR1、默认二维投影与椭球。
+PNG 是实际页面截图，点击使用 Playwright 的真实鼠标输入。结果记录状态、候选根、回调、源码哈希及清理画布数。[机器结果](evidence/results.json)。环境为 Chrome 158、Cesium 1.134.1、640×480/DPR1、默认二维投影与椭球。原生材质对照在主场景和捕获场景都关闭 OIT 的相同条件下进行，逐行对比材质颜色和边缘像素。准备期间实例删除及迟到捕获结果隔离也已验证。
 
 尚未验收：其他投影和 DPR、跨浏览器、多服务浏览器、旧显式几何平面组合像素、外部 CallbackProperty 闭包状态回滚、任意高度/分类/距离/深度组合、上下文恢复、容量及跨类型完整编辑手势。本票保留唯一编辑内核；跨类型完整编辑验收仍属后续票据。

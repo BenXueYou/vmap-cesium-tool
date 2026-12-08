@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, rename } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { screenshotPixels } from "./ordering-png.mjs";
 
@@ -10,7 +10,7 @@ const evidence = new URL("../playground/ordering/polyline-integration/evidence/"
 await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ executablePath, headless: true });
 const page = await browser.newPage({ viewport: { width: 640, height: 480 }, deviceScaleFactor: 1 });
-const results = { environment: { browser: browser.version(), width: 640, height: 480, dpr: 1 }, checks: [], sources: [], errors: [] };
+const results = { started: new Date().toISOString(), environment: { browser: browser.version(), width: 640, height: 480, dpr: 1 }, checks: [], sources: [], errors: [] };
 const reads = [];
 page.on("pageerror", error => results.errors.push(String(error)));
 page.on("response", response => {
@@ -24,7 +24,10 @@ const yellow = [255, 255, 0], blue = [0, 0, 255], red = [255, 0, 0], green = [0,
 const matches = (pixel, color) => color.every((value, i) => Math.abs(pixel[i] - value) <= 5);
 async function screen(name) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const bytes = await page.screenshot(); await writeFile(new URL(name + ".png", evidence), bytes); return screenshotPixels(bytes);
+  const bytes = await page.screenshot();
+  await writeFile(new URL(name + ".tmp.png", evidence), bytes);
+  await rename(new URL(name + ".tmp.png", evidence), new URL(name + ".png", evidence));
+  return screenshotPixels(bytes);
 }
 function find(pixels, color, bounds = [180, 90, 460, 280]) {
   for (let y = bounds[1]; y <= bounds[3]; y++) for (let x = bounds[0]; x <= bounds[2]; x++) if (matches(pixels.pixel(x, y), color)) return [x, y];
@@ -143,10 +146,42 @@ try {
     else assert.ok(!removed.ids.includes("line"));
     results.checks.push({ name: "removed-" + external, removed });
   }
+  await call("setup"); const rapid = await call("rapid"), rapidPixels = await screen("rapid");
+  assert.equal(rapid.width, 12); assert.ok(rapid.heights.every(height => Math.abs(height - 789) < 0.01));
+  const latest = find(rapidPixels, white, [180, 330, 460, 380]); await click(latest, "line");
+  assert.ok(!(await call("pick", 320, 128)).roots.includes("line"));
+  assert.ok(matches(rapidPixels.pixel(320, 240), blue));
+  results.checks.push({ name: "rapid-latest-geometry", rapid, latest });
+  await call("setup"); const dynamic = await call("dynamic"), dynamicPixels = await screen("dynamic");
+  const timed = find(dynamicPixels, white); await click(timed, "line");
+  assert.ok(matches(dynamicPixels.pixel(320, 240), blue));
+  assert.ok(!(await call("pick", 320, 240)).roots.includes("line"));
+  results.checks.push({ name: "dynamic-time-snapshot", dynamic, timed });
+  await call("setup"); const pendingRemoval = await call("removeDuringPreparation");
+  assert.equal(pendingRemoval.preparing.phase, "preparing");
+  assert.ok(matches((await screen("removed-during-preparation")).pixel(320, 240), blue));
+  assert.ok(!(await call("pick", 320, 128)).roots.includes("line"));
+  results.checks.push({ name: "removed-during-preparation", pendingRemoval });
+  await call("setup"); const modes = await call("modeCycle");
+  for (const state of [modes.native, modes.suspended, modes.scene3d]) {
+    const object = state.objects.find(value => value.id === "line");
+    assert.equal(state.phase, "fallback"); assert.equal(object.phase, "fallback"); assert.equal(object.effective, undefined);
+  }
+  const cameraObject = modes.cameraPreparing.objects.find(value => value.id === "line");
+  assert.equal(cameraObject.phase, "preparing"); assert.equal(cameraObject.effective, undefined);
+  assert.equal(modes.restored.phase, "active");
+  assert.ok(matches((await screen("mode-restored")).pixel(320, 240), yellow)); await click([320, 240], "line");
+  results.checks.push({ name: "public-mode-and-camera-state", modes });
   const regression = await call("regression"), regressionPixels = await screen("marker-svg-label");
   for (const color of [[0, 255, 255], [255, 0, 255], yellow]) find(regressionPixels, color, [130, 195, 520, 270]);
   results.checks.push({ name: "marker-svg-label", regression });
   results.remainingCanvases = (await call("destroy")).canvases; assert.equal(results.remainingCanvases, 0);
   assert.deepEqual(results.errors, []); await Promise.all(reads); results.pass = true;
 } catch (error) { results.pass = false; results.failure = String(error.stack ?? error); throw error; }
-finally { await writeFile(new URL("results.json", evidence), JSON.stringify(results, null, 2)); await browser.close(); }
+finally {
+  results.finished = new Date().toISOString();
+  try {
+    await writeFile(new URL("results.tmp.json", evidence), JSON.stringify(results, null, 2));
+    await rename(new URL("results.tmp.json", evidence), new URL("results.json", evidence));
+  } finally { await browser.close(); }
+}

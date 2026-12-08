@@ -1,5 +1,10 @@
 import * as Cesium from "cesium";
 
+function destroyed(value: any): boolean {
+  // Polyline exposes a boolean getter; Cesium collections expose a method.
+  return typeof value.isDestroyed === "function" ? value.isDestroyed() : value.isDestroyed === true;
+}
+
 /**
  * Masks native render instances without replacing source Entity/Property objects.
  * Discovery of EntityCluster/ordered-ground containers is version coupled.
@@ -16,7 +21,7 @@ export class SourceInstanceMask {
   apply(scene: Cesium.Scene, sources: ReadonlySet<Cesium.Entity>): void {
     this.restore();
     const visit = (value: any): void => {
-      if (!value || value.isDestroyed?.()) return;
+      if (!value || destroyed(value)) return;
       if (value instanceof Cesium.PrimitiveCollection || value instanceof Cesium.BillboardCollection
         || value instanceof Cesium.PointPrimitiveCollection || value instanceof Cesium.LabelCollection
         || value instanceof Cesium.PolylineCollection) {
@@ -26,7 +31,7 @@ export class SourceInstanceMask {
         if (!sources.has(value.id)) return;
         const show = value.show;
         value.show = false;
-        this.undo.push(() => { value.show = show; });
+        this.undo.push(() => { if (!destroyed(value)) value.show = show; });
       } else if (value instanceof Cesium.GroundPrimitive || value instanceof Cesium.Primitive
         || value instanceof Cesium.GroundPolylinePrimitive) {
         if (!value.ready) return;

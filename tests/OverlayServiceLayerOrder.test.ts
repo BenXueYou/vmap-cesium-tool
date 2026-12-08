@@ -83,6 +83,14 @@ describe("OverlayService logical layer contract", () => {
     expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-material:polyline.material"]);
     expect(line.getEntity().polyline!.material).toBeInstanceOf(Cesium.ImageMaterialProperty);
   });
+  it("does not advertise effective Polyline ordering in a native scene", () => {
+    const service = fixture();
+    const line = service.addPolyline({ positions: [[120, 30], [121, 31]], layerOrder: 0 });
+    service.setOverlayOrder(line.id, { layerOrder: 1 });
+    const state = service.getOrdering()!.getStatus().objects![0];
+    expect(state.phase).toBe("fallback");
+    expect(state.effective).toBeUndefined();
+  });
   it.each([false, true])("registers a label at layer zero with legacy session %s", legacy => {
     const service = fixture(legacy);
     const label = service.addLabel({ id: "label", position: [120, 30], text: "Label", layerOrder: 0, selectable: true });

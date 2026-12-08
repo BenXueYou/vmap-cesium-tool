@@ -121,6 +121,51 @@ const api = {
     finally { CanvasRenderingContext2D.prototype.drawImage = original; }
     return { ...report(), sameProperty: material.color === color };
   },
+  async rapid() {
+    line.update({ positions: [[119.9987, 30.0007, 456], [120.0013, 30.0007, 456]], color: "lime", width: 8 });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    line.update({ positions: [[119.9987, 29.9993, 789], [120.0013, 29.9993, 789]], color: "white", width: 12 });
+    await settled(); return report();
+  },
+  async dynamic() {
+    const start = Cesium.JulianDate.clone(viewer.clock.currentTime);
+    const graphics = line.getEntity().polyline!;
+    graphics.positions = new Cesium.CallbackProperty(time => Cesium.Cartesian3.fromDegreesArrayHeights([
+      119.9987, Cesium.JulianDate.secondsDifference(time!, start) < 5 ? 30 : 30.0007, 123,
+      120.0013, Cesium.JulianDate.secondsDifference(time!, start) < 5 ? 30 : 30.0007, 123,
+    ]), false);
+    graphics.material = new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(time =>
+      Cesium.JulianDate.secondsDifference(time!, start) < 5 ? Cesium.Color.YELLOW : Cesium.Color.WHITE, false));
+    await settled();
+    viewer.clock.currentTime = Cesium.JulianDate.addSeconds(start, 10, new Cesium.JulianDate());
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await settled(); return report();
+  },
+  async removeDuringPreparation() {
+    line.update({ width: 40, positions: [[119.9987, 30.0007], [120.0013, 30.0007]] });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const preparing = status(); line.remove(); line.remove();
+    await new Promise(resolve => setTimeout(resolve, 250)); return { preparing, ...report() };
+  },
+  async modeCycle() {
+    const ordering = service.getOrdering()!;
+    ordering.setMode("native");
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const native = status();
+    ordering.setMode("strict-2d"); await settled();
+    const release = ordering.suspend(), suspended = status();
+    release(); release(); await settled();
+    viewer.camera.setView({ destination: Cesium.Rectangle.fromDegrees(119.9981, 29.9985, 120.0021, 30.0015) });
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const cameraPreparing = status(); await settled();
+    viewer.scene.morphTo3D(0);
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const scene3d = status();
+    viewer.scene.morphTo2D(0);
+    viewer.camera.setView({ destination: Cesium.Rectangle.fromDegrees(119.998, 29.9985, 120.002, 30.0015) });
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    await settled(); return { native, suspended, cameraPreparing, scene3d, restored: status() };
+  },
   async failedOrder() {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function () { throw new Error("T07 order failure"); };
