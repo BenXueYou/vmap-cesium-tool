@@ -129,6 +129,37 @@ describe("OverlayService logical layer contract", () => {
     rectangle.update({ outlineWidth: 8 });
     expect(rectangle.getMembers()[1].rectangle!.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.RED);
   });
+  it("preserves changes made to the original RectangleGraphics across a compatible style switch", () => {
+    const service = fixture();
+    const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 0 });
+    const graphics = rectangle.getEntity().rectangle!;
+    const moved = Cesium.Rectangle.fromDegrees(123, 32, 124, 33);
+    const material = new Cesium.ColorMaterialProperty(Cesium.Color.LIME);
+    graphics.coordinates = new Cesium.ConstantProperty(moved);
+    graphics.material = material;
+    graphics.rotation = new Cesium.ConstantProperty(Math.PI / 4);
+    expect(() => rectangle.update({ outlineWidth: 8 })).toThrow("rectangle.rotation");
+    expect(rectangle.getMembers()).toHaveLength(1);
+    expect(graphics.rotation.getValue()).toBe(Math.PI / 4);
+    graphics.rotation = undefined;
+    rectangle.update({ outlineWidth: 8 });
+    expect(rectangle.getCoordinates()).toEqual(moved);
+    expect(rectangle.getMembers()[1].rectangle!.material).toBe(material);
+    rectangle.update({ outlineWidth: 1 });
+    expect(rectangle.getCoordinates()).toEqual(moved);
+    expect(rectangle.getEntity().rectangle!.material).toBe(material);
+  });
+  it.each([1, 8])("does not retain material subscribers on repeated Rectangle coordinate updates at width %s", outlineWidth => {
+    const service = fixture();
+    const material = new Cesium.ColorMaterialProperty(Cesium.Color.RED);
+    const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 0,
+      outlineWidth, material });
+    const initialListeners = material.definitionChanged.numberOfListeners;
+    for (let index = 0; index < 5; index++) {
+      rectangle.setCoordinates(Cesium.Rectangle.fromDegrees(120 + index, 30, 121 + index, 31));
+    }
+    expect(material.definitionChanged.numberOfListeners).toBe(initialListeners);
+  });
   it.each([false, true])("preserves the complete Entity Circle when synchronous rebuild fails, selected=%s", selected => {
     const service = fixture();
     const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0,

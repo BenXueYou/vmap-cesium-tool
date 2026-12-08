@@ -1,6 +1,7 @@
 import * as Cesium from 'cesium';
 import type { Viewer, Entity, Color, MaterialProperty, HeightReference } from 'cesium';
 import { BaseOverlay, type BaseOverlayOptions, type OverlayEntity } from './BaseOverlay';
+import { supportsAreaMaterial } from '../services/overlay/ordering/LayerGraphics';
 
 /**
  * Rectangle 配置选项
@@ -78,10 +79,11 @@ export class Rectangle extends BaseOverlay {
    */
   private createThickRectangle(options: RectangleOptions, ringThickness: number): void {
     const { border, fill } = this.createThickGraphics(options, ringThickness);
-    const inner = this.viewer.entities.add({
-      rectangle: fill,
+    const inner = new Cesium.Entity({
       ...(this.options.layerOrder !== undefined ? { show: this.entity.show } : {}),
     });
+    inner.rectangle = fill;
+    this.viewer.entities.add(inner);
     this.entity.polygon = border;
     this.innerEntity = inner;
     const root = this.entity as OverlayEntity & { _outerRectangle?: Cesium.Rectangle };
@@ -119,27 +121,17 @@ export class Rectangle extends BaseOverlay {
   }
 
   private createThickGraphics(options: RectangleOptions, ringThickness: number) {
-    const clampToGround = options.clampToGround ?? true;
-    const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
-    const baseHeight = clampToGround ? 0 : (options.height ?? 0);
-    const heightReference = this.thickHeightReference(options, groundHeightEpsilon);
-    const ringHeight = clampToGround ? groundHeightEpsilon : (baseHeight + 0.1);
-
-    // 计算外框和内框顶点
-    const outerPositions = this.rectangleToPositions(options.coordinates, 0);
-    const innerRect = this.shrinkRectangle(options.coordinates, ringThickness);
-    const innerPositions = this.rectangleToPositions(innerRect, 0);
+    const { hierarchy, innerRect } = this.thickBounds(options.coordinates, ringThickness);
+    const heightOptions = this.heightOptions(options, true);
 
     // 创建外框（作为多边形带洞）
     const border = new Cesium.PolygonGraphics({
-      hierarchy: new Cesium.PolygonHierarchy(outerPositions, [new Cesium.PolygonHierarchy(innerPositions)]),
+      hierarchy,
       material: new Cesium.ColorMaterialProperty(
         this.resolveColor(options.outlineColor, Cesium.Color.BLACK)
       ),
       outline: false,
-      heightReference,
-      ...(!clampToGround ? { height: ringHeight } : {}),
-      ...(clampToGround && ringHeight > 0 ? { height: ringHeight } : {}),
+      ...heightOptions,
     });
 
     // 创建内框填充
@@ -147,12 +139,17 @@ export class Rectangle extends BaseOverlay {
       coordinates: innerRect,
       material: this.resolveMaterial(options.material),
       outline: false,
-      heightReference,
-      ...(!clampToGround ? { height: ringHeight } : {}),
-      ...(clampToGround && ringHeight > 0 ? { height: ringHeight } : {}),
+      ...heightOptions,
       extrudedHeight: options.extrudedHeight,
     });
     return { border, fill };
+  }
+
+  private thickBounds(coordinates: Cesium.Rectangle, width: number) {
+    const outer = this.rectangleToPositions(coordinates, 0);
+    const innerRect = this.shrinkRectangle(coordinates, width);
+    const hole = new Cesium.PolygonHierarchy(this.rectangleToPositions(innerRect, 0));
+    return { innerRect, hierarchy: new Cesium.PolygonHierarchy(outer, [hole]) };
   }
 
   private thickHeightReference(options: RectangleOptions, groundHeightEpsilon: number): HeightReference {
@@ -160,10 +157,22 @@ export class Rectangle extends BaseOverlay {
     return groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND;
   }
 
+  private heightOptions(options: RectangleOptions, thick: boolean) {
+    const clamped = options.clampToGround ?? true;
+    const epsilon = clamped ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
+    const nativeReference = this.thickHeightReference(options, epsilon);
+    return {
+      heightReference: thick ? nativeReference : (options.heightReference ?? nativeReference),
+      height: clamped ? (epsilon > 0 ? epsilon : undefined) : (thick ? (options.height ?? 0) + 0.1 : options.height),
+    };
+  }
+
   /** Report compatibility options the native thick geometry cannot apply. */
   getOrderingLimitations(): readonly string[] {
     const options = this.rectangleOptions;
     const reasons: string[] = [];
+    if (options.material && typeof options.material !== 'string' && !(options.material instanceof Cesium.Color)
+      && !supportsAreaMaterial(options.material)) reasons.push('unsupported-material:rectangle.material');
     if (options.renderMode === 'primitive') reasons.push('unsupported-property:rectangle.renderMode');
     if (this.innerEntity && options.heightReference !== undefined && options.clampToGround !== false) {
       const epsilon = Math.max(0, Number(options.groundHeightEpsilon ?? 0));
@@ -178,24 +187,13 @@ export class Rectangle extends BaseOverlay {
    * 创建 RectangleGraphics 对象
    */
   private createRectangleGraphics(options: RectangleOptions): Cesium.RectangleGraphics {
-    const clampToGround = options.clampToGround ?? true;
-    const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
-    
-    const heightReference = options.heightReference ?? (
-      clampToGround
-        ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-        : Cesium.HeightReference.NONE
-    );
-
     return new Cesium.RectangleGraphics({
       coordinates: options.coordinates,
       material: this.resolveMaterial(options.material),
       outline: options.outline ?? true,
       outlineColor: options.outlineColor ? this.resolveColor(options.outlineColor, Cesium.Color.BLACK) : undefined,
       outlineWidth: options.outlineWidth ?? 1,
-      heightReference,
-      ...(!clampToGround && options.height !== undefined ? { height: options.height } : {}),
-      ...(clampToGround && groundHeightEpsilon > 0 ? { height: groundHeightEpsilon } : {}),
+      ...this.heightOptions(options, false),
       extrudedHeight: options.extrudedHeight,
     });
   }
@@ -345,13 +343,34 @@ export class Rectangle extends BaseOverlay {
 
   private updateOrderedRectangle(options: Partial<RectangleOptions>): void {
     const root = this.entity as OverlayEntity & { _outerRectangle?: Cesium.Rectangle };
-    const next = { ...this.rectangleOptions, ...options };
+    const changes = Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined));
+    const next = { ...this.rectangleOptions, ...changes };
     const width = next.outlineWidth ?? 1;
     const thick = next.outline !== false && width > 1;
     const wasThick = !!this.innerEntity;
-    const heightChanged = 'height' in options || 'heightReference' in options
-      || 'clampToGround' in options || 'groundHeightEpsilon' in options;
-    const geometryChanged = 'coordinates' in options || 'outlineWidth' in options || heightChanged;
+    const heightChanged = 'height' in changes || 'heightReference' in changes
+      || 'clampToGround' in changes || 'groundHeightEpsilon' in changes;
+    const boundsChanged = 'coordinates' in changes || 'outlineWidth' in changes;
+    const renderModeChanged = next.renderMode !== this.rectangleOptions.renderMode;
+    const geometryTime = this.viewer.clock.currentTime;
+    if (thick !== wasThick) {
+      const previousFill = (this.innerEntity ?? root) as OverlayEntity;
+      const graphics = previousFill.rectangle;
+      const rotation = graphics?.rotation;
+      if (thick && rotation && (!rotation.isConstant || rotation.getValue(geometryTime))) {
+        throw new RangeError('unsupported-property:rectangle.rotation');
+      }
+      if (!('coordinates' in changes)) {
+        if (root.rectangle?.coordinates?.isConstant === false) {
+          throw new RangeError('unsupported-property:rectangle.dynamicCoordinates');
+        }
+        next.coordinates = this.getCoordinates() ?? next.coordinates;
+      }
+      if (!('material' in changes) && !previousFill._isHighlighted && graphics?.material) next.material = graphics.material;
+      if (!('extrudedHeight' in changes) && graphics?.extrudedHeight?.isConstant) {
+        next.extrudedHeight = graphics.extrudedHeight.getValue(geometryTime);
+      }
+    }
     if (!next.coordinates) throw new TypeError('Rectangle coordinates are required');
 
     if (thick !== wasThick) {
@@ -372,36 +391,40 @@ export class Rectangle extends BaseOverlay {
     } else if (thick) {
       const border = root.polygon!;
       const fill = this.innerEntity!.rectangle!;
-      if (geometryChanged) {
-        const graphics = this.createThickGraphics(next, width);
-        border.hierarchy = graphics.border.hierarchy;
-        fill.coordinates = graphics.fill.coordinates;
+      if (boundsChanged) {
+        const { hierarchy, innerRect } = this.thickBounds(next.coordinates, width);
+        border.hierarchy = new Cesium.ConstantProperty(hierarchy);
+        fill.coordinates = new Cesium.ConstantProperty(innerRect);
         root._outerRectangle = next.coordinates;
         root._ringThickness = width;
-        if (heightChanged) {
-          border.height = graphics.border.height;
-          border.heightReference = graphics.border.heightReference;
-          fill.height = graphics.fill.height;
-          fill.heightReference = graphics.fill.heightReference;
-        }
-      }
-      if ('material' in options) fill.material = this.resolveMaterial(next.material);
-      if ('outlineColor' in options) border.material = new Cesium.ColorMaterialProperty(this.resolveColor(next.outlineColor, Cesium.Color.BLACK));
-      if ('extrudedHeight' in options) fill.extrudedHeight = new Cesium.ConstantProperty(next.extrudedHeight);
-    } else {
-      const graphics = root.rectangle!;
-      const updated = this.createRectangleGraphics(next);
-      for (const key of ['coordinates', 'material', 'outline', 'outlineColor', 'outlineWidth', 'extrudedHeight'] as const) {
-        if (key in options) Object.assign(graphics, { [key]: updated[key] });
       }
       if (heightChanged) {
-        graphics.height = updated.height;
-        graphics.heightReference = updated.heightReference;
+        const { height, heightReference } = this.heightOptions(next, true);
+        for (const graphics of [border, fill]) {
+          graphics.height = height === undefined ? undefined : new Cesium.ConstantProperty(height);
+          graphics.heightReference = new Cesium.ConstantProperty(heightReference);
+        }
+      }
+      if ('material' in changes) fill.material = this.resolveMaterial(next.material);
+      if ('outlineColor' in changes) border.material = new Cesium.ColorMaterialProperty(this.resolveColor(next.outlineColor, Cesium.Color.BLACK));
+      if ('extrudedHeight' in changes) fill.extrudedHeight = new Cesium.ConstantProperty(next.extrudedHeight);
+    } else {
+      const graphics = root.rectangle!;
+      if ('coordinates' in changes) graphics.coordinates = new Cesium.ConstantProperty(next.coordinates);
+      if ('material' in changes) graphics.material = this.resolveMaterial(next.material);
+      if ('outlineColor' in changes) graphics.outlineColor = new Cesium.ConstantProperty(this.resolveColor(next.outlineColor, Cesium.Color.BLACK));
+      if ('outline' in changes) graphics.outline = new Cesium.ConstantProperty(next.outline ?? true);
+      if ('outlineWidth' in changes) graphics.outlineWidth = new Cesium.ConstantProperty(width);
+      if ('extrudedHeight' in changes) graphics.extrudedHeight = new Cesium.ConstantProperty(next.extrudedHeight);
+      if (heightChanged) {
+        const { height, heightReference } = this.heightOptions(next, false);
+        graphics.height = height === undefined ? undefined : new Cesium.ConstantProperty(height);
+        graphics.heightReference = new Cesium.ConstantProperty(heightReference);
       }
     }
     this.rectangleOptions = next;
     if (options.show !== undefined) this.setVisible(options.show);
-    if (thick !== wasThick) this.notifyMembersChanged();
+    if (thick !== wasThick || renderModeChanged) this.notifyMembersChanged();
   }
 
   /** Restore the committed configuration and the original fill member. */

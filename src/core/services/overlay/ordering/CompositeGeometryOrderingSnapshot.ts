@@ -18,14 +18,15 @@ export function snapshotCompositeGeometryMembers(members: readonly Cesium.Entity
     const position = entity.position;
     const graphics = polygon ?? ellipse ?? rectangle ?? line!;
     const keys = polygon ? polygonProperties : ellipse ? ellipseProperties : rectangle ? rectangleProperties : polylineProperties;
-    const values = graphics.clone();
+    const source = graphics as unknown as Record<string, unknown>;
+    const values = keys.map(key => ({ key, value: source[key] }));
     const constants: (() => void)[] = [];
     const remember = (property: unknown) => {
       if (!(property instanceof Cesium.ConstantProperty)) return;
       const value = freeze(property.getValue(time));
       constants.push(() => property.setValue(value));
     };
-    keys.forEach(key => remember((graphics as unknown as Record<string, unknown>)[key]));
+    values.forEach(({ value }) => remember(value));
     if (position instanceof Cesium.ConstantPositionProperty) {
       const frame = position.referenceFrame, value = position.getValueInReferenceFrame(time, frame);
       constants.push(() => position.setValue(value, frame));
@@ -44,7 +45,7 @@ export function snapshotCompositeGeometryMembers(members: readonly Cesium.Entity
       constants.forEach(restore => restore());
       entity.polygon = polygon; entity.ellipse = ellipse; entity.polyline = line; entity.rectangle = rectangle;
       entity.position = position;
-      keys.forEach(key => Object.assign(graphics, { [key]: (values as unknown as Record<string, unknown>)[key] }));
+      values.forEach(({ key, value }) => { if (source[key] !== value) source[key] = value; });
       entity.show = show;
     };
   });

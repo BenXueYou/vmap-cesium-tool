@@ -294,7 +294,17 @@ export class TenSlotRenderer {
       rasters.forEach(raster => { raster.image.width = raster.image.height = 0; });
       throw error;
     } finally {
-      if (!this.destroyed) members.forEach(({ mirror }) => this.worker.entities.remove(mirror));
+      members.forEach(({ mirror }) => {
+        if (!this.destroyed) this.worker.entities.remove(mirror);
+        if ((entry.root as import("../../../entities/BaseOverlay").OverlayEntity)._overlayType !== "rectangle") return;
+        // Cloned Graphics subscribe to source Properties even after the mirror
+        // leaves the auxiliary collection. Release those subscriptions here.
+        if (mirror.rectangle) rectangleProperties.forEach(key => Object.assign(mirror.rectangle!, { [key]: undefined }));
+        if (mirror.polygon) polygonProperties.forEach(key => Object.assign(mirror.polygon!, { [key]: undefined }));
+        mirror.position = undefined;
+        mirror.orientation = undefined;
+        mirror.availability = undefined;
+      });
       if (image) image.width = image.height = 0;
     }
   }

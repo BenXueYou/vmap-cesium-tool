@@ -27,12 +27,15 @@ async function sample(image, coordinates, color, first, candidates) {
   const pick = await call("pick", ...point);
   assert.equal(new Set(pick.roots).size, pick.roots.length);
   if (candidates) assert.deepEqual(pick.roots, candidates);
+  if (candidates?.length === 0) assert.deepEqual(rgb, [32, 48, 64, 255]);
   if (first) {
     assert.equal(pick.roots[0], first);
+    const previous = await call("report");
     await page.mouse.click(...point);
     const report = await call("report");
+    assert.equal(report.clicks.length, previous.clicks.length + 1);
     assert.deepEqual(report.clicks.at(-1), pick.roots);
-    if (first === "thick") assert.equal(report.callbacks.at(-1), "thick");
+    if (first === "thick") assert.deepEqual(report.callbacks.slice(previous.callbacks.length), ["thick"]);
   }
   return { coordinates, point, rgb, pick, clicked: first ?? null };
 }
@@ -82,7 +85,20 @@ try {
   await sample(priorityBefore, center, blue, "icon");
   state = await call("order", 0, 20);
   await record("priority-after", state, async image => [await sample(image, center, blue, "thick", ["thick", "icon", "ordinary"])]);
-  for (const kind of ["order", "members", "geometry", "material"]) {
+  await call("setup", 3);
+  for (const alpha of [0, 0.5, 1]) {
+    const state = await call("alpha", alpha);
+    await record(`alpha-${alpha}`, state, async image => {
+      const middle = await sample(image, center, undefined, alpha ? "thick" : "icon", alpha
+        ? ["thick", "icon", "ordinary"] : ["icon", "ordinary"]);
+      assert.ok([255 * alpha, 0, 255 * (1 - alpha)].every((expected, i) => Math.abs(expected - middle.rgb[i]) < 3));
+      return [middle, await sample(image, ring, yellow, "thick")];
+    });
+  }
+  const subscriptions = await call("subscriptions");
+  assert.equal(subscriptions.original, subscriptions.final);
+  result.scenarios.push({ name: "capture-subscriptions", subscriptions });
+  for (const kind of ["order", "members", "geometry", "material", "height", "mode"]) {
     await call("setup", 3);
     const failed = await call("fail", kind);
     assert.equal(failed.identities, true);
@@ -119,12 +135,27 @@ try {
   await record("rotated", state, async image => [
     await sample(image, corner, undefined, undefined, []), await sample(image, [120, 30.001], magenta, "thick"),
   ]);
+  state = await call("tryThick");
+  assert.match(state.error, /unsupported-property:rectangle.rotation/);
+  assert.equal(state.members[0].rotation, Math.PI / 4);
+  await record("rotation-kept-after-unsupported-switch", state, async image => [
+    await sample(image, corner, undefined, undefined, []), await sample(image, [120, 30.001], magenta, "thick"),
+  ]);
   await call("setup", 3, false, false, "selected");
   await call("selected", true);
   state = await call("update", { outlineWidth: 14 });
   await record("selected-thick", state, async image => [
     await sample(image, center, magenta, "thick"), await sample(image, ring, magenta, "thick"),
   ]);
+  for (const kind of ["members", "material"]) {
+    await call("selected", false); await call("selected", true);
+    const selectedFailure = await call("fail", kind);
+    assert.equal(selectedFailure.selected, "thick");
+    assert.equal(selectedFailure.members.length, 2);
+    await record(`failed-selected-${kind}`, selectedFailure, async image => [
+      await sample(image, center, magenta, "thick"), await sample(image, ring, magenta, "thick"),
+    ]);
+  }
   state = await call("selected", false);
   await record("selection-cleared", state, async image => [
     await sample(image, center, red, "thick"), await sample(image, ring, yellow, "thick"),
@@ -144,12 +175,14 @@ try {
       await sample(image, center, blue, "icon"), await sample(image, ring, green, "ordinary"),
     ]);
   }
-  assert.equal(await call("destroy"), 0);
+  result.remainingCanvases = await call("destroy");
+  assert.equal(result.remainingCanvases, 0);
   assert.deepEqual(result.errors, []);
 } catch (error) {
   result.failure = String(error);
   throw error;
 } finally {
+  result.finished = new Date().toISOString();
   await writeFile(new URL("results.json", evidence), JSON.stringify(result, null, 2) + "\n");
   await browser.close();
 }

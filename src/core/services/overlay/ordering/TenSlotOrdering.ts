@@ -3,7 +3,7 @@ import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import type { Circle } from "../../../entities/Circle";
 import type { Rectangle } from "../../../entities/Rectangle";
 import { validateLayerOrder } from "./LayerOrder";
-import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
+import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties, supportsAreaMaterial } from "./LayerGraphics";
 import { snapshotCompositeGeometryMembers } from "./CompositeGeometryOrderingSnapshot";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
@@ -245,9 +245,7 @@ class TenSlotOrdering {
         if (member !== root && member.rectangle?.rotation !== undefined) {
           reasons.push("unsupported-property:rectangle.rotation");
         }
-        const material = graphics.material;
-        if (material && !(material instanceof Cesium.ColorMaterialProperty || material instanceof Cesium.GridMaterialProperty
-          || material instanceof Cesium.StripeMaterialProperty || material instanceof Cesium.CheckerboardMaterialProperty)) {
+        if (!supportsAreaMaterial(graphics.material) && !reasons.includes("unsupported-material:rectangle.material")) {
           reasons.push("unsupported-material:rectangle.material");
         }
       }
@@ -371,8 +369,10 @@ class TenSlotOrdering {
     if (!this.canRender()) { this.renderer?.hide(); this.notify(); return; }
     this.records.forEach(record => {
       if (!(record.restorePolyline || record.restoreComposite) || record.version === record.captured || record.failure) return;
-      const unsupportedMaterial = this.issues(record).find(reason => reason.startsWith("unsupported-material:"));
-      if (unsupportedMaterial) this.rollback(record, unsupportedMaterial);
+      const rectangle = (record.requested.root as OverlayEntity)._overlayType === "rectangle";
+      const unsupported = this.issues(record).find(reason => reason.startsWith("unsupported-material:")
+        || rectangle && (reason === "unsupported-property:rectangle.renderMode" || reason === "unsupported-property:rectangle.heightReference"));
+      if (unsupported) this.rollback(record, unsupported);
     });
     const camera = JSON.stringify([
       this.viewer.camera.position, this.viewer.camera.direction, this.viewer.camera.up,

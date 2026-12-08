@@ -101,6 +101,26 @@ const api = {
     rectangle.getEntity().rectangle!.rotation = new Cesium.ConstantProperty(angle);
     await settled(); return report();
   },
+  async tryThick() {
+    let error = "";
+    try { rectangle.update({ outlineWidth: 14 }); } catch (failure) { error = String(failure); }
+    await settled(); return { ...report(), error };
+  },
+  async alpha(value: number) {
+    rectangle.update({ material: Cesium.Color.RED.withAlpha(value) });
+    await settled(); return report();
+  },
+  async subscriptions() {
+    const material = new Cesium.ColorMaterialProperty(Cesium.Color.RED);
+    rectangle.update({ material });
+    await settled();
+    const original = material.definitionChanged.numberOfListeners;
+    for (const latitude of [30.00008, 30.00016, 30]) {
+      rectangle.setCoordinates(bounds(119.9993, 120.00055, latitude));
+      await settled();
+    }
+    return { ...report(), original, final: material.definitionChanged.numberOfListeners };
+  },
   async order(layerOrder: number, pickPriority = 0, id = rectangle.id) {
     service.setOverlayOrder(id, { layerOrder, pickPriority }); await settled(); return report();
   },
@@ -109,18 +129,27 @@ const api = {
     await settled(); return report();
   },
   async visible(value: boolean) { rectangle.setVisible(value); await settled(); return report(); },
-  async fail(kind: "order" | "members" | "geometry" | "material") {
+  async fail(kind: "order" | "members" | "geometry" | "material" | "height" | "mode") {
     const original = CanvasRenderingContext2D.prototype.drawImage;
-    if (kind !== "material") CanvasRenderingContext2D.prototype.drawImage = () => { throw new Error("T10 draw failure"); };
+    const requestRenderMode = viewer.scene.requestRenderMode;
+    if (kind === "mode") viewer.scene.requestRenderMode = true;
+    if (kind === "order" || kind === "members" || kind === "geometry") {
+      CanvasRenderingContext2D.prototype.drawImage = () => { throw new Error("T10 draw failure"); };
+    }
     try {
       switch (kind) {
         case "order": service.setOverlayOrder(rectangle.id, { layerOrder: -3 }); break;
         case "members": rectangle.update({ outline: false }); break;
         case "geometry": rectangle.update({ coordinates: bounds(120.0008, 120.0015), outlineWidth: 30, material: "white" }); break;
         case "material": rectangle.update({ material: new Cesium.ImageMaterialProperty({ image: "unsupported.png" }) }); break;
+        case "height": rectangle.update({ heightReference: Cesium.HeightReference.NONE, material: "white" }); break;
+        case "mode": rectangle.update({ renderMode: "primitive" }); break;
       }
       await settled("fallback");
-    } finally { CanvasRenderingContext2D.prototype.drawImage = original; }
+    } finally {
+      CanvasRenderingContext2D.prototype.drawImage = original;
+      viewer.scene.requestRenderMode = requestRenderMode;
+    }
     return report();
   },
   async destroyRectangle(kind: "instance" | "service" | "pending") {

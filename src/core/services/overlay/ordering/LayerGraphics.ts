@@ -1,3 +1,11 @@
+import * as Cesium from "cesium";
+
+/** Area materials whose inputs are available during the same capture. */
+export function supportsAreaMaterial(material: Cesium.MaterialProperty | undefined): boolean {
+  return !material || material instanceof Cesium.ColorMaterialProperty || material instanceof Cesium.GridMaterialProperty
+    || material instanceof Cesium.StripeMaterialProperty || material instanceof Cesium.CheckerboardMaterialProperty;
+}
+
 /** Public Cesium Graphics properties supported by the first ten-slot adapter. */
 export const iconProperties = [
   "show", "image", "width", "height", "scale", "rotation", "pixelOffset", "eyeOffset",
