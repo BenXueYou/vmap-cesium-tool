@@ -115,7 +115,7 @@ export class Polygon extends BaseOverlay {
 
     this.entity.polygon = this.createPolygonGraphics(options);
 
-    if (options.outlineWidth && options.outlineWidth > 1) {
+    if (options.outlineWidth && options.outlineWidth > 1 && (options.layerOrder === undefined || options.outline !== false)) {
       this.borderEntity = this.createBorderPolyline(options);
       const root: any = this.entity as any;
       const borderOverlay: any = this.borderEntity as any;
@@ -286,6 +286,53 @@ export class Polygon extends BaseOverlay {
         ...(clampToGround ? { zIndex: 1 } : {}),
       },
     });
+  }
+
+  /** Ordered Entity borders follow the root outline and remain owned members. */
+  private syncOrderedBorder(): void {
+    if (this.primitiveMode || this.options.layerOrder === undefined) return;
+    const enabled = this.polygonOptions.outline !== false && (this.polygonOptions.outlineWidth ?? 1) > 1;
+    const previous = this.borderEntity;
+    if (!enabled && previous) {
+      this.viewer.entities.remove(previous);
+      this.borderEntity = undefined;
+    } else if (enabled && !previous) {
+      this.borderEntity = this.createBorderPolyline(this.polygonOptions);
+      this.borderEntity.show = this.entity.show;
+    }
+    if (previous !== this.borderEntity) {
+      this.syncBorderMetadata();
+      this.notifyMembersChanged();
+    }
+  }
+
+  private syncBorderMetadata(): void {
+    const root = this.entity as OverlayEntity & { _isThickOutline?: boolean };
+    root._borderEntity = this.borderEntity;
+    root._isThickOutline = !!this.borderEntity;
+    root._highlightEntities = [...this.getMembers()];
+    if (this.borderEntity) {
+      const border = this.borderEntity as OverlayEntity;
+      border._highlightEntities = root._highlightEntities;
+      border._onClick = root._onClick;
+      border._clickHighlight = root._clickHighlight;
+      border._selectionHighlight = root._selectionHighlight;
+      border._hoverHighlight = root._hoverHighlight;
+    }
+  }
+
+  /** Restore option defaults and the committed member identities after a failed frame. */
+  captureOrderingRollback(): () => void {
+    const options = { ...this.polygonOptions }, border = this.borderEntity;
+    return () => {
+      this.polygonOptions = { ...options };
+      if (this.borderEntity === border) return;
+      if (this.borderEntity) this.viewer.entities.remove(this.borderEntity);
+      this.borderEntity = border;
+      if (border && !this.viewer.entities.contains(border)) this.viewer.entities.add(border);
+      this.syncBorderMetadata();
+      this.notifyMembersChanged();
+    };
   }
 
   private resolveColorOrNull(color: Color | string): Color | null {
@@ -484,6 +531,7 @@ export class Polygon extends BaseOverlay {
         this.borderEntity.show = options.show;
       }
     }
+    this.syncOrderedBorder();
   }
 
   setPositions(positions: OverlayPosition[]): void {

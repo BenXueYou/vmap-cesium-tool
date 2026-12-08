@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import type { OrderedOverlay } from "./types";
 import { layerSlot } from "./LayerOrder";
-import { polylineProperties } from "./LayerGraphics";
+import { polygonProperties, polylineProperties } from "./LayerGraphics";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -79,12 +79,39 @@ export class TenSlotRenderer {
   }
 
   /** Snapshots go only to auxiliary entities; source references and ownership stay intact. */
-  private mirrors(entry: OrderedOverlay, time: Cesium.JulianDate, replacement?: HTMLCanvasElement) {
+  private mirrors(entry: OrderedOverlay, time: Cesium.JulianDate, replacement?: HTMLCanvasElement, members: readonly Cesium.Entity[] = [entry.entity]) {
     const source = entry.entity;
-    const make = () => new Cesium.Entity({
+    const make = (source = entry.entity) => new Cesium.Entity({
       position: source.position, orientation: source.orientation, availability: source.availability,
       show: source.isShowing && entry.root.isShowing,
     });
+    const line = (source: Cesium.Entity, slot: number) => {
+      const mirror = make(source);
+      mirror.polyline = source.polyline!.clone();
+      // Freeze dynamic geometry at the same time as material and hit capture.
+      polylineProperties.forEach(key => {
+        if (key === "material" || key === "depthFailMaterial") return;
+        const property = mirror.polyline![key];
+        if (property?.isConstant === false) Object.assign(mirror.polyline!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+      });
+      return { mirror, slot, scale: undefined };
+    };
+    if (source.polygon) {
+      const parts = [0, 1].map(slot => {
+        const mirror = make();
+        mirror.polygon = source.polygon!.clone();
+        polygonProperties.forEach(key => {
+          if (key === "material") return;
+          const property = mirror.polygon![key];
+          if (property?.isConstant === false) Object.assign(mirror.polygon!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
+        });
+        if (slot === 0) mirror.polygon.outline = new Cesium.ConstantProperty(false);
+        else mirror.polygon.fill = new Cesium.ConstantProperty(false);
+        return { mirror, slot, scale: undefined };
+      });
+      members.filter(member => member !== source).forEach(member => parts.push(line(member, 1)));
+      return parts;
+    }
     if (source.billboard) {
       const mirror = make();
       mirror.billboard = source.billboard.clone();
@@ -102,16 +129,7 @@ export class TenSlotRenderer {
       return [{ mirror, slot: 0, scale: undefined }];
     }
     if (source.polyline) {
-      const mirror = make();
-      mirror.polyline = source.polyline.clone();
-      // Dynamic line geometry is recreated on every update by Cesium. Freeze
-      // the snapshot at the captured time so readiness can converge.
-      polylineProperties.forEach(key => {
-        if (key === "material" || key === "depthFailMaterial") return;
-        const property = mirror.polyline![key];
-        if (property?.isConstant === false) Object.assign(mirror.polyline!, { [key]: new Cesium.ConstantProperty(property.getValue(time)) });
-      });
-      return [{ mirror, slot: 0, scale: undefined }];
+      return [line(source, 0)];
     }
     if (!source.rectangle) throw new Error("覆盖物类型尚未接入统一分层");
     return [0, 1].map(slot => {
@@ -196,15 +214,16 @@ export class TenSlotRenderer {
     return true;
   }
 
-  async capture(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean, replacement?: HTMLCanvasElement): Promise<LayerRaster[]> {
+  async capture(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean, replacement?: HTMLCanvasElement, sources?: readonly Cesium.Entity[]): Promise<LayerRaster[]> {
     this.sync(time);
     const image = entry.entity.billboard
       ? await this.snapshotImage(replacement ?? entry.entity.billboard.image?.getValue(time), cancelled) : undefined;
-    const members = this.mirrors(entry, time, image);
+    const members = this.mirrors(entry, time, image, sources);
+    const visible = new Map(members.map(member => [member, member.mirror.show]));
     const choose = (selected: typeof members[number]) => members.forEach(member => {
       if (member.mirror.billboard) {
         member.mirror.billboard.scale = member === selected ? member.scale : new Cesium.ConstantProperty(0);
-      } else member.mirror.show = member === selected && entry.entity.isShowing && entry.root.isShowing;
+      } else member.mirror.show = member === selected && visible.get(member)!;
     });
     const rasters: LayerRaster[] = [];
     try {

@@ -425,10 +425,11 @@ export class OverlayService {
       const configuration = rootEntity._orderingOptions;
       if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
         || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg' || rootEntity._overlayType === 'label'
-        || rootEntity._overlayType === 'polyline')) {
+        || rootEntity._overlayType === 'polyline' || rootEntity._overlayType === 'polygon')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
+          if (overlay instanceof Polygon) return this.capturePolygonOrderingRollback(overlay);
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
           const restorePolyline = overlay instanceof Polyline ? overlay.captureOrderingRollback() : undefined;
@@ -470,6 +471,34 @@ export class OverlayService {
       overlay.remove();
       throw error;
     }
+  }
+
+  private capturePolygonOrderingRollback(overlay: Polygon): (restore: () => void) => boolean {
+    const restoreOptions = overlay.captureOrderingRollback();
+    const members = overlay.getMembers().map(member => {
+      const entity = member as OverlayEntity;
+      const snapshot = this.highlightCache.get(entity);
+      return { entity, highlight: this.resolveActiveHighlightOptions(entity), snapshot: snapshot && { ...snapshot,
+        polygon: snapshot.polygon && { ...snapshot.polygon,
+          outlineColor: snapshot.polygon.outlineColor && Cesium.Color.clone(snapshot.polygon.outlineColor) },
+        polyline: snapshot.polyline && { ...snapshot.polyline } } };
+    });
+    return restore => this.withStyleMutationTrackingSuspended(() => {
+      restore();
+      restoreOptions();
+      let refresh = false;
+      members.forEach(({ entity, snapshot, highlight }) => {
+        if (snapshot) this.highlightCache.set(entity, { ...snapshot,
+          polygon: snapshot.polygon && { ...snapshot.polygon }, polyline: snapshot.polyline && { ...snapshot.polyline } });
+        else this.highlightCache.delete(entity);
+        const current = this.resolveActiveHighlightOptions(entity);
+        if (JSON.stringify(current) === JSON.stringify(highlight)) return;
+        if (current) this.applyEntityHighlight(entity, current);
+        else this.restoreEntityStyle(entity);
+        refresh = true;
+      });
+      return refresh;
+    });
   }
 
   /**

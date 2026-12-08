@@ -1,0 +1,45 @@
+import * as Cesium from "cesium";
+import { polygonProperties, polylineProperties } from "./LayerGraphics";
+
+/** ConstantProperty does not recursively clone a PolygonHierarchy or Cartesian arrays. */
+function freeze(value: any): any {
+  if (Array.isArray(value)) return value.map(freeze);
+  if (value instanceof Cesium.PolygonHierarchy || (value && Array.isArray(value.positions))) {
+    return new Cesium.PolygonHierarchy(freeze(value.positions), (value.holes ?? []).map(freeze));
+  }
+  return value?.clone?.() ?? value;
+}
+
+/** Capture both source graphics and their nested material properties, retaining identities. */
+export function snapshotPolygonMembers(members: readonly Cesium.Entity[], time: Cesium.JulianDate): () => void {
+  const restores = members.map(entity => {
+    const polygon = entity.polygon, line = entity.polyline, show = entity.show;
+    const graphics = polygon ?? line!;
+    const keys = polygon ? polygonProperties : polylineProperties;
+    const values = graphics.clone();
+    const constants: (() => void)[] = [];
+    const remember = (property: unknown) => {
+      if (!(property instanceof Cesium.ConstantProperty)) return;
+      const value = freeze(property.getValue(time));
+      constants.push(() => property.setValue(value));
+    };
+    keys.forEach(key => remember((graphics as unknown as Record<string, unknown>)[key]));
+    for (const material of [graphics.material, line?.depthFailMaterial]) {
+      if (!material) continue;
+      const references: Record<string, unknown> = {};
+      for (const key of ["color", "evenColor", "oddColor", "orientation", "repeat", "offset", "cellAlpha", "lineCount", "lineThickness", "lineOffset"]) {
+        if (!(key in material)) continue;
+        references[key] = (material as unknown as Record<string, unknown>)[key];
+        remember(references[key]);
+      }
+      constants.push(() => Object.assign(material, references));
+    }
+    return () => {
+      constants.forEach(restore => restore());
+      if (polygon) entity.polygon = polygon; else entity.polyline = line;
+      keys.forEach(key => Object.assign(graphics, { [key]: (values as unknown as Record<string, unknown>)[key] }));
+      entity.show = show;
+    };
+  });
+  return () => restores.forEach(restore => restore());
+}

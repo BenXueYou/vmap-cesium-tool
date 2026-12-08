@@ -29,3 +29,10 @@ export const rectangleProperties = [
   "heightReference", "extrudedHeight", "extrudedHeightReference", "fill", "rotation", "stRotation",
   "granularity", "zIndex",
 ] as const;
+/** Polygon fill and native outline are captured independently without changing geometry. */
+export const polygonProperties = [
+  "show", "hierarchy", "height", "heightReference", "extrudedHeight", "extrudedHeightReference",
+  "stRotation", "granularity", "fill", "material", "outline", "outlineColor", "outlineWidth",
+  "perPositionHeight", "closeTop", "closeBottom", "arcType", "shadows", "distanceDisplayCondition",
+  "classificationType", "zIndex", "textureCoordinates",
+] as const satisfies readonly (keyof import("cesium").PolygonGraphics)[];

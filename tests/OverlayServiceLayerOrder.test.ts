@@ -34,6 +34,90 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([0, -3])("keeps Entity Polygon geometry, material and hierarchy at layer %s", layerOrder => {
+    const service = fixture();
+    const material = new Cesium.GridMaterialProperty({ color: Cesium.Color.RED });
+    const polygon = service.addPolygon({ positions: [[120, 30, 123], [121, 30, 456], [121, 31, 789]],
+      material, renderMode: "entity", layerOrder, outlineWidth: 1, extrudedHeight: 20,
+      heightReference: Cesium.HeightReference.RELATIVE_TO_GROUND, selectable: true });
+    const root = polygon.getEntity(), graphics = root.polygon!;
+    expect(graphics.material).toBe(material);
+    expect(graphics.extrudedHeight!.getValue()).toBe(20);
+    expect(graphics.heightReference!.getValue()).toBe(Cesium.HeightReference.RELATIVE_TO_GROUND);
+    const hole = new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray([120.2, 30.2, 120.3, 30.2, 120.3, 30.3]));
+    const hierarchy = new Cesium.ConstantProperty(new Cesium.PolygonHierarchy(graphics.hierarchy!.getValue().positions, [hole]));
+    graphics.hierarchy = hierarchy;
+    service.setOverlayOrder(polygon.id, { layerOrder: 2, pickPriority: 9 });
+    expect(root.polygon).toBe(graphics);
+    expect(graphics.hierarchy).toBe(hierarchy);
+    expect(graphics.hierarchy!.getValue().holes[0]).toBe(hole);
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual([]);
+  });
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid Polygon layer %s before creating members", layerOrder => {
+    const service = fixture();
+    expect(() => service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]],
+      outlineWidth: 8, renderMode: "entity", layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()).toBeUndefined();
+  });
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "preserves Polygon selection eligibility: %j", eligibility => {
+      const service = fixture();
+      const options = { positions: [[120, 30], [121, 30], [121, 31]] as [number, number][], renderMode: "entity" as const, ...eligibility };
+      const old = service.addPolygon(options), polygon = service.addPolygon({ ...options, layerOrder: -1 });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(polygon.getEntity())).toBe(roots.includes(old.getEntity()));
+    });
+  it("reports unsupported Polygon material and source removal without claiming a guarantee", () => {
+    const service = fixture();
+    const polygon = service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]], renderMode: "entity", layerOrder: 0,
+      material: new Cesium.ImageMaterialProperty({ image: "texture.png" }) });
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-material:polygon.material"]);
+    polygon.getEntity().entityCollection!.remove(polygon.getEntity());
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["source-removed"]);
+  });
+  it("does not advertise effective Entity Polygon ordering outside its supported scene", () => {
+    const service = fixture();
+    const polygon = service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]], renderMode: "entity", layerOrder: 0 });
+    service.setOverlayOrder(polygon.id, { layerOrder: -2 });
+    const state = service.getOrdering()!.getStatus().objects![0];
+    expect(state.phase).toBe("fallback");
+    expect(state.effective).toBeUndefined();
+  });
+  it("synchronizes Entity Polygon border membership across outline and width changes", () => {
+    const service = fixture();
+    const polygon = service.addPolygon({ id: "polygon", positions: [[120, 30], [121, 30], [121, 31]],
+      renderMode: "entity", outlineWidth: 6, layerOrder: -1, selectable: true });
+    polygon.update({ outline: false });
+    expect(polygon.getMembers()).toHaveLength(1);
+    expect(service.getOrdering()!.entries).toHaveLength(1);
+    polygon.update({ outline: true });
+    expect(polygon.getMembers()).toHaveLength(2);
+    const border = polygon.getMembers()[1];
+    polygon.update({ outlineWidth: 1 });
+    expect(polygon.getMembers()).toHaveLength(1);
+    polygon.update({ outlineWidth: 8 });
+    expect(polygon.getMembers()).toHaveLength(2);
+    expect(polygon.getMembers()[1]).not.toBe(border);
+    polygon.setPositions([[122, 32], [123, 32], [123, 33]]);
+    const positions = polygon.getMembers()[1].polyline!.positions!.getValue();
+    expect(Cesium.Math.toDegrees(Cesium.Cartographic.fromCartesian(positions[0]).longitude)).toBeCloseTo(122);
+    expect(positions[0]).toEqual(positions.at(-1));
+    service.setOverlayOrder(polygon.id, { layerOrder: 3 });
+    expect(service.getOrdering()!.entries.map(value => value.layerOrder)).toEqual([3, 3]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([polygon.getEntity()]);
+  });
+  it.each([false, true])("registers Entity Polygon and normalizes fill/border hits with legacy session %s", legacy => {
+    const service = fixture(legacy);
+    const polygon = service.addPolygon({ id: "polygon", positions: [[120, 30], [121, 30], [121, 31]],
+      renderMode: "entity", outlineWidth: 6, layerOrder: 0, selectable: true });
+    expect(service.getOverlay("polygon")).toBe(polygon);
+    expect(polygon.getMembers()).toHaveLength(2);
+    expect(service.getOrdering()!.getStatus().objects?.find(value => value.id === polygon.id)?.reasons).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([polygon.getEntity()]);
+    polygon.remove(); polygon.remove();
+    expect(service.getOrdering()!.entries).toEqual([]);
+  });
   it.each([false, true])("registers Polyline at layer zero with legacy session %s", legacy => {
     const service = fixture(legacy);
     const line = service.addPolyline({ id: "line", positions: [[120, 30], [121, 31]], layerOrder: 0, selectable: true });

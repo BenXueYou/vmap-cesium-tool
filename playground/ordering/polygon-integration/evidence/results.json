@@ -1,0 +1,7028 @@
+{
+  "started": "2026-12-08T03:41:42.979Z",
+  "environment": {
+    "browser": "156.0.8078.4",
+    "width": 640,
+    "height": 480,
+    "dpr": 1
+  },
+  "checks": [
+    {
+      "name": "shared-false-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 6
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "c07a8a91-6a89-4751-8973-7d0ce3259df6",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "other"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 0,
+            "captures": 0
+          }
+        }
+      },
+      "edgeA": [
+        368,
+        240
+      ],
+      "edgeB": [
+        320,
+        208
+      ],
+      "picks": [
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        }
+      ]
+    },
+    {
+      "name": "shared-false-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "other",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 12
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "6fcde95f-66e2-4816-883a-181aff7240bc",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "other",
+          "polygon"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "other",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 6
+          }
+        }
+      },
+      "edgeA": [
+        368,
+        240
+      ],
+      "edgeB": [
+        320,
+        208
+      ],
+      "picks": [
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        }
+      ]
+    },
+    {
+      "name": "shared-true-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 18
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "523906c9-4721-4323-a0b0-00412bbac271",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "other"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 12
+          }
+        }
+      },
+      "edgeA": [
+        368,
+        240
+      ],
+      "edgeB": [
+        320,
+        208
+      ],
+      "picks": [
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        }
+      ]
+    },
+    {
+      "name": "shared-true-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "other",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 24
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "b41d72a3-3c84-4e93-9582-3589f709fed3",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "other",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "other",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 18
+          }
+        }
+      },
+      "edgeA": [
+        368,
+        240
+      ],
+      "edgeB": [
+        320,
+        208
+      ],
+      "picks": [
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-false--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 30
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "df9698eb-8e30-4947-8f05-71419d47cd7e",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 24
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-false-false-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 36
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "6a644f44-ae8d-4171-8092-633841722894",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 30
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-false-false-3",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 42
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "bb86eaad-fdfe-4b7b-bd3c-107686e3a41f",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 36
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-false-true--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 48
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "f537a88b-4ade-4e7c-a95d-962c9d4328c7",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 42
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-false-true-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 54
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "c17daa72-c60c-4938-9801-893daba1a0d1",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 48
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-false-true-3",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 60
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "43b94b8d-fd62-410f-acab-f612047bb6c2",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 54
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-true-false--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 66
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "2df51e36-c7b6-4284-95ab-8d1d8b37ea91",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 60
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-true-false-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 72
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "8feaf9f2-ce86-4684-b162-a235aa92f6ca",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 66
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-true-false-3",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 78
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "c0edb99c-5136-4dd5-a0c9-a078516359b8",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 72
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-true-true--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 84
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "4f78020e-7628-481d-ad69-84ebda47a412",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 78
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-true-true-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 90
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle",
+            "polygon"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "17ab037f-6469-4149-9548-fd704983c28d",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 84
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "icon",
+          "rectangle",
+          "polygon"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "mixed-true-true-3",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 96
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "389857dc-3c79-41e8-82ff-a116e7bb95c6",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 90
+          }
+        }
+      },
+      "picked": {
+        "roots": [
+          "polygon",
+          "icon",
+          "rectangle"
+        ],
+        "completeness": "native-limited"
+      }
+    },
+    {
+      "name": "rollback-member",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 108
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "6c5caacf-09f0-404e-ae5a-4f80e3ac861e",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "rollback-update",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 114
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "36c69371-1547-4148-8353-5fc3f07cd7f5",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "rollback-in-place",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 120
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "92de98a8-ce6c-468b-a84e-dcbd0cb5d650",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "rollback-order",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:draw-failed",
+            "draw-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "draw-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 126
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "2bd93f1d-ff61-4ea5-9d4d-5ba0f287461a",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "rollback-hierarchy",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 132
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "8d0a1dad-ce27-4d79-95c3-163c9b5124a7",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "rollback-border-graphics",
+      "failed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 138
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "9425a6a1-e9b9-43f0-99a8-805ae1ba4f3e",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "native-thin-outline-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 142
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": true,
+        "width": 1,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "other"
+        ],
+        "heightReference": 0,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 138
+          }
+        }
+      },
+      "edgeA": [
+        368,
+        240
+      ],
+      "edgeB": [
+        320,
+        208
+      ],
+      "a": [
+        191,
+        255,
+        0,
+        255
+      ],
+      "b": [
+        0,
+        255,
+        191,
+        255
+      ]
+    },
+    {
+      "name": "native-thin-outline-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 146
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "other"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": true,
+        "width": 1,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "polygon",
+          "other"
+        ],
+        "heightReference": 1,
+        "selected": null,
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "other",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 142
+          }
+        }
+      },
+      "edgeA": [
+        368,
+        240
+      ],
+      "edgeB": [
+        320,
+        208
+      ],
+      "a": [
+        191,
+        255,
+        0,
+        255
+      ],
+      "b": [
+        0,
+        255,
+        191,
+        255
+      ]
+    },
+    {
+      "name": "unsupported-material-rollback",
+      "unsupported": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:unsupported-material:polygon.material"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "unsupported-material:polygon.material"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 152
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "bac8cfbc-ed94-4464-b8b6-d471863280ab",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "holes-retained",
+      "holes": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 160
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": true,
+        "width": 1,
+        "holes": 1,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999984
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      },
+      "hole": [
+        256,
+        240
+      ],
+      "filled": [
+        176,
+        240
+      ]
+    },
+    {
+      "name": "native-height-extrusion-preserved",
+      "height": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 168
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": true,
+        "width": 1,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "height": 15,
+        "heightReference": 0,
+        "extrudedHeight": 30,
+        "perPositionHeight": false,
+        "selected": null
+      },
+      "heightPoint": [
+        176,
+        240
+      ],
+      "pixel": [
+        128,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "outline-membership",
+      "off": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 181
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": false,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      },
+      "on": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 184
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "ed491157-89e8-4ba1-b1b9-96fb25e23ca0",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      },
+      "thin": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 189
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": true,
+        "width": 1,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      },
+      "thick": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 192
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "3ded9ddf-8211-4e0f-a414-0cdafe21c3b4",
+            "show": true,
+            "width": 14,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 14,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "pickPriority-only-changes-interaction"
+    },
+    {
+      "name": "negative-above-legacy"
+    },
+    {
+      "name": "alpha-0.5",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 210
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "515a4afe-6855-4c3f-959c-7c37672cb005",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "alpha-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 213
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [
+          [
+            "polygon",
+            "icon",
+            "rectangle"
+          ]
+        ],
+        "callbacks": [
+          "polygon"
+        ],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "515a4afe-6855-4c3f-959c-7c37672cb005",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": "polygon"
+      }
+    },
+    {
+      "name": "alpha-1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 216
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [
+          [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          [
+            "icon",
+            "rectangle"
+          ]
+        ],
+        "callbacks": [
+          "polygon"
+        ],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "515a4afe-6855-4c3f-959c-7c37672cb005",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": "icon"
+      }
+    },
+    {
+      "name": "geometry-and-visibility",
+      "moved": [
+        320,
+        48
+      ]
+    },
+    {
+      "name": "rapid-latest-only",
+      "rapid": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 240
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "272b3b5b-1e3a-4b50-acec-2aa3fafc4b95",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764064.0725818435,
+                "y": 4787730.979178223,
+                "z": 3170248.933237898
+              },
+              {
+                "x": -2764189.4141385294,
+                "y": 4787658.614509297,
+                "z": 3170248.933237898
+              },
+              {
+                "x": -2764156.1588114575,
+                "y": 4787601.015289677,
+                "z": 3170364.135275746
+              },
+              {
+                "x": -2764030.8187627275,
+                "y": 4787673.379088,
+                "z": 3170364.135275746
+              },
+              {
+                "x": -2764064.0725818435,
+                "y": 4787730.979178223,
+                "z": 3170248.933237898
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.998699999999992
+          ],
+          [
+            120.00030000000001,
+            29.998699999999992
+          ],
+          [
+            120.00030000000001,
+            29.999900000000004
+          ],
+          [
+            119.9988,
+            29.99989999999999
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "dynamic-hierarchy-and-material",
+      "dynamic": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 250
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          }
+        ],
+        "outline": true,
+        "width": 1,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            30.000600000000002
+          ],
+          [
+            120.00030000000001,
+            30.000600000000002
+          ],
+          [
+            120.00030000000001,
+            30.001799999999992
+          ],
+          [
+            119.9988,
+            30.001799999999992
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "selection-rollback-restores-base-style",
+      "selectedFailure": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:prepare-failed",
+            "prepare-failed:Error: T08 injected draw failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 259
+          }
+        },
+        "center": {
+          "roots": [
+            "polygon",
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "2c2ed9bc-2169-4ef5-9012-322169f310fd",
+            "show": true,
+            "width": 11,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": "polygon"
+      }
+    },
+    {
+      "name": "public-mode-state",
+      "modes": {
+        "native": {
+          "requested": "native",
+          "effective": "native",
+          "reason": "requested",
+          "issues": [],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 268
+          }
+        },
+        "restored": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 274
+          }
+        }
+      }
+    },
+    {
+      "name": "remove-false",
+      "removed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 280
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "remove-true",
+      "removed": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 286
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "remove-pending",
+      "pending": {
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 292
+          }
+        },
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 292
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            30.000600000000002
+          ],
+          [
+            120.00030000000001,
+            30.000600000000002
+          ],
+          [
+            120.00030000000001,
+            30.001799999999992
+          ],
+          [
+            119.9988,
+            30.001799999999992
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "external-source-removal",
+      "external": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "polygon:source-removed"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "polygon",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 3,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": [
+                "source-removed"
+              ]
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 298
+          }
+        },
+        "center": {
+          "roots": [
+            "icon",
+            "rectangle"
+          ],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [
+          {
+            "id": "polygon",
+            "show": true
+          },
+          {
+            "id": "5c8ca60a-b49f-450c-b0be-cd8db264664d",
+            "show": true,
+            "width": 10,
+            "positions": [
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764170.0153450863,
+                "y": 4787625.015219732,
+                "z": 3170316.1345933755
+              },
+              {
+                "x": -2764136.7593107424,
+                "y": 4787567.414775097,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764011.420141679,
+                "y": 4787639.778065554,
+                "z": 3170431.3358308994
+              },
+              {
+                "x": -2764044.674668034,
+                "y": 4787697.37938081,
+                "z": 3170316.1345933755
+              }
+            ]
+          }
+        ],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "rectangle",
+          "icon",
+          "polygon"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    },
+    {
+      "name": "marker-svg-label-polyline-regression",
+      "regression": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "marker",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "svg",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "label",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "line",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 3
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 302
+          }
+        },
+        "center": {
+          "roots": [],
+          "completeness": "native-limited"
+        },
+        "clicks": [],
+        "callbacks": [],
+        "members": [],
+        "outline": true,
+        "width": 10,
+        "holes": 0,
+        "positions": [
+          [
+            119.9988,
+            29.999399999999998
+          ],
+          [
+            120.00030000000001,
+            29.99939999999999
+          ],
+          [
+            120.00030000000001,
+            30.000599999999984
+          ],
+          [
+            119.9988,
+            30.000599999999977
+          ]
+        ],
+        "ids": [
+          "marker",
+          "svg",
+          "label",
+          "line"
+        ],
+        "heightReference": 1,
+        "selected": null
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "/src/core/services/overlay/OverlayService.ts",
+      "sha256": "02513759e4f6f6a55f72483a2a3da3cf84f3b3d599bb3447d88b94dd6f9e9b64"
+    },
+    {
+      "path": "/src/core/entities/Marker.ts",
+      "sha256": "ce1adb7c7e45f1f77ec23dcb2f7fd4bdb3037cb3d5c9d86fb08e2e61669f8664"
+    },
+    {
+      "path": "/src/core/entities/Label.ts",
+      "sha256": "c6a3cf5e7745aaf0a8efd15961ac922fbef23c219f0334ff6eeff29c3f03f949"
+    },
+    {
+      "path": "/src/core/entities/Icon.ts",
+      "sha256": "1386a872a8b99643e6e70a200ad013415ceea513c1c43ca2b6dc3d2deb8ce143"
+    },
+    {
+      "path": "/src/core/entities/SVG.ts",
+      "sha256": "68b682c728b225f4e815d7dff08da2d487d7a460a5b521c73dcf4c3fd47cf908"
+    },
+    {
+      "path": "/src/core/entities/Polygon.ts",
+      "sha256": "1e2ae32856958ece0019513095d41c10e3074d136455cd8a8906588437546d20"
+    },
+    {
+      "path": "/src/core/entities/Polyline.ts",
+      "sha256": "892c3be15cbba3485f8e236dfed555ee661e6469a0ec216c9099966f2840512f"
+    },
+    {
+      "path": "/src/core/entities/InfoWindow.ts",
+      "sha256": "4faf435efd89b8d3fd1902a4e21eb50d05031a7222aae80f44c61acddb67676e"
+    },
+    {
+      "path": "/src/core/entities/Rectangle.ts",
+      "sha256": "b91470b1994b69c55bdb6900f261c747ffc62105da35a33ed519d0f065a374af"
+    },
+    {
+      "path": "/src/core/entities/Circle.ts",
+      "sha256": "e1baee22a8355c875483ef23319e66159ea9d70b4cb663379952b01b578ea1ec"
+    },
+    {
+      "path": "/src/core/entities/Ring.ts",
+      "sha256": "b98bfe65db81bfdb556887165090e062e1f090a3995fd63d1a38749f6561c402"
+    },
+    {
+      "path": "/src/i18n/index.ts",
+      "sha256": "8f6194dd37a7972cd1728434f460df8829adf8f7bf6f14a30bad6458e5b0a2c5"
+    },
+    {
+      "path": "/src/core/services/overlay/OverlayPickResolver.ts",
+      "sha256": "4b6863bb4f9a9d91bc430243cf366b10e687e73b6982de5394d9f0897b87903d"
+    },
+    {
+      "path": "/src/utils/PickGovernor.ts",
+      "sha256": "7208c7d1a16fe98e2d000d4e7b2aa70aacdbc7245dec9ebb545b9107f0ede2b2"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotOrdering.ts",
+      "sha256": "2a81b3ed073cc0fac1382e340c18169aaea4b6c47f277949334f2d23f74b477d"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/index.ts",
+      "sha256": "f9dfe7693ae507035680fec36b3a0444daa9f1ea3c3d5e09f1ac07c77b841ddc"
+    },
+    {
+      "path": "/src/utils/selfIntersection.ts",
+      "sha256": "c2698557c92e0ff18aaed0e080b30984ae50e233ca605d4c63550d41a90a07d3"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerOrder.ts",
+      "sha256": "85f4e60b7e1ee2985c6fedfd8428d7ec06bed9a0e9391a751b6833a6a6fca268"
+    },
+    {
+      "path": "/src/core/services/draw/measurementThemeResolver.ts",
+      "sha256": "56cddb656ef78d584e8e97e6767cc9b7cbc4aecbd20f6fab6804ba181a7db954"
+    },
+    {
+      "path": "/src/core/entities/BaseOverlay.ts",
+      "sha256": "497a6506060e5aefe667ac0b2ef15d984748444d621c6557a7e27a8f23b9919f"
+    },
+    {
+      "path": "/src/core/services/draw/labels/drawHint.ts",
+      "sha256": "8f5683ff0619d9839f030f98284638740ff7697d59a3c55fc3a757d96bbf7648"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveLayerStack.ts",
+      "sha256": "38540a6198ec076d45241a182315c34af2029d9999cfe57e433f4e3bac409da5"
+    },
+    {
+      "path": "/src/core/entities/primitives/PolygonPrimitiveBatch.ts",
+      "sha256": "89be6c57f809d3bc7255e73c0009ef45e0da33408de854ef5dcd8dd9e801e0a9"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveLayerStack.ts",
+      "sha256": "0f30024b732e129c2137ab7218042b0636fcb3825870a1061f0efb2ce9b5ffb3"
+    },
+    {
+      "path": "/src/i18n/zh-CN.ts",
+      "sha256": "4eb37d0cfcfc53157a7d9992a1a082466f0cb2d1c178087610ce89881491f087"
+    },
+    {
+      "path": "/src/core/entities/primitives/CirclePrimitiveBatch.ts",
+      "sha256": "596cbe270cf59d1d33a9790fb5e1468a0bf18eb06d611a3d880048a0f353a62b"
+    },
+    {
+      "path": "/src/i18n/en-US.ts",
+      "sha256": "d1d548c7e184370b32456eecd9147080ccb36f14fbd20262853b6e1f8950450f"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/LayerGraphics.ts",
+      "sha256": "7ab1562e0510205f9702e75df47d06f2946bb121309df4052c145b7321c8c59e"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/SourceInstanceMask.ts",
+      "sha256": "f4634281710369ea990747604ca14077a65948ee5258909b255e466234a3e901"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/PolygonOrderingSnapshot.ts",
+      "sha256": "2fb95de40212a8623a9774cba8c6c8075cb3e779350859524c814d55739907a8"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/TenSlotRenderer.ts",
+      "sha256": "1cfb5934aa79d0425d807d812c992ba0a86f5ac20cb38f31555c28e115874120"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/types.ts",
+      "sha256": "93fb246f2f3059d4696369b3a3c4c5136f9f793548deab2345ca1d582987a636"
+    },
+    {
+      "path": "/src/core/services/draw/labels/measurementCanvas.ts",
+      "sha256": "be5a96e15cbbaa554f4e2579be463e09270b0726c2e45892ec9152d35ed85806"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedImageUpdates.ts",
+      "sha256": "0caa7163ee88a09b2f1e8a1fbada08c44f5533c60814f8d5cb3b3dcbaad437fa"
+    },
+    {
+      "path": "/src/core/services/draw/drawDefaults.ts",
+      "sha256": "c52631fe713f160670b96b833d7c2f97f094f46116b7c3e72be7b81293244548"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/CoordinateService.ts",
+      "sha256": "56b48f941ee98ef0eb7a66d9e6b281cf7c567c0929d1153bb53dfc3c273e8211"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OverlayOrdering.ts",
+      "sha256": "0699ae9d6dfcaa6e72c8eeef3f6565fdfc80ac6ecac139a7a3b1bcc06968d9ed"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/transform.ts",
+      "sha256": "c4d0bb96e1bf4fafa52db59cc0b7c6544e923a3fd4a2d4d15d63d4ecc4911dba"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedIconPlane.ts",
+      "sha256": "7b2d95e7ed32d603185b155cc632515ba5177c24d0cb908ce64b3a646bf840bb"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedGeometryComposite.ts",
+      "sha256": "f047777c6715f3c770c39be0fc236f71663ae6912fa9aa317a39e35c0c9bfd3c"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/bd09.ts",
+      "sha256": "e52aeb2ca5d4af5e015066a98d9fe7f7a67d1839b0921134994208c54518ded8"
+    },
+    {
+      "path": "/src/core/mapProviders/coordinates/gcj02.ts",
+      "sha256": "cbd129fc5978340d40c4574ddbda031715381ca3424a36a766dd75bd96c00dce"
+    },
+    {
+      "path": "/src/core/services/overlay/ordering/OrderedLabelTexture.ts",
+      "sha256": "6a9ad96333ccbf934e104edb2276c5dc2152ef7389bd1ec2eee9f86daaaf83e7"
+    }
+  ],
+  "errors": [],
+  "remainingCanvases": 0,
+  "pass": true,
+  "finished": "2026-12-08T03:42:21.283Z"
+}
