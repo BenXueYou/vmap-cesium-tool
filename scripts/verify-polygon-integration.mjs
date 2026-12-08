@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, rename } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { screenshotPixels } from "./ordering-png.mjs";
 
@@ -24,7 +24,9 @@ const yellow = [255, 255, 0], cyan = [0, 255, 255], red = [255, 0, 0], blue = [0
 const matches = (pixel, color) => color.every((value, i) => Math.abs(pixel[i] - value) <= 5);
 async function screen(name) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const bytes = await page.screenshot(); await writeFile(new URL(name + ".png", evidence), bytes);
+  const bytes = await page.screenshot();
+  await writeFile(new URL(name + ".tmp.png", evidence), bytes);
+  await rename(new URL(name + ".tmp.png", evidence), new URL(name + ".png", evidence));
   return screenshotPixels(bytes);
 }
 async function colorAt(pixels, lng, lat, color) {
@@ -147,6 +149,22 @@ try {
   assert.equal(selectedFailure.selected, "polygon"); await call("selected", false);
   await colorAt(await screen("selection-cleared"), 120, 30, red);
   results.checks.push({ name: "selection-rollback-restores-base-style", selectedFailure });
+  await call("setup", 3, false, true, false, true); await call("selected", true);
+  await call("update", { outlineWidth: 1 });
+  const selectedReplacement = await call("update", { outlineWidth: 10 });
+  const selectedReplacementPixels = await screen("selected-member-replacement");
+  const selectedEdge = await call("screen", 120.0003, 30);
+  const selectedColor = selectedReplacementPixels.pixel(...selectedEdge);
+  assert.ok(selectedColor[0] > 240 && selectedColor[1] < 20 && selectedColor[2] > 240, String(selectedColor));
+  assert.equal(selectedReplacement.members[1].width, 11);
+  await call("update", { outline: false }); await call("update", { outline: true });
+  const selectedReenabled = await screen("selected-member-reenabled"), reenabledColor = selectedReenabled.pixel(...selectedEdge);
+  assert.ok(reenabledColor[0] > 240 && reenabledColor[1] < 20 && reenabledColor[2] > 240, String(reenabledColor));
+  const failedReplacement = await call("failedUpdate", "member");
+  assert.equal(failedReplacement.members.length, 2); assert.equal(failedReplacement.members[1].width, 11);
+  await call("selected", false);
+  await colorAt(await screen("selected-member-deselected"), 120.0003, 30, yellow);
+  results.checks.push({ name: "selected-member-replacement-and-rollback", selectedReplacement, failedReplacement });
   await call("setup"); const modes = await call("nativeMode");
   const native = modes.native.objects.find(object => object.id === "polygon");
   assert.equal(native.phase, "fallback"); assert.equal(native.effective, undefined); assert.equal(modes.restored.phase, "active");
@@ -177,6 +195,9 @@ try {
 } catch (error) { results.pass = false; results.failure = String(error.stack ?? error); throw error; }
 finally {
   results.finished = new Date().toISOString();
-  try { await writeFile(new URL("results.json", evidence), JSON.stringify(results, null, 2)); }
+  try {
+    await writeFile(new URL("results.tmp.json", evidence), JSON.stringify(results, null, 2));
+    await rename(new URL("results.tmp.json", evidence), new URL("results.json", evidence));
+  }
   finally { await browser.close(); }
 }

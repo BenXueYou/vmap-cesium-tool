@@ -34,6 +34,19 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it("keeps selected Polygon replacement members in the existing highlight kernel", () => {
+    const service = fixture();
+    const polygon = service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]], renderMode: "entity",
+      layerOrder: 0, outlineWidth: 1, outlineColor: "yellow", selectable: true, selectionHighlight: { color: "magenta" } });
+    service.selectOverlay(polygon.id);
+    polygon.update({ outlineWidth: 10 });
+    const border = polygon.getMembers()[1].polyline!;
+    expect(border.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.MAGENTA.withAlpha(0.95));
+    expect(border.width!.getValue()).toBe(11);
+    service.clearSelection();
+    expect(border.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.YELLOW);
+    expect(border.width!.getValue()).toBe(10);
+  });
   it.each([0, -3])("keeps Entity Polygon geometry, material and hierarchy at layer %s", layerOrder => {
     const service = fixture();
     const material = new Cesium.GridMaterialProperty({ color: Cesium.Color.RED });

@@ -2627,6 +2627,8 @@ export class OverlayService {
     const binding = this.membershipBindings.get(overlay)!;
     const rootEntity = overlay.getEntity() as OverlayEntity;
     const entities = overlay.getMembers();
+    const addedMembers = entities.filter(entity => entity !== rootEntity && !binding.members.includes(entity));
+    const removedMembers = binding.members.filter(entity => !entities.includes(entity));
     const configuration = this.ordering?.entries.find((entry) => entry.entity === rootEntity)
       ?? rootEntity._orderingOptions;
     const addedDetachers = new Map<Entity, () => void>();
@@ -2666,6 +2668,20 @@ export class OverlayService {
       this.pickIdOverlayMap.set(pickId, owners);
     });
     rootEntity._highlightEntities = [...entities];
+    if (overlay instanceof Polygon && rootEntity._orderingOptions && rootEntity.polygon) {
+      // A replacement border joins the current state through the same kernel
+      // as pointer/API selection, retaining its own unhighlighted style cache.
+      this.clickHighlightTargets = this.clickHighlightTargets.filter(entity => !removedMembers.includes(entity));
+      this.hoverHighlightTargets = this.hoverHighlightTargets.filter(entity => !removedMembers.includes(entity));
+      addedMembers.forEach(entity => {
+        const click = !!rootEntity._highlightState?.click;
+        const hover = !!rootEntity._highlightState?.hover && !!(entity as OverlayEntity)._hoverHighlight;
+        this.setEntityHighlight(entity as OverlayEntity, 'click', click);
+        this.setEntityHighlight(entity as OverlayEntity, 'hover', hover);
+        if (click) this.clickHighlightTargets.push(entity);
+        if (hover) this.hoverHighlightTargets.push(entity);
+      });
+    }
   }
 
   private unbindOverlayEntities(overlay: OverlayInstance): void {
