@@ -86,8 +86,9 @@ export class Rectangle extends BaseOverlay {
     try {
       this.viewer.entities.add(inner);
     } catch (error) {
-      Object.assign(fill, { material: undefined });
       this.viewer.entities.remove(inner);
+      inner.rectangle = undefined;
+      Object.assign(fill, { material: undefined });
       throw error;
     }
     this.entity.polygon = border;
@@ -450,7 +451,9 @@ export class Rectangle extends BaseOverlay {
       // The shared transaction retains the former material value for rollback.
       // A detached Graphics no longer needs to subscribe to it.
       if (previousInner) previousInner.rectangle = undefined;
-      if (previousGraphics) Object.assign(previousGraphics, { material: undefined });
+      if (previousGraphics?.definitionChanged.numberOfListeners === 0) {
+        Object.assign(previousGraphics, { material: undefined });
+      }
     }
     if (switching || renderModeChanged) this.notifyMembersChanged();
   }
@@ -471,7 +474,7 @@ export class Rectangle extends BaseOverlay {
         const retired = this.innerEntity.rectangle;
         this.viewer.entities.remove(this.innerEntity);
         this.innerEntity.rectangle = undefined;
-        if (retired) Object.assign(retired, { material: undefined });
+        if (retired?.definitionChanged.numberOfListeners === 0) Object.assign(retired, { material: undefined });
       }
       this.innerEntity = inner;
       if (inner && !this.viewer.entities.contains(inner)) this.viewer.entities.add(inner);

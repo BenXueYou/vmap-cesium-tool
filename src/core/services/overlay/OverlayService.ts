@@ -489,7 +489,7 @@ export class OverlayService {
     return restore => this.withStyleMutationTrackingSuspended(() => {
       const replacedRectangle = overlay instanceof Rectangle ? overlay.getEntity().rectangle : undefined;
       restore();
-      if (replacedRectangle && replacedRectangle !== overlay.getEntity().rectangle) {
+      if (replacedRectangle?.definitionChanged.numberOfListeners === 0 && replacedRectangle !== overlay.getEntity().rectangle) {
         Object.assign(replacedRectangle, { material: undefined });
       }
       restoreOptions();

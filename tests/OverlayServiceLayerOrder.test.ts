@@ -162,6 +162,14 @@ describe("OverlayService logical layer contract", () => {
     for (const outlineWidth of [8, 1, 12, 1, 18, 1]) rectangle.update({ outlineWidth });
     expect(material.definitionChanged.numberOfListeners).toBe(initialListeners);
   });
+  it("leaves Rectangle graphics used by another entity intact after switching shape", () => {
+    const service = fixture();
+    const material = new Cesium.ColorMaterialProperty(Cesium.Color.RED);
+    const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 0, material });
+    const other = new Cesium.Entity({ rectangle: rectangle.getEntity().rectangle });
+    rectangle.update({ outlineWidth: 8 });
+    expect(other.rectangle!.material).toBe(material);
+  });
   it.each([1, 8])("does not retain material subscribers on repeated Rectangle coordinate updates at width %s", outlineWidth => {
     const service = fixture();
     const material = new Cesium.ColorMaterialProperty(Cesium.Color.RED);

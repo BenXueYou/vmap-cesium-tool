@@ -305,7 +305,8 @@ export class TenSlotRenderer {
         mirror.orientation = undefined;
         mirror.availability = undefined;
       });
-      if (image) image.width = image.height = 0;
+      // The Cesium atlas can still have this image queued after a cancelled
+      // capture. Let the atlas release the canvas after the upload.
     }
   }
 
