@@ -30,3 +30,4 @@ doc/.vitepress/.temp
 *.njsproj
 *.sln
 *.sw?
+vmicro-app-detect-dashboard/

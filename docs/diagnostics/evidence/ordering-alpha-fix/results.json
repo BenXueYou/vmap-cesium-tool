@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-03",
+  "browser": "158.0.4370.45",
+  "checks": [
+    {
+      "alpha": 0,
+      "background": "#859182",
+      "radius": 60,
+      "maximum": 1,
+      "differences": 0,
+      "nativeCenter": [
+        133,
+        145,
+        130,
+        255
+      ],
+      "strictCenter": [
+        133,
+        145,
+        130,
+        255
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "outputAlpha": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "contextAlpha": false
+    },
+    {
+      "alpha": 0.2,
+      "background": "#183048",
+      "radius": 60,
+      "maximum": 1,
+      "differences": 0,
+      "nativeCenter": [
+        70,
+        59,
+        58,
+        255
+      ],
+      "strictCenter": [
+        70,
+        58,
+        58,
+        255
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "outputAlpha": [
+        [
+          255,
+          100,
+          0,
+          51
+        ]
+      ],
+      "contextAlpha": false
+    },
+    {
+      "alpha": 0.6,
+      "background": "#ffffff",
+      "radius": 72,
+      "maximum": 1,
+      "differences": 0,
+      "nativeCenter": [
+        255,
+        163,
+        102,
+        255
+      ],
+      "strictCenter": [
+        255,
+        163,
+        102,
+        255
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "outputAlpha": [
+        [
+          255,
+          102,
+          0,
+          153
+        ]
+      ],
+      "contextAlpha": false
+    },
+    {
+      "alpha": 1,
+      "background": "#000000",
+      "radius": 50,
+      "maximum": 1,
+      "differences": 0,
+      "nativeCenter": [
+        255,
+        102,
+        0,
+        255
+      ],
+      "strictCenter": [
+        255,
+        102,
+        0,
+        255
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "outputAlpha": [
+        [
+          255,
+          102,
+          0,
+          255
+        ]
+      ],
+      "contextAlpha": false
+    },
+    {
+      "alpha": 0.6,
+      "background": "#859182",
+      "radius": 60,
+      "maximum": 1,
+      "differences": 0,
+      "nativeCenter": [
+        206,
+        119,
+        52,
+        255
+      ],
+      "strictCenter": [
+        206,
+        119,
+        52,
+        255
+      ],
+      "status": {
+        "requested": "strict-2d",
+        "effective": "strict-2d",
+        "reason": "active",
+        "issues": []
+      },
+      "outputAlpha": [
+        [
+          255,
+          102,
+          0,
+          153
+        ]
+      ],
+      "contextAlpha": false
+    },
+    {
+      "overlap": {
+        "alpha": 0.6,
+        "background": "#859182",
+        "radius": 60,
+        "maximum": 1,
+        "differences": 0,
+        "nativeCenter": [
+          143,
+          150,
+          78,
+          255
+        ],
+        "strictCenter": [
+          142,
+          151,
+          78,
+          255
+        ],
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "outputAlpha": [
+          [
+            146,
+            152,
+            59,
+            189
+          ]
+        ],
+        "contextAlpha": false
+      },
+      "viewport": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    {
+      "overlap": {
+        "alpha": 0.6,
+        "background": "#859182",
+        "radius": 60,
+        "maximum": 1,
+        "differences": 0,
+        "nativeCenter": [
+          143,
+          150,
+          78,
+          255
+        ],
+        "strictCenter": [
+          142,
+          151,
+          78,
+          255
+        ],
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "outputAlpha": [
+          [
+            146,
+            152,
+            59,
+            189
+          ]
+        ],
+        "contextAlpha": false
+      },
+      "viewport": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "layers": {
+        "above": [
+          128,
+          128,
+          127,
+          255
+        ],
+        "below": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "cleared": [
+          206,
+          119,
+          52,
+          255
+        ],
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        }
+      }
+    },
+    {
+      "lifecycle": {
+        "picked": true,
+        "hidden": false,
+        "suspended": "native",
+        "restored": "strict-2d",
+        "three": "native",
+        "two": "strict-2d",
+        "sourceRestored": true,
+        "restoredStatus": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": []
+        },
+        "canvases": 0
+      }
+    },
+    {
+      "fallback": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "渲染失败：Error: 透明几何合成器无法创建 WebGL 上下文"
+          ]
+        },
+        "sourceVisible": true,
+        "canvases": 0
+      }
+    }
+  ],
+  "errors": []
+}

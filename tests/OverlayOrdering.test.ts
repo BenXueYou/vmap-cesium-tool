@@ -32,7 +32,9 @@ vi.mock("cesium", async (original) => {
     },
     Viewer: class {
       entities = new actual.EntityCollection();
+      clock = { shouldAnimate: false };
       scene = {
+        canvas: { style: {} },
         globe: { translucency: {} },
         screenSpaceCameraController: {},
         requestRender: vi.fn(),

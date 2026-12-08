@@ -1,5 +1,11 @@
 # 二维地图分层
 
+> 2026-12-08 清理：已删除本会话的最小样例入口 `playground/ordering.html`、
+> `main.ts`、`OrderingApp.vue`，以及最初的 native/layered 截图、候选记录和 click-* 证据副本。
+> 下文涉及该入口的操作及已删除证据仅为历史记录，不能继续运行或用于当前验收。
+> 被基准、兼容性和 Label 样例共同引用的 `fixtures.ts`、`assets/` 保留；
+> 本次未操作后续业务试点、专项样例及其证据。
+
 2026-12-02新增独立[真实地图业务试点](./business/README.md)，
 产品入口`/playground/ordering/business.html`，
 开发验收入口追加`?acceptance=1`。

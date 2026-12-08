@@ -1,5 +1,6 @@
 import * as Cesium from "cesium";
 import { OrderedIconPlane } from "./OrderedIconPlane";
+import { OrderedGeometryComposite } from "./OrderedGeometryComposite";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
 import {
   compareOverlayOrder,
@@ -42,6 +43,7 @@ interface Plane {
   host?: HTMLDivElement;
   viewer?: Cesium.Viewer;
   icons?: OrderedIconPlane;
+  output?: HTMLCanvasElement;
 }
 
 function normalizeOptions(options: OverlayOrderingOptions = {}) {
@@ -85,6 +87,7 @@ class OverlayOrderingManager {
   private imageRevision = 0;
   private lastStatus = "";
   private nextRenderQueued = false;
+  private geometryComposite?: OrderedGeometryComposite;
   private readonly imageUpdates = new OrderedImageUpdates(() => this.requestRender());
 
   constructor(readonly viewer: Cesium.Viewer, options?: OverlayOrderingOptions) {
@@ -325,17 +328,29 @@ class OverlayOrderingManager {
         sceneMode: Cesium.SceneMode.SCENE2D,
         mapProjection: this.viewer.scene.mapProjection,
         useDefaultRenderLoop: false,
-        contextOptions: { webgl: { alpha: true } },
+        contextOptions: { webgl: { alpha: false } },
       });
       const scene = plane.viewer.scene;
       const requestUpperRender = scene.requestRender.bind(scene);
       // 辅助场景的异步几何/纹理完成也唤醒主场景的 requestRender 模式。
       scene.requestRender = () => { requestUpperRender(); this.requestRender(); };
-      scene.backgroundColor = Cesium.Color.TRANSPARENT;
-      scene.globe.baseColor = Cesium.Color.TRANSPARENT;
-      scene.globe.translucency.enabled = true;
-      scene.globe.translucency.frontFaceAlpha = 0;
-      scene.globe.translucency.backFaceAlpha = 0;
+      // 使用原生不透明地球的分类管线；透明度由两帧参照恢复，避免 OIT/分类重复预乘。
+      scene.backgroundColor = Cesium.Color.BLACK;
+      scene.globe.baseColor = Cesium.Color.BLACK;
+      scene.globe.translucency.enabled = false;
+      scene.globe.showGroundAtmosphere = false;
+      if (scene.fog) scene.fog.enabled = false;
+      plane.viewer.clock.shouldAnimate = false;
+      scene.canvas.style.visibility = "hidden";
+      plane.output = document.createElement("canvas");
+      Object.assign(plane.output.style, {
+        position: "absolute",
+        inset: "0",
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+      });
+      plane.host.append(plane.output);
       if (scene.sun) scene.sun.show = false;
       if (scene.moon) scene.moon.show = false;
       scene.screenSpaceCameraController.enableInputs = false;
@@ -483,9 +498,18 @@ class OverlayOrderingManager {
       || (left.root === right.root ? Number(!!right.entity.label) - Number(!!left.entity.label) : 0),
     );
     this.planes.forEach((plane, layerOrder) => {
+      const planeEntries = entries.filter((entry) =>
+        entry.layerOrder === layerOrder,
+      );
       const upper = plane.viewer;
       if (upper) {
+        if (!planeEntries.length) {
+          plane.host!.style.display = "none";
+          return;
+        }
         upper.resize();
+        // 暂停后未使用的平面及隐藏容器没有像素，不能交给纹理上传或 drawImage。
+        if (!upper.canvas.width || !upper.canvas.height) return;
         const camera = this.viewer.camera;
         Cesium.Cartesian3.clone(camera.position, upper.camera.position);
         Cesium.Cartesian3.clone(camera.direction, upper.camera.direction);
@@ -493,11 +517,21 @@ class OverlayOrderingManager {
         Cesium.Cartesian3.clone(camera.right, upper.camera.right);
         upper.camera.frustum = camera.frustum.clone();
         upper.clock.currentTime = Cesium.JulianDate.clone(this.viewer.clock.currentTime);
+        this.geometryComposite ??= new OrderedGeometryComposite();
+        upper.scene.backgroundColor = Cesium.Color.BLACK;
+        upper.scene.globe.baseColor = Cesium.Color.BLACK;
         upper.render();
+        // 异步几何尚未准备好时保留上一张完整输出，不合成半准备的参照帧。
+        if (!upper.dataSourceDisplay.ready) return;
+        this.geometryComposite.capture(upper.canvas, 0);
+        upper.scene.backgroundColor = Cesium.Color.WHITE;
+        upper.scene.globe.baseColor = Cesium.Color.WHITE;
+        upper.clock.currentTime = Cesium.JulianDate.clone(this.viewer.clock.currentTime);
+        upper.render();
+        if (!upper.dataSourceDisplay.ready) return;
+        this.geometryComposite.capture(upper.canvas, 1);
+        this.geometryComposite.draw(plane.output!);
       }
-      const planeEntries = entries.filter((entry) =>
-        entry.layerOrder === layerOrder,
-      );
       const revision = (entity: Cesium.Entity) => this.registrations.get(entity)!.revision;
       const visible = (entity: Cesium.Entity, key: "billboard" | "label") =>
         this.registrations.get(entity)?.graphics.get(key)?.show?.getValue(this.viewer.clock.currentTime) !== false;
@@ -654,6 +688,7 @@ class OverlayOrderingManager {
       remove(),
     );
     this.handler.destroy();
+    this.geometryComposite?.destroy();
     this.planes.forEach((plane) => {
       plane.icons?.destroy();
       plane.viewer?.destroy();

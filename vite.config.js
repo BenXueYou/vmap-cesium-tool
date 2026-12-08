@@ -59,8 +59,6 @@ export default defineConfig(({ mode }) => {
           pathsToAliases: false,
           rollupTypes: true,
         }),
-        // 注意：GeoJSON 文件的复制由 build-plugin.js 处理
-        // 因为 vite-plugin-static-copy 在库模式下可能不工作
       ],
       build: {
         lib: {
@@ -117,7 +115,7 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           secure: true,
           rewrite: (path) => path.replace(/^\/baidu-map-api/, ""),
-        },
+        }
       },
     },
     // 确保 .geojson 文件被正确处理
