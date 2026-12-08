@@ -115,6 +115,19 @@
       ]
     },
     {
+      "name": "mixed-geography-still-visible-false",
+      "point": [
+        500,
+        250
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
       "name": "mixed-legacy-true",
       "point": [
         200,
@@ -196,6 +209,19 @@
         255,
         0,
         0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-geography-still-visible-true",
+      "point": [
+        500,
+        250
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
         255
       ]
     },
@@ -322,6 +348,18 @@
         0,
         0,
         255
+      ]
+    },
+    {
+      "name": "failed-update-retains-order-and-position",
+      "order": {
+        "phase": "active",
+        "layerOrder": 1,
+        "pickPriority": 10
+      },
+      "position": [
+        119.99999999999999,
+        29.999999999999993
       ]
     },
     {
@@ -642,6 +680,91 @@
         "moveEnd": 0,
         "events": []
       }
+    },
+    {
+      "name": "high-legacy-plane-visible",
+      "point": [
+        320,
+        175
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "high-legacy-plane-below-window",
+      "point": [
+        320,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "high-legacy-plane-window-click",
+      "point": [
+        320,
+        260
+      ],
+      "events": [
+        "window:legacy"
+      ]
+    },
+    {
+      "name": "strict-destroy-preserves-external-entity-and-releases-dom",
+      "beforeStrict": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 3,
+        "moveStart": 1,
+        "moveEnd": 1,
+        "events": []
+      },
+      "afterStrict": {
+        "ids": [],
+        "entities": [
+          "legacy-plane"
+        ],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 2,
+        "moveStart": 0,
+        "moveEnd": 0,
+        "events": []
+      }
+    },
+    {
+      "name": "application-ui-above-window",
+      "point": [
+        320,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "application-ui-click",
+      "point": [
+        320,
+        260
+      ],
+      "events": [
+        "application",
+        "container"
+      ]
     }
   ],
   "errors": []

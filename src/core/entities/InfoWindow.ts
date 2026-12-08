@@ -479,42 +479,63 @@ export class InfoWindow extends BaseOverlay {
   update(options: Partial<InfoWindowOptions>): void {
     if (this.destroyed || !this.internalData) return;
     validateLayerOrder(options);
-    const layerOrder = options.layerOrder ?? this.infoOptions.layerOrder;
-    const nextOptions = this.mergeOptions({ ...this.infoOptions, ...options, layerOrder });
-
-    const { domElement } = this.internalData;
-    if (options.content !== undefined) {
-      const contentWrap = domElement.querySelector('.cesium-info-window-content') as HTMLElement | null;
-      if (contentWrap) {
-        if (typeof options.content === 'string') {
-          contentWrap.innerHTML = options.content;
-        } else {
-          contentWrap.replaceChildren(options.content);
-        }
-      }
-    }
-
-    if (options.backgroundColor !== undefined) domElement.style.background = options.backgroundColor;
-    if (options.color !== undefined) domElement.style.color = options.color;
-    if (options.font !== undefined) domElement.style.font = options.font;
-    if (options.width !== undefined) domElement.style.width = `${options.width}px`;
-    if (options.height !== undefined) domElement.style.height = `${options.height}px`;
-    if (options.style !== undefined) Object.assign(domElement.style, options.style);
-    if (options.position !== undefined) {
-      const position = this.toCartesian3(options.position);
-      if (position) {
-        this.entity.position = new Cesium.ConstantPositionProperty(position);
-      }
-    }
-    if (options.show !== undefined) {
-      this.entity.show = options.show;
-    }
-
-    this.updateDomPosition(true, nextOptions);
+    const { layerOrder: requestedLayer, pickPriority, orderIndex, ...presentation } = options;
+    const layerOrder = requestedLayer ?? this.infoOptions.layerOrder;
+    const nextOptions = this.mergeOptions({
+      ...this.infoOptions, ...presentation, layerOrder, orderIndex: orderIndex ?? this.infoOptions.orderIndex,
+      pickPriority: pickPriority ?? this.infoOptions.pickPriority,
+    });
+    if (Object.keys(presentation).length) this.updatePresentation(presentation, nextOptions, this.internalData);
     if (this.destroyed || !this.internalData) return;
     this.internalData.layer.setLayerOrder(layerOrder);
     this.infoOptions = nextOptions;
-    if (options.pickPriority !== undefined) (this.entity as OverlayEntity)._pickPriority = options.pickPriority;
+    if (pickPriority !== undefined) (this.entity as OverlayEntity)._pickPriority = pickPriority;
+  }
+
+  private updatePresentation(options: Partial<InfoWindowOptions>, nextOptions: InfoWindowOptions, data: InternalInfoWindowData): void {
+    const { domElement, arrowEl } = data;
+    const contentWrap = options.content === undefined ? null : domElement.querySelector('.cesium-info-window-content');
+    const oldChildren = contentWrap && Array.from(contentWrap.childNodes);
+    const content = typeof options.content === 'string' ? undefined : options.content;
+    const contentParent = content?.parentNode;
+    const contentNextSibling = content?.nextSibling ?? null;
+    const oldStyle = domElement.style.cssText;
+    const oldArrowStyle = arrowEl?.style.cssText;
+    const oldPosition = this.entity.position;
+    const oldShow = this.entity.show;
+    const position = this.toCartesian3(options.position);
+    let contentReplaced = false;
+
+    try {
+      if (options.backgroundColor !== undefined) domElement.style.background = options.backgroundColor;
+      if (options.color !== undefined) domElement.style.color = options.color;
+      if (options.font !== undefined) domElement.style.font = options.font;
+      if (options.width !== undefined) domElement.style.width = `${options.width}px`;
+      if (options.height !== undefined) domElement.style.height = `${options.height}px`;
+      if (options.style !== undefined) Object.assign(domElement.style, options.style);
+      if (position) this.entity.position = new Cesium.ConstantPositionProperty(position);
+      if (options.show !== undefined) this.entity.show = options.show;
+      if (contentWrap) {
+        if (typeof options.content === 'string') {
+          contentWrap.innerHTML = options.content;
+        } else if (content) {
+          contentWrap.replaceChildren(content);
+        }
+        contentReplaced = true;
+      }
+      this.updateDomPosition(true, nextOptions);
+    } catch (error) {
+      if (contentReplaced && contentWrap && oldChildren) contentWrap.replaceChildren(...oldChildren);
+      if (content && contentParent && content.parentNode !== contentParent) {
+        contentParent.insertBefore(content, contentNextSibling?.parentNode === contentParent ? contentNextSibling : null);
+      }
+      domElement.style.cssText = oldStyle;
+      if (arrowEl && oldArrowStyle !== undefined) arrowEl.style.cssText = oldArrowStyle;
+      // Entity setters assign before notifying subscribers, which may themselves throw.
+      try { if (this.entity.position !== oldPosition) this.entity.position = oldPosition; } catch { /* restored */ }
+      try { if (this.entity.show !== oldShow) this.entity.show = oldShow; } catch { /* restored */ }
+      throw error;
+    }
   }
 
   setPosition(position: OverlayPosition): void {

@@ -21,6 +21,10 @@ viewer.camera.setView({ destination: Cesium.Rectangle.fromDegrees(119.998, 29.99
 const service = new OverlayService(viewer, {
   enableHoverHandler: false, clickPickMinIntervalMs: 0,
   ...(location.search === "?legacy" ? { ordering: { mode: "native" } } : {}),
+  ...(location.search === "?strict" ? { ordering: {
+    mode: "strict-2d",
+    layers: Array.from({ length: 1002 }, (_, layerOrder) => ({ layerOrder, kind: "billboard" as const })),
+  } } : {}),
 });
 const events: string[] = [];
 service.onOverlayClick(event => events.push(`pick:${event.candidates.map(candidate => candidate.root.id).join(",")}`));
@@ -78,8 +82,13 @@ function counts() {
 }
 
 async function settle() {
-  for (let frame = 0; frame < 5; frame++) {
+  const deadline = performance.now() + 15000;
+  let stableFrames = 0;
+  while (stableFrames < 4) {
     await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    const status = service.getOrdering()?.getStatus();
+    stableFrames = status?.phase === "preparing" ? 0 : stableFrames + 1;
+    if (performance.now() > deadline) throw new Error(JSON.stringify(status));
   }
 }
 
@@ -95,6 +104,56 @@ Object.assign(globalThis, { windowLayer: {
     catch (error) { if (error instanceof RangeError) return false; throw error; }
   },
   status: (id: string) => windows.get(id)!.getWindowOrderingStatus(),
+  getPosition: (id: string) => windows.get(id)!.getPosition(),
+  rejectedLateUpdate(id: string) {
+    const window = windows.get(id)!;
+    const source = document.createElement("div");
+    const node = document.createElement("strong");
+    const sibling = document.createElement("span");
+    source.append(node, sibling);
+    const request = viewer.scene.requestRender;
+    viewer.scene.requestRender = () => { throw new Error("render rejected"); };
+    try {
+      window.update({ layerOrder: 8, pickPriority: 55, content: node, backgroundColor: "black", position: [119.999, 30] });
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== "render rejected") throw error;
+      return source.firstChild === node && node.nextSibling === sibling;
+    } finally {
+      viewer.scene.requestRender = request;
+    }
+    return false;
+  },
+  duplicateWithExistingContent(id: string) {
+    const content = document.querySelector<HTMLButtonElement>(`.window-${id} button`)!;
+    const parent = content.parentElement;
+    try { service.addInfoWindow({ id, content, layerOrder: 1 }); }
+    catch (error) {
+      if (!(error instanceof Error) || !error.message.includes("duplicate overlay id")) throw error;
+      return content.parentElement === parent;
+    }
+    return false;
+  },
+  legacyBillboard() {
+    const image = document.createElement("canvas");
+    image.width = image.height = 180;
+    const context = image.getContext("2d")!;
+    context.fillStyle = "blue";
+    context.fillRect(0, 0, 180, 180);
+    const entity = viewer.entities.add({
+      id: "legacy-plane", position: Cesium.Cartesian3.fromDegrees(120, 30), billboard: { image },
+    });
+    service.attachOrderedEntity(entity, { layerOrder: 1001 });
+  },
+  applicationUI() {
+    const button = document.createElement("button");
+    Object.assign(button.style, {
+      position: "absolute", left: "310px", top: "250px", width: "20px", height: "20px",
+      border: "0", background: "magenta", zIndex: "1001",
+    });
+    button.setAttribute("aria-label", "应用操作");
+    button.addEventListener("click", () => events.push("application"));
+    container.append(button);
+  },
   content: (id: string) => document.querySelector(`.window-${id} .cesium-info-window-content`)?.textContent,
   stopContentClick(id: string) {
     document.querySelector<HTMLButtonElement>(`.window-${id} .cesium-info-window-content button`)!.dataset.stop = "yes";

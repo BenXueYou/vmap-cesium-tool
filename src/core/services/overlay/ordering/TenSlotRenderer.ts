@@ -4,6 +4,7 @@ import { layerSlot } from "./LayerOrder";
 import { ellipseProperties, polygonProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
 import { createOrderedPolygonParts } from "./OrderedPolygonPrimitives";
 import { createOrderedCircleParts } from "./OrderedCirclePrimitives";
+import { retainGeographicOverlayHost } from "./GeographicOverlayHost";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -38,6 +39,7 @@ export class TenSlotRenderer {
   private readonly recovered = surface();
   private readonly host = document.createElement("div");
   private readonly worker: Cesium.Viewer;
+  private readonly geographicHost: ReturnType<typeof retainGeographicOverlayHost>;
   private published: readonly LayerRaster[] = [];
   private destroyed = false;
   captures = 0;
@@ -69,8 +71,8 @@ export class TenSlotRenderer {
       position: "absolute", inset: "0", width: "100%", height: "100%",
       pointerEvents: "none", zIndex: "100",
     });
-    // The independent InfoWindow DOM layer is above geographic output.
-    base.container.append(this.output.canvas);
+    this.geographicHost = retainGeographicOverlayHost(base.container as HTMLElement);
+    this.geographicHost.element.append(this.output.canvas);
   }
 
   private sync(time: Cesium.JulianDate): void {
@@ -444,6 +446,7 @@ export class TenSlotRenderer {
     this.published = [];
     this.worker.destroy();
     this.host.remove(); this.output.canvas.remove();
+    this.geographicHost.release();
     for (const value of [this.output, this.staging, this.black, this.white, this.recovered]) {
       value.canvas.width = value.canvas.height = 0;
     }

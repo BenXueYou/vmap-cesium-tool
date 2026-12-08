@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
-const [playwright = "playwright", executablePath, baseUrl = "http://127.0.0.1:7898"] = process.argv.slice(2);
-const evidence = new URL("../playground/ordering/info-window-layer/evidence/", import.meta.url);
+const [playwright = "playwright", executablePath, baseUrl = "http://127.0.0.1:7898", output] = process.argv.slice(2);
+const evidence = new URL(output ?? "../playground/ordering/info-window-layer/evidence/", import.meta.url);
 const { chromium } = createRequire(import.meta.url)(playwright);
 await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ executablePath, headless: true });
@@ -70,6 +70,7 @@ try {
     assert.equal(await call("order", "rectangle", 900719925474098), true);
     await call("settle");
     await pixel(`mixed-geography-layer-update-${reverse}`, [285, 260], red);
+    await pixel(`mixed-geography-still-visible-${reverse}`, outside, blue);
   }
 
   for (const reverse of [false, true]) {
@@ -102,13 +103,21 @@ try {
   await pixel("window-layer-update", crossLayer, red);
   const updatedOrder = await call("status", "a");
   const oldBounds = await call("bounds", "a");
+  const oldPosition = await call("getPosition", "a");
   assert.equal(await call("order", "a", 0.5, 99), false);
   assert.equal(await call("change", "a", { layerOrder: 0.5, content: "Rejected", width: 10, show: false }), false);
   assert.deepEqual(await call("status", "a"), updatedOrder);
   assert.deepEqual(await call("bounds", "a"), oldBounds);
   assert.equal(await call("content", "a"), "a");
   assert.equal(await call("visible", "a"), true);
+  await assert.rejects(call("change", "a", { layerOrder: 8, content: "Rejected", backgroundColor: "black", style: { length: 1 } }), /length/);
+  assert.equal(await call("rejectedLateUpdate", "a"), true);
+  assert.deepEqual(await call("status", "a"), updatedOrder);
+  assert.deepEqual(await call("bounds", "a"), oldBounds);
+  assert.deepEqual(await call("getPosition", "a"), oldPosition);
+  assert.equal(await call("content", "a"), "a");
   await pixel("failed-order-keeps-window", crossLayer, red);
+  result.scenarios.push({ name: "failed-update-retains-order-and-position", order: updatedOrder, position: oldPosition });
   assert.equal(await call("change", "a", { content: "<strong>Updated</strong>", backgroundColor: "magenta", style: { zIndex: "-10" } }), true);
   assert.equal(await call("content", "a"), "Updated");
   await pixel("updated-content-and-style", crossLayer, [255, 0, 255]);
@@ -132,6 +141,7 @@ try {
   const beforeInvalid = await call("counts");
   await assert.rejects(call("addWindow", "invalid", 0, "red", 0.5), /layerOrder/);
   await assert.rejects(call("addWindow", "a", 0, "red", 0), /a/);
+  assert.equal(await call("duplicateWithExistingContent", "b"), true);
   assert.deepEqual(await call("counts"), beforeInvalid);
   await call("remove", "a");
   assert.equal((await call("status", "a")).phase, "removed");
@@ -168,6 +178,31 @@ try {
     for (const key of ["postRender", "moveStart", "moveEnd"]) assert.ok(destroyed[key] <= before[key], key);
     result.scenarios.push({ name: `repeated-service-destroy-${legacySession}`, before, destroyed });
   }
+
+  await page.goto(baseUrl + "/playground/ordering/info-window-layer/index.html?strict");
+  await page.waitForFunction(() => window.windowLayer);
+  const beforeStrict = await call("counts");
+  await call("addWindow", "legacy", 0, "red");
+  await call("legacyBillboard");
+  await call("settle");
+  assert.deepEqual(await call("geographicEntries"), ["legacy-plane"]);
+  await pixel("high-legacy-plane-visible", [320, 175], blue);
+  await pixel("high-legacy-plane-below-window", [320, 260], red);
+  await click("high-legacy-plane-window-click", [320, 260], ["window:legacy"]);
+  await call("destroy");
+  const afterStrict = await call("counts");
+  assert.equal(afterStrict.containerChildren, beforeStrict.containerChildren);
+  assert.deepEqual(afterStrict.entities, ["legacy-plane"]);
+  assert.deepEqual(afterStrict.ids, []);
+  result.scenarios.push({ name: "strict-destroy-preserves-external-entity-and-releases-dom", beforeStrict, afterStrict });
+
+  await page.goto(baseUrl + "/playground/ordering/info-window-layer/index.html");
+  await page.waitForFunction(() => window.windowLayer);
+  await call("addWindow", "legacy", 0, "red");
+  await call("settle");
+  await call("applicationUI");
+  await pixel("application-ui-above-window", [320, 260], [255, 0, 255]);
+  await click("application-ui-click", [320, 260], ["application", "container"]);
   assert.deepEqual(result.errors, []);
   await writeFile(new URL("results.json", evidence), JSON.stringify(result, null, 2) + "\n");
 } finally {

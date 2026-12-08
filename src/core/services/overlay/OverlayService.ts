@@ -3685,6 +3685,9 @@ class SVGFactory extends OverlayFactory<SVG, SvgOptions> {
 class InfoWindowFactory extends OverlayFactory<InfoWindow, InfoWindowOptions> {
   create(options: InfoWindowOptions): InfoWindow {
     const opts = { ...options, id: options.id || this.service.generateId('infowindow') };
+    if (this.service.getOverlay(opts.id) || this.viewer.entities.getById(opts.id)) {
+      throw new Error(`[OverlayService] duplicate overlay id: ${opts.id}`);
+    }
     const infoWindow = new InfoWindow(this.viewer, opts);
     try {
       this.viewer.entities.add(infoWindow.getEntity());

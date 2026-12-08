@@ -1,6 +1,7 @@
 import * as Cesium from "cesium";
 import { OrderedIconPlane } from "./OrderedIconPlane";
 import { OrderedGeometryComposite } from "./OrderedGeometryComposite";
+import { retainGeographicOverlayHost } from "./GeographicOverlayHost";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
 import {
   compareOverlayOrder,
@@ -88,6 +89,7 @@ class OverlayOrderingManager {
   private lastStatus = "";
   private nextRenderQueued = false;
   private geometryComposite?: OrderedGeometryComposite;
+  private geographicHost?: ReturnType<typeof retainGeographicOverlayHost>;
   private readonly imageUpdates = new OrderedImageUpdates(() => this.requestRender());
 
   constructor(readonly viewer: Cesium.Viewer, options?: OverlayOrderingOptions) {
@@ -293,7 +295,8 @@ class OverlayOrderingManager {
       layer.layerOrder === layerOrder,
     );
     const kind = this.options.layers[index].kind;
-    const host = this.viewer.container as HTMLElement;
+    this.geographicHost ??= retainGeographicOverlayHost(this.viewer.container as HTMLElement);
+    const host = this.geographicHost.element;
     const plane: Plane = { kind };
     // 提前登记，初始化抛错时也能在最后一个会话退出时清理已创建的节点。
     this.planes.set(layerOrder, plane);
@@ -694,6 +697,7 @@ class OverlayOrderingManager {
       plane.viewer?.destroy();
       plane.host?.remove();
     });
+    this.geographicHost?.release();
     this.statusListeners.clear();
     managers.delete(this.viewer);
   }
