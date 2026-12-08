@@ -46,8 +46,10 @@ pnpm exec vue-tsc --noEmit -p playground/ordering/circle-integration/tsconfig.js
 
 [浏览器结果](evidence/results.json)和同目录 PNG 使用真实 Chrome 页面截图、真实鼠标点击，记录运行环境与所加载源码 SHA256。环境为 Chrome158/Cesium1.134.1、640×480/DPR1、默认二维投影与椭球。63 个场景通过，pageerror=0，销毁后附着 canvas=0。共享槽位图像同时展示 A 边框穿过 B 填充、B 边框穿过 A 填充；含正反创建和跨圆整体迁层。细粗圆 alpha 0/0.5/1 的像素与原生模式对照通过。原生非贴地/动态材质保留 Cesium 光照，颜色不强制为纯色；色相判定只用于确认遮挡者，样式保持由原生逐点对照证明。
 
-Polygon、Polyline、Marker、SVG、Label 的完整浏览器回归通过，机器结果在 [regressions](evidence/regressions/)。公共单文件 105 项通过；7 个相关公共/编辑测试文件最终复验见交付记录；完整套件 42 文件/345 项通过，13 个既有嵌入 playground 套件加载失败。全仓类型仍有 993 条既有诊断，src 和本票夹具无新增诊断。库构建、范围类型及生成 dist 声明消费者通过。检查日志位于本地 `.scratch/overlay-layer-order-ten-slots/evidence/09-*.txt`。全仓检查没有通过；后续补充选中同步失败公共测试另行通过，最终复验数以交付记录为准。
+Polygon、Polyline、Marker、SVG、Label 的完整浏览器回归通过，机器结果在 [regressions](evidence/regressions/)。公共单文件 105 项、7 个相关公共/编辑测试文件 131 项通过；完整套件 42 文件/346 项通过，13 个既有嵌入 playground 套件加载失败。全仓类型仍有 993 条既有诊断，src 和本票夹具无新增诊断。库构建、范围类型及生成 dist 声明消费者通过。检查日志位于本地 `.scratch/overlay-layer-order-ten-slots/evidence/09-*.txt`。全仓检查没有通过。
 
 未验证：其他投影/DPR/浏览器、多服务浏览器、旧显式几何平面组合像素、任意高度/距离/分类/真实地形组合、真实 hover/完整编辑手势、外部闭包状态回滚、上下文恢复及容量。Circle Primitive/auto 一致性属于 T13；本票不关闭父规格或其他票据。T08 曾记录一次未稳定复现的 alpha 命中异常，本次 Polygon 全矩阵回归通过不构成该未知根因已修复的证明。
 
 审查基线为 `7aafca0`，初始实现 `c464255`。独立双轴审查发现同步成员创建/几何重建异常的 P2，已通过公共测试先红后绿和真实浏览器普通/选中状态各两类失败注入修复；取消选择后基础样式恢复。相关审查记录见 [REVIEW.md](REVIEW.md)。
+
+最终 Circle 浏览器结束于 2026-12-08 13:37:44（Asia/Shanghai），63 场景通过，pageerror=0、销毁后 canvas=0。修复后五类完整浏览器回归再次通过。两轴独立复审确认剩余确定问题均为 0。实现提交 `c464255`，同步异常与命名修复提交 `0f50819`；最终交付记录为本分支紧随其后的 T09 提交，未推送或发布。
