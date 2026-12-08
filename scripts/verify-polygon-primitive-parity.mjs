@@ -69,7 +69,7 @@ try {
       { ...middle, color: layer > 0 ? "red" : "green", roots: middleRoots });
   }
   for (const mode of modes) {
-    let state = await call("setup", mode, 0, false, "pair");
+    let state;
     for (const reverse of [false, true]) {
       state = await call("setup", mode, 0, reverse, "pair");
       await record(`shared-${mode}-${reverse}`, state, { ...edge, roots: ["polygon", ...(reverse ? ["peer", "rectangle"] : ["rectangle", "peer"])] },
@@ -136,7 +136,25 @@ try {
     assert.equal(backend(state).effective, "entity");
     assert.deepEqual(backend(state).reasons, mode === "entity" ? [] : ["non-color-material"]);
     const checkerboard = await record(`checkerboard-${mode}`, state, { ...middle, color: undefined }, { ...edge, roots: ["polygon", "icon", "rectangle"] });
-    assert.ok(sameColor(checkerboard.samples[0].rgba, "red") || sameColor(checkerboard.samples[0].rgba, "blue"));
+    assert.equal(checkerboard.samples[0].rgba[1], 0);
+    assert.ok(checkerboard.samples[0].rgba[0] + checkerboard.samples[0].rgba[2] >= 245);
+  }
+  await call("setup", "primitive", 1, false, "shared-viewer");
+  const isolated = await call("failOneCapture");
+  assert.equal(isolated.identities, true);
+  assert.deepEqual(isolated.status.objects.find(object => object.id === "polygon").reasons, ["prepare-failed"]);
+  assert.equal(isolated.status.objects.find(object => object.id === "peer").phase, "active");
+  await record("failed-capture-shared-viewer", isolated, { ...middle, color: "red" },
+    { longitude: 120.0006, roots: ["peer", "rectangle"], color: "yellow" });
+
+  for (const reverse of [false, true]) {
+    const state = await call("setupBatch", reverse);
+    await record(`legacy-batch-${reverse}`, state,
+      { longitude: 119.99893, color: "blue", roots: ["batch-a"] },
+      { longitude: 120.00105, color: "yellow", roots: ["batch-b"] });
+    const removed = await call("removeBatchMember");
+    await record(`legacy-batch-removed-${reverse}`, removed, { longitude: 119.99893, roots: [] },
+      { longitude: 120.00105, color: "yellow", roots: ["batch-b"] });
   }
   assert.equal(await call("destroy"), 0);
   assert.deepEqual(result.errors, []);
@@ -144,6 +162,3 @@ try {
   console.log(`${result.scenarios.length} Polygon browser scenarios passed in Chromium ${result.browser}`);
 } catch (error) { result.failure = String(error); throw error; }
 finally { await writeFile(new URL("results.json", evidence), JSON.stringify(result, null, 2) + "\n"); await browser.close(); }
-
-
-

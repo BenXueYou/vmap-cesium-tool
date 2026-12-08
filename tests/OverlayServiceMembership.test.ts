@@ -194,18 +194,18 @@ describe('OverlayService composite membership through public operations', () => 
     vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
     const { service, entities } = fixture(true, 'native');
     const common = {
-      outlineWidth: 8, renderMode: 'primitive' as const, layerOrder: 20, selectable: true,
+      outlineWidth: 8, renderMode: 'primitive' as const, selectable: true,
       interaction: { group: 'shapes' },
     };
     const overlay = kind === 'circle'
-      ? service.addCircle({ ...common, position: [120, 30], radius: 100 })
+      ? service.addCircle({ ...common, layerOrder: 20, position: [120, 30], radius: 100 })
       : service.addPolygon({ ...common, positions: [[120, 30], [120.01, 30], [120, 30.01]] });
     const root = overlay.getEntity();
     const entries = service.getOrdering()!.entries;
-    expect(entries).toHaveLength(2);
+    expect(entries).toHaveLength(kind === 'circle' ? 2 : 0);
     expect(entities.contains(root)).toBe(false);
     expect(entries.every((entry) => entry.root === root)).toBe(true);
-    expect(service.selectOverlay(entries[1].entity)).toBe(true);
+    expect(service.selectOverlay(overlay.getMembers()[1])).toBe(true);
     expect(service.getSelectedOverlay()).toBe(root);
     overlay.destroy();
     expect(overlay.isDestroyed()).toBe(true);

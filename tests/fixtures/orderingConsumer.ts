@@ -15,6 +15,12 @@ export function checkOrderingConsumer(viewer: Cesium.Viewer, image: HTMLCanvasEl
   const options: OverlayOrderingOptions = { mode: "strict-2d", unsupported: "error" };
   const controller = createOverlayOrdering(viewer, options);
   const service = new OverlayService(viewer, { ordering: {} });
+  const polygon = service.addPolygon({
+    positions: [[120, 30], [121, 30], [121, 31]],
+    renderMode: "primitive", layerOrder: 0, outlineWidth: 8,
+  });
+  const polygonBackend = service.getOrdering()?.getStatus().objects?.find(object => object.id === polygon.id)?.backend;
+  const selected: "entity" | "primitive" | undefined = polygonBackend?.selected;
   const legacy = new CesiumOverlayService(viewer, { ordering: {} });
   const original: Cesium.Entity = legacy.addIcon({
     image,
@@ -35,6 +41,7 @@ export function checkOrderingConsumer(viewer: Cesium.Viewer, image: HTMLCanvasEl
     legacy,
     original,
     result,
+    selected,
     replace,
   };
 }

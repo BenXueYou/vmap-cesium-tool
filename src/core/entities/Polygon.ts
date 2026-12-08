@@ -5,7 +5,6 @@ import { PolygonPrimitiveBatch } from './primitives/PolygonPrimitiveBatch';
 import { PolygonPrimitiveLayerStack } from './primitives/PolygonPrimitiveLayerStack';
 import { isMacPlatform } from '../../utils/PickGovernor';
 import { snapshotCompositeGeometryMembers } from '../services/overlay/ordering/CompositeGeometryOrderingSnapshot';
-import { isClosedPolygonSelfIntersecting } from '../../utils/selfIntersection';
 
 export interface PolygonOptions extends BaseOverlayOptions {
   positions: OverlayPosition[];
@@ -101,6 +100,7 @@ export class Polygon extends BaseOverlay {
   private static primitiveManagers = new WeakMap<Viewer, PolygonPrimitiveManager>();
 
   private polygonOptions: PolygonOptions;
+  private readonly reportsRequestedStyle: boolean;
   private borderEntity?: Entity;
   private primitiveMode = false;
   private primitiveManager: PolygonPrimitiveManager | null = null;
@@ -110,7 +110,8 @@ export class Polygon extends BaseOverlay {
     this.polygonOptions = { ...options };
 
     const renderMode = options.renderMode ?? 'auto';
-    if (options.layerOrder === undefined && renderMode !== 'entity' && this.canUsePrimitive(options)) {
+    this.reportsRequestedStyle = renderMode !== 'entity' && this.canUsePrimitive(options);
+    if (options.layerOrder === undefined && this.reportsRequestedStyle) {
       this.initPrimitivePolygon(options);
       return;
     }
@@ -119,7 +120,7 @@ export class Polygon extends BaseOverlay {
     this.entity.polygon = this.createPolygonGraphics(options);
 
     if (options.outlineWidth && options.outlineWidth > 1 && (options.layerOrder === undefined || options.outline !== false)) {
-      this.borderEntity = this.createBorderPolyline(options);
+      this.addBorderPolyline(options);
       const root: any = this.entity as any;
       const borderOverlay: any = this.borderEntity as any;
       const group = [this.entity, this.borderEntity];
@@ -254,25 +255,25 @@ export class Polygon extends BaseOverlay {
     const clampToGround = options.clampToGround ?? true;
     const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
     const surfacePositions = this.elevatePositions(positions, 0);
-    const heightReference = options.heightReference ?? (
-      clampToGround
-        ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-        : Cesium.HeightReference.NONE
-    );
-
     return new Cesium.PolygonGraphics({
       hierarchy: surfacePositions,
       material: this.resolveMaterial(options.material),
       outline: options.outline ?? true,
       outlineColor: options.outlineColor ? this.resolveColor(options.outlineColor, Cesium.Color.BLACK) : undefined,
       outlineWidth: options.outlineWidth ?? 1,
-      heightReference,
+      heightReference: this.getHeightReference(options, groundHeightEpsilon),
       ...(clampToGround && groundHeightEpsilon > 0 ? { height: groundHeightEpsilon } : {}),
       extrudedHeight: options.extrudedHeight,
     });
   }
 
-  private createBorderPolyline(options: PolygonOptions): Entity {
+  private getHeightReference(options: PolygonOptions, epsilon: number): HeightReference {
+    if (options.heightReference !== undefined) return options.heightReference;
+    if (options.clampToGround === false) return Cesium.HeightReference.NONE;
+    return epsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND;
+  }
+
+  private addBorderPolyline(options: PolygonOptions): void {
     const positions = options.positions.map((pos) => this.toCartesian3(pos)!);
     const clampToGround = options.clampToGround ?? true;
     const groundHeightEpsilon = clampToGround ? Math.max(0, Number(options.groundHeightEpsilon ?? 0)) : 0;
@@ -283,7 +284,7 @@ export class Polygon extends BaseOverlay {
       closedPositions.push(borderPositions[0]);
     }
 
-    return this.viewer.entities.add({
+    const border = new Cesium.Entity({
       polyline: {
         positions: closedPositions,
         width: options.outlineWidth ?? 2,
@@ -294,6 +295,13 @@ export class Polygon extends BaseOverlay {
         ...(clampToGround ? { zIndex: 1 } : {}),
       },
     });
+    try {
+      this.viewer.entities.add(border);
+    } catch (error) {
+      if (this.viewer.entities.contains(border)) this.viewer.entities.remove(border);
+      throw error;
+    }
+    this.borderEntity = border;
   }
 
   /** Ordered Entity borders follow the root outline and remain owned members. */
@@ -305,8 +313,8 @@ export class Polygon extends BaseOverlay {
       this.viewer.entities.remove(previous);
       this.borderEntity = undefined;
     } else if (enabled && !previous) {
-      this.borderEntity = this.createBorderPolyline(this.polygonOptions);
-      this.borderEntity.show = this.entity.show;
+      this.addBorderPolyline(this.polygonOptions);
+      this.borderEntity!.show = this.entity.show;
     }
     if (previous !== this.borderEntity) {
       this.syncBorderMetadata();
@@ -334,7 +342,7 @@ export class Polygon extends BaseOverlay {
     const options = { ...this.polygonOptions }, border = this.borderEntity;
     return () => {
       this.polygonOptions = { ...options };
-      if (this.borderEntity === border) return;
+      if (this.borderEntity === border && (!border || this.viewer.entities.contains(border))) return;
       if (this.borderEntity) this.viewer.entities.remove(this.borderEntity);
       this.borderEntity = border;
       if (border && !this.viewer.entities.contains(border)) this.viewer.entities.add(border);
@@ -438,6 +446,7 @@ export class Polygon extends BaseOverlay {
   update(options: Partial<PolygonOptions>): void {
     if (this.destroyed) return;
     if (this.options.layerOrder !== undefined) {
+      if ('positions' in options) this.validateOrderedGeometry({ ...this.polygonOptions, ...options });
       const time = this.viewer.clock.currentTime;
       const restore = snapshotCompositeGeometryMembers(this.getMembers(), time);
       const restoreOptions = this.captureOrderingRollback();
@@ -455,21 +464,16 @@ export class Polygon extends BaseOverlay {
 
   private validateOrderedGeometry(options: PolygonOptions): void {
     const positions = options.positions?.map(position => this.toCartesian3(position));
-    const cartographics = positions?.map(position => position && Cesium.Cartographic.fromCartesian(position));
-    if (!positions || !cartographics || cartographics.some(position => !position || !Number.isFinite(position.height)
-      || !Number.isFinite(position.longitude) || !Number.isFinite(position.latitude))
-      || new Set(cartographics.map(position => `${position!.longitude}:${position!.latitude}`)).size < 3
-      || isClosedPolygonSelfIntersecting(positions as Cesium.Cartesian3[], { allowTouch: true })) {
-      throw new RangeError('Polygon requires at least three valid, non-self-intersecting vertices');
+    if (!positions || positions.length < 3 || positions.some(position => !position
+      || !Number.isFinite(position.x) || !Number.isFinite(position.y) || !Number.isFinite(position.z)
+      || !Cesium.Cartographic.fromCartesian(position))) {
+      throw new RangeError('Polygon requires at least three finite vertices on or around the ellipsoid');
     }
   }
 
   private updatePolygon(options: Partial<PolygonOptions>): void {
     const next = { ...this.polygonOptions, ...options };
     const ordered = this.options.layerOrder !== undefined;
-    if (ordered && ('positions' in options || 'clampToGround' in options || 'groundHeightEpsilon' in options)) {
-      this.validateOrderedGeometry(next);
-    }
     this.polygonOptions = next;
 
     if (this.primitiveMode) {
@@ -521,9 +525,7 @@ export class Polygon extends BaseOverlay {
       this.entity.polygon.hierarchy = new Cesium.ConstantProperty(new Cesium.PolygonHierarchy(surfacePositions));
 
       if (ordered) {
-        this.entity.polygon.heightReference = new Cesium.ConstantProperty(next.heightReference ?? (
-          clampToGround ? (groundHeightEpsilon > 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND)
-            : Cesium.HeightReference.NONE));
+        this.entity.polygon.heightReference = new Cesium.ConstantProperty(this.getHeightReference(next, groundHeightEpsilon));
         this.entity.polygon.height = clampToGround && groundHeightEpsilon > 0 ? new Cesium.ConstantProperty(groundHeightEpsilon) : undefined;
       } else if (clampToGround) {
         (this.entity.polygon as any).heightReference = new Cesium.ConstantProperty(
@@ -548,7 +550,8 @@ export class Polygon extends BaseOverlay {
     }
 
     if (ordered && 'heightReference' in options) {
-      this.entity.polygon.heightReference = this.createPolygonGraphics(next).heightReference;
+      const epsilon = next.clampToGround === false ? 0 : Math.max(0, Number(next.groundHeightEpsilon ?? 0));
+      this.entity.polygon.heightReference = new Cesium.ConstantProperty(this.getHeightReference(next, epsilon));
     }
     if (options.material !== undefined) {
       this.entity.polygon.material = this.resolveMaterial(options.material);
@@ -632,7 +635,7 @@ export class Polygon extends BaseOverlay {
   }
 
   getStyle(): Partial<PolygonOptions> {
-    if (this.primitiveMode) {
+    if (this.reportsRequestedStyle) {
       return {
         material: this.polygonOptions.material,
         outline: this.polygonOptions.outline,

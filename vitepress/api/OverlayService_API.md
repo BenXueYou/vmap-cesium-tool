@@ -147,6 +147,15 @@ addRing(options: RingOptions): Ring
 - 自动绑定复合图形的 `_highlightEntities`
 - 自动纳入 hover / selection 拾取体系
 
+### Polygon 的二维分层
+
+`addPolygon` 接受零或负数在内的合法整数 `layerOrder`，并返回原有的 `Polygon` 实例。通过 `setOverlayOrder` 更新整组层序。填充使用槽位 0，边框使用槽位 1。填充和边框的公共拾取与点击都返回同一个根 Entity。
+
+- `renderMode: 'entity'` 使用 Entity 绘制。
+- `renderMode: 'primitive'` 和默认的 `'auto'` 在严格二维中使用 Cesium 地面 Primitive 绘制支持的纯色贴地填充和粗边框。薄边框、高度偏移、非贴地、拉伸及受支持的非纯色材质由 Entity 绘制，保留原有图形属性和十槽位排序。
+- `getOrdering()?.getStatus().objects` 中 Polygon 的 `backend` 给出 `requested`、`selected`、`effective` 和 `reasons`。查询 `phase` 和 `guarantees` 可区分准备中、已生效及原生回退。离开严格二维时，已分层 Polygon 使用其原生 Entity 图形。
+- 省略 `layerOrder` 时沿用原生后端选择和 Primitive 批次。已有 `layerKey` 用于这条原生批次路径。
+
 ## 查询与销毁
 
 ```ts

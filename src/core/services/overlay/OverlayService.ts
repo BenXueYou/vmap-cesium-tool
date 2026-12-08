@@ -3700,12 +3700,20 @@ class PolylineFactory extends OverlayFactory<Polyline, PolylineOptions> {
 class PolygonFactory extends OverlayFactory<Polygon, PolygonOptions> {
   create(options: PolygonOptions): Polygon {
     const opts = { ...options, id: options.id || this.service.generateId('polygon') };
-    const polygon = new Polygon(this.viewer, opts);
-    if ((polygon.getEntity() as any)._overlayType !== 'polygon-primitive') {
-      this.viewer.entities.add(polygon.getEntity());
+    if (this.service.getOverlay(opts.id) || (options.layerOrder !== undefined && this.viewer.entities.getById(opts.id))) {
+      throw new Error(`[OverlayService] duplicate overlay id: ${opts.id}`);
     }
-    this.service.registerOverlay(opts.id!, polygon);
-    return polygon;
+    const polygon = new Polygon(this.viewer, opts);
+    try {
+      if ((polygon.getEntity() as OverlayEntity)._overlayType !== 'polygon-primitive') {
+        this.viewer.entities.add(polygon.getEntity());
+      }
+      this.service.registerOverlay(opts.id, polygon);
+      return polygon;
+    } catch (error) {
+      polygon.remove();
+      throw error;
+    }
   }
 }
 

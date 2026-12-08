@@ -28,6 +28,8 @@ const brush = markerImage.getContext("2d")!;
 brush.fillStyle = "blue";
 brush.fillRect(0, 0, 70, 70);
 let polygon: ReturnType<OverlayService["addPolygon"]>;
+let peer: ReturnType<OverlayService["addPolygon"]>;
+let peerService: OverlayService | undefined;
 let committed: readonly Cesium.Entity[];
 const status = () => service.getOrdering()?.getStatus();
 let frame = 0;
@@ -67,6 +69,7 @@ const api = {
     return { roots: result.candidates.map(candidate => candidate.root.id), completeness: result.completeness };
   },
   async setup(renderMode: PolygonOptions["renderMode"], layerOrder: number, reverse: boolean, variant = "mixed") {
+    peerService?.destroy(); peerService = undefined;
     service.removeAllOverlays(); clicks.length = callbacks.length = 0;
     const adds = [() => {
       polygon = service.addPolygon({ id: "polygon", positions: positions(), renderMode, layerOrder,
@@ -83,8 +86,13 @@ const api = {
         verticalOrigin: Cesium.VerticalOrigin.CENTER, width: 70, height: 70, layerOrder: 0, pickPriority: 10,
         interaction: { group: "icon", priority: 999 }, selectable: true, selectionHighlight: false, orderIndex: 2, onClick: click });
     });
-    if (variant === "pair") adds.push(() => service.addPolygon({ id: "peer", positions: positions(0.0005), renderMode,
-      layerOrder, orderIndex: 1, material: "magenta", outlineWidth: 12, outlineColor: "cyan", onClick: click, selectionHighlight: false }));
+    if (variant === "pair" || variant === "shared-viewer") {
+      if (variant === "shared-viewer") peerService = new OverlayService(viewer, { enableHoverHandler: false, clickPickMinIntervalMs: 0 });
+      adds.push(() => {
+        peer = (peerService ?? service).addPolygon({ id: "peer", positions: positions(0.0005), renderMode,
+          layerOrder, orderIndex: 1, material: "magenta", outlineWidth: 12, outlineColor: "cyan", onClick: click, selectionHighlight: false });
+      });
+    }
     if (reverse) adds.reverse();
     adds.forEach(add => add());
     const preparing = status(); await settled(); committed = [...polygon.getMembers()];
@@ -100,6 +108,49 @@ const api = {
   async move(offset: number) { polygon.setPositions(positions(offset)); await settled(); return report(); },
   async order(layerOrder: number, pickPriority: number) { service.setOverlayOrder(polygon.id, { layerOrder, pickPriority }); await settled(); return report(); },
   async visible(show: boolean) { polygon.setVisible(show); await settled(); return report(); },
+  async failOneCapture() {
+    const original = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = () => {
+      CanvasRenderingContext2D.prototype.drawImage = original;
+      throw new Error("One Polygon capture failed");
+    };
+    try {
+      polygon.update({ material: "blue", outline: false });
+      peer.update({ material: "yellow" });
+      await settled("fallback");
+    } finally { CanvasRenderingContext2D.prototype.drawImage = original; }
+    return report();
+  },
+  async setupBatch(reverse: boolean) {
+    await api.setup("primitive", -1, reverse, "legacy");
+    const create = (id: string, offset: number, material: string, outlineColor: string) => service.addPolygon({
+      id, positions: positions(offset), renderMode: "primitive", material, outlineWidth: 12, outlineColor,
+      onClick: click, selectionHighlight: false,
+    });
+    const adds = [() => create("batch-a", -0.0008, "blue", "cyan"), () => create("batch-b", 0.0007, "magenta", "yellow")];
+    if (reverse) adds.reverse();
+    adds.forEach(add => add());
+    const [x, y] = api.screen(120.00083, 30);
+    const deadline = performance.now() + 15000;
+    while (!api.pick(x, y).roots.includes("batch-b")) {
+      if (performance.now() > deadline) throw new Error("The legacy Polygon batch is not pickable");
+      await nextFrame();
+    }
+    return report();
+  },
+  async removeBatchMember() {
+    const member = service.getOverlay("batch-a")!;
+    member.remove(); member.remove();
+    const [x, y] = api.screen(120.00083, 30);
+    // Wait for the surviving batch geometry to be rendered after replacement.
+    for (let i = 0; i < 5; i++) await nextFrame();
+    const deadline = performance.now() + 15000;
+    while (!api.pick(x, y).roots.includes("batch-b")) {
+      if (performance.now() > deadline) throw new Error("Removing a Polygon lost its batch peer");
+      await nextFrame();
+    }
+    return report();
+  },
   async fail(kind: "invalid" | "material" | "member" | "order") {
     if (kind === "invalid") {
       let error = "";
@@ -125,6 +176,6 @@ const api = {
     await settled(); return { ...report(), remainingMembers: committed.filter(member => viewer.entities.contains(member)).length };
   },
   async mode(mode: "native" | "strict-2d") { service.getOrdering()!.setMode(mode); await settled(mode === "native" ? "fallback" : "active"); return report(); },
-  destroy() { cancelAnimationFrame(frame); service.destroy(); viewer.destroy(); return document.querySelectorAll("canvas").length; },
+  destroy() { cancelAnimationFrame(frame); peerService?.destroy(); service.destroy(); viewer.destroy(); return document.querySelectorAll("canvas").length; },
 };
 (window as unknown as { polygonParity: typeof api }).polygonParity = api;

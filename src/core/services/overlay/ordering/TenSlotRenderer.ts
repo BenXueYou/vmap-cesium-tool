@@ -22,6 +22,12 @@ function surface() {
   return { canvas, context };
 }
 
+function emptyRaster(entry: OrderedOverlay, slot: number, backend?: LayerRaster["backend"]): LayerRaster {
+  const image = document.createElement("canvas");
+  image.width = image.height = 0;
+  return { entry: { ...entry }, slot, image, x: 0, y: 0, alpha: new Uint8ClampedArray(), backend };
+}
+
 /** A single reusable auxiliary Viewer for all logical layers and members. */
 export class TenSlotRenderer {
   readonly output = surface();
@@ -283,6 +289,16 @@ export class TenSlotRenderer {
       members.forEach(({ mirror }) => this.worker.entities.add(mirror));
       for (const member of members) {
         choose(member);
+        if (backend === "entity") {
+          const { polygon, polyline, show } = member.mirror;
+          const material = polygon?.material ?? polyline?.material;
+          const alpha = member.slot === 1 && polygon ? polygon.outlineColor?.getValue(time)?.alpha
+            : material instanceof Cesium.ColorMaterialProperty ? material.color?.getValue(time)?.alpha : undefined;
+          if (!show || alpha === 0 || (member.slot === 1 && polygon?.outline?.getValue(time) === false)) {
+            rasters.push(emptyRaster(entry, member.slot, backend));
+            continue;
+          }
+        }
         const start = performance.now();
         let readyFrames = 0;
         while (readyFrames < 4) {
@@ -331,9 +347,7 @@ export class TenSlotRenderer {
     try {
       for (const { primitive, slot } of parts) {
         if (!primitive) {
-          const image = document.createElement("canvas");
-          image.width = image.height = 0;
-          rasters.push({ entry: { ...entry }, slot, image, x: 0, y: 0, alpha: new Uint8ClampedArray(), backend: "primitive" });
+          rasters.push(emptyRaster(entry, slot, "primitive"));
           continue;
         }
         scene.groundPrimitives.add(primitive);

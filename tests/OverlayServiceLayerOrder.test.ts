@@ -402,6 +402,7 @@ describe("OverlayService logical layer contract", () => {
       expect(state().backend).toEqual({ requested: renderMode, selected: renderMode === "entity" ? "entity" : "primitive",
         effective: "entity", reasons: renderMode === "entity" ? [] : ["native-scene"] });
       expect(service.getOverlay(polygon.id)).toBe(polygon);
+      if (renderMode !== "entity") expect(polygon.getStyle()).toMatchObject({ renderMode, material: Cesium.Color.RED.withAlpha(0.5) });
       expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(candidate => candidate.root)).toEqual([root]);
       polygon.update({ extrudedHeight: 35 });
       expect(state().backend).toMatchObject({ requested: renderMode, selected: "entity", effective: "entity",
@@ -409,6 +410,33 @@ describe("OverlayService logical layer contract", () => {
       expect(root.polygon?.extrudedHeight?.getValue()).toBe(35);
     },
   );
+  it.each(["add", "remove"])("rolls back a Polygon when its border %s listener throws", operation => {
+    const service = fixture();
+    const polygon = service.addPolygon({ id: "polygon", positions: [[120, 30], [121, 30], [121, 31]],
+      renderMode: "primitive", layerOrder: 0, material: "red", outlineWidth: 8, outline: operation === "remove", selectable: true });
+    const original = [...polygon.getMembers()];
+    const collection = polygon.getEntity().entityCollection!;
+    const unsubscribe = collection.collectionChanged.addEventListener((_collection, added, removed) => {
+      if ((operation === "add" ? added : removed).some(entity => entity.polyline)) throw new Error("border mutation rejected");
+    });
+    try {
+      expect(() => polygon.update({ outline: operation === "add", material: "blue" })).toThrow("border mutation rejected");
+      expect(polygon.getMembers()).toEqual(original);
+      expect(collection.values).toEqual(original);
+      expect(polygon.getStyle().material).toBe("red");
+    } finally {
+      unsubscribe();
+    }
+  });
+  it("rejects duplicate ordered Polygon ids without touching existing members", () => {
+    const service = fixture();
+    const options = { id: "polygon", positions: [[120, 30], [121, 30], [121, 31]] as [number, number][],
+      renderMode: "primitive" as const, layerOrder: 0, outlineWidth: 8 };
+    const polygon = service.addPolygon(options);
+    expect(() => service.addPolygon(options)).toThrow(/duplicate overlay id/);
+    expect(service.getOverlay(polygon.id)).toBe(polygon);
+    expect(polygon.getEntity().entityCollection!.values).toHaveLength(2);
+  });
   it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid Polygon layer %s before creating members", layerOrder => {
     const service = fixture();
     expect(() => service.addPolygon({ positions: [[120, 30], [121, 30], [121, 31]],

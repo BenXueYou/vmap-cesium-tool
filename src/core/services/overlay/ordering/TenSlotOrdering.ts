@@ -2,7 +2,7 @@ import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import type { Circle } from "../../../entities/Circle";
 import type { Rectangle } from "../../../entities/Rectangle";
-import type { Polygon } from "../../../entities/Polygon";
+import { Polygon } from "../../../entities/Polygon";
 import { validateLayerOrder } from "./LayerOrder";
 import { ellipseProperties, entityGraphics, iconProperties, labelProperties, pointProperties, polygonProperties, polylineProperties, rectangleProperties, supportsAreaMaterial } from "./LayerGraphics";
 import { snapshotCompositeGeometryMembers } from "./CompositeGeometryOrderingSnapshot";
@@ -61,7 +61,7 @@ class TenSlotOrdering {
     svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>;
     labels: Map<RecordEntry, () => boolean | void>; lines: Map<RecordEntry, () => boolean | void>;
     composites: Map<RecordEntry, () => boolean | void>;
-    labelFailures: Map<RecordEntry, string> };
+    captureFailures: Map<RecordEntry, string> };
 
   constructor(readonly viewer: Cesium.Viewer) {
     this.imageUpdates = new OrderedImageUpdates(() => {
@@ -296,8 +296,8 @@ class TenSlotOrdering {
       const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
-      const backend = type === "polygon" && record.requested.root.polygon
-        ? selectPolygonBackend(record.overlay as Polygon, this.viewer.clock.currentTime) : undefined;
+      const backend = record.overlay instanceof Polygon && record.requested.root.polygon
+        ? selectPolygonBackend(record.overlay, this.viewer.clock.currentTime) : undefined;
       if (backend && !hasIssue) {
         backend.effective = effective ? record.rasters[0]?.backend : "entity";
         if (backend.selected === "primitive" && !this.canRender()) backend.reasons = [...backend.reasons, "native-scene"];
@@ -430,13 +430,13 @@ class TenSlotOrdering {
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
           finally { this.committing = false; }
           ready.svgs.forEach(snapshot => snapshot.commitImage());
-          ready.labelFailures.forEach((reason, record) => this.rollback(record, reason));
+          ready.captureFailures.forEach((reason, record) => this.rollback(record, reason));
         } catch (error) {
           ready.prepared.forEach((rasters, record) => {
             this.disposeRasters(rasters); this.rollback(record, "draw-failed");
           });
           ready.replacements.forEach((_, entity) => this.imageUpdates.cancel(entity, "draw"));
-          ready.labelFailures.forEach((reason, record) => this.rollback(record, reason));
+          ready.captureFailures.forEach((reason, record) => this.rollback(record, reason));
           this.runtimeFailure = `draw-failed:${String(error)}`;
         }
       } else ready.prepared.forEach(rasters => this.disposeRasters(rasters));
@@ -517,7 +517,7 @@ class TenSlotOrdering {
     const labels = new Map<RecordEntry, () => boolean | void>();
     const lines = new Map<RecordEntry, () => boolean | void>();
     const composites = new Map<RecordEntry, () => boolean | void>();
-    const labelFailures = new Map<RecordEntry, string>();
+    const captureFailures = new Map<RecordEntry, string>();
     try {
       this.renderer ??= new TenSlotRenderer(this.viewer);
       const replacements = this.imageUpdates.ready(time);
@@ -525,7 +525,21 @@ class TenSlotOrdering {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
         const type = (root as OverlayEntity)._overlayType;
-        if ((type === "polygon" && root.polygon) || type === "circle" || type === "rectangle" || type === "ring") {
+        if (record.overlay instanceof Polygon && root.polygon) {
+          try {
+            const members = record.overlay.getMembers();
+            const restore = snapshotCompositeGeometryMembers(members, time);
+            const restoreState = record.captureRollback?.();
+            const backend = selectPolygonBackend(record.overlay, time);
+            prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, undefined, members, backend.selected));
+            composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });
+          } catch (error) {
+            if (cancelled()) throw error;
+            captureFailures.set(record, "prepare-failed");
+          }
+          continue;
+        }
+        if (type === "circle" || type === "rectangle" || type === "ring") {
           const restore = snapshotCompositeGeometryMembers(record.overlay.getMembers(), time);
           const restoreState = record.captureRollback?.();
           composites.set(record, () => { if (restoreState) return restoreState(restore); restore(); });
@@ -540,7 +554,7 @@ class TenSlotOrdering {
             labels.set(record, restore);
           } catch (error) {
             if (cancelled()) throw error;
-            labelFailures.set(record, error instanceof Error && error.message.startsWith("label-font-")
+            captureFailures.set(record, error instanceof Error && error.message.startsWith("label-font-")
               ? "prepare-failed:" + error.message : "prepare-failed");
           }
           continue;
@@ -584,12 +598,10 @@ class TenSlotOrdering {
           points.set(record, { graphics: root.point, values: root.point.clone(), position: root.position, show: root.show, constants,
             restoreState: record.captureRollback?.() });
         }
-        const backend = type === "polygon" && root.polygon ? selectPolygonBackend(record.overlay as Polygon, time).selected : undefined;
-        prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root),
-          record.overlay.getMembers(), backend));
+        prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root), record.overlay.getMembers()));
       }
       if (cancelled()) throw new Error("分层准备已失效");
-      this.ready = { revision, prepared, replacements, points, svgs, labels, lines, composites, labelFailures };
+      this.ready = { revision, prepared, replacements, points, svgs, labels, lines, composites, captureFailures };
     } catch (error) {
       prepared.forEach(rasters => this.disposeRasters(rasters));
       if (!cancelled()) {

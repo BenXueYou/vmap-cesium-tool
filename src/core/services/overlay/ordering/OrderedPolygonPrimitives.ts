@@ -12,15 +12,18 @@ export function selectPolygonBackend(polygon: Polygon, time: Cesium.JulianDate):
     const [root, border] = polygon.getMembers();
     const fill = root.polygon!;
     const line = border?.polyline;
-    const heightReference = fill.heightReference?.getValue(time);
-    if (heightReference !== Cesium.HeightReference.CLAMP_TO_GROUND || fill.height?.getValue(time) !== undefined
-      || fill.perPositionHeight?.getValue(time) || (line && !line.clampToGround?.getValue(time))) {
-      reasons.push("height-or-clamp");
+    try {
+      if (fill.heightReference?.getValue(time) !== Cesium.HeightReference.CLAMP_TO_GROUND || fill.height?.getValue(time) !== undefined
+        || fill.perPositionHeight?.getValue(time) || (line && !line.clampToGround?.getValue(time))) reasons.push("height-or-clamp");
+      if (fill.extrudedHeight?.getValue(time) !== undefined) reasons.push("extruded-height");
+      if ((fill.outline?.getValue(time) ?? true) && !line) reasons.push("native-outline");
+    } catch {
+      // The renderer will report preparation failure if the Entity path also
+      // cannot evaluate the supplied property.
+      reasons.push("property-evaluation");
     }
-    if (fill.extrudedHeight?.getValue(time) !== undefined) reasons.push("extruded-height");
     if ((fill.material && !(fill.material instanceof Cesium.ColorMaterialProperty))
       || (line?.material && !(line.material instanceof Cesium.ColorMaterialProperty))) reasons.push("non-color-material");
-    if ((fill.outline?.getValue(time) ?? true) && !line) reasons.push("native-outline");
     if (fill.textureCoordinates || fill.distanceDisplayCondition || fill.shadows || fill.stRotation
       || fill.arcType || fill.granularity || fill.classificationType
       || line?.distanceDisplayCondition || line?.depthFailMaterial || line?.shadows
