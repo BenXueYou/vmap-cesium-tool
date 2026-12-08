@@ -424,14 +424,17 @@ export class OverlayService {
     try {
       const configuration = rootEntity._orderingOptions;
       if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
-        || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg' || rootEntity._overlayType === 'label')) {
+        || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg' || rootEntity._overlayType === 'label'
+        || rootEntity._overlayType === 'polyline')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
           const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
+          const restorePolyline = overlay instanceof Polyline ? overlay.captureOrderingRollback() : undefined;
           const root = overlay.getEntity();
-          const labelHighlight = restoreLabel ? this.resolveActiveHighlightOptions(root as OverlayEntity) : null;
+          const tracksHighlight = !!(restoreLabel || restorePolyline);
+          const committedHighlight = tracksHighlight ? this.resolveActiveHighlightOptions(root as OverlayEntity) : null;
           const snapshot = this.highlightCache.get(root);
           const point = snapshot?.point && { ...snapshot.point,
             color: snapshot.point.color && Cesium.Color.clone(snapshot.point.color),
@@ -441,16 +444,18 @@ export class OverlayService {
           const label = snapshot?.label && { ...snapshot.label,
             fillColor: snapshot.label.fillColor && Cesium.Color.clone(snapshot.label.fillColor),
             outlineColor: snapshot.label.outlineColor && Cesium.Color.clone(snapshot.label.outlineColor) };
+          const polyline = snapshot?.polyline && { ...snapshot.polyline };
           return restore => this.withStyleMutationTrackingSuspended(() => {
             restore();
             restoreSvg?.();
             restoreLabel?.();
-            if (snapshot) this.highlightCache.set(root, { ...snapshot, point, billboard, label });
-            if (restoreLabel) {
+            restorePolyline?.();
+            if (snapshot) this.highlightCache.set(root, { ...snapshot, point, billboard, label, polyline });
+            if (tracksHighlight) {
               if (!snapshot) this.highlightCache.delete(root);
               const entity = root as OverlayEntity;
               const currentHighlight = this.resolveActiveHighlightOptions(entity);
-              if (JSON.stringify(currentHighlight) !== JSON.stringify(labelHighlight)) {
+              if (JSON.stringify(currentHighlight) !== JSON.stringify(committedHighlight)) {
                 if (currentHighlight) this.applyEntityHighlight(entity, currentHighlight);
                 else this.restoreEntityStyle(entity);
                 return true;

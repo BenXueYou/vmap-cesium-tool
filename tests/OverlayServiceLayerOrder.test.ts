@@ -34,6 +34,55 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([false, true])("registers Polyline at layer zero with legacy session %s", legacy => {
+    const service = fixture(legacy);
+    const line = service.addPolyline({ id: "line", positions: [[120, 30], [121, 31]], layerOrder: 0, selectable: true });
+    expect(service.getOverlay("line")).toBe(line);
+    expect(service.getOrdering()!.getStatus().objects?.find(value => value.id === line.id)?.reasons).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([line.getEntity()]);
+    line.remove(); line.remove();
+    expect(service.getOrdering()!.entries).toEqual([]);
+  });
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid Polyline layer %s without residue", layerOrder => {
+    const service = fixture();
+    expect(() => service.addPolyline({ positions: [[120, 30], [121, 31]], layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()).toBeUndefined();
+  });
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "preserves Polyline selection eligibility: %j", eligibility => {
+      const service = fixture();
+      const options = { positions: [[120, 30], [121, 31]] as [number, number][], ...eligibility };
+      const old = service.addPolyline(options);
+      const line = service.addPolyline({ ...options, layerOrder: -1 });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(line.getEntity())).toBe(roots.includes(old.getEntity()));
+    });
+  it("preserves Polyline material, coordinate height and update semantics", () => {
+    const service = fixture();
+    const material = new Cesium.PolylineDashMaterialProperty({ color: Cesium.Color.RED });
+    const line = service.addPolyline({ positions: [[120, 30, 123], [121, 31, 456]], material, layerOrder: -1 });
+    const graphics = line.getEntity().polyline!;
+    expect(graphics.material).toBe(material);
+    expect(graphics.width!.getValue()).toBe(2);
+    expect(graphics.clampToGround!.getValue()).toBe(false);
+    expect(Cesium.Cartographic.fromCartesian(graphics.positions!.getValue()[0]).height).toBeCloseTo(123);
+    line.update({ width: 6, color: "blue" });
+    expect(line.getEntity().polyline).toBe(graphics);
+    expect(graphics.width!.getValue()).toBe(6);
+    expect(graphics.material!.getValue(Cesium.JulianDate.now()).color).toEqual(Cesium.Color.BLUE);
+    line.getEntity().point = new Cesium.PointGraphics();
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["extra-graphics"]);
+    line.getEntity().entityCollection!.remove(line.getEntity());
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["source-removed"]);
+  });
+  it("reports Polyline materials whose resources cannot be prepared by the line adapter", () => {
+    const service = fixture();
+    const line = service.addPolyline({ positions: [[120, 30], [121, 31]], layerOrder: 0,
+      material: new Cesium.ImageMaterialProperty({ image: "texture.png" }) });
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["unsupported-material:polyline.material"]);
+    expect(line.getEntity().polyline!.material).toBeInstanceOf(Cesium.ImageMaterialProperty);
+  });
   it.each([false, true])("registers a label at layer zero with legacy session %s", legacy => {
     const service = fixture(legacy);
     const label = service.addLabel({ id: "label", position: [120, 30], text: "Label", layerOrder: 0, selectable: true });

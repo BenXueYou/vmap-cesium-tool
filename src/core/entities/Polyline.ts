@@ -181,6 +181,12 @@ export class Polyline extends BaseOverlay {
     return [];
   }
 
+  /** Preserve the public update defaults when an ordered frame cannot commit. */
+  captureOrderingRollback(): () => void {
+    const options = this.polylineOptions;
+    return () => { this.polylineOptions = options; };
+  }
+
   /**
    * 获取折线样式
    */

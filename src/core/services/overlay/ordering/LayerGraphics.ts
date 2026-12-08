@@ -19,6 +19,11 @@ export const entityGraphics = [
   "billboard", "box", "corridor", "cylinder", "ellipse", "ellipsoid", "label", "model", "path",
   "plane", "point", "polygon", "polyline", "polylineVolume", "rectangle", "tileset", "wall",
 ] as const;
+/** The complete native line, including material outline/glow, shares slot 0. */
+export const polylineProperties = [
+  "show", "positions", "width", "granularity", "material", "depthFailMaterial", "arcType",
+  "clampToGround", "shadows", "distanceDisplayCondition", "classificationType", "zIndex",
+] as const satisfies readonly (keyof import("cesium").PolylineGraphics)[];
 export const rectangleProperties = [
   "show", "coordinates", "material", "outline", "outlineColor", "outlineWidth", "height",
   "heightReference", "extrudedHeight", "extrudedHeightReference", "fill", "rotation", "stRotation",

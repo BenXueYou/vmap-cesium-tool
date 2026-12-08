@@ -18,14 +18,17 @@ export class SourceInstanceMask {
     const visit = (value: any): void => {
       if (!value || value.isDestroyed?.()) return;
       if (value instanceof Cesium.PrimitiveCollection || value instanceof Cesium.BillboardCollection
-        || value instanceof Cesium.PointPrimitiveCollection || value instanceof Cesium.LabelCollection) {
+        || value instanceof Cesium.PointPrimitiveCollection || value instanceof Cesium.LabelCollection
+        || value instanceof Cesium.PolylineCollection) {
         for (let i = 0; i < value.length; i++) visit(value.get(i));
-      } else if (value instanceof Cesium.Billboard || value instanceof Cesium.PointPrimitive || value instanceof Cesium.Label) {
+      } else if (value instanceof Cesium.Billboard || value instanceof Cesium.PointPrimitive || value instanceof Cesium.Label
+        || value instanceof Cesium.Polyline) {
         if (!sources.has(value.id)) return;
         const show = value.show;
         value.show = false;
         this.undo.push(() => { value.show = show; });
-      } else if (value instanceof Cesium.GroundPrimitive || value instanceof Cesium.Primitive) {
+      } else if (value instanceof Cesium.GroundPrimitive || value instanceof Cesium.Primitive
+        || value instanceof Cesium.GroundPolylinePrimitive) {
         if (!value.ready) return;
         sources.forEach(source => {
           const attributes = value.getGeometryInstanceAttributes(source);

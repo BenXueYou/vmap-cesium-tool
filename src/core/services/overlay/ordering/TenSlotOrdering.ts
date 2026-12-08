@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import { validateLayerOrder } from "./LayerOrder";
-import { entityGraphics, iconProperties, labelProperties, pointProperties, rectangleProperties } from "./LayerGraphics";
+import { entityGraphics, iconProperties, labelProperties, pointProperties, polylineProperties, rectangleProperties } from "./LayerGraphics";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
@@ -20,6 +20,7 @@ interface RecordEntry {
   imageRequest?: symbol;
   svgSnapshot?: { restore: () => void; commitImage: () => void };
   restoreLabel?: () => boolean | void;
+  restorePolyline?: () => boolean | void;
   refreshAfterRollback?: boolean;
   captureRollback?: () => (restore: () => void) => boolean | void;
   pointSnapshot?: { graphics: Cesium.PointGraphics; values: Cesium.PointGraphics; position: Cesium.PositionProperty | undefined; show: boolean;
@@ -52,7 +53,8 @@ class TenSlotOrdering {
   private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement>;
     points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>;
     svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>;
-    labels: Map<RecordEntry, () => boolean | void>; labelFailures: Map<RecordEntry, string> };
+    labels: Map<RecordEntry, () => boolean | void>; lines: Map<RecordEntry, () => boolean | void>;
+    labelFailures: Map<RecordEntry, string> };
 
   constructor(readonly viewer: Cesium.Viewer) {
     this.imageUpdates = new OrderedImageUpdates(() => {
@@ -150,8 +152,22 @@ class TenSlotOrdering {
   private issues(record: RecordEntry): string[] {
     const root = record.overlay.getEntity() as OverlayEntity;
     if ((root._overlayType === "icon" || root._overlayType === "svg" || root._overlayType === "rectangle"
-      || root._overlayType === "marker" || root._overlayType === "label")
+      || root._overlayType === "marker" || root._overlayType === "label" || root._overlayType === "polyline")
       && !this.viewer.entities.contains(root)) return ["source-removed"];
+    if (root._overlayType === "polyline" && root.polyline) {
+      if (record.overlay.getMembers().length !== 1) return ["extra-members"];
+      const reasons = entityGraphics.some(key => key !== "polyline" && root[key]) ? ["extra-graphics"] : [];
+      for (const key of ["material", "depthFailMaterial"] as const) {
+        const material = root.polyline[key];
+        // Image/custom materials need their own resource-ready and rollback adapter.
+        if (material && !(material instanceof Cesium.ColorMaterialProperty
+          || material instanceof Cesium.PolylineArrowMaterialProperty || material instanceof Cesium.PolylineDashMaterialProperty
+          || material instanceof Cesium.PolylineGlowMaterialProperty || material instanceof Cesium.PolylineOutlineMaterialProperty)) {
+          reasons.push(`unsupported-material:polyline.${key}`);
+        }
+      }
+      return reasons;
+    }
     if (root._overlayType === "label" && root.label) {
       if (record.overlay.getMembers().length !== 1) return ["extra-members"];
       return entityGraphics.some(key => key !== "label" && root[key]) ? ["extra-graphics"] : [];
@@ -254,7 +270,7 @@ class TenSlotOrdering {
     record.refreshAfterRollback = false;
     record.failure = reason;
     this.revision++;
-    const restoreGraphics: (() => boolean | void) | undefined = record.svgSnapshot?.restore ?? record.restoreLabel;
+    const restoreGraphics: (() => boolean | void) | undefined = record.svgSnapshot?.restore ?? record.restoreLabel ?? record.restorePolyline;
     if (restoreGraphics) {
       this.committing = true;
       try {
@@ -292,6 +308,11 @@ class TenSlotOrdering {
   private beforeFrame(): void {
     this.mask.restore();
     if (!this.canRender()) { this.renderer?.hide(); this.notify(); return; }
+    this.records.forEach(record => {
+      if (!record.restorePolyline || record.version === record.captured || record.failure) return;
+      const unsupportedMaterial = this.issues(record).find(reason => reason.startsWith("unsupported-material:"));
+      if (unsupportedMaterial) this.rollback(record, unsupportedMaterial);
+    });
     const camera = JSON.stringify([
       this.viewer.camera.position, this.viewer.camera.direction, this.viewer.camera.up,
       this.viewer.camera.frustum, this.viewer.canvas.width, this.viewer.canvas.height,
@@ -316,6 +337,7 @@ class TenSlotOrdering {
             if (ready.points.has(record)) record.pointSnapshot = ready.points.get(record);
             if (ready.svgs.has(record)) record.svgSnapshot = ready.svgs.get(record);
             if (ready.labels.has(record)) record.restoreLabel = ready.labels.get(record);
+            if (ready.lines.has(record)) record.restorePolyline = ready.lines.get(record);
           });
           this.committing = true;
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
@@ -356,7 +378,7 @@ class TenSlotOrdering {
       // A pending Point mutation may still be using its old raster here.
       // It belongs to the failed transaction even before re-capture completes.
       const affected = new Set([...metadata, ...[...this.records.values()].filter(record =>
-        (record.pointSnapshot || record.svgSnapshot || record.restoreLabel) && record.version !== record.captured)]);
+        (record.pointSnapshot || record.svgSnapshot || record.restoreLabel || record.restorePolyline) && record.version !== record.captured)]);
       affected.forEach(record => this.rollback(record, "draw-failed"));
       this.runtimeFailure = `draw-failed:${String(error)}`;
     }
@@ -374,12 +396,13 @@ class TenSlotOrdering {
       // Dynamic properties are evaluated at one frozen logical time per capture.
       this.records.forEach(record => {
         const entity = record.requested.entity;
-        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | Cesium.LabelGraphics | undefined, keys: readonly string[]) =>
+        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | Cesium.LabelGraphics | Cesium.PolylineGraphics | undefined, keys: readonly string[]) =>
           !!graphics && keys.some(key => (graphics as unknown as Record<string, Cesium.Property | undefined>)[key]?.isConstant === false);
         if (entity.availability || entity.position?.isConstant === false
           || entity.orientation?.isConstant === false || dynamicGraphics(entity.billboard, iconProperties)
           || dynamicGraphics(entity.point, pointProperties)
           || dynamicGraphics(entity.label, labelProperties)
+          || dynamicGraphics(entity.polyline, polylineProperties)
           || dynamicGraphics(entity.rectangle, rectangleProperties)) this.invalidate(record);
       });
       this.lastTime = Cesium.JulianDate.clone(time);
@@ -399,6 +422,7 @@ class TenSlotOrdering {
     const points = new Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>();
     const svgs = new Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>();
     const labels = new Map<RecordEntry, () => boolean | void>();
+    const lines = new Map<RecordEntry, () => boolean | void>();
     const labelFailures = new Map<RecordEntry, string>();
     try {
       this.renderer ??= new TenSlotRenderer(this.viewer);
@@ -406,6 +430,9 @@ class TenSlotOrdering {
       for (const record of pending) {
         if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
+        if ((root as OverlayEntity)._overlayType === "polyline" && root.polyline) {
+          lines.set(record, this.snapshotPolyline(record, root.polyline, time));
+        }
         if ((root as OverlayEntity)._overlayType === "label" && root.label) {
           try {
             const restore = this.snapshotLabel(record, root.label, time);
@@ -460,7 +487,7 @@ class TenSlotOrdering {
         prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root)));
       }
       if (cancelled()) throw new Error("分层准备已失效");
-      this.ready = { revision, prepared, replacements, points, svgs, labels, labelFailures };
+      this.ready = { revision, prepared, replacements, points, svgs, labels, lines, labelFailures };
     } catch (error) {
       prepared.forEach(rasters => this.disposeRasters(rasters));
       if (!cancelled()) {
@@ -473,6 +500,41 @@ class TenSlotOrdering {
       this.busy = false;
       this.request();
     }
+  }
+
+  private snapshotPolyline(record: RecordEntry, graphics: Cesium.PolylineGraphics, time: Cesium.JulianDate): () => boolean | void {
+    const root = record.requested.root, values = graphics.clone(), show = root.show;
+    const constants: (() => void)[] = [];
+    const remember = (property: unknown) => {
+      if (!(property instanceof Cesium.ConstantProperty)) return;
+      const value = property.getValue(time);
+      // ConstantProperty arrays retain their Cartesian members; freeze those too.
+      const frozen = Array.isArray(value) ? value.map(item => item?.clone?.() ?? item) : value;
+      constants.push(() => property.setValue(frozen));
+    };
+    polylineProperties.forEach(key => remember(graphics[key]));
+    for (const material of [graphics.material, graphics.depthFailMaterial]) {
+      if (!material) continue;
+      const references: Record<string, unknown> = {};
+      for (const key of ["color", "gapColor", "dashLength", "dashPattern", "glowPower", "taperPower", "outlineColor", "outlineWidth", "image", "repeat", "transparent"]) {
+        const properties = material as unknown as Record<string, unknown>;
+        if (!(key in material)) continue;
+        references[key] = properties[key];
+        remember(properties[key]);
+      }
+      constants.push(() => Object.assign(material, references));
+    }
+    const restoreState = record.captureRollback?.();
+    return () => {
+      const restore = () => {
+        constants.forEach(restoreValue => restoreValue());
+        root.polyline = graphics;
+        polylineProperties.forEach(key => { Object.assign(graphics, { [key]: values[key] }); });
+        root.show = show;
+      };
+      if (restoreState) return restoreState(restore);
+      restore();
+    };
   }
 
   private snapshotLabel(record: RecordEntry, graphics: Cesium.LabelGraphics, time: Cesium.JulianDate): () => boolean | void {

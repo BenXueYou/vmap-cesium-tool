@@ -100,6 +100,11 @@ export class TenSlotRenderer {
       mirror.label = source.label.clone();
       return [{ mirror, slot: 0, scale: undefined }];
     }
+    if (source.polyline) {
+      const mirror = make();
+      mirror.polyline = source.polyline.clone();
+      return [{ mirror, slot: 0, scale: undefined }];
+    }
     if (!source.rectangle) throw new Error("覆盖物类型尚未接入统一分层");
     return [0, 1].map(slot => {
       const mirror = make();
