@@ -1,4 +1,5 @@
 import * as Cesium from "cesium";
+import { getOrderingPause } from "./OrderingPause";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import { Circle } from "../../../entities/Circle";
 import type { Rectangle } from "../../../entities/Rectangle";
@@ -42,7 +43,7 @@ class TenSlotOrdering {
   private readonly mask = new SourceInstanceMask();
   private readonly owners = new Set<symbol>();
   private readonly removers: (() => void)[];
-  private readonly suspensions = new Set<symbol>();
+  private readonly pause: ReturnType<typeof getOrderingPause>;
   private readonly imageUpdates: OrderedImageUpdates;
   private readonly listeners = new Set<(status: OverlayOrderingStatus) => void>();
   private sequence = 0;
@@ -53,6 +54,7 @@ class TenSlotOrdering {
   private groups: readonly string[] | null = null;
   private camera = "";
   private publishedCamera = "";
+  private presented = false;
   private lastTime?: Cesium.JulianDate;
   private lastStatus = "";
   private runtimeFailure?: string;
@@ -65,6 +67,7 @@ class TenSlotOrdering {
     captureFailures: Map<RecordEntry, string> };
 
   constructor(readonly viewer: Cesium.Viewer) {
+    this.pause = getOrderingPause(viewer);
     this.imageUpdates = new OrderedImageUpdates(() => {
       this.imageUpdates.ready(this.viewer.clock.currentTime).forEach((_, entity) => {
         const record = this.records.get(entity);
@@ -72,14 +75,24 @@ class TenSlotOrdering {
       });
     });
     this.removers = [
+      this.pause.listen(paused => {
+        if (paused) {
+          this.revision++;
+          this.mask.restore();
+          this.hide();
+        }
+        this.notify();
+        this.request();
+      }),
       viewer.scene.preRender.addEventListener(() => this.beforeFrame()),
       viewer.scene.postRender.addEventListener(() => { this.mask.restore(); this.afterFrame(); }),
-      viewer.scene.morphStart.addEventListener(() => { this.mask.restore(); this.renderer?.hide(); }),
+      viewer.scene.morphStart.addEventListener(() => { this.mask.restore(); this.hide(); }),
     ];
   }
 
   join(owner: symbol): void { this.owners.add(owner); }
   private request(): void { if (!this.destroyed && !this.viewer.isDestroyed()) this.viewer.scene.requestRender(); }
+  private hide(): void { this.presented = false; this.renderer?.hide(); }
   private invalidate(record?: RecordEntry): void {
     const reset = (entry: RecordEntry) => {
       entry.version++;
@@ -122,24 +135,52 @@ class TenSlotOrdering {
       if (!affected || this.records.get(root) !== record) return;
       this.imageUpdates.cancel(root, "detached");
       this.invalidate(record);
+      this.discardRecordRasters(record);
     });
     return () => {
       if (this.records.get(root) !== record) return;
       this.mask.restore();
       unsubscribe(); removeCollectionListener(); record.removers.forEach(remove => remove());
       this.imageUpdates.cancel(root, "detached");
-      this.disposeRasters(record.rasters);
       this.records.delete(root);
       this.revision++;
-      this.renderer?.publish(this.rasters());
+      this.discardRecordRasters(record);
       this.request();
     };
+  }
+
+  private discardRecordRasters(record: RecordEntry): void {
+    this.disposeRasters(record.rasters);
+    record.rasters = [];
+    if (this.ready) {
+      this.ready.prepared.forEach(rasters => this.disposeRasters(rasters));
+      this.ready = undefined;
+    }
+    if (![...this.records.values()].some(({ requested }) => this.viewer.entities.contains(requested.root))) {
+      this.releaseRenderer();
+    } else {
+      try {
+        this.renderer?.publish(this.rasters());
+      } catch (error) {
+        this.hide();
+        this.runtimeFailure = `draw-failed:${String(error)}`;
+      }
+    }
+  }
+
+  private releaseRenderer(): void {
+    this.hide();
+    this.renderer?.destroy();
+    this.renderer = undefined;
+    this.publishedCamera = "";
   }
 
   entries(owner: symbol): OrderedOverlay[] {
     return [...this.records.values()].filter(record => record.owner === owner)
       .flatMap(record => record.overlay.getMembers().map(entity => ({ ...record.requested, entity })));
   }
+
+  hasRoot(entity: Cesium.Entity): boolean { return this.records.has(entity); }
 
   setOrder(owner: symbol, entity: Cesium.Entity, order: Partial<OverlayOrder>): boolean {
     const record = [...this.records.values()].find(record => record.owner === owner
@@ -274,7 +315,7 @@ class TenSlotOrdering {
   }
 
   private canRender(): boolean {
-    return this.mode === "strict-2d" && !this.suspensions.size
+    return this.mode === "strict-2d" && !this.pause.paused
       && this.viewer.scene.mode === Cesium.SceneMode.SCENE2D
       && !this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled
       && (!this.viewer.terrainProvider || this.viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider);
@@ -292,9 +333,7 @@ class TenSlotOrdering {
       if (record.failure) reasons.push(record.failure);
       if (record.version === record.captured && empty) reasons.push("empty-label");
       const active = record.active;
-      const type = (record.requested.root as OverlayEntity)._overlayType;
-      const requiresSnapshot = type === "label" || type === "polyline" || type === "polygon" || type === "circle" || type === "rectangle" || type === "ring";
-      const effective = active && (!requiresSnapshot || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
+      const effective = active && !empty && !hasIssue && this.canRender() && this.presented
         ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
         : undefined;
       const time = this.viewer.clock.currentTime;
@@ -308,8 +347,8 @@ class TenSlotOrdering {
       }
       return {
         id: record.requested.root.id,
-        phase: reasons.length || (requiresSnapshot && !this.canRender()) ? "fallback"
-          : !record.imageRequest && sameOrder(record) && record.captured === record.version ? "active" : "preparing",
+        phase: reasons.length || !this.canRender() ? "fallback"
+          : this.presented && !record.imageRequest && sameOrder(record) && record.captured === record.version ? "active" : "preparing",
         configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
         effective,
         reasons,
@@ -321,10 +360,10 @@ class TenSlotOrdering {
       ...(this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled ? ["source-clustering-unsupported"] : []),
     ];
     const unsupported = objects.some(object => object.reasons.length) || !!this.runtimeFailure || !!environmentReasons.length;
-    const active = this.canRender() && !unsupported && this.publishedCamera === this.camera
+    const active = this.canRender() && this.presented && !unsupported && this.publishedCamera === this.camera
       && objects.every(object => object.phase === "active");
-    const reason = this.mode === "native" ? "requested"
-      : this.suspensions.size ? "suspended"
+    const reason = this.pause.paused ? "suspended"
+      : this.mode === "native" ? "requested"
         : this.viewer.scene.mode !== Cesium.SceneMode.SCENE2D ? "scene-mode"
           : unsupported ? "unsupported" : active ? "active" : "preparing";
     return {
@@ -395,7 +434,7 @@ class TenSlotOrdering {
 
   private beforeFrame(): void {
     this.mask.restore();
-    if (!this.canRender()) { this.renderer?.hide(); this.notify(); return; }
+    if (!this.canRender()) { this.hide(); this.notify(); return; }
     this.records.forEach(record => {
       if (!(record.restorePolyline || record.restoreComposite) || record.version === record.captured || record.failure) return;
       const rectangle = (record.requested.root as OverlayEntity)._overlayType === "rectangle";
@@ -437,7 +476,12 @@ class TenSlotOrdering {
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
           finally { this.committing = false; }
           ready.svgs.forEach(snapshot => snapshot.commitImage());
-          ready.captureFailures.forEach((reason, record) => this.rollback(record, reason));
+          ready.captureFailures.forEach((reason, record) => {
+            this.rollback(record, reason);
+            this.imageUpdates.cancel(record.requested.root, "draw");
+          });
+          if (ready.captureFailures.size && this.records.size === ready.captureFailures.size
+            && [...this.records.values()].every(record => !record.rasters.length)) this.releaseRenderer();
         } catch (error) {
           ready.prepared.forEach((rasters, record) => {
             this.disposeRasters(rasters); this.rollback(record, "draw-failed");
@@ -449,7 +493,7 @@ class TenSlotOrdering {
       } else ready.prepared.forEach(rasters => this.disposeRasters(rasters));
     }
     if (this.publishedCamera !== this.camera) {
-      this.renderer?.hide();
+      this.hide();
       this.notify();
       return;
     }
@@ -464,6 +508,8 @@ class TenSlotOrdering {
         return record && metadata.includes(record) ? { ...raster, entry: { ...record.requested } } : raster;
       });
       this.renderer?.publish(candidate);
+      this.renderer?.show();
+      this.presented = !!this.renderer;
       metadata.forEach(record => {
         record.active = { ...record.requested };
         record.rasters.forEach(raster => { raster.entry = { ...record.active! }; });
@@ -476,8 +522,7 @@ class TenSlotOrdering {
       affected.forEach(record => this.rollback(record, "draw-failed"));
       this.runtimeFailure = `draw-failed:${String(error)}`;
     }
-    this.renderer?.show();
-    const sources = new Set([...this.records.values()].filter(record => !this.issues(record).length && record.active && record.rasters.length)
+    const sources = new Set([...this.records.values()].filter(record => this.presented && !this.issues(record).length && record.active && record.rasters.length)
       .flatMap(record => [...record.overlay.getMembers()]));
     this.mask.apply(this.viewer.scene, sources);
     this.notify();
@@ -606,7 +651,12 @@ class TenSlotOrdering {
           points.set(record, { graphics: root.point, values: root.point.clone(), position: root.position, show: root.show, constants,
             restoreState: record.captureRollback?.() });
         }
-        prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root), record.overlay.getMembers()));
+        try {
+          prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(root), record.overlay.getMembers()));
+        } catch (error) {
+          if (cancelled() || (type !== "icon" && type !== "rectangle")) throw error;
+          captureFailures.set(record, "prepare-failed");
+        }
       }
       if (cancelled()) throw new Error("分层准备已失效");
       this.ready = { revision, prepared, replacements, points, svgs, labels, lines, composites, captureFailures };
@@ -688,9 +738,9 @@ class TenSlotOrdering {
   }
 
   pick(position: Cesium.Cartesian2, reason: "click" | "hover" = "click"): OrderedOverlay[] {
-    if (this.suspensions.size) return [];
+    if (this.pause.paused) return [];
     const time = this.viewer.clock.currentTime, roots = new Set<Cesium.Entity>();
-    if (this.canRender() && this.publishedCamera === this.camera) {
+    if (this.canRender() && this.presented && this.publishedCamera === this.camera) {
       const sx = this.viewer.canvas.width / this.viewer.canvas.clientWidth;
       const sy = this.viewer.canvas.height / this.viewer.canvas.clientHeight;
       this.rasters().forEach(raster => {
@@ -703,7 +753,7 @@ class TenSlotOrdering {
     let native: { id?: Cesium.Entity }[] = [];
     try { native = this.viewer.scene.drillPick(position); } catch { /* engine fallback */ }
     this.records.forEach(record => {
-      if ((!this.canRender() || this.issues(record).length || this.publishedCamera !== this.camera || !record.active || !record.rasters.length)
+      if ((!this.canRender() || !this.presented || this.issues(record).length || this.publishedCamera !== this.camera || !record.active || !record.rasters.length)
         && native.some(pick => record.overlay.getMembers().includes(pick.id!))) roots.add(record.requested.root);
     });
     return [...this.records.values()].filter(record => {
@@ -721,10 +771,12 @@ class TenSlotOrdering {
     this.join(owner);
     const self = this, cleanups = new Set<() => void>();
     let disposed = false;
+    const assertAlive = () => { if (disposed) throw new Error("分层会话已销毁"); };
     return {
       get entries() { return self.entries(owner); },
       getStatus: () => self.status(),
       attachOverlay(overlay: BaseOverlay, options: OrderedEntityOptions, captureRollback?: RecordEntry["captureRollback"]) {
+        assertAlive();
         const detach = self.attach(owner, overlay, options, captureRollback); cleanups.add(detach);
         return () => { cleanups.delete(detach); detach(); };
       },
@@ -751,17 +803,23 @@ class TenSlotOrdering {
           throw error;
         });
       },
-      setMode(mode: "native" | "strict-2d") { self.mode = mode; self.invalidate(); },
+      setMode(mode: "native" | "strict-2d") {
+        if (self.mode === mode) return;
+        self.mode = mode;
+        if (mode === "native") { self.mask.restore(); self.hide(); }
+        self.invalidate();
+      },
       setInteractionGroups(groups: readonly string[] | null) { self.groups = groups && [...groups]; self.request(); },
       onStatusChange(listener: (status: OverlayOrderingStatus) => void) {
+        assertAlive();
         self.listeners.add(listener); listener(self.status());
         const remove = () => { self.listeners.delete(listener); };
         cleanups.add(remove);
         return () => { cleanups.delete(remove); remove(); };
       },
       suspend() {
-        const token = Symbol(); self.suspensions.add(token); self.mask.restore(); self.renderer?.hide();
-        const release = () => { if (self.suspensions.delete(token)) self.invalidate(); };
+        assertAlive();
+        const release = self.pause.suspend();
         cleanups.add(release);
         return () => { cleanups.delete(release); release(); };
       },
@@ -773,7 +831,7 @@ class TenSlotOrdering {
         self.destroyed = true; self.revision++; self.mask.restore();
         self.ready?.prepared.forEach(rasters => self.disposeRasters(rasters));
         self.ready = undefined;
-        self.removers.forEach(remove => remove()); self.renderer?.destroy(); self.listeners.clear();
+        self.removers.forEach(remove => remove()); self.releaseRenderer(); self.listeners.clear();
         coordinators.delete(self.viewer);
       },
     };
@@ -781,6 +839,7 @@ class TenSlotOrdering {
 }
 
 const coordinators = new WeakMap<Cesium.Viewer, TenSlotOrdering>();
+export function findTenSlotOrdering(viewer: Cesium.Viewer) { return coordinators.get(viewer); }
 export function createTenSlotOrdering(viewer: Cesium.Viewer) {
   let coordinator = coordinators.get(viewer);
   if (!coordinator) { coordinator = new TenSlotOrdering(viewer); coordinators.set(viewer, coordinator); }

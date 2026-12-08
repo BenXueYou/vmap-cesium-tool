@@ -5,6 +5,7 @@ import { ellipseProperties, polygonProperties, polylineProperties, rectangleProp
 import { createOrderedPolygonParts } from "./OrderedPolygonPrimitives";
 import { createOrderedCircleParts } from "./OrderedCirclePrimitives";
 import { retainGeographicOverlayHost } from "./GeographicOverlayHost";
+import { destroyAuxiliaryViewer } from "./auxiliaryViewer";
 
 export interface LayerRaster {
   entry: OrderedOverlay;
@@ -47,15 +48,20 @@ export class TenSlotRenderer {
   constructor(private readonly base: Cesium.Viewer) {
     Object.assign(this.host.style, { position: "absolute", inset: "0", visibility: "hidden", pointerEvents: "none" });
     base.container.append(this.host);
-    this.worker = new Cesium.Viewer(this.host, {
-      baseLayer: false, skyBox: false, skyAtmosphere: false,
-      baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false,
-      navigationHelpButton: false, fullscreenButton: false, animation: false, timeline: false,
-      infoBox: false, selectionIndicator: false, useDefaultRenderLoop: false,
-      sceneMode: Cesium.SceneMode.SCENE2D, mapProjection: base.scene.mapProjection,
-      orderIndependentTranslucency: false,
-      contextOptions: { webgl: { alpha: false, preserveDrawingBuffer: true, antialias: false } },
-    });
+    try {
+      this.worker = new Cesium.Viewer(this.host, {
+        baseLayer: false, skyBox: false, skyAtmosphere: false,
+        baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false,
+        navigationHelpButton: false, fullscreenButton: false, animation: false, timeline: false,
+        infoBox: false, selectionIndicator: false, useDefaultRenderLoop: false,
+        sceneMode: Cesium.SceneMode.SCENE2D, mapProjection: base.scene.mapProjection,
+        orderIndependentTranslucency: false,
+        contextOptions: { webgl: { alpha: false, preserveDrawingBuffer: true, antialias: false } },
+      });
+    } catch (error) {
+      this.host.remove();
+      throw error;
+    }
     this.worker.clock.shouldAnimate = false;
     this.worker.clock.multiplier = 0;
     const scene = this.worker.scene;
@@ -419,6 +425,9 @@ export class TenSlotRenderer {
   publish(rasters: readonly LayerRaster[]): void {
     if (rasters.length === this.published.length && rasters.every((raster, index) => raster === this.published[index])) return;
     const target = this.staging;
+    const { width, height } = this.worker.canvas;
+    if (target.canvas.width !== width) target.canvas.width = width;
+    if (target.canvas.height !== height) target.canvas.height = height;
     target.context.clearRect(0, 0, target.canvas.width, target.canvas.height);
     [...rasters].sort((a, b) =>
       layerSlot(a.entry.layerOrder, a.slot) - layerSlot(b.entry.layerOrder, b.slot)
@@ -444,11 +453,13 @@ export class TenSlotRenderer {
     if (this.destroyed) return;
     this.destroyed = true;
     this.published = [];
-    this.worker.destroy();
-    this.host.remove(); this.output.canvas.remove();
-    this.geographicHost.release();
-    for (const value of [this.output, this.staging, this.black, this.white, this.recovered]) {
-      value.canvas.width = value.canvas.height = 0;
+    try { destroyAuxiliaryViewer(this.worker); }
+    finally {
+      this.host.remove(); this.output.canvas.remove();
+      this.geographicHost.release();
+      for (const value of [this.output, this.staging, this.black, this.white, this.recovered]) {
+        value.canvas.width = value.canvas.height = 0;
+      }
     }
   }
 }

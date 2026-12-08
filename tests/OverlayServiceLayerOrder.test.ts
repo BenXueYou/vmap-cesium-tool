@@ -2,16 +2,23 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as Cesium from "cesium";
 import { OverlayService } from "../src/core/services/overlay/OverlayService";
 import { layerSlot } from "../src/core/services/overlay/ordering/LayerOrder";
+import { createOverlayOrdering } from "../src/core/services/overlay/ordering/OverlayOrdering";
 
+const clicks = vi.hoisted(() => new Set<(event: { position: Cesium.Cartesian2 }) => void>());
 vi.mock("cesium", async original => ({
   ...await original<typeof Cesium>(),
   ScreenSpaceEventHandler: class {
-    setInputAction() {}
-    destroy() {}
+    private click?: (event: { position: Cesium.Cartesian2 }) => void;
+    setInputAction(callback: (event: { position: Cesium.Cartesian2 }) => void, type: number) {
+      if (type !== 2) return;
+      this.click = callback;
+      clicks.add(callback);
+    }
+    destroy() { if (this.click) clicks.delete(this.click); }
   },
 }));
 const services: OverlayService[] = [];
-function fixture(legacyOrdering = false) {
+function sharedViewer() {
   const entities = new Cesium.EntityCollection();
   const viewer = {
     entities, isDestroyed: () => false,
@@ -24,8 +31,12 @@ function fixture(legacyOrdering = false) {
       requestRender: vi.fn(), drillPick: () => entities.values.map(id => ({ id })),
     },
   };
-  const service = new OverlayService(viewer as unknown as Cesium.Viewer, {
+  return viewer as unknown as Cesium.Viewer;
+}
+function fixture(legacyOrdering = false, viewer = sharedViewer()) {
+  const service = new OverlayService(viewer, {
     enableHoverHandler: false,
+    clickPickMinIntervalMs: 0,
     ...(legacyOrdering ? { ordering: { mode: "native" as const } } : {}),
   });
   services.push(service);
@@ -34,6 +45,125 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it("dispatches one shared winner across a layered service and an old-only service", () => {
+    const viewer = sharedViewer();
+    const first = fixture(false, viewer);
+    const second = fixture(false, viewer);
+    const layeredClick = vi.fn(), nativeClick = vi.fn();
+    const old = first.addRectangle({ id: "native", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),
+      onClick: nativeClick });
+    const top = second.addIcon({ id: "top", image: "icon.png", position: [120, 30], layerOrder: -4, onClick: layeredClick });
+    const position = new Cesium.Cartesian2();
+    const observer = vi.fn();
+    first.onOverlayClick(observer);
+    second.onOverlayClick(() => top.remove());
+    clicks.forEach(click => click({ position }));
+    expect(observer.mock.calls[0][0].candidates.map(({ root }: { root: Cesium.Entity }) => root))
+      .toEqual([top.getEntity(), old.getEntity()]);
+    expect(nativeClick).not.toHaveBeenCalled();
+    clicks.forEach(click => click({ position }));
+    expect(nativeClick).toHaveBeenCalledOnce();
+  });
+
+  it.each([false, true])("shares nested pause tokens with the public plane session (destroy second: %s)", destroySecond => {
+    const viewer = sharedViewer();
+    const planes = createOverlayOrdering(viewer);
+    try {
+      const releaseFirst = planes.suspend();
+      const first = fixture(false, viewer);
+      const second = fixture(false, viewer);
+      first.addIcon({ id: "first", position: [120, 30], image: "icon.png", layerOrder: 0, selectable: true });
+      second.addRectangle({ id: "second", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),
+        layerOrder: -1, selectable: true });
+      const status = second.getOrdering()!;
+      expect(status.getStatus().reason).toBe("suspended");
+      const states: string[] = [];
+      status.onStatusChange(value => states.push(value.reason));
+      const releaseSecond = first.getOrdering()!.suspend();
+      if (destroySecond) first.destroy();
+      else releaseFirst();
+      expect(status.getStatus().reason).toBe("suspended");
+      expect(planes.getStatus().reason).toBe("suspended");
+      expect(second.pickOverlays(new Cesium.Cartesian2()).candidates).toEqual([]);
+      if (destroySecond) releaseFirst();
+      else releaseSecond();
+      expect(states).toEqual(["suspended", "scene-mode"]);
+    } finally {
+      planes.destroy();
+    }
+  });
+
+  it("preserves external sources on detach and drops external registrations when their source is removed", () => {
+    const viewer = sharedViewer();
+    const planes = createOverlayOrdering(viewer, { unsupported: "native" });
+    const first = fixture(false, viewer);
+    const second = fixture(false, viewer);
+    const top = first.addIcon({ id: "top", position: [120, 30], image: "icon.png", layerOrder: 0 });
+    const survivor = second.addRectangle({ id: "survivor", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31),
+      layerOrder: -1 });
+    const source = viewer.entities.add({ id: "external", rectangle: { coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31) } });
+    const original = source.rectangle!.coordinates;
+    const detach = planes.attachOrderedEntity(source, { interaction: { group: "external" } });
+    first.getOrdering()!.clear();
+    expect(viewer.entities.contains(top.getEntity())).toBe(true);
+    expect(planes.entries.map(entry => entry.root)).toEqual([source]);
+    first.destroy();
+    expect(viewer.entities.contains(survivor.getEntity())).toBe(true);
+    expect(viewer.entities.contains(source)).toBe(true);
+    expect(source.rectangle!.coordinates).toBe(original);
+    viewer.entities.remove(source);
+    expect(planes.entries).toEqual([]);
+    viewer.entities.add(source);
+    const detachAgain = planes.attachOrderedEntity(source);
+    detach();
+    expect(planes.entries).toHaveLength(1);
+    detachAgain();
+    expect(viewer.entities.contains(source)).toBe(true);
+    planes.destroy();
+  });
+
+  it("destroys a service ordering view without taking its sources or another owner's ordering", () => {
+    const viewer = sharedViewer();
+    const first = fixture(false, viewer);
+    const second = fixture(false, viewer);
+    const source = first.addIcon({ id: "first", position: [120, 30], image: "icon.png", layerOrder: 0 });
+    second.addRectangle({ id: "second", coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 1 });
+    const view = first.getOrdering()!;
+    const listener = vi.fn();
+    view.onOverlayClick(listener);
+    view.suspend();
+    view.destroy();
+    view.destroy();
+    expect(() => view.suspend()).toThrow("已销毁");
+    expect(() => view.clear()).toThrow("已销毁");
+    expect(viewer.entities.contains(source.getEntity())).toBe(true);
+    expect(second.getOrdering()!.getStatus().reason).toBe("scene-mode");
+    expect(second.setOverlayOrder("second", { layerOrder: 2 })).toBe(true);
+    first.addIcon({ id: "new", position: [120, 30], image: "icon.png", layerOrder: -1 });
+    expect(first.getOrdering()!.entries.map(entry => entry.root.id)).toEqual(["new"]);
+    clicks.forEach(click => click({ position: new Cesium.Cartesian2() }));
+    expect(listener).not.toHaveBeenCalled();
+  });
+
+  it("rolls back source creation failure and preserves a different owner's reused Entity id", () => {
+    const viewer = sharedViewer();
+    const first = fixture(false, viewer);
+    const second = fixture(false, viewer);
+    const options = { id: "same", position: [120, 30] as [number, number], image: "icon.png", layerOrder: 0 };
+    const add = viewer.entities.add.bind(viewer.entities);
+    vi.spyOn(viewer.entities, "add").mockImplementationOnce(entity => {
+      add(entity);
+      throw new Error("source registration failed");
+    });
+    expect(() => first.addIcon(options)).toThrow("source registration failed");
+    expect(viewer.entities.getById("same")).toBeUndefined();
+    const removed = first.addIcon(options);
+    viewer.entities.remove(removed.getEntity());
+    const replacement = second.addIcon(options);
+    first.destroy();
+    expect(viewer.entities.getById("same")).toBe(replacement.getEntity());
+    expect(second.getOrdering()!.entries.map(entry => entry.root.id)).toEqual(["same"]);
+  });
   it.each([0, -2])("automatically orders both Ring lines as one root at layer %s", layerOrder => {
     const service = fixture();
     const ring = service.addRing({ position: [120, 30], radius: 100, layerOrder, selectable: true,

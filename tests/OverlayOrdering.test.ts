@@ -433,6 +433,7 @@ describe("正式二维分层接口", () => {
     expect(source.polyline!.show).toBe(show);
     expect(entities.contains(source)).toBe(true);
     expect(auxiliary.entities.values).toHaveLength(0);
+    expect(auxiliary.destroyed).toBe(true);
     session.destroy();
     expect(auxiliary.destroyed).toBe(true);
   });

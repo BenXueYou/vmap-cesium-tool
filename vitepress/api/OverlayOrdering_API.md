@@ -166,8 +166,10 @@ const off = ordering.onOverlayClick((event) => {
 status 表示模式/能力，不是所有几何纹理的 ready 保证。
 `entries` 和拾取结果的顺序元数据是快照；更新顺序后重新拾取或读取 entries。
 
-启用 ordering 的 OverlayService 用共享结果驱动既有 selection、回调和 hover，
-不再安装该服务自己的 LEFT_CLICK。点击防抖和 selectable 继续生效；
+当同一 Viewer 有统一分层覆盖物时，OverlayService 共用一个点击处理器和同一份候选顺序。各服务的
+`onOverlayClick` 订阅都能读取该次候选，第一项由其所属服务处理选中与覆盖物自身的点击回调。
+仅有旧对象的服务也会参与混合拾取。独立的 `createOverlayOrdering` 会话继续提供旧平面候选及事件。
+点击防抖和 selectable 继续生效；
 最高交互组不允许选中时不会穿透选择较低组。
 仅一个服务拥有某根实体，所以不会同时回调图标与底下设备。
 应用层可使用统一事件处理列表，再由服务选择单个目标。
@@ -183,7 +185,7 @@ OverlayService 编辑、setDrawInteractionActive 及 DrawService 绘制时自动
 
 ```ts
 const resume = ordering.suspend();
-// 或 suspendOverlayOrdering(viewer)，无管理器时为空操作
+// 或 suspendOverlayOrdering(viewer)，之后加入的会话也遵循暂停状态
 try {
   // 使用现有原生编辑/绘制流程
 } finally {
@@ -193,7 +195,8 @@ try {
 
 使用服务注册的覆盖物进行选中/高亮/编辑；外部 attach 仅负责排序与拾取，
 不会自动加入某个服务的 selection 注册表。Mark/Draw 完成的 Entity 可显式登记，
-工具删除它时先解绑。不要在尚未创建管理器时启动工具、再在工具进行中首次创建管理器。
+工具可显式解绑。源 Entity 从集合移除时，会话释放对应的排序资源。
+销毁会话会解绑自己的登记并释放自己的暂停令牌。销毁服务还会删除该服务创建的覆盖物。
 
 Camera/Entity 定义变化、图片完成解码及辅助场景的异步 requestRender 会唤醒主场景。
 Canvas 原地像素变化必须显式通知：

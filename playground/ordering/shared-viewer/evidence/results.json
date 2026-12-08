@@ -1,0 +1,665 @@
+{
+  "browser": "158.0.8127.89",
+  "viewport": [
+    640,
+    480
+  ],
+  "dpr": 1,
+  "scenarios": [
+    {
+      "name": "viewer-baseline",
+      "value": {
+        "entities": [],
+        "selection": [],
+        "canvas": 1,
+        "children": 1,
+        "pre": 0,
+        "post": 2,
+        "collection": 10,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "external-session-baseline",
+      "value": {
+        "entities": [
+          "external"
+        ],
+        "selection": [],
+        "canvas": 2,
+        "children": 2,
+        "pre": 1,
+        "post": 3,
+        "collection": 11,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "active-false",
+      "value": {
+        "entities": [
+          "external",
+          "icon",
+          "native",
+          "rect"
+        ],
+        "selection": [
+          [
+            "a",
+            null
+          ],
+          [
+            "b",
+            null
+          ],
+          [
+            "old",
+            null
+          ]
+        ],
+        "canvas": 4,
+        "children": 3,
+        "pre": 2,
+        "post": 4,
+        "collection": 13,
+        "cameraStart": 3,
+        "cameraEnd": 3,
+        "webgl": 2,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "negative-layer-false",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "ordered-candidates-false",
+      "value": [
+        {
+          "id": "icon",
+          "layer": -1
+        },
+        {
+          "id": "rect",
+          "layer": -2
+        },
+        {
+          "id": "external",
+          "layer": 119
+        },
+        {
+          "id": "native"
+        }
+      ]
+    },
+    {
+      "name": "one-owner-false",
+      "value": [
+        "a:icon,rect,external,native",
+        "b:icon,rect,external,native",
+        "click:icon",
+        "old:icon,rect,external,native",
+        "planes:external"
+      ]
+    },
+    {
+      "name": "shared-slot-false",
+      "value": {
+        "center": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "border": 262
+      }
+    },
+    {
+      "name": "same-slot-priority-false",
+      "value": [
+        "a:rect,icon,external,native",
+        "b:rect,icon,external,native",
+        "click:rect",
+        "old:rect,icon,external,native",
+        "planes:external"
+      ]
+    },
+    {
+      "name": "paused-false",
+      "value": []
+    },
+    {
+      "name": "survivor-false",
+      "value": {
+        "center": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "border": 262
+      }
+    },
+    {
+      "name": "external-plane-false",
+      "value": {
+        "center": [
+          255,
+          255,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "external-winner-false",
+      "value": [
+        "b:external,native",
+        "old:external,native",
+        "planes:external"
+      ]
+    },
+    {
+      "name": "clean-false",
+      "value": {
+        "entities": [
+          "external"
+        ],
+        "selection": [],
+        "canvas": 2,
+        "children": 2,
+        "pre": 1,
+        "post": 3,
+        "collection": 11,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "active-true",
+      "value": {
+        "entities": [
+          "external",
+          "icon",
+          "native",
+          "rect"
+        ],
+        "selection": [
+          [
+            "a",
+            null
+          ],
+          [
+            "b",
+            null
+          ],
+          [
+            "old",
+            null
+          ]
+        ],
+        "canvas": 4,
+        "children": 3,
+        "pre": 2,
+        "post": 4,
+        "collection": 13,
+        "cameraStart": 3,
+        "cameraEnd": 3,
+        "webgl": 2,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "negative-layer-true",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "ordered-candidates-true",
+      "value": [
+        {
+          "id": "icon",
+          "layer": -1
+        },
+        {
+          "id": "rect",
+          "layer": -2
+        },
+        {
+          "id": "external",
+          "layer": 119
+        },
+        {
+          "id": "native"
+        }
+      ]
+    },
+    {
+      "name": "one-owner-true",
+      "value": [
+        "a:icon,rect,external,native",
+        "b:icon,rect,external,native",
+        "click:icon",
+        "old:icon,rect,external,native",
+        "planes:external"
+      ]
+    },
+    {
+      "name": "shared-slot-true",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": 262
+      }
+    },
+    {
+      "name": "same-slot-priority-true",
+      "value": [
+        "a:rect,icon,external,native",
+        "b:rect,icon,external,native",
+        "click:rect",
+        "old:rect,icon,external,native",
+        "planes:external"
+      ]
+    },
+    {
+      "name": "paused-true",
+      "value": []
+    },
+    {
+      "name": "survivor-true",
+      "value": {
+        "center": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "border": 262
+      }
+    },
+    {
+      "name": "external-plane-true",
+      "value": {
+        "center": [
+          255,
+          255,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "external-winner-true",
+      "value": [
+        "b:external,native",
+        "old:external,native",
+        "planes:external"
+      ]
+    },
+    {
+      "name": "clean-true",
+      "value": {
+        "entities": [
+          "external"
+        ],
+        "selection": [],
+        "canvas": 2,
+        "children": 2,
+        "pre": 1,
+        "post": 3,
+        "collection": 11,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "legacy-session-released",
+      "value": {
+        "entities": [],
+        "selection": [],
+        "canvas": 1,
+        "children": 1,
+        "pre": 0,
+        "post": 2,
+        "collection": 10,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "transparent-center-reveals-native",
+      "value": {
+        "center": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "transparent-center-clicks-native-owner",
+      "value": [
+        "a:native",
+        "click:native",
+        "old:native"
+      ]
+    },
+    {
+      "name": "renderer-preparation-failed",
+      "value": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "unsupported",
+        "issues": [
+          "initial:prepare-failed",
+          "prepare-failed:RuntimeError: The browser supports WebGL, but initialization failed.\nError\n    at new RuntimeError (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:10806:11)\n    at getWebGLContext (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:75150:11)\n    at new Context (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:74901:90)\n    at new Scene4 (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:230810:21)\n    at new CesiumWidget (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:236192:19)\n    at new Viewer (http://127.0.0.1:7898/node_modules/.vite/deps/chunk-Z3WEKUGZ.js?v=38dd72aa:258923:24)\n    at new TenSlotRenderer (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotRenderer.ts?t=1796726041128:25:21)\n    at TenSlotOrdering.prepare (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726041128:532:25)\n    at TenSlotOrdering.afterFrame (http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726041128:516:46)\n    at http://127.0.0.1:7898/src/core/services/overlay/ordering/TenSlotOrdering.ts?t=1796726041128:37:14"
+        ],
+        "phase": "fallback",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "initial",
+            "phase": "fallback",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": [
+              "prepare-failed"
+            ]
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 0,
+          "captures": 0
+        }
+      }
+    },
+    {
+      "name": "failed-worker-cleanup",
+      "value": {
+        "entities": [
+          "initial"
+        ],
+        "selection": [
+          [
+            "a",
+            null
+          ]
+        ],
+        "canvas": 1,
+        "children": 1,
+        "pre": 1,
+        "post": 3,
+        "collection": 11,
+        "cameraStart": 1,
+        "cameraEnd": 1,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "after-renderer-failure",
+      "value": {
+        "entities": [],
+        "selection": [],
+        "canvas": 1,
+        "children": 1,
+        "pre": 0,
+        "post": 2,
+        "collection": 10,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "failed-replacement",
+      "value": {
+        "result": "prepare",
+        "sourcePreserved": true
+      }
+    },
+    {
+      "name": "failed-replacement-preserves-frame",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "pending-replacement",
+      "value": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "preparing",
+        "issues": [],
+        "phase": "preparing",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "icon",
+            "phase": "preparing",
+            "configured": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "rect",
+            "phase": "active",
+            "configured": {
+              "layerOrder": -1,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "effective": {
+              "layerOrder": -1,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 3
+        }
+      }
+    },
+    {
+      "name": "late-image-cannot-replace-survivor",
+      "value": {
+        "center": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "detached-but-source-owned",
+      "value": {
+        "entities": [
+          "rect"
+        ],
+        "selection": [
+          [
+            "b",
+            null
+          ]
+        ],
+        "canvas": 1,
+        "children": 1,
+        "pre": 1,
+        "post": 3,
+        "collection": 10,
+        "cameraStart": 1,
+        "cameraEnd": 1,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "after-image-failures",
+      "value": {
+        "entities": [],
+        "selection": [],
+        "canvas": 1,
+        "children": 1,
+        "pre": 0,
+        "post": 2,
+        "collection": 10,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "pending-initial-icon",
+      "value": {
+        "requested": "strict-2d",
+        "effective": "native",
+        "reason": "preparing",
+        "issues": [],
+        "phase": "preparing",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "late",
+            "phase": "preparing",
+            "configured": {
+              "layerOrder": 50,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          }
+        ],
+        "resources": {
+          "auxiliaryViewers": 1,
+          "captures": 0
+        }
+      }
+    },
+    {
+      "name": "after-late-initial-image",
+      "value": {
+        "entities": [],
+        "selection": [],
+        "canvas": 1,
+        "children": 1,
+        "pre": 0,
+        "post": 2,
+        "collection": 10,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    },
+    {
+      "name": "recreated-on-original-viewer",
+      "value": {
+        "center": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "border": null
+      }
+    },
+    {
+      "name": "recreated-click",
+      "value": [
+        "click:icon",
+        "new:icon"
+      ]
+    },
+    {
+      "name": "final-viewer-baseline",
+      "value": {
+        "entities": [],
+        "selection": [],
+        "canvas": 1,
+        "children": 1,
+        "pre": 0,
+        "post": 2,
+        "collection": 10,
+        "cameraStart": 0,
+        "cameraEnd": 0,
+        "webgl": 1,
+        "detachedWebgl": 0
+      }
+    }
+  ],
+  "errors": [],
+  "cesium": "1.134.1",
+  "pass": true
+}

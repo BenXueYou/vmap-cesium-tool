@@ -13,7 +13,7 @@ import { Ring, type RingOptions } from '../../entities/Ring';
 import type { OverlayClickHighlightOptions, OverlayEntity } from '../../entities/BaseOverlay';
 import { i18n } from '../../../i18n';
 import { resolveOverlayPickCandidates } from './OverlayPickResolver';
-import { createTenSlotOrdering, type TenSlotOrderingSession } from './ordering/TenSlotOrdering';
+import { createTenSlotOrdering, findTenSlotOrdering, type TenSlotOrderingSession } from './ordering/TenSlotOrdering';
 import { validateLayerOrder } from './ordering/LayerOrder';
 import { PickGovernor, type PickGovernorOptions } from '../../../utils/PickGovernor';
 import { isClosedPolygonSelfIntersecting } from '../../../utils/selfIntersection';
@@ -25,10 +25,13 @@ import {
   suspendOverlayOrdering,
   type OrderedEntityOptions,
   type OrderedOverlayClick,
+  type OrderedOverlayPick,
   type OverlayOrder,
   type OverlayOrderingOptions,
   type OverlayOrderingSession,
 } from './ordering';
+import { findLegacyOrdering } from './ordering/OverlayOrdering';
+import { getOrderingPause } from './ordering/OrderingPause';
 
 type OverlayInstance = Marker | Label | Icon | SVG | InfoWindow | Polyline | Polygon | Rectangle | Circle | Ring;
 
@@ -287,6 +290,9 @@ export function mergeOverlayEditOptions(
  * ```
  */
 export class OverlayService {
+  private static readonly viewerServices = new WeakMap<Viewer, Set<OverlayService>>();
+  private static readonly viewerClickHandlers = new WeakMap<Viewer, Cesium.ScreenSpaceEventHandler>();
+  private static nextId = 1;
   private viewer: Viewer;
   private overlays: Map<string, OverlayInstance> = new Map();
   private entityOverlayMap: Map<Entity, OverlayInstance> = new Map();
@@ -301,6 +307,7 @@ export class OverlayService {
   private options: Required<Omit<OverlayServiceOptions, 'ordering'>>;
   private ordering?: OverlayOrderingSession;
   private layerOrdering?: TenSlotOrderingSession;
+  private layerView?: OverlayOrderingSession;
   private readonly layerDetachers = new Map<string, () => void>();
   private readonly layerClickListeners = new Set<(event: OrderedOverlayClick) => void>();
   private readonly orderedDetachers = new Map<string, () => void>();
@@ -312,8 +319,6 @@ export class OverlayService {
   private selectionEnabled: boolean;
   private readonly creationOrderById = new Map<string, number>();
   private nextCreationOrder = 1;
-  private nextId = 1;
-  private clickHandler: Cesium.ScreenSpaceEventHandler | null = null;
   private hoverHandler: Cesium.ScreenSpaceEventHandler | null = null;
   private removeCanvasPointerLeaveListener: (() => void) | null = null;
   private clickHighlightTargets: Entity[] = [];
@@ -388,21 +393,24 @@ export class OverlayService {
     this.ringFactory = new RingFactory(viewer, this);
 
     // 安装事件处理器
-    if (this.hoverEnabled) {
-      this.setupHoverHandler();
-    }
     if (options.ordering) {
       this.ordering = createOverlayOrdering(viewer, options.ordering);
     }
+    if (this.hoverEnabled) {
+      this.setupHoverHandler();
+    }
     this.setupClickHandler();
     this.setupCameraHoverLifecycle();
+    let services = OverlayService.viewerServices.get(viewer);
+    if (!services) OverlayService.viewerServices.set(viewer, services = new Set());
+    services.add(this);
   }
 
   /**
    * 生成唯一 ID
    */
   generateId(prefix: string = 'overlay'): string {
-    return `${prefix}_${this.nextId++}_${Date.now()}`;
+    return `${prefix}_${OverlayService.nextId++}_${Date.now()}`;
   }
 
   /**
@@ -709,8 +717,8 @@ export class OverlayService {
   }
 
   pickOverlays(position: Cesium.Cartesian2) {
-    if (!this.layerOrdering) return this.requireOrdering().pickOverlays(position);
-    return this.pickLayerOverlays(position, 'click');
+    const layers = findTenSlotOrdering(this.viewer);
+    return layers ? this.pickLayerOverlays(layers, position, 'click') : this.requireOrdering().pickOverlays(position);
   }
 
   onOverlayClick(listener: (event: OrderedOverlayClick) => void): () => void {
@@ -721,46 +729,82 @@ export class OverlayService {
   /** 控制器配置、图片失效与能力状态入口。 */
   getOrdering(): OverlayOrderingSession | undefined {
     if (this.layerOrdering) {
+      if (this.layerView) return this.layerView;
       const layers = this.layerOrdering;
       const legacy = this.ordering;
       const ownsLayer = (entity: Entity) => layers.entries.some(entry => entry.root === entity || entry.entity === entity);
       const getStatus = () => ({ ...layers.getStatus(), ...(legacy ? { legacy: legacy.getStatus() } : {}) });
-      // Preserve the existing session surface while combining owned registrations.
-      return {
+      const assertAlive = () => {
+        if (this.layerOrdering !== layers) throw new Error('分层会话已销毁');
+      };
+      const observers = new Set<() => void>();
+      const track = (remove: () => void) => {
+        observers.add(remove);
+        return () => { if (observers.delete(remove)) remove(); };
+      };
+      this.layerView = {
         get entries() { return [...(legacy?.entries ?? []), ...layers.entries]; },
         getStatus,
-        attachOrderedEntity: (entity, options) => this.requireOrdering().attachOrderedEntity(entity, options),
-        setOverlayOrder: (entity, order) => this.setOverlayOrder(entity, order),
+        attachOrderedEntity: (entity, options) => { assertAlive(); return this.requireOrdering().attachOrderedEntity(entity, options); },
+        setOverlayOrder: (entity, order) => { assertAlive(); return this.setOverlayOrder(entity, order); },
         invalidateImage: entity => {
+          assertAlive();
           if (ownsLayer(entity)) layers.invalidateImage(entity);
           else legacy?.invalidateImage(entity);
         },
-        replaceImage: (entity, image, options) => ownsLayer(entity)
-          ? layers.replaceImage(entity, image, options)
-          : this.requireOrdering().replaceImage(entity, image, options),
+        replaceImage: (entity, image, options) => {
+          assertAlive();
+          return ownsLayer(entity) ? layers.replaceImage(entity, image, options)
+            : this.requireOrdering().replaceImage(entity, image, options);
+        },
         updateSourceVisibility: (entity, show) => {
+          assertAlive();
           if (ownsLayer(entity)) {
             const graphics = entity.billboard ?? entity.rectangle ?? entity.label;
             if (graphics) graphics.show = show;
           } else legacy?.updateSourceVisibility(entity, show);
         },
-        setMode: mode => { layers.setMode(mode); legacy?.setMode(mode); },
-        setInteractionGroups: groups => { layers.setInteractionGroups(groups); legacy?.setInteractionGroups(groups); },
-        pickOverlays: position => this.pickOverlays(position),
-        onOverlayClick: listener => this.onOverlayClick(listener),
+        setMode: mode => { assertAlive(); legacy?.setMode(mode); layers.setMode(mode); },
+        setInteractionGroups: groups => { assertAlive(); legacy?.setInteractionGroups(groups); layers.setInteractionGroups(groups); },
+        pickOverlays: position => { assertAlive(); return this.pickOverlays(position); },
+        onOverlayClick: listener => {
+          assertAlive();
+          return track(this.onOverlayClick(event => listener(event)));
+        },
         onStatusChange: listener => {
-          const notify = () => listener(getStatus());
+          assertAlive();
+          let previous = '';
+          const notify = () => {
+            const status = getStatus();
+            const key = JSON.stringify(status);
+            if (key === previous) return;
+            previous = key;
+            listener(status);
+          };
           const removeLayer = layers.onStatusChange(notify);
           const removeLegacy = legacy?.onStatusChange(notify);
-          return () => { removeLayer(); removeLegacy?.(); };
+          return track(() => { removeLayer(); removeLegacy?.(); });
         },
-        suspend: () => {
-          const releaseLayer = layers.suspend(), releaseLegacy = legacy?.suspend();
-          return () => { releaseLayer(); releaseLegacy?.(); };
+        suspend: () => layers.suspend(),
+        clear: () => {
+          assertAlive();
+          this.layerDetachers.forEach(detach => detach());
+          this.layerDetachers.clear();
+          legacy?.clear();
         },
-        clear: () => { this.layerDetachers.forEach(detach => detach()); this.layerDetachers.clear(); legacy?.clear(); },
-        destroy: () => { layers.destroy(); legacy?.destroy(); },
+        destroy: () => {
+          if (this.layerOrdering !== layers) return;
+          this.layerView = undefined;
+          this.layerOrdering = undefined;
+          this.ordering = undefined;
+          observers.forEach(remove => remove());
+          observers.clear();
+          layers.destroy();
+          this.layerDetachers.clear();
+          legacy?.destroy();
+        },
       };
+      return this.layerView;
     }
     return this.ordering;
   }
@@ -771,9 +815,7 @@ export class OverlayService {
   }
 
   private suspendOrdering(): () => void {
-    const releaseLegacy = suspendOverlayOrdering(this.viewer);
-    const releaseLayers = this.layerOrdering?.suspend();
-    return () => { releaseLegacy(); releaseLayers?.(); };
+    return suspendOverlayOrdering(this.viewer);
   }
 
   /**
@@ -2592,25 +2634,56 @@ export class OverlayService {
    * 安装点击处理器
    */
   private setupClickHandler(): void {
-    this.clickHandler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
-    this.clickHandler.setInputAction((click: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
-      const result = this.layerOrdering ? this.pickLayerOverlays(click.position, 'click')
-        : this.ordering?.pickOverlays(click.position);
-      if (result) this.layerClickListeners.forEach(listener => listener({ ...result, position: click.position }));
-      if (!this.isPointerSelectionInteractionAvailable()) {
-        return;
+    const viewer = this.viewer;
+    if (OverlayService.viewerClickHandlers.has(viewer)) return;
+    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    OverlayService.viewerClickHandlers.set(viewer, handler);
+    handler.setInputAction((click: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
+      if (getOrderingPause(viewer).paused) return;
+      const services = OverlayService.viewerServices.get(viewer)!;
+      const layers = findTenSlotOrdering(viewer);
+      if (layers) {
+        const service = services.values().next().value!;
+        const result = service.pickLayerOverlays(layers, click.position, 'click');
+        const winner = result.candidates[0]?.root as OverlayEntity | undefined;
+        for (const service of [...services]) {
+          if (!services.has(service)) continue;
+          service.emitOrderedClick(result, click.position);
+          service.selectPointerTarget(winner);
+        }
+      } else {
+        for (const service of [...services]) {
+          if (services.has(service)) service.handleLegacyPointerClick(click.position);
+        }
       }
-
-      const now = Date.now();
-      if (now - this.lastClickPickAt < this.picking.clickDebounceMs) {
-        return;
-      }
-
-      this.lastClickPickAt = now;
-      const overlayEntity = result ? result.candidates[0]?.root as OverlayEntity | undefined
-        : this.pickOverlayEntity(click.position, 'click');
-      this.handlePointerSelectionClick(overlayEntity && this.entityOverlayMap.has(overlayEntity) ? overlayEntity : null);
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+  }
+
+  private handleLegacyPointerClick(position: Cesium.Cartesian2): void {
+    const result = this.ordering?.pickOverlays(position);
+    if (result) this.emitOrderedClick(result, position);
+    if (!this.isPointerSelectionInteractionAvailable()) return;
+    const now = Date.now();
+    if (now - this.lastClickPickAt < this.picking.clickDebounceMs) return;
+    this.lastClickPickAt = now;
+    const winner = result ? result.candidates[0]?.root as OverlayEntity | undefined : this.pickOverlayEntity(position, 'click');
+    this.handlePointerSelectionClick(winner && this.entityOverlayMap.has(winner) ? winner : null);
+  }
+
+  private emitOrderedClick(result: ReturnType<OverlayOrderingSession['pickOverlays']>, position: Cesium.Cartesian2): void {
+    this.layerClickListeners.forEach(listener => listener({
+      ...result, position, candidates: result.candidates.map(entry => ({
+        ...entry, interaction: entry.interaction && { ...entry.interaction },
+      })),
+    }));
+  }
+
+  private selectPointerTarget(winner?: OverlayEntity): void {
+    if (!this.isPointerSelectionInteractionAvailable()) return;
+    const now = Date.now();
+    if (now - this.lastClickPickAt < this.picking.clickDebounceMs) return;
+    this.lastClickPickAt = now;
+    this.handlePointerSelectionClick(winner && this.entityOverlayMap.has(winner) ? winner : null);
   }
 
   private bindOverlayEntities(id: string, overlay: OverlayInstance): void {
@@ -2736,8 +2809,10 @@ export class OverlayService {
     windowPosition: Cesium.Cartesian2,
     reason: 'click' | 'hover',
   ): OverlayEntity | null {
-    if (this.layerOrdering) {
-      const first = this.pickLayerOverlays(windowPosition, reason).candidates[0]?.root as OverlayEntity | undefined;
+    if (getOrderingPause(this.viewer).paused) return null;
+    const layers = findTenSlotOrdering(this.viewer);
+    if (layers) {
+      const first = this.pickLayerOverlays(layers, windowPosition, reason).candidates[0]?.root as OverlayEntity | undefined;
       return first && this.entityOverlayMap.has(first) ? first : null;
     }
     if (this.ordering) {
@@ -2765,20 +2840,31 @@ export class OverlayService {
     return candidates[0]?.root ?? null;
   }
 
-  private pickLayerOverlays(position: Cesium.Cartesian2, reason: 'click' | 'hover') {
-    const layers = this.layerOrdering!;
+  private pickLayerOverlays(layers: NonNullable<ReturnType<typeof findTenSlotOrdering>>,
+    position: Cesium.Cartesian2, reason: 'click' | 'hover'): OrderedOverlayPick {
+    const legacyOrdering = findLegacyOrdering(this.viewer);
+    const status = { ...layers.status(), ...(legacyOrdering && { legacy: legacyOrdering.status() }) };
+    if (status.reason === 'suspended') return { candidates: [], completeness: 'native-limited' as const, status };
+    const services = OverlayService.viewerServices.get(this.viewer) ?? [this];
+    const owners = [...services];
     const candidates = layers.pick(position, reason);
-    const layeredRoots = new Set(layers.entries.map(entry => entry.root));
-    const legacy = this.ordering?.pickOverlays(position);
-    const legacyRegistered = new Set(this.ordering?.entries.map(entry => entry.root) ?? []);
+    const legacy = legacyOrdering?.pick(position);
+    const legacyRegistered = new Set(Array.from(legacyOrdering?.registrations.values() ?? [], ({ entry }) => entry.root));
     const qualifiedLegacy = (legacy?.candidates ?? []).filter(({ root }) => {
       const source = root as OverlayEntity;
+      const owner = owners.find(service => service.entityOverlayMap.has(root));
       return source.isShowing && source.isAvailable(this.viewer.clock.currentTime)
-        && (reason === 'hover' ? !!source._hoverHighlight : this.isOverlaySelectable(source));
+        && (reason === 'hover' ? !!source._hoverHighlight : !owner || owner.isOverlaySelectable(source));
     });
     const native = resolveOverlayPickCandidates(this.safeDrillPick(position), {
       reason,
-      resolveRoot: picked => this.resolvePickedOverlayRoot(picked),
+      resolveRoot: picked => {
+        for (const service of owners) {
+          const root = service.resolvePickedOverlayRoot(picked);
+          if (root) return root;
+        }
+        return null;
+      },
       isEligible: ({ root }, reason) => root.isShowing && root.isAvailable(this.viewer.clock.currentTime)
         && (reason === 'hover' ? !!root._hoverHighlight : this.isOverlaySelectable(root)),
     }).filter(candidate => !legacyRegistered.has(candidate.root)).map(candidate => ({
@@ -2786,9 +2872,8 @@ export class OverlayService {
       pickPriority: candidate.pickPriority, orderIndex: candidate.creationOrder,
     }));
     const previous = [...qualifiedLegacy, ...native];
-    const status = layers.getStatus();
     return {
-      candidates: [...candidates, ...previous.filter(entry => !layeredRoots.has(entry.root))],
+      candidates: [...candidates, ...previous.filter(entry => !layers.hasRoot(entry.root))],
       completeness: 'native-limited' as const,
       status,
     };
@@ -3574,7 +3659,14 @@ export class OverlayService {
    * 销毁服务
    */
   destroy(): void {
-    if (this.ordering && this.overlayEditState) {
+    const services = OverlayService.viewerServices.get(this.viewer);
+    services?.delete(this);
+    if (services?.size === 0) {
+      OverlayService.viewerClickHandlers.get(this.viewer)?.destroy();
+      OverlayService.viewerClickHandlers.delete(this.viewer);
+      OverlayService.viewerServices.delete(this.viewer);
+    }
+    if (this.overlayEditState) {
       const state = this.overlayEditState;
       this.releaseEditDrag(state);
       state.handles.forEach((handle) => { this.viewer.entities.remove(handle); });
@@ -3583,10 +3675,14 @@ export class OverlayService {
     }
     this.releaseOrderingEdit?.();
     this.releaseOrderingDraw?.();
+    this.releaseOrderingEdit = undefined;
+    this.releaseOrderingDraw = undefined;
+    this.layerView?.destroy();
     this.ordering?.destroy();
     this.ordering = undefined;
     this.layerOrdering?.destroy();
     this.layerOrdering = undefined;
+    this.layerDetachers?.clear();
     this.layerClickListeners?.clear();
     this.orderedDetachers?.clear();
     this.clearPolygonNoIntersectionHint();
@@ -3609,8 +3705,6 @@ export class OverlayService {
     this.removeCanvasPointerLeaveListener?.();
     this.removeCanvasPointerLeaveListener = null;
 
-    this.clickHandler?.destroy();
-    this.clickHandler = null;
     this.hoverHandler?.destroy();
     this.hoverHandler = null;
     this.overlays.forEach((overlay) => this.unbindOverlayEntities(overlay));
@@ -3666,9 +3760,14 @@ class IconFactory extends OverlayFactory<Icon, IconOptions> {
   create(options: IconOptions): Icon {
     const opts = { ...options, id: options.id || this.service.generateId('icon') };
     const icon = new Icon(this.viewer, opts);
-    this.viewer.entities.add(icon.getEntity());
-    this.service.registerOverlay(opts.id!, icon);
-    return icon;
+    try {
+      this.viewer.entities.add(icon.getEntity());
+      this.service.registerOverlay(opts.id, icon);
+      return icon;
+    } catch (error) {
+      icon.remove();
+      throw error;
+    }
   }
 }
 
@@ -3734,9 +3833,14 @@ class RectangleFactory extends OverlayFactory<Rectangle, RectangleOptions> {
   create(options: RectangleOptions): Rectangle {
     const opts = { ...options, id: options.id || this.service.generateId('rectangle') };
     const rectangle = new Rectangle(this.viewer, opts);
-    this.viewer.entities.add(rectangle.getEntity());
-    this.service.registerOverlay(opts.id!, rectangle);
-    return rectangle;
+    try {
+      this.viewer.entities.add(rectangle.getEntity());
+      this.service.registerOverlay(opts.id, rectangle);
+      return rectangle;
+    } catch (error) {
+      rectangle.remove();
+      throw error;
+    }
   }
 }
 

@@ -1,4 +1,7 @@
 import * as Cesium from "cesium";
+import { getOrderingPause } from "./OrderingPause";
+import { findTenSlotOrdering } from "./TenSlotOrdering";
+import { destroyAuxiliaryViewer } from "./auxiliaryViewer";
 import { OrderedIconPlane } from "./OrderedIconPlane";
 import { OrderedGeometryComposite } from "./OrderedGeometryComposite";
 import { retainGeographicOverlayHost } from "./GeographicOverlayHost";
@@ -76,7 +79,7 @@ class OverlayOrderingManager {
   private readonly planes = new Map<number, Plane>();
   private readonly listeners = new Map<symbol, Set<(event: OrderedOverlayClick) => void>>();
   private readonly statusListeners = new Set<(status: OverlayOrderingStatus) => void>();
-  private readonly suspensions = new Set<symbol>();
+  private readonly pause: ReturnType<typeof getOrderingPause>;
   private readonly removers: (() => void)[] = [];
   private readonly handler: Cesium.ScreenSpaceEventHandler;
   private groups: readonly string[] | null = null;
@@ -90,11 +93,18 @@ class OverlayOrderingManager {
   private nextRenderQueued = false;
   private geometryComposite?: OrderedGeometryComposite;
   private geographicHost?: ReturnType<typeof retainGeographicOverlayHost>;
+  private planeHost?: HTMLDivElement;
   private readonly imageUpdates = new OrderedImageUpdates(() => this.requestRender());
 
   constructor(readonly viewer: Cesium.Viewer, options?: OverlayOrderingOptions) {
     this.options = normalizeOptions(options);
+    this.pause = getOrderingPause(viewer);
     this.removers.push(
+      this.pause.listen(paused => {
+        if (paused) this.restore();
+        this.notify();
+        this.requestRender();
+      }),
       viewer.scene.preRender.addEventListener(() => this.prepare()),
       viewer.scene.postRender.addEventListener(() => this.render()),
       viewer.scene.morphStart.addEventListener(() => this.restore()),
@@ -102,7 +112,7 @@ class OverlayOrderingManager {
     );
     this.handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     this.handler.setInputAction((event: { position: Cesium.Cartesian2 }) => {
-      if (this.suspensions.size) return;
+      if (this.pause.paused) return;
       const result = { ...this.pick(event.position), position: event.position };
       this.listeners.forEach((listeners) =>
         listeners.forEach((listener) =>
@@ -193,8 +203,8 @@ class OverlayOrderingManager {
     const issues = [...this.registrations.values()].flatMap(({ entry }) =>
       this.issues(entry),
     ).concat([...this.runtimeIssues]);
-    const reason = this.options.mode === "native" ? "requested"
-      : this.suspensions.size ? "suspended"
+    const reason = this.pause.paused ? "suspended"
+      : this.options.mode === "native" ? "requested"
         : this.viewer.scene.mode !== Cesium.SceneMode.SCENE2D ? "scene-mode"
           : issues.length ? "unsupported" : "active";
     return {
@@ -251,6 +261,7 @@ class OverlayOrderingManager {
       this.planes.get(registration.entry.layerOrder)?.icons?.release(entity);
       registration.removeChange();
       this.registrations.delete(entity);
+      this.releaseUnusedPlane(registration.entry.layerOrder);
       this.runtimeIssues.clear();
       this.requestRender();
     };
@@ -277,12 +288,14 @@ class OverlayOrderingManager {
     this.validateOrder(next);
     const issues = this.issues(next);
     if (issues.length && this.options.unsupported === "error") throw new OverlayOrderingCapabilityError(issues);
-    if (next.layerOrder !== registration.entry.layerOrder) {
-      this.planes.get(registration.entry.layerOrder)?.icons?.release(entity);
+    const previousLayer = registration.entry.layerOrder;
+    if (next.layerOrder !== previousLayer) {
+      this.planes.get(previousLayer)?.icons?.release(entity);
     }
     this.restoreRegistration(registration);
     registration.dirty = true;
     Object.assign(registration.entry, order);
+    if (next.layerOrder !== previousLayer) this.releaseUnusedPlane(previousLayer);
     this.requestRender();
     return true;
   }
@@ -295,8 +308,14 @@ class OverlayOrderingManager {
       layer.layerOrder === layerOrder,
     );
     const kind = this.options.layers[index].kind;
-    this.geographicHost ??= retainGeographicOverlayHost(this.viewer.container as HTMLElement);
-    const host = this.geographicHost.element;
+    if (!this.planeHost) {
+      this.geographicHost = retainGeographicOverlayHost(this.viewer.container as HTMLElement);
+      this.planeHost = document.createElement("div");
+      // Confine arbitrary legacy plane indices below the ten-slot composite.
+      Object.assign(this.planeHost.style, { position: "absolute", inset: "0", zIndex: "0", pointerEvents: "none" });
+      this.geographicHost.element.append(this.planeHost);
+    }
+    const host = this.planeHost;
     const plane: Plane = { kind };
     // 提前登记，初始化抛错时也能在最后一个会话退出时清理已创建的节点。
     this.planes.set(layerOrder, plane);
@@ -359,6 +378,26 @@ class OverlayOrderingManager {
       scene.screenSpaceCameraController.enableInputs = false;
     }
     return plane;
+  }
+
+  private releaseUnusedPlane(layerOrder: number): void {
+    const plane = this.planes.get(layerOrder);
+    if (!plane || [...this.registrations.values()].some(({ entry }) => entry.layerOrder === layerOrder)) return;
+    this.planes.delete(layerOrder);
+    plane.icons?.destroy();
+    if (plane.viewer) destroyAuxiliaryViewer(plane.viewer);
+    if (plane.output) plane.output.width = plane.output.height = 0;
+    plane.host?.remove();
+    if (plane.kind === "geometry" && ![...this.planes.values()].some(other => other.kind === "geometry")) {
+      this.geometryComposite?.destroy();
+      this.geometryComposite = undefined;
+    }
+    if (!this.planes.size) {
+      this.planeHost?.remove();
+      this.planeHost = undefined;
+      this.geographicHost?.release();
+      this.geographicHost = undefined;
+    }
   }
 
   private restoreRegistration(registration: Registration, removeMirror = true, guardInvalidImage = false): void {
@@ -601,7 +640,7 @@ class OverlayOrderingManager {
       && entity.isAvailable(this.viewer.clock.currentTime),
     ).sort(compareOverlayOrder);
     return {
-      candidates: this.suspensions.size ? [] : resolveOrderedInteraction(entries, this.groups).map((entry) =>
+      candidates: this.pause.paused ? [] : resolveOrderedInteraction(entries, this.groups).map((entry) =>
         ({ ...entry, interaction: entry.interaction && { ...entry.interaction } }),
       ),
       completeness: native ? "native-limited" : "complete",
@@ -643,19 +682,6 @@ class OverlayOrderingManager {
     return () => { this.statusListeners.delete(listener); };
   }
 
-  suspend(): () => void {
-    const token = Symbol();
-    this.suspensions.add(token);
-    this.restore();
-    this.notify();
-    this.requestRender();
-    return () => {
-      this.suspensions.delete(token);
-      this.notify();
-      this.requestRender();
-    };
-  }
-
   invalidate(owner: symbol, entity: Cesium.Entity): void {
     const registration = this.registrations.get(entity);
     if (!registration || registration.owner !== owner) return;
@@ -691,13 +717,7 @@ class OverlayOrderingManager {
       remove(),
     );
     this.handler.destroy();
-    this.geometryComposite?.destroy();
-    this.planes.forEach((plane) => {
-      plane.icons?.destroy();
-      plane.viewer?.destroy();
-      plane.host?.remove();
-    });
-    this.geographicHost?.release();
+    this.planes.forEach((_plane, layerOrder) => this.releaseUnusedPlane(layerOrder));
     this.statusListeners.clear();
     managers.delete(this.viewer);
   }
@@ -705,9 +725,11 @@ class OverlayOrderingManager {
 
 const managers = new WeakMap<Cesium.Viewer, OverlayOrderingManager>();
 
-/** 编辑/绘制工具可独立持有暂停令牌；释放互不影响。无管理器时为空操作。 */
+export function findLegacyOrdering(viewer: Cesium.Viewer) { return managers.get(viewer); }
+
+/** 编辑/绘制工具独立持有 Viewer 级暂停令牌，后加入的排序会话也遵循暂停状态。 */
 export function suspendOverlayOrdering(viewer: Cesium.Viewer): () => void {
-  return managers.get(viewer)?.suspend() ?? (() => undefined);
+  return getOrderingPause(viewer).suspend();
 }
 
 /** 创建独立所有权会话；无配置时加入同 Viewer 的现有配置。 */
@@ -743,11 +765,21 @@ export function createOverlayOrdering(viewer: Cesium.Viewer, options?: OverlayOr
     getStatus: () => shared.status(),
     attachOrderedEntity(entity: Cesium.Entity, configuration: OrderedEntityOptions = {}) {
       assertAlive();
+      const layers = findTenSlotOrdering(viewer);
+      if (layers?.hasRoot(configuration.root ?? entity) || layers?.hasRoot(entity)) {
+        throw new Error(`实体已登记：${entity.id}`);
+      }
       const remove = shared.attach(owner, entity, configuration);
+      const root = configuration.root ?? entity;
+      const collections = new Set([entity.entityCollection ?? viewer.entities, root.entityCollection ?? viewer.entities]);
+      const unsubscribes = [...collections].map(collection => collection.collectionChanged?.addEventListener((_collection, _added, removed) => {
+        if (removed.includes(entity) || removed.includes(root)) detach();
+      }));
       const detach = () => {
         if (attachments.get(entity) !== detach) return;
-        remove();
         attachments.delete(entity);
+        unsubscribes.forEach(unsubscribe => unsubscribe?.());
+        remove();
       };
       attachments.set(entity, detach);
       return detach;
@@ -778,7 +810,7 @@ export function createOverlayOrdering(viewer: Cesium.Viewer, options?: OverlayOr
       assertAlive();
       return track(shared.onStatus(listener));
     },
-    suspend() { assertAlive(); return track(shared.suspend()); },
+    suspend() { assertAlive(); return track(suspendOverlayOrdering(viewer)); },
     clear() {
       attachments.forEach((detach) =>
         detach(),
