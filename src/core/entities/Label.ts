@@ -220,6 +220,12 @@ export class Label extends BaseOverlay {
     return this.entity.label?.text?.getValue(Cesium.JulianDate.now()) || '';
   }
 
+  /** @internal Restore the options used if update needs to recreate LabelGraphics. */
+  captureOrderingRollback(): () => void {
+    const options = this.labelOptions;
+    return () => { this.labelOptions = options; };
+  }
+
   /**
    * 获取位置（经纬度）
    */

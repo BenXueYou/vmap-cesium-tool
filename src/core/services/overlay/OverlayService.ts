@@ -424,22 +424,38 @@ export class OverlayService {
     try {
       const configuration = rootEntity._orderingOptions;
       if (configuration && (!this.ordering || rootEntity._overlayType === 'icon' || rootEntity._overlayType === 'rectangle'
-        || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg')) {
+        || rootEntity._overlayType === 'marker' || rootEntity._overlayType === 'svg' || rootEntity._overlayType === 'label')) {
         validateLayerOrder(configuration);
         this.layerOrdering ??= createTenSlotOrdering(this.viewer);
         this.layerDetachers.set(id, this.layerOrdering.attachOverlay(overlay, configuration, () => {
           const restoreSvg = overlay instanceof SVG ? overlay.captureOrderingRollback() : undefined;
+          const restoreLabel = overlay instanceof Label ? overlay.captureOrderingRollback() : undefined;
           const root = overlay.getEntity();
+          const labelHighlight = restoreLabel ? this.resolveActiveHighlightOptions(root as OverlayEntity) : null;
           const snapshot = this.highlightCache.get(root);
           const point = snapshot?.point && { ...snapshot.point,
             color: snapshot.point.color && Cesium.Color.clone(snapshot.point.color),
             outlineColor: snapshot.point.outlineColor && Cesium.Color.clone(snapshot.point.outlineColor) };
           const billboard = snapshot?.billboard && { ...snapshot.billboard,
             color: snapshot.billboard.color && Cesium.Color.clone(snapshot.billboard.color) };
+          const label = snapshot?.label && { ...snapshot.label,
+            fillColor: snapshot.label.fillColor && Cesium.Color.clone(snapshot.label.fillColor),
+            outlineColor: snapshot.label.outlineColor && Cesium.Color.clone(snapshot.label.outlineColor) };
           return restore => this.withStyleMutationTrackingSuspended(() => {
             restore();
             restoreSvg?.();
-            if (snapshot) this.highlightCache.set(root, { ...snapshot, point, billboard });
+            restoreLabel?.();
+            if (snapshot) this.highlightCache.set(root, { ...snapshot, point, billboard, label });
+            if (restoreLabel) {
+              if (!snapshot) this.highlightCache.delete(root);
+              const entity = root as OverlayEntity;
+              const currentHighlight = this.resolveActiveHighlightOptions(entity);
+              if (JSON.stringify(currentHighlight) !== JSON.stringify(labelHighlight)) {
+                if (currentHighlight) this.applyEntityHighlight(entity, currentHighlight);
+                else this.restoreEntityStyle(entity);
+                return true;
+              }
+            }
           });
         }));
       }
@@ -675,7 +691,7 @@ export class OverlayService {
           : this.requireOrdering().replaceImage(entity, image, options),
         updateSourceVisibility: (entity, show) => {
           if (ownsLayer(entity)) {
-            const graphics = entity.billboard ?? entity.rectangle;
+            const graphics = entity.billboard ?? entity.rectangle ?? entity.label;
             if (graphics) graphics.show = show;
           } else legacy?.updateSourceVisibility(entity, show);
         },

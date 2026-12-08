@@ -34,6 +34,50 @@ function fixture(legacyOrdering = false) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each([false, true])("registers a label at layer zero with legacy session %s", legacy => {
+    const service = fixture(legacy);
+    const label = service.addLabel({ id: "label", position: [120, 30], text: "Label", layerOrder: 0, selectable: true });
+    expect(service.getOverlay("label")).toBe(label);
+    expect(service.getOrdering()!.getStatus().objects?.find(value => value.id === label.id)?.reasons).toEqual([]);
+    expect(service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root)).toEqual([label.getEntity()]);
+    label.remove();
+    label.remove();
+    expect(service.getOrdering()!.entries).toEqual([]);
+  });
+
+  it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER])("rejects invalid label layer %s without residue", layerOrder => {
+    const service = fixture();
+    expect(() => service.addLabel({ id: "invalid", position: [120, 30], text: "Label", layerOrder })).toThrow(RangeError);
+    expect(service.getAllOverlayIds()).toEqual([]);
+    expect(service.getOrdering()).toBeUndefined();
+  });
+
+  it.each([{}, { selectable: false }, { selectable: true }, { onClick: () => {} }, { clickHighlight: false }])(
+    "preserves label selection eligibility when opting in: %j", eligibility => {
+      const service = fixture();
+      const options = { position: [120, 30] as [number, number], text: "Label", ...eligibility };
+      const legacy = service.addLabel(options);
+      const layered = service.addLabel({ ...options, layerOrder: 0 });
+      const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+      expect(roots.includes(layered.getEntity())).toBe(roots.includes(legacy.getEntity()));
+    },
+  );
+
+  it("retains label picking eligibility and reports extra graphics and source removal", () => {
+    const service = fixture();
+    const options = { position: [120, 30] as [number, number], text: "Label", selectable: true };
+    const legacy = service.addLabel({ ...options, id: "legacy" });
+    const label = service.addLabel({ ...options, id: "label", layerOrder: -1, interaction: { group: "labels" } });
+    const pick = () => service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
+    expect(pick()).toEqual([label.getEntity(), legacy.getEntity()]);
+    service.getOrdering()!.setInteractionGroups(["other"]);
+    expect(pick()).toEqual([legacy.getEntity()]);
+    service.getOrdering()!.setInteractionGroups(null);
+    label.getEntity().point = new Cesium.PointGraphics({ pixelSize: 12 });
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["extra-graphics"]);
+    label.getEntity().entityCollection!.remove(label.getEntity());
+    expect(service.getOrdering()!.getStatus().objects![0].reasons).toEqual(["source-removed"]);
+  });
   it.each([0.1, NaN, Infinity, Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER])("rejects invalid SVG layer %s without residue", layerOrder => {
     const service = fixture();
     expect(() => service.addSvg({ id: "invalid", position: [120, 30], svg: "<svg/>", layerOrder })).toThrow(RangeError);

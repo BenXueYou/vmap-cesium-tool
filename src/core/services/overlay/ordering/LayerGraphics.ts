@@ -8,6 +8,13 @@ export const pointProperties = [
   "show", "pixelSize", "color", "outlineColor", "outlineWidth", "heightReference",
   "scaleByDistance", "translucencyByDistance", "distanceDisplayCondition", "disableDepthTestDistance",
 ] as const;
+/** The native glyphs, outline and background are captured together in slot 0. */
+export const labelProperties = [
+  "show", "text", "font", "style", "scale", "showBackground", "backgroundColor", "backgroundPadding",
+  "pixelOffset", "eyeOffset", "horizontalOrigin", "verticalOrigin", "heightReference", "fillColor",
+  "outlineColor", "outlineWidth", "translucencyByDistance", "pixelOffsetScaleByDistance", "scaleByDistance",
+  "distanceDisplayCondition", "disableDepthTestDistance",
+] as const satisfies readonly (keyof import("cesium").LabelGraphics)[];
 export const entityGraphics = [
   "billboard", "box", "corridor", "cylinder", "ellipse", "ellipsoid", "label", "model", "path",
   "plane", "point", "polygon", "polyline", "polylineVolume", "rectangle", "tileset", "wall",

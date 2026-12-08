@@ -9,6 +9,7 @@ export interface LayerRaster {
   x: number;
   y: number;
   alpha: Uint8ClampedArray;
+  reason?: "empty-label";
 }
 
 function surface() {
@@ -27,6 +28,7 @@ export class TenSlotRenderer {
   private readonly recovered = surface();
   private readonly host = document.createElement("div");
   private readonly worker: Cesium.Viewer;
+  private published: readonly LayerRaster[] = [];
   private destroyed = false;
   captures = 0;
 
@@ -49,6 +51,7 @@ export class TenSlotRenderer {
     scene.fog.enabled = false;
     scene.postProcessStages.fxaa.enabled = false;
     scene.highDynamicRange = false;
+    scene.rethrowRenderErrors = true;
     if (scene.sun) scene.sun.show = false;
     if (scene.moon) scene.moon.show = false;
     scene.screenSpaceCameraController.enableInputs = false;
@@ -92,6 +95,11 @@ export class TenSlotRenderer {
       mirror.point = source.point.clone();
       return [{ mirror, slot: 0, scale: undefined }];
     }
+    if (source.label) {
+      const mirror = make();
+      mirror.label = source.label.clone();
+      return [{ mirror, slot: 0, scale: undefined }];
+    }
     if (!source.rectangle) throw new Error("覆盖物类型尚未接入统一分层");
     return [0, 1].map(slot => {
       const mirror = make();
@@ -132,12 +140,54 @@ export class TenSlotRenderer {
     return snapshot;
   }
 
+  private async prepareLabel(label: Cesium.LabelGraphics, time: Cesium.JulianDate, cancelled: () => boolean): Promise<boolean> {
+    const content = label.text?.getValue(time) ?? "";
+    const { filterUnsupportedCharacters } = Cesium.Label as typeof Cesium.Label & {
+      filterUnsupportedCharacters?: (text: string) => string;
+    };
+    const renderable = filterUnsupportedCharacters?.(content) ?? content;
+    const hasBackground = label.showBackground?.getValue(time) && renderable.replaceAll("\n", "").length;
+    if (!renderable.trim() && !hasBackground) return false;
+    const font = label.font?.getValue(time) ?? "30px sans-serif";
+    // Match Cesium's body-based CSS resolution for variables, inherited sizes and line height.
+    const sample = document.createElement("div");
+    sample.style.position = "absolute";
+    sample.style.opacity = "0";
+    sample.style.font = font;
+    document.body.append(sample);
+    let fontRequest: string;
+    try {
+      const style = getComputedStyle(sample);
+      // Cesium uses family, style and weight to generate glyphs. It does not use
+      // the CSS shorthand's variant or stretch when it builds its glyph atlas.
+      if (style.fontVariantCaps !== "normal") throw new Error("label-font-unsupported-variant");
+      if (style.fontStretch !== "normal" && style.fontStretch !== "100%") throw new Error("label-font-unsupported-stretch");
+      fontRequest = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    } finally { sample.remove(); }
+    let loaded = false;
+    let failure: unknown;
+    // Freeze text/font at the same logical time used by the renderer and the hit raster.
+    label.text = new Cesium.ConstantProperty(content);
+    label.font = new Cesium.ConstantProperty(font);
+    void document.fonts.load(fontRequest, renderable).then(
+      () => { loaded = true; },
+      error => { failure = error; loaded = true; },
+    );
+    const start = performance.now();
+    while (!loaded) {
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      if (cancelled() || this.destroyed) throw new Error("分层准备已失效");
+      if (performance.now() - start > 15000) throw new Error("label-font-timeout");
+    }
+    if (failure) throw new Error("label-font-load-failed", { cause: failure });
+    return true;
+  }
+
   async capture(entry: OrderedOverlay, time: Cesium.JulianDate, cancelled: () => boolean, replacement?: HTMLCanvasElement): Promise<LayerRaster[]> {
     this.sync(time);
     const image = entry.entity.billboard
       ? await this.snapshotImage(replacement ?? entry.entity.billboard.image?.getValue(time), cancelled) : undefined;
     const members = this.mirrors(entry, image);
-    members.forEach(({ mirror }) => this.worker.entities.add(mirror));
     const choose = (selected: typeof members[number]) => members.forEach(member => {
       if (member.mirror.billboard) {
         member.mirror.billboard.scale = member === selected ? member.scale : new Cesium.ConstantProperty(0);
@@ -145,6 +195,16 @@ export class TenSlotRenderer {
     });
     const rasters: LayerRaster[] = [];
     try {
+      for (const member of members) {
+        if (member.mirror.label && !(await this.prepareLabel(member.mirror.label, time, cancelled))) {
+          const empty = document.createElement("canvas");
+          empty.width = empty.height = 0;
+          return [{ entry: { ...entry }, slot: member.slot, image: empty, x: 0, y: 0,
+            alpha: new Uint8ClampedArray(), reason: "empty-label" }];
+        }
+      }
+      if (this.destroyed || cancelled()) throw new Error("分层准备已失效");
+      members.forEach(({ mirror }) => this.worker.entities.add(mirror));
       for (const member of members) {
         choose(member);
         const start = performance.now();
@@ -154,7 +214,8 @@ export class TenSlotRenderer {
           if (this.destroyed || cancelled()) throw new Error("分层准备已失效");
           this.render(time);
           const cluster = this.worker.dataSourceDisplay.defaultDataSource.clustering as unknown as { ready: boolean };
-          readyFrames = this.worker.dataSourceDisplay.update(time) && (!member.mirror.billboard || cluster.ready)
+          readyFrames = this.worker.dataSourceDisplay.update(time)
+            && (!(member.mirror.billboard || member.mirror.label) || cluster.ready)
             ? readyFrames + 1 : 0;
           if (performance.now() - start > 15000) throw new Error("辅助场景资源准备超时");
         }
@@ -210,6 +271,7 @@ export class TenSlotRenderer {
   }
 
   publish(rasters: readonly LayerRaster[]): void {
+    if (rasters.length === this.published.length && rasters.every((raster, index) => raster === this.published[index])) return;
     const target = this.staging;
     target.context.clearRect(0, 0, target.canvas.width, target.canvas.height);
     [...rasters].sort((a, b) =>
@@ -227,6 +289,7 @@ export class TenSlotRenderer {
     this.output.context = target.context;
     target.canvas = previous.canvas;
     target.context = previous.context;
+    this.published = rasters;
   }
 
   hide(): void { this.output.canvas.style.display = "none"; }
@@ -234,6 +297,7 @@ export class TenSlotRenderer {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.published = [];
     this.worker.destroy();
     this.host.remove(); this.output.canvas.remove();
     for (const value of [this.output, this.staging, this.black, this.white, this.recovered]) {

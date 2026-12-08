@@ -18,9 +18,9 @@ export class SourceInstanceMask {
     const visit = (value: any): void => {
       if (!value || value.isDestroyed?.()) return;
       if (value instanceof Cesium.PrimitiveCollection || value instanceof Cesium.BillboardCollection
-        || value instanceof Cesium.PointPrimitiveCollection) {
+        || value instanceof Cesium.PointPrimitiveCollection || value instanceof Cesium.LabelCollection) {
         for (let i = 0; i < value.length; i++) visit(value.get(i));
-      } else if (value instanceof Cesium.Billboard || value instanceof Cesium.PointPrimitive) {
+      } else if (value instanceof Cesium.Billboard || value instanceof Cesium.PointPrimitive || value instanceof Cesium.Label) {
         if (!sources.has(value.id)) return;
         const show = value.show;
         value.show = false;
@@ -35,9 +35,10 @@ export class SourceInstanceMask {
           this.undo.push(() => { if (!value.isDestroyed()) attributes.show = show; });
         });
       } else if (value instanceof Cesium.EntityCluster) {
-        // No public traversal exists for these two Cesium-owned containers.
+        // No public traversal exists for these Cesium-owned containers.
         visit((value as any)._billboardCollection);
         visit((value as any)._pointCollection);
+        visit((value as any)._labelCollection);
       } else if (Array.isArray(value._collectionsArray)) {
         value._collectionsArray.forEach(visit);
       }

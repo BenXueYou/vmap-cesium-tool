@@ -1,0 +1,20 @@
+import * as Cesium from "cesium";
+import { Label, OverlayService, type LabelOptions } from "../../../dist/index";
+
+declare const viewer: Cesium.Viewer;
+const service = new OverlayService(viewer);
+const options: LabelOptions = { position: [120, 30, 123], text: "Label", layerOrder: -1 };
+const label: Label = service.addLabel(options);
+label.setText("Changed");
+label.update({ font: "20px serif", position: [121, 31] });
+label.setPosition([120, 30]);
+label.setVisible(false);
+label.getText();
+label.getPosition();
+label.getStyle();
+service.setOverlayOrder(label.id, { layerOrder: 0, pickPriority: 0.5 });
+service.getOrdering()?.updateSourceVisibility(label.getEntity(), new Cesium.ConstantProperty(true));
+service.getOrdering()?.getStatus();
+service.pickOverlays(new Cesium.Cartesian2());
+label.remove();
+service.destroy();

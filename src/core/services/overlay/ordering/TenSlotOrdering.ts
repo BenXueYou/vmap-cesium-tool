@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import type { BaseOverlay, OverlayEntity } from "../../../entities/BaseOverlay";
 import { validateLayerOrder } from "./LayerOrder";
-import { entityGraphics, iconProperties, pointProperties, rectangleProperties } from "./LayerGraphics";
+import { entityGraphics, iconProperties, labelProperties, pointProperties, rectangleProperties } from "./LayerGraphics";
 import { SourceInstanceMask } from "./SourceInstanceMask";
 import { TenSlotRenderer, type LayerRaster } from "./TenSlotRenderer";
 import { OrderedImageUpdates, type OrderedImageInput } from "./OrderedImageUpdates";
@@ -19,7 +19,9 @@ interface RecordEntry {
   failure?: string;
   imageRequest?: symbol;
   svgSnapshot?: { restore: () => void; commitImage: () => void };
-  captureRollback?: () => (restore: () => void) => void;
+  restoreLabel?: () => boolean | void;
+  refreshAfterRollback?: boolean;
+  captureRollback?: () => (restore: () => void) => boolean | void;
   pointSnapshot?: { graphics: Cesium.PointGraphics; values: Cesium.PointGraphics; position: Cesium.PositionProperty | undefined; show: boolean;
     constants: { property: Cesium.ConstantProperty | Cesium.ConstantPositionProperty; value: any; referenceFrame?: Cesium.ReferenceFrame }[];
     restoreState?: (restore: () => void) => void };
@@ -49,7 +51,8 @@ class TenSlotOrdering {
   private committing = false;
   private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement>;
     points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>;
-    svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>> };
+    svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>;
+    labels: Map<RecordEntry, () => boolean | void>; labelFailures: Map<RecordEntry, string> };
 
   constructor(readonly viewer: Cesium.Viewer) {
     this.imageUpdates = new OrderedImageUpdates(() => {
@@ -68,8 +71,13 @@ class TenSlotOrdering {
   join(owner: symbol): void { this.owners.add(owner); }
   private request(): void { if (!this.destroyed && !this.viewer.isDestroyed()) this.viewer.scene.requestRender(); }
   private invalidate(record?: RecordEntry): void {
-    if (record) { record.version++; record.failure = undefined; }
-    else this.records.forEach(value => { value.version++; value.failure = undefined; });
+    const reset = (entry: RecordEntry) => {
+      entry.version++;
+      entry.failure = undefined;
+      entry.refreshAfterRollback = false;
+    };
+    if (record) reset(record);
+    else this.records.forEach(reset);
     this.runtimeFailure = undefined;
     this.revision++;
     this.request();
@@ -141,8 +149,13 @@ class TenSlotOrdering {
 
   private issues(record: RecordEntry): string[] {
     const root = record.overlay.getEntity() as OverlayEntity;
-    if ((root._overlayType === "icon" || root._overlayType === "svg" || root._overlayType === "rectangle" || root._overlayType === "marker")
+    if ((root._overlayType === "icon" || root._overlayType === "svg" || root._overlayType === "rectangle"
+      || root._overlayType === "marker" || root._overlayType === "label")
       && !this.viewer.entities.contains(root)) return ["source-removed"];
+    if (root._overlayType === "label" && root.label) {
+      if (record.overlay.getMembers().length !== 1) return ["extra-members"];
+      return entityGraphics.some(key => key !== "label" && root[key]) ? ["extra-graphics"] : [];
+    }
     if (root._overlayType === "marker" && root.point) {
       return entityGraphics.some(key => key !== "point" && root[key]) ? ["extra-graphics"] : [];
     }
@@ -179,14 +192,26 @@ class TenSlotOrdering {
       && record.active.layerOrder === record.requested.layerOrder
       && record.active.pickPriority === record.requested.pickPriority
       && record.active.orderIndex === record.requested.orderIndex;
-    const objects = [...this.records.values()].map(record => ({
-      id: record.requested.root.id,
-      phase: this.issues(record).length || record.failure ? "fallback"
-        : !record.imageRequest && sameOrder(record) && record.captured === record.version ? "active" : "preparing",
-      configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
-      effective: record.active && { layerOrder: record.active.layerOrder, pickPriority: record.active.pickPriority, orderIndex: record.active.orderIndex },
-      reasons: [...this.issues(record), ...(record.failure ? [record.failure] : [])],
-    }));
+    const objects = [...this.records.values()].map(record => {
+      const reasons = this.issues(record);
+      const hasIssue = reasons.length > 0;
+      const empty = record.rasters.some(raster => raster.reason === "empty-label");
+      if (record.failure) reasons.push(record.failure);
+      if (record.version === record.captured && empty) reasons.push("empty-label");
+      const active = record.active;
+      const label = (record.requested.root as OverlayEntity)._overlayType === "label";
+      const effective = active && (!label || (!empty && !hasIssue && this.canRender() && this.publishedCamera === this.camera))
+        ? { layerOrder: active.layerOrder, pickPriority: active.pickPriority, orderIndex: active.orderIndex }
+        : undefined;
+      return {
+        id: record.requested.root.id,
+        phase: reasons.length || (label && !this.canRender()) ? "fallback"
+          : !record.imageRequest && sameOrder(record) && record.captured === record.version ? "active" : "preparing",
+        configured: { layerOrder: record.requested.layerOrder, pickPriority: record.requested.pickPriority, orderIndex: record.requested.orderIndex },
+        effective,
+        reasons,
+      };
+    });
     const environmentReasons = [
       ...(this.viewer.terrainProvider && !(this.viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider) ? ["terrain-not-supported"] : []),
       ...(this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled ? ["source-clustering-unsupported"] : []),
@@ -225,11 +250,16 @@ class TenSlotOrdering {
     rasters.forEach(({ image }) => { image.width = image.height = 0; });
   }
   private rollback(record: RecordEntry, reason: string): void {
+    const alreadyRefreshing = record.refreshAfterRollback;
+    record.refreshAfterRollback = false;
     record.failure = reason;
     this.revision++;
-    if (record.svgSnapshot) {
+    const restoreGraphics: (() => boolean | void) | undefined = record.svgSnapshot?.restore ?? record.restoreLabel;
+    if (restoreGraphics) {
       this.committing = true;
-      try { record.svgSnapshot.restore(); }
+      try {
+        if (restoreGraphics() && !alreadyRefreshing) record.refreshAfterRollback = true;
+      }
       finally { this.committing = false; }
     }
     if (record.active) {
@@ -282,18 +312,22 @@ class TenSlotOrdering {
           ready.prepared.forEach((rasters, record) => {
             this.disposeRasters(record.rasters); record.rasters = rasters;
             record.captured = record.version; record.active = { ...record.requested };
+            record.refreshAfterRollback = false;
             if (ready.points.has(record)) record.pointSnapshot = ready.points.get(record);
             if (ready.svgs.has(record)) record.svgSnapshot = ready.svgs.get(record);
+            if (ready.labels.has(record)) record.restoreLabel = ready.labels.get(record);
           });
           this.committing = true;
           try { ready.replacements.forEach((_, entity) => this.imageUpdates.commit(entity)); }
           finally { this.committing = false; }
           ready.svgs.forEach(snapshot => snapshot.commitImage());
+          ready.labelFailures.forEach((reason, record) => this.rollback(record, reason));
         } catch (error) {
           ready.prepared.forEach((rasters, record) => {
             this.disposeRasters(rasters); this.rollback(record, "draw-failed");
           });
           ready.replacements.forEach((_, entity) => this.imageUpdates.cancel(entity, "draw"));
+          ready.labelFailures.forEach((reason, record) => this.rollback(record, reason));
           this.runtimeFailure = `draw-failed:${String(error)}`;
         }
       } else ready.prepared.forEach(rasters => this.disposeRasters(rasters));
@@ -305,7 +339,9 @@ class TenSlotOrdering {
     }
     // Metadata/order changes reuse snapshots, but publish before committing pick
     // metadata so Canvas failure retains the complete previous order.
-    const metadata = [...this.records.values()].filter(record => record.active && record.captured === record.version);
+    const metadata = [...this.records.values()].filter(record => record.active && record.captured === record.version
+      && (record.active.layerOrder !== record.requested.layerOrder || record.active.pickPriority !== record.requested.pickPriority
+        || record.active.orderIndex !== record.requested.orderIndex));
     try {
       const candidate = this.rasters().map(raster => {
         const record = this.records.get(raster.entry.root);
@@ -319,10 +355,8 @@ class TenSlotOrdering {
     } catch (error) {
       // A pending Point mutation may still be using its old raster here.
       // It belongs to the failed transaction even before re-capture completes.
-      const changedOrder = metadata.filter(record => record.active && (
-        record.active.layerOrder !== record.requested.layerOrder || record.active.pickPriority !== record.requested.pickPriority
-        || record.active.orderIndex !== record.requested.orderIndex));
-      const affected = new Set([...changedOrder, ...[...this.records.values()].filter(record => (record.pointSnapshot || record.svgSnapshot) && record.version !== record.captured)]);
+      const affected = new Set([...metadata, ...[...this.records.values()].filter(record =>
+        (record.pointSnapshot || record.svgSnapshot || record.restoreLabel) && record.version !== record.captured)]);
       affected.forEach(record => this.rollback(record, "draw-failed"));
       this.runtimeFailure = `draw-failed:${String(error)}`;
     }
@@ -336,16 +370,17 @@ class TenSlotOrdering {
   private afterFrame(): void {
     if (this.destroyed || !this.canRender()) return;
     const time = this.viewer.clock.currentTime;
-    if (!this.lastTime || !Cesium.JulianDate.equals(time, this.lastTime)) {
+    if (!this.busy && !this.ready && (!this.lastTime || !Cesium.JulianDate.equals(time, this.lastTime))) {
       // Dynamic properties are evaluated at one frozen logical time per capture.
       this.records.forEach(record => {
         const entity = record.requested.entity;
-        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | undefined, keys: readonly string[]) =>
+        const dynamicGraphics = (graphics: Cesium.BillboardGraphics | Cesium.RectangleGraphics | Cesium.PointGraphics | Cesium.LabelGraphics | undefined, keys: readonly string[]) =>
           !!graphics && keys.some(key => (graphics as unknown as Record<string, Cesium.Property | undefined>)[key]?.isConstant === false);
-        if (!this.busy && !this.ready && (entity.availability || entity.position?.isConstant === false
+        if (entity.availability || entity.position?.isConstant === false
           || entity.orientation?.isConstant === false || dynamicGraphics(entity.billboard, iconProperties)
           || dynamicGraphics(entity.point, pointProperties)
-          || dynamicGraphics(entity.rectangle, rectangleProperties))) this.invalidate(record);
+          || dynamicGraphics(entity.label, labelProperties)
+          || dynamicGraphics(entity.rectangle, rectangleProperties)) this.invalidate(record);
       });
       this.lastTime = Cesium.JulianDate.clone(time);
     }
@@ -354,7 +389,7 @@ class TenSlotOrdering {
   }
 
   private async prepare(): Promise<void> {
-    const pending = [...this.records.values()].filter(record => !this.issues(record).length && !record.failure
+    const pending = [...this.records.values()].filter(record => !this.issues(record).length && (!record.failure || record.refreshAfterRollback)
       && record.version !== record.captured);
     if (!pending.length) return;
     this.busy = true;
@@ -363,11 +398,26 @@ class TenSlotOrdering {
     const prepared = new Map<RecordEntry, LayerRaster[]>();
     const points = new Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>();
     const svgs = new Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>();
+    const labels = new Map<RecordEntry, () => boolean | void>();
+    const labelFailures = new Map<RecordEntry, string>();
     try {
       this.renderer ??= new TenSlotRenderer(this.viewer);
       const replacements = this.imageUpdates.ready(time);
       for (const record of pending) {
+        if (cancelled()) throw new Error("分层准备已失效");
         const root = record.requested.root;
+        if ((root as OverlayEntity)._overlayType === "label" && root.label) {
+          try {
+            const restore = this.snapshotLabel(record, root.label, time);
+            prepared.set(record, await this.renderer.capture(record.requested, time, cancelled));
+            labels.set(record, restore);
+          } catch (error) {
+            if (cancelled()) throw error;
+            labelFailures.set(record, error instanceof Error && error.message.startsWith("label-font-")
+              ? "prepare-failed:" + error.message : "prepare-failed");
+          }
+          continue;
+        }
         if ((root as OverlayEntity)._overlayType === "svg" && root.billboard) {
           const graphics = root.billboard, values = graphics.clone(), position = root.position, show = root.show;
           const replacement = replacements.get(root);
@@ -410,7 +460,7 @@ class TenSlotOrdering {
         prepared.set(record, await this.renderer.capture(record.requested, time, cancelled, replacements.get(record.requested.root)));
       }
       if (cancelled()) throw new Error("分层准备已失效");
-      this.ready = { revision, prepared, replacements, points, svgs };
+      this.ready = { revision, prepared, replacements, points, svgs, labels, labelFailures };
     } catch (error) {
       prepared.forEach(rasters => this.disposeRasters(rasters));
       if (!cancelled()) {
@@ -423,6 +473,34 @@ class TenSlotOrdering {
       this.busy = false;
       this.request();
     }
+  }
+
+  private snapshotLabel(record: RecordEntry, graphics: Cesium.LabelGraphics, time: Cesium.JulianDate): () => boolean | void {
+    const root = record.requested.root;
+    const values = graphics.clone(), position = root.position, show = root.show;
+    const constants = labelProperties.flatMap(key => {
+      const property = graphics[key];
+      if (!(property instanceof Cesium.ConstantProperty)) return [];
+      const value = property.getValue(time);
+      return [() => property.setValue(value)];
+    });
+    if (position instanceof Cesium.ConstantPositionProperty) {
+      const frame = position.referenceFrame;
+      const value = position.getValueInReferenceFrame(time, frame);
+      constants.push(() => position.setValue(value, frame));
+    }
+    const restoreState = record.captureRollback?.();
+    return () => {
+      const restore = () => {
+        constants.forEach(restoreValue => restoreValue());
+        root.label = graphics;
+        labelProperties.forEach(key => { graphics[key] = values[key]; });
+        root.position = position;
+        root.show = show;
+      };
+      if (restoreState) return restoreState(restore);
+      else restore();
+    };
   }
 
   pick(position: Cesium.Cartesian2, reason: "click" | "hover" = "click"): OrderedOverlay[] {
