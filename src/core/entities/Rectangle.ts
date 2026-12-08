@@ -83,7 +83,13 @@ export class Rectangle extends BaseOverlay {
       ...(this.options.layerOrder !== undefined ? { show: this.entity.show } : {}),
     });
     inner.rectangle = fill;
-    this.viewer.entities.add(inner);
+    try {
+      this.viewer.entities.add(inner);
+    } catch (error) {
+      Object.assign(fill, { material: undefined });
+      this.viewer.entities.remove(inner);
+      throw error;
+    }
     this.entity.polygon = border;
     this.innerEntity = inner;
     const root = this.entity as OverlayEntity & { _outerRectangle?: Cesium.Rectangle };
@@ -352,10 +358,14 @@ export class Rectangle extends BaseOverlay {
       || 'clampToGround' in changes || 'groundHeightEpsilon' in changes;
     const boundsChanged = 'coordinates' in changes || 'outlineWidth' in changes;
     const renderModeChanged = next.renderMode !== this.rectangleOptions.renderMode;
-    const geometryTime = this.viewer.clock.currentTime;
-    if (thick !== wasThick) {
+    const switching = thick !== wasThick;
+    const previousGraphics = switching ? (this.innerEntity ?? root).rectangle : undefined;
+    const previousInner = this.innerEntity;
+    const heightOverrides: Partial<Pick<Cesium.RectangleGraphics, 'height' | 'heightReference'>> = {};
+    if (switching) {
+      const geometryTime = this.viewer.clock.currentTime;
       const previousFill = (this.innerEntity ?? root) as OverlayEntity;
-      const graphics = previousFill.rectangle;
+      const graphics = previousGraphics;
       const rotation = graphics?.rotation;
       if (thick && rotation && (!rotation.isConstant || rotation.getValue(geometryTime))) {
         throw new RangeError('unsupported-property:rectangle.rotation');
@@ -370,15 +380,27 @@ export class Rectangle extends BaseOverlay {
       if (!('extrudedHeight' in changes) && graphics?.extrudedHeight?.isConstant) {
         next.extrudedHeight = graphics.extrudedHeight.getValue(geometryTime);
       }
+      if (!heightChanged && graphics) {
+        const original = this.heightOptions(this.rectangleOptions, wasThick);
+        for (const key of ['height', 'heightReference'] as const) {
+          const property = graphics[key];
+          if (property?.isConstant === false || property?.getValue(geometryTime) !== original[key]) {
+            heightOverrides[key] = property;
+          }
+        }
+      }
     }
     if (!next.coordinates) throw new TypeError('Rectangle coordinates are required');
 
-    if (thick !== wasThick) {
+    if (switching) {
       if (thick) {
         this.createThickRectangle(next, width);
         root.rectangle = undefined;
+        Object.assign(root.polygon!, heightOverrides);
+        Object.assign(this.innerEntity!.rectangle!, heightOverrides);
       } else {
         root.rectangle = this.createRectangleGraphics(next);
+        Object.assign(root.rectangle, heightOverrides);
         root.polygon = undefined;
         this.viewer.entities.remove(this.innerEntity!);
         this.innerEntity = undefined;
@@ -424,7 +446,13 @@ export class Rectangle extends BaseOverlay {
     }
     this.rectangleOptions = next;
     if (options.show !== undefined) this.setVisible(options.show);
-    if (thick !== wasThick || renderModeChanged) this.notifyMembersChanged();
+    if (switching) {
+      // The shared transaction retains the former material value for rollback.
+      // A detached Graphics no longer needs to subscribe to it.
+      if (previousInner) previousInner.rectangle = undefined;
+      if (previousGraphics) Object.assign(previousGraphics, { material: undefined });
+    }
+    if (switching || renderModeChanged) this.notifyMembersChanged();
   }
 
   /** Restore the committed configuration and the original fill member. */
@@ -439,7 +467,12 @@ export class Rectangle extends BaseOverlay {
       root._outerRectangle = _outerRectangle;
       root._innerEntity = inner;
       if (this.innerEntity === inner) return;
-      if (this.innerEntity) this.viewer.entities.remove(this.innerEntity);
+      if (this.innerEntity) {
+        const retired = this.innerEntity.rectangle;
+        this.viewer.entities.remove(this.innerEntity);
+        this.innerEntity.rectangle = undefined;
+        if (retired) Object.assign(retired, { material: undefined });
+      }
       this.innerEntity = inner;
       if (inner && !this.viewer.entities.contains(inner)) this.viewer.entities.add(inner);
       root._highlightEntities = [...this.getMembers()];

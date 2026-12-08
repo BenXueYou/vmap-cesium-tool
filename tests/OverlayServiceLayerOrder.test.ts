@@ -137,6 +137,8 @@ describe("OverlayService logical layer contract", () => {
     const material = new Cesium.ColorMaterialProperty(Cesium.Color.LIME);
     graphics.coordinates = new Cesium.ConstantProperty(moved);
     graphics.material = material;
+    graphics.height = new Cesium.ConstantProperty(123);
+    graphics.heightReference = new Cesium.ConstantProperty(Cesium.HeightReference.NONE);
     graphics.rotation = new Cesium.ConstantProperty(Math.PI / 4);
     expect(() => rectangle.update({ outlineWidth: 8 })).toThrow("rectangle.rotation");
     expect(rectangle.getMembers()).toHaveLength(1);
@@ -145,9 +147,20 @@ describe("OverlayService logical layer contract", () => {
     rectangle.update({ outlineWidth: 8 });
     expect(rectangle.getCoordinates()).toEqual(moved);
     expect(rectangle.getMembers()[1].rectangle!.material).toBe(material);
+    expect(rectangle.getEntity().polygon!.height!.getValue()).toBe(123);
+    expect(rectangle.getMembers()[1].rectangle!.heightReference!.getValue()).toBe(Cesium.HeightReference.NONE);
     rectangle.update({ outlineWidth: 1 });
     expect(rectangle.getCoordinates()).toEqual(moved);
     expect(rectangle.getEntity().rectangle!.material).toBe(material);
+    expect(rectangle.getEntity().rectangle!.height!.getValue()).toBe(123);
+  });
+  it("releases retired Rectangle fill subscriptions when switching shape repeatedly", () => {
+    const service = fixture();
+    const material = new Cesium.ColorMaterialProperty(Cesium.Color.RED);
+    const rectangle = service.addRectangle({ coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), layerOrder: 0, material });
+    const initialListeners = material.definitionChanged.numberOfListeners;
+    for (const outlineWidth of [8, 1, 12, 1, 18, 1]) rectangle.update({ outlineWidth });
+    expect(material.definitionChanged.numberOfListeners).toBe(initialListeners);
   });
   it.each([1, 8])("does not retain material subscribers on repeated Rectangle coordinate updates at width %s", outlineWidth => {
     const service = fixture();

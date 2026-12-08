@@ -487,7 +487,11 @@ export class OverlayService {
           outlineColor: snapshot.rectangle.outlineColor && Cesium.Color.clone(snapshot.rectangle.outlineColor) } } };
     });
     return restore => this.withStyleMutationTrackingSuspended(() => {
+      const replacedRectangle = overlay instanceof Rectangle ? overlay.getEntity().rectangle : undefined;
       restore();
+      if (replacedRectangle && replacedRectangle !== overlay.getEntity().rectangle) {
+        Object.assign(replacedRectangle, { material: undefined });
+      }
       restoreOptions();
       let refresh = false;
       members.forEach(({ entity, snapshot, highlight }) => {
@@ -3500,7 +3504,8 @@ export class OverlayService {
           fallbackValue = nextValue;
         }
 
-        if (this.isStyleMutationTrackingSuspended() || !this.hasTrackedBaseStyleMutation(entity)) {
+        if (this.isStyleMutationTrackingSuspended() || !this.hasTrackedBaseStyleMutation(entity)
+          || (graphics instanceof Cesium.RectangleGraphics && entity.rectangle !== graphics)) {
           return;
         }
 
