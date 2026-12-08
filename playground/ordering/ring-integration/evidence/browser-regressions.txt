@@ -1,0 +1,8 @@
+icon-rectangle 0
+rectangle 0
+circle 0
+marker 0
+svg 0
+label 0
+polygon 0
+polyline 0

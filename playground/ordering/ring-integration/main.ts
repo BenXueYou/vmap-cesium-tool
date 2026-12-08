@@ -109,6 +109,11 @@ const api = {
     ring.setPosition([longitude, 30, centerHeight]); ring.setRadius(radius); await settled(); return report();
   },
   async visible(show: boolean) { ring.setVisible(show); await settled(); return report(); },
+  async mode(mode: "native" | "strict-2d") {
+    service.getOrdering()!.setMode(mode);
+    await settled(mode === "native" ? "fallback" : "active");
+    return report();
+  },
   async fail(kind: "invalid" | "material" | "remove-inner" | "add-inner" | "order") {
     let error = "";
     if (kind === "invalid") {

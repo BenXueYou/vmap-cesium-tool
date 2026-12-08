@@ -1,0 +1,7254 @@
+{
+  "browser": "156.0.8078.4",
+  "viewport": [
+    640,
+    480
+  ],
+  "dpr": 1,
+  "scenarios": [
+    {
+      "name": "mixed-true-false--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 5
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "4c3555a7-240e-4790-b1c2-674c49542978",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 0,
+            "captures": 0
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-true-false-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 10
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "a8212eee-7c1d-4998-9f8e-f421351e8ba7",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 5
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-true-false-1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 15
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "bcf9848c-d5de-4394-8923-fef7fcc4a5c0",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 10
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-true-true--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 20
+          }
+        },
+        "ids": [
+          "icon",
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "960ebeb3-24a3-495d-b08a-bb77719ce277",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 15
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-true-true-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 25
+          }
+        },
+        "ids": [
+          "icon",
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "7420447d-107f-48a4-a5ab-dbac15fe8266",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 20
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-true-true-1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 30
+          }
+        },
+        "ids": [
+          "icon",
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6a7b3fa1-c19d-4fdd-9da7-e6cc760811ff",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 25
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-false--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 35
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "a9c30916-3d54-42a2-b171-e57f1c3031aa",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 30
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-false-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 40
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "697f13b9-7e9a-4969-8852-463d4f41195a",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 35
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-false-1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 45
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "0a6866fc-7f95-4470-9346-52124fb42a12",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 40
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-true--1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 50
+          }
+        },
+        "ids": [
+          "icon",
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "bd49e617-2467-4766-a545-3605baf5c46b",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 45
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-true-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 55
+          }
+        },
+        "ids": [
+          "icon",
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "5250d628-cbd4-4ea5-91b7-7bc53e944409",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 50
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed-false-true-1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 60
+          }
+        },
+        "ids": [
+          "icon",
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "ec67a312-3347-45f7-91f0-db685c07c31f",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 55
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            320,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "priority-before",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 65
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "29a343bf-6159-46d7-ab05-a7439be15182",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 60
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "priority-after",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 20,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 20,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 70
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": "icon",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "29a343bf-6159-46d7-ab05-a7439be15182",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order-lowered",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 20,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 20,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 75
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": "ring",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "29a343bf-6159-46d7-ab05-a7439be15182",
+            "show": true,
+            "width": 17,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0.8980392156862745,
+                "blue": 1,
+                "alpha": 0.95
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "icon",
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "icon",
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "icon"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle",
+              "ring"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle",
+            "ring"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order-raised",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 77
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": "rectangle",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "29a343bf-6159-46d7-ab05-a7439be15182",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            212,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "strict-restored",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "icon",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 10,
+                "orderIndex": 2
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 82
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle",
+          "icon"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "29a343bf-6159-46d7-ab05-a7439be15182",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "icon",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "icon",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "legacy-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 84
+          }
+        },
+        "ids": [
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "c2a68086-9e92-4997-a516-0d3344610841",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 82
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "legacy-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 86
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "d397d022-b126-48d7-93d8-c662627119f5",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": -1,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 84
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "click-through",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 2,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 90
+          }
+        },
+        "ids": [
+          "rectangle",
+          "ring"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "35c7082b-2624-44b3-9757-2972569e57bd",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "preparing": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "preparing",
+          "issues": [],
+          "phase": "preparing",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            },
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 2,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 86
+          }
+        }
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-0",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 96
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "0326c36e-735c-4531-8890-9abc6fcca299",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 1,
+                "alpha": 0
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-0.5",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 98
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "0326c36e-735c-4531-8890-9abc6fcca299",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 1,
+                "alpha": 0.5
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            128,
+            127,
+            128,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-1",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 102
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "0326c36e-735c-4531-8890-9abc6fcca299",
+            "show": true,
+            "width": 16,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 1,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            0,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "glow-only",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 105
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0.5
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failed-add-inner",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "prepare-failed:Error: T11 capture failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "preparing",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 108
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0.5
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "material-stripe-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 113
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6867b55e-6ef0-4ccb-8240-26a6b5f44d37",
+            "show": true,
+            "width": 22,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "Stripe",
+            "material": {
+              "horizontal": false,
+              "evenColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              },
+              "oddColor": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "offset": 0,
+              "repeat": 13
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            425,
+            217
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "material-dash-true",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 119
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6867b55e-6ef0-4ccb-8240-26a6b5f44d37",
+            "show": true,
+            "width": 22,
+            "positions": 129,
+            "closed": true,
+            "height": 2.9999999999226805,
+            "clamp": true,
+            "type": "PolylineDash",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              },
+              "gapColor": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "dashLength": 18,
+              "dashPattern": 43690
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            237
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "material-stripe-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 125
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6867b55e-6ef0-4ccb-8240-26a6b5f44d37",
+            "show": true,
+            "width": 22,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Stripe",
+            "material": {
+              "horizontal": false,
+              "evenColor": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              },
+              "oddColor": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "offset": 0,
+              "repeat": 13
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            425,
+            219
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "material-dash-false",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 131
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6867b55e-6ef0-4ccb-8240-26a6b5f44d37",
+            "show": true,
+            "width": 22,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineDash",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              },
+              "gapColor": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "dashLength": 18,
+              "dashPattern": 43690
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            237
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dynamic-inner-shown",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 139
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6867b55e-6ef0-4ccb-8240-26a6b5f44d37",
+            "show": true,
+            "width": 22,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dynamic-inner-hidden",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 143
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 24,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 0,
+                "green": 0,
+                "blue": 0,
+                "alpha": 0
+              },
+              "glowPower": 0.6,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "6867b55e-6ef0-4ccb-8240-26a6b5f44d37",
+            "show": true,
+            "width": 22,
+            "positions": 129,
+            "closed": true,
+            "height": 233.99999999919942,
+            "clamp": false,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "moved",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 151
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": true,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failed-invalid",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 155
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": true,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ],
+        "error": "RangeError: Ring requires a finite center and height, a positive radius, and at least three integer segments"
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failed-material",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "ring:unsupported-material:ring.material"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": [
+                "unsupported-material:ring.material"
+              ]
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 159
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": "rectangle",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": true,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failed-remove-inner",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "ring:prepare-failed",
+            "prepare-failed:Error: T11 capture failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": [
+                "prepare-failed"
+              ]
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 163
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": "rectangle",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": true,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failed-order",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "native",
+          "reason": "unsupported",
+          "issues": [
+            "ring:draw-failed",
+            "draw-failed:Error: T11 capture failure"
+          ],
+          "phase": "fallback",
+          "guarantees": {
+            "crossLayer": false,
+            "sharedSlots": false,
+            "hitCompleteness": "native-limited"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "fallback",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": [
+                "draw-failed"
+              ]
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 167
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": "rectangle",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": true,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        },
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hidden",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 171
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": "rectangle",
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": false,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": false,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shown",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "ring",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 0
+              },
+              "reasons": []
+            },
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 173
+          }
+        },
+        "ids": [
+          "ring",
+          "rectangle"
+        ],
+        "radius": 80,
+        "center": [
+          120.00014000000002,
+          30.000000000000004
+        ],
+        "selected": null,
+        "identities": true,
+        "members": [
+          {
+            "id": "ring",
+            "show": true,
+            "width": 18,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "PolylineGlow",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 0,
+                "blue": 0,
+                "alpha": 1
+              },
+              "glowPower": 0.5,
+              "taperPower": 1
+            }
+          },
+          {
+            "id": "3d60c994-bab0-4ca9-847b-bbda0faa6696",
+            "show": true,
+            "width": 16,
+            "positions": 65,
+            "closed": true,
+            "height": 8.000000000842794,
+            "clamp": true,
+            "type": "Color",
+            "material": {
+              "color": {
+                "red": 1,
+                "green": 1,
+                "blue": 0,
+                "alpha": 1
+              }
+            }
+          }
+        ]
+      },
+      "samples": [
+        {
+          "point": [
+            475,
+            240
+          ],
+          "rgba": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "ring",
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "ring",
+            "rectangle"
+          ],
+          "callbacks": [
+            "ring"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "removed-instance",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 177
+          }
+        },
+        "ids": [
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [],
+        "remainingMembers": 0
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "removed-service",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 181
+          }
+        },
+        "ids": [
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [],
+        "remainingMembers": 0
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "removed-pending",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 185
+          }
+        },
+        "ids": [
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [],
+        "remainingMembers": 0
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "removed-external",
+      "state": {
+        "status": {
+          "requested": "strict-2d",
+          "effective": "strict-2d",
+          "reason": "active",
+          "issues": [],
+          "phase": "active",
+          "guarantees": {
+            "crossLayer": true,
+            "sharedSlots": true,
+            "hitCompleteness": "complete"
+          },
+          "objects": [
+            {
+              "id": "rectangle",
+              "phase": "active",
+              "configured": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "effective": {
+                "layerOrder": 0,
+                "pickPriority": 0,
+                "orderIndex": 1
+              },
+              "reasons": []
+            }
+          ],
+          "resources": {
+            "auxiliaryViewers": 1,
+            "captures": 189
+          }
+        },
+        "ids": [
+          "rectangle"
+        ],
+        "radius": 65,
+        "center": [
+          119.99999999999999,
+          29.999999999999993
+        ],
+        "selected": null,
+        "identities": false,
+        "members": [],
+        "remainingMembers": 0
+      },
+      "samples": [
+        {
+          "point": [
+            428,
+            240
+          ],
+          "rgba": [
+            0,
+            255,
+            0,
+            255
+          ],
+          "pick": {
+            "roots": [
+              "rectangle"
+            ],
+            "completeness": "native-limited"
+          },
+          "click": [
+            "rectangle"
+          ],
+          "callbacks": [
+            "rectangle"
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "nativeFallback": {
+    "requested": "native",
+    "effective": "native",
+    "reason": "requested",
+    "issues": [],
+    "phase": "fallback",
+    "guarantees": {
+      "crossLayer": false,
+      "sharedSlots": false,
+      "hitCompleteness": "native-limited"
+    },
+    "objects": [
+      {
+        "id": "ring",
+        "phase": "fallback",
+        "configured": {
+          "layerOrder": 1,
+          "pickPriority": 0,
+          "orderIndex": 0
+        },
+        "reasons": []
+      },
+      {
+        "id": "rectangle",
+        "phase": "fallback",
+        "configured": {
+          "layerOrder": 0,
+          "pickPriority": 0,
+          "orderIndex": 1
+        },
+        "reasons": []
+      },
+      {
+        "id": "icon",
+        "phase": "preparing",
+        "configured": {
+          "layerOrder": 0,
+          "pickPriority": 10,
+          "orderIndex": 2
+        },
+        "effective": {
+          "layerOrder": 0,
+          "pickPriority": 10,
+          "orderIndex": 2
+        },
+        "reasons": []
+      }
+    ],
+    "resources": {
+      "auxiliaryViewers": 1,
+      "captures": 77
+    }
+  },
+  "canvasAfterDestroy": 0
+}

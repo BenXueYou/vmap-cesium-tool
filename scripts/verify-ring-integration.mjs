@@ -78,6 +78,20 @@ try {
   state = await call("order", 0, 20);
   const after = await record("priority-after", state, { ...ringPoint, roots: ["ring", "icon", "rectangle"] });
   assert.deepEqual(before.samples[0].rgba, after.samples[0].rgba);
+  state = await call("order", -1, 20);
+  assert.equal(effective(state), -1);
+  await record("order-lowered", state, { distance: 65, color: "blue", roots: ["icon", "rectangle", "ring"] },
+    { distance: -65, color: "green", roots: ["rectangle", "ring"] });
+  state = await call("order", 1, 0);
+  assert.equal(effective(state), 1);
+  await record("order-raised", state, { ...ringPoint, roots: ["ring", "icon", "rectangle"] },
+    { distance: -65, color: "yellow", roots: ["ring", "rectangle"] });
+  state = await call("mode", "native");
+  assert.equal(state.status.guarantees.hitCompleteness, "native-limited");
+  assert.equal(object(state).effective, undefined);
+  result.nativeFallback = state.status;
+  state = await call("mode", "strict-2d");
+  await record("strict-restored", state, { ...ringPoint, roots: ["ring", "icon", "rectangle"] });
 
   for (const reverse of [true, false]) {
     state = await call("setup", -1, reverse, true, "legacy");
