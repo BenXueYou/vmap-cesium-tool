@@ -55,6 +55,7 @@ export class MarkService {
   private editEnabled = false;
   private editState: EditState | null = null;
   private readonly continuous: boolean;
+  private nextDrawTimer?: number;
   private drawSuspendedOverlayHover: boolean | null = null;
   private drawSuspendedOverlaySelection: boolean | null = null;
 
@@ -106,17 +107,18 @@ export class MarkService {
       this.applyStyle(result.entity, context.type, context.options.color || this.colors[context.type]);
       this.entities.set(String(result.entity.id), result.entity);
       const drawResult = buildMarkDrawResult(result.entity, context.options.outputCoordSystem || 'WGS84');
+      if (this.continuous && context.type !== 'point') {
+        this.nextDrawTimer = window.setTimeout(() => {
+          this.nextDrawTimer = undefined;
+          this.startDrawing(context.type, context.options);
+        }, 0);
+      }
       if (context.options.workAreaKind) {
         options.callbacks?.onWorkAreaDrawEnd?.(drawResult);
       }
       options.callbacks?.onDrawEnd?.(drawResult);
       context.options.onComplete?.(drawResult);
 
-      if (this.continuous && context.type !== 'point') {
-        window.setTimeout(() => {
-          this.startDrawing(context.type, context.options);
-        }, 0);
-      }
     });
   }
 
@@ -136,15 +138,20 @@ export class MarkService {
       minPolylineLength: options.minPolylineLength,
       outputCoordSystem: options.outputCoordSystem,
     };
-    this.callbacks?.onColorChange?.(options.color || this.colors[type], type);
-    if (type === 'polyline') {
-      this.drawService.startDrawingLine(drawOptions);
-    } else if (type === 'polygon') {
-      this.drawService.startDrawingPolygon(drawOptions);
-    } else if (type === 'rectangle') {
-      this.drawService.startDrawingRectangle(drawOptions);
-    } else if (type === 'circle') {
-      this.drawService.startDrawingCircle(drawOptions);
+    try {
+      this.callbacks?.onColorChange?.(options.color || this.colors[type], type);
+      if (type === 'polyline') {
+        this.drawService.startDrawingLine(drawOptions);
+      } else if (type === 'polygon') {
+        this.drawService.startDrawingPolygon(drawOptions);
+      } else if (type === 'rectangle') {
+        this.drawService.startDrawingRectangle(drawOptions);
+      } else if (type === 'circle') {
+        this.drawService.startDrawingCircle(drawOptions);
+      }
+    } catch (error) {
+      this.stopDraw();
+      throw error;
     }
   }
 
@@ -152,35 +159,46 @@ export class MarkService {
     this.stopDraw();
     this.suspendOverlayInteractionsForDraw();
     this.activeDrawContext = { type: 'point', options };
-    this.callbacks?.onDrawStart?.('point');
-    this.pointController.activate({
-      onLeftClick: (position) => {
-        this.pointController.deactivate();
-        const point = cartesianToLngLat(position, options.coordSystem || 'WGS84');
-        const marker = this.overlayService.addMarker({
-          position: [point.longitude, point.latitude, point.height ?? 0],
-          coordSystem: options.coordSystem,
-          color: options.color || this.colors.point,
-          pixelSize: 10,
-        });
-        const entity = marker.getEntity();
-        this.attachMetadata(entity, {
-          type: 'point',
-          controlPoints: [position],
-          color: options.color || this.colors.point,
-          kind: options.workAreaKind,
-        });
-        this.entities.set(String(entity.id), entity);
-        const result = buildMarkDrawResult(entity, options.outputCoordSystem || 'WGS84');
-        this.activeDrawContext = null;
-        this.resumeOverlayInteractionsAfterDraw();
-        this.callbacks?.onDrawEnd?.(result);
-        options.onComplete?.(result);
-      },
-      onRightClick: () => undefined,
-      onMouseMove: () => undefined,
-      onDoubleClick: () => undefined,
-    });
+    try {
+      this.callbacks?.onDrawStart?.('point');
+      this.pointController.activate({
+        onLeftClick: position => this.finishPoint(position, options),
+        onRightClick: () => undefined,
+        onMouseMove: () => undefined,
+        onDoubleClick: () => undefined,
+      });
+    } catch (error) {
+      this.stopDraw();
+      throw error;
+    }
+  }
+
+  private finishPoint(position: Cesium.Cartesian3, options: MarkDrawOptions): void {
+    let result: MarkDrawResult | null;
+    try {
+      this.pointController.deactivate();
+      const point = cartesianToLngLat(position, options.coordSystem || 'WGS84');
+      const marker = this.overlayService.addMarker({
+        position: [point.longitude, point.latitude, point.height ?? 0],
+        coordSystem: options.coordSystem,
+        color: options.color || this.colors.point,
+        pixelSize: 10,
+      });
+      const entity = marker.getEntity();
+      this.attachMetadata(entity, {
+        type: 'point',
+        controlPoints: [position],
+        color: options.color || this.colors.point,
+        kind: options.workAreaKind,
+      });
+      this.entities.set(String(entity.id), entity);
+      result = buildMarkDrawResult(entity, options.outputCoordSystem || 'WGS84');
+    } finally {
+      this.activeDrawContext = null;
+      this.resumeOverlayInteractionsAfterDraw();
+    }
+    this.callbacks?.onDrawEnd?.(result);
+    options.onComplete?.(result);
   }
 
   drawPolyline(options?: MarkDrawOptions): void { this.startDrawing('polyline', options); }
@@ -193,10 +211,17 @@ export class MarkService {
   }
 
   stopDraw(): void {
-    this.pointController.deactivate();
-    this.drawService.cancelDrawing();
-    this.activeDrawContext = null;
-    this.resumeOverlayInteractionsAfterDraw();
+    if (this.nextDrawTimer !== undefined) {
+      window.clearTimeout(this.nextDrawTimer);
+      this.nextDrawTimer = undefined;
+    }
+    try {
+      this.pointController.deactivate();
+      this.drawService.cancelDrawing();
+    } finally {
+      this.activeDrawContext = null;
+      this.resumeOverlayInteractionsAfterDraw();
+    }
   }
 
   cancelDrawing(): void {

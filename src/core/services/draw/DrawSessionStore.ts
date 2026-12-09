@@ -61,17 +61,6 @@ export class DrawSessionStore {
   }
 
   /**
-   * 重置临时数据
-   * 清空临时位置、临时实体、提示实体和预览位置
-   */
-  resetTemp(): void {
-    this.state.tempPositions = [];
-    this.state.tempEntities = [];
-    this.state.hintEntity = null;
-    this.state.currentPreviewPosition = null;
-  }
-
-  /**
    * 设置预览位置
    * @param position 预览位置坐标，可为null
    */

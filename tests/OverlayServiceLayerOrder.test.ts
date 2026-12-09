@@ -3,6 +3,8 @@ import * as Cesium from "cesium";
 import { OverlayService } from "../src/core/services/overlay/OverlayService";
 import { layerSlot } from "../src/core/services/overlay/ordering/LayerOrder";
 import { createOverlayOrdering } from "../src/core/services/overlay/ordering/OverlayOrdering";
+import { DrawService } from "../src/core/services/draw/DrawService";
+import { MarkService } from "../src/core/services/mark/MarkService";
 
 const clicks = vi.hoisted(() => new Set<(event: { position: Cesium.Cartesian2 }) => void>());
 vi.mock("cesium", async original => ({
@@ -24,7 +26,7 @@ function sharedViewer() {
     entities, isDestroyed: () => false,
     clock: { currentTime: Cesium.JulianDate.now() },
     scene: {
-      canvas: {}, primitives: new Cesium.PrimitiveCollection(),
+      canvas: { style: {} }, primitives: new Cesium.PrimitiveCollection(),
       mode: Cesium.SceneMode.SCENE3D,
       preRender: new Cesium.Event(), postRender: new Cesium.Event(),
       morphStart: new Cesium.Event(), morphComplete: new Cesium.Event(),
@@ -45,6 +47,110 @@ function fixture(legacyOrdering = false, viewer = sharedViewer()) {
 afterEach(() => services.splice(0).forEach(service => service.destroy()));
 
 describe("OverlayService logical layer contract", () => {
+  it.each(["service", "instance", "collection"])("ends editing when its target is removed through %s", path => {
+    const viewer = sharedViewer();
+    const owner = fixture(false, viewer);
+    const other = fixture(false, viewer);
+    const target = owner.addMarker({ id: "edit", position: [120, 30], layerOrder: 1 });
+    const remaining = other.addMarker({ id: "other", position: [120, 30], layerOrder: 0, selectable: true });
+    const status = other.getOrdering()!;
+    const end = vi.fn();
+    expect(owner.startOverlayEdit("edit", { onEnd: end })).toBe(true);
+    expect(status.getStatus().reason).toBe("suspended");
+    if (path === "service") owner.removeOverlay("edit");
+    else if (path === "instance") target.remove();
+    else viewer.entities.remove(target.getEntity());
+
+    expect(end).toHaveBeenCalledExactlyOnceWith(target.getEntity());
+    expect(viewer.entities.values).toEqual([remaining.getEntity()]);
+    expect(status.getStatus().reason).toBe("scene-mode");
+    expect(other.pickOverlays(new Cesium.Cartesian2()).candidates.map(entry => entry.root)).toEqual([remaining.getEntity()]);
+  });
+
+  it("releases partial edit preparation while preserving another owner's pause", () => {
+    const viewer = sharedViewer();
+    const owner = fixture(false, viewer);
+    const other = fixture(false, viewer);
+    const target = owner.addRectangle({ id: "edit", layerOrder: 1,
+      coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31) });
+    other.addMarker({ id: "other", position: [120, 30], layerOrder: 0 });
+    const status = other.getOrdering()!;
+    const release = status.suspend();
+    const listeners = viewer.entities.collectionChanged.numberOfListeners;
+    const add = viewer.entities.add.bind(viewer.entities);
+    vi.spyOn(viewer.entities, "add")
+      .mockImplementationOnce(add)
+      .mockImplementationOnce(() => { throw new Error("handle preparation failed"); });
+    const end = vi.fn();
+    expect(() => owner.startOverlayEdit("edit", { onEnd: end })).toThrow("handle preparation failed");
+    expect(end).not.toHaveBeenCalled();
+    expect(viewer.entities.values.some(entity => entity.id.includes("__edit_handle_"))).toBe(false);
+    expect(viewer.entities.collectionChanged.numberOfListeners).toBe(listeners);
+    expect(owner.getOverlayEditModeEnabled()).toBe(false);
+    expect(status.getStatus().reason).toBe("suspended");
+    release();
+    expect(status.getStatus().reason).toBe("scene-mode");
+    expect(owner.startOverlayEdit("edit")).toBe(true);
+    expect(owner.stopOverlayEdit()).toBe(target.getEntity());
+  });
+
+  it("publishes native fallback at morph start before Cesium updates scene.mode", () => {
+    const viewer = sharedViewer();
+    const service = fixture(false, viewer);
+    service.addMarker({ id: "point", position: [120, 30], layerOrder: 0 });
+    const view = service.getOrdering()!;
+    const reasons: string[] = [];
+    viewer.scene.mode = Cesium.SceneMode.SCENE2D;
+    view.onStatusChange(status => reasons.push(status.reason));
+    viewer.scene.morphStart.raiseEvent();
+    expect(view.getStatus()).toMatchObject({ reason: "scene-mode", phase: "fallback", effective: "native",
+      guarantees: { crossLayer: false, sharedSlots: false, hitCompleteness: "native-limited" } });
+    expect(reasons).toEqual(["preparing", "scene-mode"]);
+    viewer.scene.mode = Cesium.SceneMode.SCENE3D;
+    viewer.scene.morphComplete.raiseEvent();
+    expect(view.getStatus().reason).toBe("scene-mode");
+    viewer.scene.morphStart.raiseEvent();
+    viewer.scene.mode = Cesium.SceneMode.SCENE2D;
+    viewer.scene.morphComplete.raiseEvent();
+    expect(reasons).toEqual(["preparing", "scene-mode", "preparing"]);
+  });
+
+  it("releases the draw pause if the draw-start callback rejects preparation", () => {
+    const viewer = sharedViewer();
+    const service = fixture(false, viewer);
+    service.addMarker({ id: "point", position: [120, 30], layerOrder: 0 });
+    const draw = new DrawService(viewer);
+    try {
+      draw.onDrawStart(() => { throw new Error("draw preparation failed"); });
+      expect(() => draw.startDrawingLine()).toThrow("draw preparation failed");
+      expect(service.getOrdering()!.getStatus().reason).toBe("scene-mode");
+      expect(draw.isDrawingMode()).toBe(false);
+      draw.onDrawStart(() => {});
+      draw.startDrawingLine();
+      expect(service.getOrdering()!.getStatus().reason).toBe("suspended");
+      draw.cancelDrawing();
+      expect(service.getOrdering()!.getStatus().reason).toBe("scene-mode");
+    } finally {
+      draw.destroy();
+    }
+  });
+
+  it.each(["point", "polyline"] as const)("releases the mark draw pause after %s startup fails", kind => {
+    const viewer = sharedViewer();
+    const service = fixture(false, viewer);
+    service.addMarker({ id: "point", position: [120, 30], layerOrder: 0 });
+    const reject = () => { throw new Error("mark preparation failed"); };
+    const mark = new MarkService(viewer, { showToolbar: false, callbacks: {
+      onDrawStart: reject, onColorChange: reject,
+    } }, undefined, service);
+    try {
+      expect(() => mark.startDrawing(kind)).toThrow("mark preparation failed");
+      expect(service.getOrdering()!.getStatus().reason).toBe("scene-mode");
+    } finally {
+      mark.destroy();
+    }
+  });
+
   it("dispatches one shared winner across a layered service and an old-only service", () => {
     const viewer = sharedViewer();
     const first = fixture(false, viewer);

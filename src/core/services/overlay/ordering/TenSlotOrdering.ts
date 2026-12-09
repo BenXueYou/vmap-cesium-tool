@@ -59,6 +59,7 @@ class TenSlotOrdering {
   private lastStatus = "";
   private runtimeFailure?: string;
   private committing = false;
+  private morphing = false;
   private ready?: { revision: number; prepared: Map<RecordEntry, LayerRaster[]>; replacements: Map<Cesium.Entity, HTMLCanvasElement>;
     points: Map<RecordEntry, NonNullable<RecordEntry["pointSnapshot"]>>;
     svgs: Map<RecordEntry, NonNullable<RecordEntry["svgSnapshot"]>>;
@@ -86,7 +87,19 @@ class TenSlotOrdering {
       }),
       viewer.scene.preRender.addEventListener(() => this.beforeFrame()),
       viewer.scene.postRender.addEventListener(() => { this.mask.restore(); this.afterFrame(); }),
-      viewer.scene.morphStart.addEventListener(() => { this.mask.restore(); this.hide(); }),
+      viewer.scene.morphStart.addEventListener(() => {
+        // Cesium emits morphStart before assigning SCENE_MODE.MORPHING.
+        this.morphing = true;
+        this.revision++;
+        this.mask.restore();
+        this.hide();
+        this.notify();
+      }),
+      viewer.scene.morphComplete.addEventListener(() => {
+        this.morphing = false;
+        this.notify();
+        this.request();
+      }),
     ];
   }
 
@@ -167,6 +180,17 @@ class TenSlotOrdering {
         this.runtimeFailure = `draw-failed:${String(error)}`;
       }
     }
+  }
+
+  /** Geometry applied by the native edit kernel is already committed to the source. */
+  commitNativeEdit(root: Cesium.Entity): void {
+    const record = this.records.get(root);
+    if (!record) return;
+    record.pointSnapshot = undefined;
+    record.restorePolyline = undefined;
+    record.restoreComposite = undefined;
+    this.invalidate(record);
+    this.discardRecordRasters(record);
   }
 
   private releaseRenderer(): void {
@@ -315,9 +339,13 @@ class TenSlotOrdering {
     return ["type-not-integrated"];
   }
 
+  private isScene2D(): boolean {
+    return !this.morphing && this.viewer.scene.mode === Cesium.SceneMode.SCENE2D;
+  }
+
   private canRender(): boolean {
     return this.mode === "strict-2d" && !this.pause.paused
-      && this.viewer.scene.mode === Cesium.SceneMode.SCENE2D
+      && this.isScene2D()
       && !this.viewer.dataSourceDisplay?.defaultDataSource.clustering.enabled
       && (!this.viewer.terrainProvider || this.viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider);
   }
@@ -366,7 +394,7 @@ class TenSlotOrdering {
       && objects.every(object => object.phase === "active");
     const reason = this.pause.paused ? "suspended"
       : this.mode === "native" ? "requested"
-        : this.viewer.scene.mode !== Cesium.SceneMode.SCENE2D ? "scene-mode"
+        : !this.isScene2D() ? "scene-mode"
           : unsupported ? "unsupported" : active ? "active" : "preparing";
     return {
       requested: this.mode, effective: active ? "strict-2d" : "native", reason,

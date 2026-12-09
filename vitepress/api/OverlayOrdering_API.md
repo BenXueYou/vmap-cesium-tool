@@ -288,10 +288,25 @@ native期间不能新建此事务，也不提供通用原生atlas ready通知。
 ordering.setMode("strict-2d");
 const offStatus = ordering.onStatusChange((status) => {
   // requested/effective: native | strict-2d
-  // reason: requested | active | scene-mode | unsupported | suspended
+  // reason: requested | active | scene-mode | unsupported | suspended | preparing
   // issues: string[]
 });
 ```
+
+### 编辑、绘制与场景切换
+
+在 `OverlayService` 上开始编辑或通过 Draw、Mark 开始绘制时，共享 Viewer 的排序暂停。状态为
+`suspended`，源覆盖物、绘制预览和编辑句柄交给 Cesium 原生显示与交互。此时排序候选为空，
+`guarantees` 中的跨层与共享槽位保证均为 false，命中完整性为 `native-limited`。
+直到该 Viewer 的最后一个暂停令牌释放，排序才可恢复。
+
+编辑中的几何变化仍即时生效并触发现有 `change` 回调。`stopOverlayEdit()`、双击或关闭编辑模式
+结束会话，并按原有语义触发 `end`，保留已经应用的几何变化。恢复期间，发生几何变化的对象
+使用当前源几何完成准备，并同步提交像素和根拾取。若重新捕获失败，源几何继续以原生方式显示。
+
+开始维度切换时即发布 `scene-mode` 回退，三维期间延续该状态。回到二维后可先观察到
+`preparing`，在渲染准备完成后，`active` 表示跨层、共享槽位和完整命中保证恢复。
+维度切换期间若仍有编辑或绘制会话持有暂停令牌，状态优先显示 `suspended`。
 
 unsupported:error 在登记/切换/不兼容的顺序更新时抛 OverlayOrderingCapabilityError；
 运行时属性改变、异步纹理或渲染错误通过状态报告、整场回退，不在渲染回调抛异常。

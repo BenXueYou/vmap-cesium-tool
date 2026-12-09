@@ -53,11 +53,12 @@ describe('OverlayService rectangle edit', () => {
     const service = createService(root, overlay);
     const kind = service.detectEditableKind(root);
     const controlPoints = service.resolveEditableControlPoints(root, kind);
-    const handles = service.createEditHandles({
+    const handles: Cesium.Entity[] = [];
+    service.createEditHandles({
       kind,
       entity: root,
       controlPoints,
-      handles: [],
+      handles,
       handler: {} as Cesium.ScreenSpaceEventHandler,
       activeHandleIndex: null,
       radiusMeters: undefined,

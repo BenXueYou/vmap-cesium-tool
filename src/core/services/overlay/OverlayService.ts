@@ -200,6 +200,9 @@ interface OverlayEditState {
   cameraState: OverlayEditCameraState | null;
   previousCursor: string;
   options: OverlayEditOptions;
+  removeTargetListener?: () => void;
+  releaseOrdering?: () => void;
+  geometryChanged?: boolean;
 }
 
 const OVERLAY_EDIT_HANDLE_META_KEY = '__vmapOverlayEditHandleMeta';
@@ -313,7 +316,6 @@ export class OverlayService {
   private readonly layerDetachers = new Map<string, () => void>();
   private readonly layerClickListeners = new Set<(event: OrderedOverlayClick) => void>();
   private readonly orderedDetachers = new Map<string, () => void>();
-  private releaseOrderingEdit?: () => void;
   private releaseOrderingDraw?: () => void;
   private readonly picking: ResolvedOverlayPickingOptions;
   private readonly pickGovernor: PickGovernor;
@@ -532,6 +534,9 @@ export class OverlayService {
     }
     this.overlays.delete(id);
     this.creationOrderById.delete(id);
+    if (overlay && this.overlayEditState?.entity === overlay.getEntity()) {
+      this.stopOverlayEdit();
+    }
   }
 
   /**
@@ -929,6 +934,9 @@ export class OverlayService {
     overlay.remove();
     this.overlays.delete(id);
     this.creationOrderById.delete(id);
+    if (this.overlayEditState?.entity === overlay.getEntity()) {
+      this.stopOverlayEdit();
+    }
     return true;
   }
 
@@ -1088,7 +1096,6 @@ export class OverlayService {
 
     this.stopOverlayEdit();
     this.clearPolygonNoIntersectionHint();
-    this.overlayEditEnabled = true;
     const mergedEditOptions = mergeOverlayEditOptions(this.overlayEditOptions, overlayEditOptions || {});
 
     const controlPoints = this.resolveEditableControlPoints(target, kind);
@@ -1097,13 +1104,11 @@ export class OverlayService {
       return false;
     }
 
-    const handler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
-    this.releaseOrderingEdit = this.suspendOrdering();
     const state: OverlayEditState = {
       entity: target,
       kind,
       handles: [],
-      handler,
+      handler: new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas),
       activeHandleIndex: null,
       controlPoints: controlPoints.map((point) => point.clone()),
       radiusMeters: kind === 'circle' ? this.resolveCircleRadius(target, controlPoints) : undefined,
@@ -1117,13 +1122,34 @@ export class OverlayService {
       options: mergedEditOptions,
     };
 
-    state.handles = this.createEditHandles(state);
+    this.overlayEditEnabled = true;
     this.overlayEditState = state;
-    this.activateSelectionForOverlayEdit(target);
+    const releaseOrdering = this.suspendOrdering();
+    if (this.overlayEditState !== state) {
+      releaseOrdering();
+      return false;
+    }
+    state.releaseOrdering = releaseOrdering;
+    const { handler } = state;
+    try {
+      state.removeTargetListener = this.viewer.entities.collectionChanged?.addEventListener((_collection, _added, removed) => {
+        if (removed.includes(target)) {
+          this.clearSelectionForOverlay(String(target.id), 'removed');
+          if (this.overlayEditState === state) {
+            try { this.stopOverlayEdit(); }
+            catch (error) { console.warn('[OverlayService] edit end after target removal failed:', error); }
+          }
+        }
+      });
+      this.createEditHandles(state);
+    } catch (error) {
+      this.disposeOverlayEdit(state);
+      this.resumeHoverAfterInteractionPause();
+      throw error;
+    }
 
     handler.setInputAction((click: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
-      const picked = this.viewer.scene.pick(click.position);
-      const pickedEntity = this.resolvePickedEditHandle(picked);
+      const pickedEntity = this.pickEditHandle(click.position);
       if (!pickedEntity) {
         return;
       }
@@ -1205,8 +1231,7 @@ export class OverlayService {
         return;
       }
 
-      const picked = this.viewer.scene.pick(click.position);
-      const pickedEntity = this.resolvePickedEditHandle(picked);
+      const pickedEntity = this.pickEditHandle(click.position);
       const meta = this.getEditHandleMeta(pickedEntity);
       if (meta?.role !== 'vertex' || typeof meta.index !== 'number') {
         return;
@@ -1229,7 +1254,8 @@ export class OverlayService {
       this.stopOverlayEdit();
     }, Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
 
-    return true;
+    this.activateSelectionForOverlayEdit(target);
+    return this.overlayEditState === state;
   }
 
   stopOverlayEdit(): Entity | null {
@@ -1240,20 +1266,29 @@ export class OverlayService {
 
     const entity = state.entity;
     const editOptions = state.options;
-    this.releaseEditDrag(state);
-    state.handles.forEach((handle) => {
-      this.viewer.entities.remove(handle);
-    });
-    state.handler.destroy();
-    this.overlayEditState = null;
-    this.releaseOrderingEdit?.();
-    this.releaseOrderingEdit = undefined;
-    this.overlayEditEnabled = false;
-    this.clearPolygonNoIntersectionHint();
+    this.disposeOverlayEdit(state);
     this.emitOverlayEditEnd(entity, editOptions);
     this.resumeHoverAfterInteractionPause();
     this.viewer.scene.requestRender();
     return entity;
+  }
+
+  private disposeOverlayEdit(state: OverlayEditState): void {
+    this.overlayEditState = null;
+    this.overlayEditEnabled = false;
+    state.removeTargetListener?.();
+    try {
+      this.releaseEditDrag(state);
+      state.handler.destroy();
+      state.handles.forEach(handle => this.viewer.entities.remove(handle));
+      this.clearPolygonNoIntersectionHint();
+    } finally {
+      try {
+        if (state.geometryChanged) findTenSlotOrdering(this.viewer)?.commitNativeEdit(state.entity);
+      } finally {
+        state.releaseOrdering?.();
+      }
+    }
   }
 
   private resolveSelectionEntity(entityOrId: OverlayEntity | Entity | string): OverlayEntity | null {
@@ -1492,7 +1527,7 @@ export class OverlayService {
     return [];
   }
 
-  private createEditHandles(state: OverlayEditState): Entity[] {
+  private createEditHandles(state: OverlayEditState): void {
     if (state.kind === 'polyline') {
       return this.createLinearEditHandles(state, false);
     }
@@ -1509,28 +1544,23 @@ export class OverlayService {
       return this.createCircleEditHandles(state);
     }
 
-    const handles: Entity[] = [];
-
     state.controlPoints.forEach((position, index) => {
       const role = this.resolveHandleRole(state.kind, index);
       const style = this.resolveHandleStyle(role, state.options);
       if (!style) {
         return;
       }
-      handles.push(this.createEditHandleEntity(state, `${role}_${index}`, position, style, { role, index }));
+      this.createEditHandleEntity(state, `${role}_${index}`, position, style, { role, index });
     });
-
-    return handles;
   }
 
-  private createRectangleEditHandles(state: OverlayEditState): Entity[] {
+  private createRectangleEditHandles(state: OverlayEditState): void {
     const vertexStyle = this.resolveHandleStyle('vertex', state.options);
     const moveStyle = this.resolveHandleStyle('move', state.options);
-    const handles: Entity[] = [];
 
     if (vertexStyle) {
       state.controlPoints.forEach((position, index) => {
-        handles.push(this.createEditHandleEntity(state, `vertex_${index}`, position, vertexStyle, { role: 'vertex', index }));
+        this.createEditHandleEntity(state, `vertex_${index}`, position, vertexStyle, { role: 'vertex', index });
       });
     }
 
@@ -1538,44 +1568,38 @@ export class OverlayService {
       const rect = this.positionsToRectangle(state.controlPoints);
       if (rect) {
         const center = this.rectangleCenterPosition(rect, this.getRectangleHeight(state.entity));
-        handles.push(this.createEditHandleEntity(state, 'move', center, moveStyle, { role: 'move' }));
+        this.createEditHandleEntity(state, 'move', center, moveStyle, { role: 'move' });
       }
     }
-
-    return handles;
   }
 
-  private createCircleEditHandles(state: OverlayEditState): Entity[] {
+  private createCircleEditHandles(state: OverlayEditState): void {
     const centerStyle = this.resolveHandleStyle('center', state.options);
     const radiusStyle = this.resolveHandleStyle('radius', state.options);
-    const handles: Entity[] = [];
 
     const center = state.controlPoints[0];
     const radiusHandle = state.controlPoints[1];
     if (centerStyle && center) {
-      handles.push(this.createEditHandleEntity(state, 'center', center, centerStyle, { role: 'center', index: 0 }));
+      this.createEditHandleEntity(state, 'center', center, centerStyle, { role: 'center', index: 0 });
     }
     if (radiusStyle && radiusHandle) {
-      handles.push(this.createEditHandleEntity(state, 'radius', radiusHandle, radiusStyle, { role: 'radius', index: 1 }));
+      this.createEditHandleEntity(state, 'radius', radiusHandle, radiusStyle, { role: 'radius', index: 1 });
     }
-
-    return handles;
   }
 
-  private createLinearEditHandles(state: OverlayEditState, closed: boolean): Entity[] {
-    const handles: Entity[] = [];
+  private createLinearEditHandles(state: OverlayEditState, closed: boolean): void {
     const vertexStyle = this.resolveHandleStyle('vertex', state.options);
     const midStyle = this.resolveHandleStyle('mid', state.options);
     const rotateStyle = !closed ? this.resolveHandleStyle('rotate', state.options) : null;
     const scaleStyle = !closed ? this.resolveHandleStyle('scale', state.options) : null;
 
     if (!vertexStyle && !midStyle && !rotateStyle && !scaleStyle) {
-      return handles;
+      return;
     }
 
     if (vertexStyle) {
       state.controlPoints.forEach((position, index) => {
-        handles.push(this.createEditHandleEntity(state, `vertex_${index}`, position, vertexStyle, { role: 'vertex', index }));
+        this.createEditHandleEntity(state, `vertex_${index}`, position, vertexStyle, { role: 'vertex', index });
       });
     }
 
@@ -1584,13 +1608,13 @@ export class OverlayService {
         const center = this.computePolylineCenterCartesian(state.controlPoints);
         const handleRadius = this.computePolylineHandleRadius(state.controlPoints, center);
         if (rotateStyle) {
-          handles.push(this.createEditHandleEntity(state, 'rotate', this.offsetByMeters(center, handleRadius, 0), rotateStyle, { role: 'rotate' }));
+          this.createEditHandleEntity(state, 'rotate', this.offsetByMeters(center, handleRadius, 0), rotateStyle, { role: 'rotate' });
         }
         if (scaleStyle) {
-          handles.push(this.createEditHandleEntity(state, 'scale', this.offsetByMeters(center, handleRadius, 90), scaleStyle, { role: 'scale' }));
+          this.createEditHandleEntity(state, 'scale', this.offsetByMeters(center, handleRadius, 90), scaleStyle, { role: 'scale' });
         }
       }
-      return handles;
+      return;
     }
 
     const edgeCount = closed
@@ -1605,21 +1629,19 @@ export class OverlayService {
         state.controlPoints[nextIndex],
         new Cesium.Cartesian3(),
       );
-      handles.push(this.createEditHandleEntity(state, `mid_${index}`, midpoint, midStyle, { role: 'mid', index }));
+      this.createEditHandleEntity(state, `mid_${index}`, midpoint, midStyle, { role: 'mid', index });
     }
 
     if (!closed) {
       const center = this.computePolylineCenterCartesian(state.controlPoints);
       const handleRadius = this.computePolylineHandleRadius(state.controlPoints, center);
       if (rotateStyle) {
-        handles.push(this.createEditHandleEntity(state, 'rotate', this.offsetByMeters(center, handleRadius, 0), rotateStyle, { role: 'rotate' }));
+        this.createEditHandleEntity(state, 'rotate', this.offsetByMeters(center, handleRadius, 0), rotateStyle, { role: 'rotate' });
       }
       if (scaleStyle) {
-        handles.push(this.createEditHandleEntity(state, 'scale', this.offsetByMeters(center, handleRadius, 90), scaleStyle, { role: 'scale' }));
+        this.createEditHandleEntity(state, 'scale', this.offsetByMeters(center, handleRadius, 90), scaleStyle, { role: 'scale' });
       }
     }
-
-    return handles;
   }
 
   private createEditHandleEntity(
@@ -1628,7 +1650,7 @@ export class OverlayService {
     position: Cesium.Cartesian3,
     style: OverlayEditHandleStyle,
     meta: OverlayEditHandleMeta,
-  ): Entity {
+  ): void {
     const handle = this.viewer.entities.add({
       id: `${String(state.entity.id)}__edit_handle_${suffix}`,
       position: new Cesium.ConstantPositionProperty(position.clone()),
@@ -1642,7 +1664,7 @@ export class OverlayService {
     });
 
     (handle as any)[OVERLAY_EDIT_HANDLE_META_KEY] = meta;
-    return handle;
+    state.handles.push(handle);
   }
 
   private resolveHandleStyle(role: OverlayEditHandleRole, options: OverlayEditOptions): OverlayEditHandleStyle | null {
@@ -1770,7 +1792,8 @@ export class OverlayService {
     state.handles.forEach((handle) => {
       this.viewer.entities.remove(handle);
     });
-    state.handles = this.createEditHandles(state);
+    state.handles = [];
+    this.createEditHandles(state);
   }
 
   private resolveEditHandlePosition(
@@ -1819,6 +1842,17 @@ export class OverlayService {
     }
 
     return fallback;
+  }
+
+  private pickEditHandle(position: Cesium.Cartesian2): Entity | null {
+    const first = this.resolvePickedEditHandle(this.viewer.scene.pick(position));
+    if (first) return first;
+    // With ordering paused Cesium may return a source marker before its colocated handle.
+    for (const picked of this.safeDrillPick(position)) {
+      const handle = this.resolvePickedEditHandle(picked);
+      if (handle) return handle;
+    }
+    return null;
   }
 
   private resolvePickedEditHandle(pickedObject: any): Entity | null {
@@ -2055,6 +2089,7 @@ export class OverlayService {
   }
 
   private emitOverlayEditChange(state: OverlayEditState): void {
+    state.geometryChanged = true;
     this.options.onOverlayEditChange?.(state.entity);
     state.options.onOverlayEditChange?.(state.entity);
     state.options.onChange?.(state.entity);
@@ -3684,15 +3719,11 @@ export class OverlayService {
       OverlayService.viewerInteractions.delete(this.viewer);
     }
     if (this.overlayEditState) {
-      const state = this.overlayEditState;
-      this.releaseEditDrag(state);
-      state.handles.forEach((handle) => { this.viewer.entities.remove(handle); });
-      state.handler.destroy();
-      this.overlayEditState = null;
+      this.disposeOverlayEdit(this.overlayEditState);
     }
-    this.releaseOrderingEdit?.();
+    this.overlayEditEnabled = false;
+    this.drawInteractionActive = false;
     this.releaseOrderingDraw?.();
-    this.releaseOrderingEdit = undefined;
     this.releaseOrderingDraw = undefined;
     this.layerView?.destroy();
     this.ordering?.destroy();

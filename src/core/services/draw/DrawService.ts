@@ -122,10 +122,6 @@ export class DrawService {
       this.endDrawing();
     }
 
-    this.resetCurrentSession();
-    this.releaseOrdering = suspendOverlayOrdering(this.viewer);
-    this.store.start(mode, options);
-
     // 解析测量主题
     const theme = resolveMeasurementTheme(options);
     const hintStyle = resolveLabelStyle(theme, 'hintBubble');
@@ -193,7 +189,7 @@ export class DrawService {
       return positions.length >= 2 && hasEffectiveRectangleEndpoint(positions[0], positions[1]);
     };
 
-    this.interactionController.activate({
+    const handlers: Parameters<DrawInteractionController['activate']>[0] = {
       onLeftClick: (position) => {
         if (!this.store.isDrawing()) {
           return;
@@ -334,9 +330,22 @@ export class DrawService {
 
         this.finishDrawing();
       },
-    });
+    };
 
-    this.callbacks.onDrawStart?.();
+    this.store.start(mode, options);
+    const release = suspendOverlayOrdering(this.viewer);
+    if (!this.store.isDrawing() || this.releaseOrdering) {
+      release();
+      return;
+    }
+    this.releaseOrdering = release;
+    try {
+      this.interactionController.activate(handlers);
+      this.callbacks.onDrawStart?.();
+    } catch (error) {
+      if (this.releaseOrdering === release) this.endDrawing();
+      throw error;
+    }
   }
 
   startDrawingLine(options: DrawOptions = {}): void {
@@ -356,15 +365,20 @@ export class DrawService {
   }
 
   endDrawing(): void {
-    this.interactionController.deactivate();
-    this.resetCurrentSession();
-    this.store.stop();
+    const release = this.releaseOrdering;
+    this.releaseOrdering = undefined;
+    try {
+      this.interactionController.deactivate();
+      this.store.getTempEntities().forEach(entity => this.viewer.entities.remove(entity));
+      this.hintController.remove(this.store.getHintEntity());
+    } finally {
+      this.store.stop();
+      release?.();
+    }
   }
 
   cancelDrawing(): void {
-    this.interactionController.deactivate();
-    this.resetCurrentSession();
-    this.store.stop();
+    this.endDrawing();
   }
 
   getFinishedEntities(): Entity[] {
@@ -502,14 +516,6 @@ export class DrawService {
       ...this.entityFactory.createPreview(mode, basePositions, validPreviewPoint, theme),
     ];
     this.store.replaceTempEntities(entities);
-  }
-
-  private resetCurrentSession(): void {
-    this.releaseOrdering?.();
-    this.releaseOrdering = undefined;
-    this.store.getTempEntities().forEach((entity) => this.viewer.entities.remove(entity));
-    this.store.setHintEntity(this.hintController.remove(this.store.getHintEntity()));
-    this.store.resetTemp();
   }
 
   private emitDrawEnd(result: DrawResult | null): void {
