@@ -660,6 +660,28 @@ describe("OverlayService logical layer contract", () => {
       const roots = service.pickOverlays(new Cesium.Cartesian2()).candidates.map(value => value.root);
       expect(roots.includes(circle.getEntity())).toBe(roots.includes(old.getEntity()));
     });
+  it.each(["circle", "rectangle"] as const)("releases the %s fill when the root is removed during a thickness change", kind => {
+    const service = fixture();
+    const overlay = kind === "circle"
+      ? service.addCircle({ id: kind, position: [120, 30], radius: 100, renderMode: "entity", outline: false, layerOrder: 0 })
+      : service.addRectangle({ id: kind, coordinates: Cesium.Rectangle.fromDegrees(120, 30, 121, 31), outline: false, layerOrder: 0 });
+    const root = overlay.getEntity();
+    const collection = root.entityCollection!;
+    let fill: Cesium.Entity | undefined;
+    const stop = collection.collectionChanged.addEventListener((_collection, added) => {
+      if (fill || !added.length) return;
+      fill = added[0];
+      collection.remove(root);
+    });
+    try {
+      expect(() => overlay.update({ outline: true, outlineWidth: 8 })).toThrow(/source was removed/);
+      expect(fill).toBeDefined();
+      expect(collection.contains(fill!)).toBe(false);
+      expect(service.getOverlay(kind)).toBeUndefined();
+    } finally {
+      stop();
+    }
+  });
   it("reports unsupported Circle material and source removal", () => {
     const service = fixture();
     const circle = service.addCircle({ position: [120, 30], radius: 100, renderMode: "entity", layerOrder: 0,

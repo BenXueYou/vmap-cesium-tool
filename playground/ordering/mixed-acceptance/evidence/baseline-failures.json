@@ -1,0 +1,114 @@
+[
+  {
+    "baseline": "19615b6",
+    "case": "Polygon GroundPrimitive, negative layer",
+    "point": [
+      320,
+      240
+    ],
+    "browser": "158.0.8127.89",
+    "expectedRoots": [
+      "rectangle",
+      "polygon"
+    ],
+    "observedRoots": [
+      "rectangle"
+    ],
+    "reportedPhase": "active",
+    "repair": "wait for the auxiliary globe and primitive before capture",
+    "evidence": "rechecks/polygon-primitive-parity.json"
+  },
+  {
+    "baseline": "19615b6",
+    "case": "Circle GroundPrimitive, negative layer",
+    "point": [
+      376,
+      240
+    ],
+    "rgba": [
+      0,
+      0,
+      255,
+      255
+    ],
+    "browser": "158.0.8127.89",
+    "expectedRoots": [
+      "icon",
+      "rectangle",
+      "circle"
+    ],
+    "observedRoots": [
+      "icon",
+      "rectangle"
+    ],
+    "reportedPhase": "active",
+    "repair": "wait for the auxiliary globe and primitive before capture",
+    "evidence": "rechecks/circle-primitive-parity.json"
+  },
+  {
+    "baseline": "19615b6",
+    "case": "Remove InfoWindow source Entity externally",
+    "point": [
+      320,
+      217
+    ],
+    "observedRgba": [
+      255,
+      0,
+      255,
+      255
+    ],
+    "expectedRgba": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "repair": "release window DOM, listeners and service registration on source removal",
+    "evidence": "mixed.json"
+  },
+  {
+    "baseline": "19615b6",
+    "case": "Ring inner line after click with selectionHighlight=false on its root",
+    "point": [
+      320,
+      240
+    ],
+    "observedRgba": [
+      0,
+      218,
+      255,
+      255
+    ],
+    "expectedRgba": [
+      0,
+      0,
+      255,
+      255
+    ],
+    "repair": "copy the ordered root highlight configuration to the inner line",
+    "evidence": "mixed.json"
+  },
+  {
+    "baseline": "19615b6",
+    "case": "Remove thick Rectangle and Circle roots externally",
+    "point": [
+      320,
+      240
+    ],
+    "observedRgba": [
+      182,
+      0,
+      0,
+      255
+    ],
+    "expectedRgba": [
+      32,
+      48,
+      64,
+      255
+    ],
+    "repair": "release the attached fill with the root",
+    "evidence": "mixed.json"
+  }
+]

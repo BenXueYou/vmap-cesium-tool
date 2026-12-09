@@ -56,7 +56,6 @@ export class InfoWindow extends BaseOverlay {
   private isCameraMoving = false;
   private cameraMoveStartListener?: Cesium.Event.RemoveCallback;
   private cameraMoveEndListener?: Cesium.Event.RemoveCallback;
-  private sourceRemovalListener?: Cesium.Event.RemoveCallback;
 
   constructor(viewer: Viewer, options: InfoWindowOptions, container?: HTMLElement) {
     super(viewer, options);
@@ -93,9 +92,7 @@ export class InfoWindow extends BaseOverlay {
         last = now;
         this.updateDomPosition(true);
       });
-      this.sourceRemovalListener = this.viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
-        if (removed.includes(this.entity)) this.remove();
-      });
+      this.watchSourceRemoval();
       this.updateDomPosition(true);
     } catch (error) {
       this.remove();
@@ -578,8 +575,6 @@ export class InfoWindow extends BaseOverlay {
   remove(): void {
     if (this.destroyed) return;
 
-    this.sourceRemovalListener?.();
-    this.sourceRemovalListener = undefined;
 
     if (this.cameraMoveStartListener) {
       this.cameraMoveStartListener();

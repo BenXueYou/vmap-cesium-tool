@@ -53,6 +53,8 @@ async function check(name, test) {
     record(name, { result: "fail", reason: error.stack ?? String(error), status: await call("status").catch(() => null) });
     await page.screenshot().then(png => writeFile(new URL(name + "-failure.png", evidence), png)).catch(() => {});
     console.log(name, String(error));
+  } finally {
+    await call("resume");
   }
 }
 
@@ -122,9 +124,8 @@ async function picked(name, point, roots, ownerCount = 2) {
   assert.deepEqual(pick.roots, roots);
   assert.equal(pick.tenSlotCompleteness, "complete");
   assert.deepEqual(events.filter(event => event.startsWith("root:")), roots.length ? ["root:" + roots[0]] : []);
-  for (let owner = 0; owner < ownerCount; owner++) {
-    assert.ok(events.includes(`service-${owner}:${roots.join(",")}`));
-  }
+  assert.deepEqual(events.filter(event => event.startsWith("service-")).sort(),
+    Array.from({ length: ownerCount }, (_, owner) => `service-${owner}:${roots.join(",")}`));
 }
 
 function pairOptions(kind, first) {
@@ -286,6 +287,36 @@ async function mixed() {
     await picked("transparent-hole", center, ["b"]);
     await picked("semi-transparent", translucent, ["a", "b"]);
   });
+  await check("window-scene-modes", async () => {
+    await call("clear");
+    await call("add", pairOptions("marker", true));
+    await call("add", { kind: "window", id: "w", color: "magenta", layerOrder: -10, owner: 1 });
+    await active();
+    const initial = await call("windowState", "w");
+    const bounds = await call("windowBounds");
+    const point = [Math.floor(bounds.x + bounds.width / 2), Math.floor(bounds.y + bounds.height / 2)];
+    const first = await pixels(await screenshot(), [point]);
+    await call("suspend");
+    try {
+      const scene = await call("mode", "3d");
+      const state = await call("windowState", "w");
+      record("window-during-3d", { scene, state, bounds: await call("windowBounds") });
+      assert.deepEqual(state, initial);
+    } finally {
+      await call("mode", "2d");
+      await call("resume");
+    }
+    await active();
+    const final = await call("windowState", "w");
+    const restored = await pixels(await screenshot("window-after-morph"), [point]);
+    await call("events");
+    await page.mouse.click(...point);
+    const events = await call("events");
+    record("window-after-morph", { initial, final, point, first, restored, events });
+    assert.deepEqual(final, initial);
+    assert.deepEqual(restored, first);
+    assert.deepEqual(events, ["root:w"]);
+  });
   await check("qualification", async () => {
     for (const config of [
       { selectable: undefined, callback: false, eligible: false },
@@ -307,6 +338,13 @@ async function mixed() {
       assert.ok(events.includes("service-0:" + expected.join(",")));
       assert.deepEqual(events.filter(event => event.startsWith("root:")),
         config.eligible ? (config.callback ? ["root:a"] : []) : ["root:b"]);
+      await call("clear");
+      await call("add", { ...pairOptions("rectangle", false), layerOrder: -20, edge: undefined });
+      await call("add", { ...pairOptions("marker", true), ...config, layerOrder: undefined });
+      await active();
+      const legacy = await call("pick", ...point);
+      record("legacy-qualification-sample", { config, legacy });
+      assert.deepEqual(legacy.roots, config.eligible ? ["b", "a"] : ["b"]);
     }
   });
   for (const [kind, change] of [["icon", "image"], ["label", "text"], ["rectangle", "geometry"],
@@ -382,6 +420,7 @@ async function mixed() {
       assert.equal(after.liveWebGL, before.liveWebGL);
       await call("secondOwner");
       const recreated = await resources();
+      record("recreated-owner-resources", { round, recreated });
       assert.deepEqual(recreated.listeners, before.listeners);
     }
   });
@@ -451,19 +490,23 @@ async function capacity() {
     assert.equal(after.attachedCanvas, before.attachedCanvas);
     assert.deepEqual(after.listeners, before.listeners);
     assert.equal(state.guarantees.crossLayer, ready, "reported guarantee must reflect initial readiness");
+    assert.ok(runs.every(run => run.afterDrain.recovered), "ordering must recover after updates stop");
   });
   await check("webgl-denied", async () => {
     await page.evaluate(() => { window.rejectWebGL = true; });
-    await call("add", { ...pairOptions("marker", true), layerOrder: 0 });
-    const reached = await call("settle", "fallback", 5000);
-    const fallback = await call("status");
-    record("webgl-fallback", { reached, fallback, resources: await resources() });
-    assert.equal(reached, true);
-    assert.ok(fallback.issues.some(issue => issue.startsWith("prepare-failed:")));
-    assert.equal(fallback.guarantees.crossLayer, false);
-    assert.equal(fallback.guarantees.sharedSlots, false);
-    assert.equal(fallback.guarantees.hitCompleteness, "native-limited");
-    await page.evaluate(() => { window.rejectWebGL = false; });
+    try {
+      await call("add", { ...pairOptions("marker", true), layerOrder: 0 });
+      const reached = await call("settle", "fallback", 5000);
+      const fallback = await call("status");
+      record("webgl-fallback", { reached, fallback, resources: await resources() });
+      assert.equal(reached, true);
+      assert.ok(fallback.issues.some(issue => issue.startsWith("prepare-failed:")));
+      assert.equal(fallback.guarantees.crossLayer, false);
+      assert.equal(fallback.guarantees.sharedSlots, false);
+      assert.equal(fallback.guarantees.hitCompleteness, "native-limited");
+    } finally {
+      await page.evaluate(() => { window.rejectWebGL = false; });
+    }
     await call("clear");
     await call("add", { ...pairOptions("marker", true), layerOrder: 0 });
     await active();
@@ -488,4 +531,3 @@ try {
 const failed = report.records.filter(entry => entry.value?.result === "fail").length;
 console.log(`${suite}: ${report.records.length} records, ${failed} failed cases, ${report.errors.length} page errors`);
 if (failed || report.errors.length) process.exitCode = 1;
-

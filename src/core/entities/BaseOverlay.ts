@@ -137,6 +137,7 @@ export abstract class BaseOverlay {
   protected destroyed = false;
 
   private readonly membershipListeners = new Set<() => void>();
+  private stopWatchingSourceRemoval?: Cesium.Event.RemoveCallback;
 
   /** 当前组成实体；根实体保持为 getEntity() 返回的原对象。 */
   getMembers(): readonly Entity[] {
@@ -158,6 +159,12 @@ export abstract class BaseOverlay {
 
   protected notifyMembersChanged(): void {
     this.membershipListeners.forEach((listener) => listener());
+  }
+
+  protected watchSourceRemoval(shouldRemove = () => true): void {
+    this.stopWatchingSourceRemoval = this.viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
+      if (removed.includes(this.entity) && shouldRemove()) this.remove();
+    });
   }
 
   protected finishRemoval(): void {
@@ -326,6 +333,8 @@ export abstract class BaseOverlay {
    */
   remove(): void {
     if (this.destroyed) return;
+    this.stopWatchingSourceRemoval?.();
+    this.stopWatchingSourceRemoval = undefined;
     
     try {
       if (!this.isViewerAvailable()) {

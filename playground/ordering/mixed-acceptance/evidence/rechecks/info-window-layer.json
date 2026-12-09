@@ -1,0 +1,771 @@
+{
+  "browser": "158.0.8127.89",
+  "viewport": [
+    640,
+    480
+  ],
+  "dpr": 1,
+  "scenarios": [
+    {
+      "name": "negative-above-later-legacy",
+      "point": [
+        320,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "negative-receives-click",
+      "point": [
+        320,
+        260
+      ],
+      "events": [
+        "window:new"
+      ]
+    },
+    {
+      "name": "mixed-legacy-false",
+      "point": [
+        200,
+        260
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-ordered-false",
+      "point": [
+        285,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-legacy-click-false",
+      "point": [
+        200,
+        260
+      ],
+      "events": [
+        "window:legacy"
+      ]
+    },
+    {
+      "name": "mixed-window-click-false",
+      "point": [
+        285,
+        260
+      ],
+      "events": [
+        "window:new"
+      ]
+    },
+    {
+      "name": "mixed-outside-false",
+      "point": [
+        500,
+        250
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "mixed-map-click-false",
+      "point": [
+        500,
+        250
+      ],
+      "events": [
+        "map",
+        "pick:rectangle",
+        "rectangle",
+        "container"
+      ]
+    },
+    {
+      "name": "mixed-geography-layer-update-false",
+      "point": [
+        285,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-geography-still-visible-false",
+      "point": [
+        500,
+        250
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "mixed-legacy-true",
+      "point": [
+        200,
+        260
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-ordered-true",
+      "point": [
+        285,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-legacy-click-true",
+      "point": [
+        200,
+        260
+      ],
+      "events": [
+        "window:legacy"
+      ]
+    },
+    {
+      "name": "mixed-window-click-true",
+      "point": [
+        285,
+        260
+      ],
+      "events": [
+        "window:new"
+      ]
+    },
+    {
+      "name": "mixed-outside-true",
+      "point": [
+        500,
+        250
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "mixed-map-click-true",
+      "point": [
+        500,
+        250
+      ],
+      "events": [
+        "map",
+        "pick:rectangle",
+        "rectangle",
+        "container"
+      ]
+    },
+    {
+      "name": "mixed-geography-layer-update-true",
+      "point": [
+        285,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "mixed-geography-still-visible-true",
+      "point": [
+        500,
+        250
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "same-layer-initial-false",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "same-layer-initial-true",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "content-that-stops-bubbling",
+      "point": [
+        200,
+        211
+      ],
+      "events": [
+        "content:a"
+      ]
+    },
+    {
+      "name": "same-layer-a-raised",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "higher-layer-stays-on-top",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "content-b",
+      "point": [
+        440,
+        209
+      ],
+      "events": [
+        "content:b",
+        "window:b"
+      ]
+    },
+    {
+      "name": "same-layer-b-raised",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "priority-does-not-raise",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "window-layer-update",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "failed-order-keeps-window",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "failed-update-retains-order-and-position",
+      "order": {
+        "phase": "active",
+        "layerOrder": 1,
+        "pickPriority": 10
+      },
+      "position": [
+        119.99999999999999,
+        29.999999999999993
+      ]
+    },
+    {
+      "name": "updated-content-and-style",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "moved-window",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "close-button-blocks-map",
+      "point": [
+        403,
+        252
+      ],
+      "events": [
+        "close:high"
+      ]
+    },
+    {
+      "name": "close-reveals-window",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "show-restores-layer",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "contextmenu-contract",
+      "point": [
+        320,
+        265
+      ],
+      "events": [
+        "contextmenu"
+      ]
+    },
+    {
+      "name": "hide-reveals-window",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "pointer-events-none-passes-through",
+      "point": [
+        365,
+        330
+      ],
+      "events": [
+        "map",
+        "pick:rectangle",
+        "rectangle",
+        "container"
+      ]
+    },
+    {
+      "name": "failure-and-direct-removal",
+      "baseline": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 3,
+        "moveStart": 1,
+        "moveEnd": 1,
+        "events": []
+      },
+      "beforeInvalid": {
+        "ids": [
+          "a",
+          "b",
+          "high",
+          "rectangle"
+        ],
+        "entities": [
+          "a",
+          "b",
+          "high",
+          "rectangle"
+        ],
+        "dom": 3,
+        "containerChildren": 4,
+        "postRender": 6,
+        "moveStart": 4,
+        "moveEnd": 4,
+        "events": []
+      },
+      "afterRemove": {
+        "ids": [
+          "b",
+          "high",
+          "rectangle"
+        ],
+        "entities": [
+          "b",
+          "high",
+          "rectangle"
+        ],
+        "dom": 2,
+        "containerChildren": 4,
+        "postRender": 5,
+        "moveStart": 3,
+        "moveEnd": 3,
+        "events": []
+      }
+    },
+    {
+      "name": "legacy-initial-false",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "legacy-a-click-false",
+      "point": [
+        195,
+        260
+      ],
+      "events": [
+        "window:a"
+      ]
+    },
+    {
+      "name": "legacy-a-raised-false",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "legacy-stays-below-negative-false",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "legacy-promotion-false",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "repeated-service-destroy-false",
+      "before": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 2,
+        "moveStart": 1,
+        "moveEnd": 1,
+        "events": []
+      },
+      "destroyed": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 2,
+        "moveStart": 0,
+        "moveEnd": 0,
+        "events": []
+      }
+    },
+    {
+      "name": "legacy-initial-true",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "legacy-a-click-true",
+      "point": [
+        195,
+        260
+      ],
+      "events": [
+        "window:a"
+      ]
+    },
+    {
+      "name": "legacy-a-raised-true",
+      "point": [
+        320,
+        225
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "legacy-stays-below-negative-true",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "legacy-promotion-true",
+      "point": [
+        320,
+        265
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "repeated-service-destroy-true",
+      "before": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 3,
+        "moveStart": 1,
+        "moveEnd": 1,
+        "events": []
+      },
+      "destroyed": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 2,
+        "moveStart": 0,
+        "moveEnd": 0,
+        "events": []
+      }
+    },
+    {
+      "name": "high-legacy-plane-visible",
+      "point": [
+        320,
+        175
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "high-legacy-plane-below-window",
+      "point": [
+        320,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "high-legacy-plane-window-click",
+      "point": [
+        320,
+        260
+      ],
+      "events": [
+        "window:legacy"
+      ]
+    },
+    {
+      "name": "strict-destroy-preserves-external-entity-and-releases-dom",
+      "beforeStrict": {
+        "ids": [],
+        "entities": [],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 3,
+        "moveStart": 1,
+        "moveEnd": 1,
+        "events": []
+      },
+      "afterStrict": {
+        "ids": [],
+        "entities": [
+          "legacy-plane"
+        ],
+        "dom": 0,
+        "containerChildren": 1,
+        "postRender": 2,
+        "moveStart": 0,
+        "moveEnd": 0,
+        "events": []
+      }
+    },
+    {
+      "name": "application-ui-above-window",
+      "point": [
+        320,
+        260
+      ],
+      "rgba": [
+        255,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "application-ui-click",
+      "point": [
+        320,
+        260
+      ],
+      "events": [
+        "application",
+        "container"
+      ]
+    }
+  ],
+  "errors": []
+}

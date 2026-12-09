@@ -137,7 +137,6 @@ export class Circle extends BaseOverlay {
 
   private circleOptions: CircleOptions;
   private innerEntity?: Entity;
-  private sourceRemovalListener?: Cesium.Event.RemoveCallback;
   private primitiveMode = false;
   private primitiveManager: CirclePrimitiveManager | null = null;
 
@@ -164,9 +163,7 @@ export class Circle extends BaseOverlay {
       (this.entity as any)._overlayType = 'circle';
     }
     if (ordered) {
-      this.sourceRemovalListener = viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
-        if (removed.includes(this.entity) && this.innerEntity) this.remove();
-      });
+      this.watchSourceRemoval(() => !!this.innerEntity);
     }
   }
 
@@ -427,6 +424,7 @@ export class Circle extends BaseOverlay {
     this.innerEntity = inner;
     try {
       this.viewer.entities.add(inner);
+      if (this.destroyed) throw new Error('Circle source was removed while adding its fill');
     } catch (error) {
       if (options.layerOrder !== undefined && this.viewer.entities.contains(inner)) {
         this.viewer.entities.remove(inner);
@@ -568,6 +566,7 @@ export class Circle extends BaseOverlay {
     try {
       this.applyUpdate(options);
     } catch (error) {
+      if (this.destroyed) throw error;
       members.forEach(({ entity, position, show, ellipse, ellipseValues, polygon, polygonValues }) => {
         // Avoid rewriting unchanged tracked material references: those writes
         // are business style mutations to the existing highlight kernel.
@@ -889,8 +888,6 @@ export class Circle extends BaseOverlay {
    */
   remove(): void {
     if (this.destroyed) return;
-    this.sourceRemovalListener?.();
-    this.sourceRemovalListener = undefined;
 
     if (this.primitiveMode) {
       try {

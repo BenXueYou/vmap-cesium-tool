@@ -168,7 +168,9 @@ async function sampleFrames(duration: number, hz: number, content: boolean, rend
         polygon.setPositions([[119.99965, 29.99965], [east, 29.99965], [east, 30.00035], [119.99965, 30.00035]]);
       }
     }
-    services[0].setOverlayOrder("load-0", { layerOrder: alternate ? 0 : 1, pickPriority: updates });
+    if (!services[0].setOverlayOrder("load-0", { layerOrder: alternate ? 0 : 1, pickPriority: updates })) {
+      throw new Error("Load target did not accept the order update");
+    }
     operationMs.push(performance.now() - began);
   }
   return { elapsed: previous - start, updates, frames, renderMs, operationMs, status: status()?.phase,
@@ -191,6 +193,7 @@ Object.assign(globalThis, { mixedAcceptance: {
   visible: (id: string, show: boolean) => owner(id).setOverlayVisible(id, show),
   change(id: string, name: "image" | "text" | "geometry" | "ring" | "position") {
     const object = overlay(id);
+    const root = object.getEntity();
     if (name === "image" && "setImage" in object) object.setImage(image("lime"));
     if (name === "text" && "setText" in object) object.setText("");
     if (name === "geometry" && "setCoordinates" in object) {
@@ -200,7 +203,8 @@ Object.assign(globalThis, { mixedAcceptance: {
       object.update({ showInnerLine: false, radius: 62 });
     }
     if (name === "position" && "setPosition" in object) object.setPosition([120.001, 30]);
-    return { members: object.getMembers().length, rootPreserved: object.getEntity().id === id };
+    return { members: object.getMembers().length,
+      rootPreserved: object.getEntity() === root && owner(id).getOverlay(id) === object };
   },
   pick(x: number, y: number) {
     const result = services[0].pickOverlays(new Cesium.Cartesian2(x, y));
@@ -230,6 +234,10 @@ Object.assign(globalThis, { mixedAcceptance: {
     const { x, y, width, height } = document.querySelector(".sample-window")!.getBoundingClientRect();
     return { x, y, width, height };
   },
+  windowState(id: string) {
+    const instance = overlay(id);
+    if (!("getWindowOrderingStatus" in instance)) throw new Error("Expected InfoWindow");
+    return instance.getWindowOrderingStatus();
+  },
 } });
 let resume: (() => void) | undefined;
-

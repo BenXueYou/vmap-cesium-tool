@@ -71,7 +71,6 @@ export class Ring extends BaseOverlay {
   }
   private ringOptions: RingOptions;
   private innerEntity?: Entity;
-  private stopTrackingRoot?: () => void;
 
   constructor(viewer: Viewer, options: RingOptions) {
     super(viewer, options);
@@ -83,9 +82,7 @@ export class Ring extends BaseOverlay {
     // 设置覆盖物类型标识
     (this.entity as OverlayEntity)._overlayType = 'ring';
     if (options.layerOrder !== undefined) {
-      this.stopTrackingRoot = viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
-        if (removed.includes(this.entity)) this.remove();
-      });
+      this.watchSourceRemoval();
     }
   }
 
@@ -509,8 +506,6 @@ export class Ring extends BaseOverlay {
   remove(): void {
     if (this.destroyed) return;
 
-    this.stopTrackingRoot?.();
-    this.stopTrackingRoot = undefined;
 
     // 移除内层实体
     if (this.innerEntity) {

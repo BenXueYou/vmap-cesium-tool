@@ -1,0 +1,2237 @@
+{
+  "browser": "158.0.8127.89",
+  "viewport": [
+    640,
+    480
+  ],
+  "dpr": 1,
+  "scenarios": [
+    {
+      "name": "viewer-baseline",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "baseline-resources",
+      "value": {
+        "entities": 1,
+        "canvas": 3,
+        "collectionListeners": 12
+      }
+    },
+    {
+      "name": "initial-2d",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "initial-2d-pixel",
+      "value": {
+        "sample": [
+          320,
+          240
+        ],
+        "value": [
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "name": "initial-root-click",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "edit-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "edit-native-fill",
+      "value": {
+        "sample": [
+          350,
+          240
+        ],
+        "value": [
+          0,
+          0,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "name": "native-handle-hit",
+      "value": {
+        "id": "target__edit_handle_point_0",
+        "pixel": [
+          320,
+          240
+        ],
+        "nativeHits": [
+          "target__edit_handle_point_0",
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "ordered-click-suppressed",
+      "value": {
+        "events": [],
+        "roots": []
+      }
+    },
+    {
+      "name": "point-drag-events",
+      "value": [
+        "change:target",
+        "change:target",
+        "change:target",
+        "change:target",
+        "change:target",
+        "end:target"
+      ]
+    },
+    {
+      "name": "edit-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 1
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "old-location",
+      "value": {
+        "sample": [
+          320,
+          240
+        ],
+        "value": [
+          0,
+          0,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "name": "new-location",
+      "value": {
+        "sample": [
+          400,
+          240
+        ],
+        "value": [
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "name": "old-root-click",
+      "value": {
+        "events": [
+          "click:backdrop"
+        ],
+        "roots": [
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "new-root-click",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "delete-keeps-other-pause",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": [
+              "source-removed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "external-removal-reported",
+      "value": {
+        "reason": "unsupported",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "preparing",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": [
+              "source-removed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "delete-restores",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "delete-root-click",
+      "value": {
+        "events": [
+          "click:backdrop"
+        ],
+        "roots": [
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "polyline-entity-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polyline-entity-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polyline-entity-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_vertex_0",
+          "target__edit_handle_vertex_1",
+          "target__edit_handle_mid_0"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "polyline-entity-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 2
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polyline-entity-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "polygon-entity-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "entity",
+              "selected": "entity",
+              "reasons": [],
+              "effective": "entity"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-entity-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "backend": {
+              "requested": "entity",
+              "selected": "entity",
+              "reasons": [],
+              "effective": "entity"
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-entity-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_vertex_0",
+          "target__edit_handle_vertex_1",
+          "target__edit_handle_vertex_2",
+          "target__edit_handle_vertex_3",
+          "target__edit_handle_mid_0",
+          "target__edit_handle_mid_1",
+          "target__edit_handle_mid_2",
+          "target__edit_handle_mid_3"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "polygon-entity-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "entity",
+              "selected": "entity",
+              "reasons": [],
+              "effective": "entity"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 3
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-entity-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "polygon-primitive-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "primitive",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-primitive-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "backend": {
+              "requested": "primitive",
+              "selected": "primitive",
+              "reasons": [
+                "native-scene"
+              ],
+              "effective": "entity"
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-primitive-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_vertex_0",
+          "target__edit_handle_vertex_1",
+          "target__edit_handle_vertex_2",
+          "target__edit_handle_vertex_3",
+          "target__edit_handle_mid_0",
+          "target__edit_handle_mid_1",
+          "target__edit_handle_mid_2",
+          "target__edit_handle_mid_3"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "polygon-primitive-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "primitive",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 4
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-primitive-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "polygon-auto-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "auto",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 5
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-auto-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "backend": {
+              "requested": "auto",
+              "selected": "primitive",
+              "reasons": [
+                "native-scene"
+              ],
+              "effective": "entity"
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-auto-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_vertex_0",
+          "target__edit_handle_vertex_1",
+          "target__edit_handle_vertex_2",
+          "target__edit_handle_vertex_3",
+          "target__edit_handle_mid_0",
+          "target__edit_handle_mid_1",
+          "target__edit_handle_mid_2",
+          "target__edit_handle_mid_3"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "polygon-auto-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "auto",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 5
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "polygon-auto-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "rectangle-entity-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 6
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "rectangle-entity-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "rectangle-entity-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_vertex_0",
+          "target__edit_handle_vertex_1",
+          "target__edit_handle_vertex_2",
+          "target__edit_handle_vertex_3",
+          "target__edit_handle_move"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "rectangle-entity-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 6
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "rectangle-entity-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "circle-entity-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "entity",
+              "selected": "entity",
+              "reasons": [],
+              "effective": "entity"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 7
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-entity-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "backend": {
+              "requested": "entity",
+              "selected": "entity",
+              "reasons": [],
+              "effective": "entity"
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-entity-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_center",
+          "target__edit_handle_radius"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "circle-entity-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "entity",
+              "selected": "entity",
+              "reasons": [],
+              "effective": "entity"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 7
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-entity-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "circle-primitive-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "primitive",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 8
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-primitive-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "backend": {
+              "requested": "primitive",
+              "selected": "primitive",
+              "reasons": [
+                "native-scene"
+              ],
+              "effective": "entity"
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-primitive-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_center",
+          "target__edit_handle_radius"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "circle-primitive-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "primitive",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 8
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-primitive-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "circle-auto-initial",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "auto",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 9
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-auto-native",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "backend": {
+              "requested": "auto",
+              "selected": "primitive",
+              "reasons": [
+                "native-scene"
+              ],
+              "effective": "entity"
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-auto-edit-events",
+      "value": {
+        "handles": [
+          "target__edit_handle_center",
+          "target__edit_handle_radius"
+        ],
+        "events": [
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "change:target",
+          "end:target"
+        ]
+      }
+    },
+    {
+      "name": "circle-auto-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "backend": {
+              "requested": "auto",
+              "selected": "primitive",
+              "reasons": [],
+              "effective": "primitive"
+            },
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 9
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "circle-auto-root",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "before-draw",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "draw-start",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "draw-native-pixel",
+      "value": {
+        "sample": [
+          320,
+          240
+        ],
+        "value": [
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "name": "draw-commit",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "draw-cancel",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mark-start",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mark-cancel",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mark-commit",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mark-edit",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mark-edit-ended",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "compat-edit",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "compat",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "compat-edit-events",
+      "value": [
+        "compat-change:compat",
+        "compat-change:compat",
+        "compat-change:compat",
+        "compat-change:compat",
+        "compat-change:compat",
+        "compat-end:compat"
+      ]
+    },
+    {
+      "name": "compat-edit-ended",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "morph-to-3d",
+      "value": {
+        "reason": "scene-mode",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "cesium-morphing",
+      "value": {
+        "reason": "scene-mode",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "3d",
+      "value": {
+        "reason": "scene-mode",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "morph-to-2d-during-edit",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "2d-still-editing",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "2d-restored",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 10
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "scene-transition-events",
+      "value": [
+        "status:scene-mode",
+        "status:suspended",
+        "status:preparing",
+        "status:preparing",
+        "status:preparing",
+        "status:active"
+      ]
+    },
+    {
+      "name": "2d-returned-pixel",
+      "value": {
+        "sample": [
+          320,
+          240
+        ],
+        "value": [
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "name": "2d-returned-click",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "edit-before-failed-capture",
+      "value": {
+        "before": [
+          320,
+          240
+        ],
+        "after": [
+          400,
+          240
+        ]
+      }
+    },
+    {
+      "name": "prepare-failure",
+      "value": {
+        "reason": "unsupported",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "preparing",
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "fallback",
+            "reasons": [
+              "prepare-failed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "failed-order-transaction",
+      "value": {
+        "layerOrder": 1,
+        "pickPriority": 0,
+        "orderIndex": 10
+      }
+    },
+    {
+      "name": "prepare-failure-keeps-edit",
+      "value": {
+        "sample": [
+          400,
+          240
+        ],
+        "value": [
+          255,
+          0,
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "name": "prepare-failure-root-click",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    },
+    {
+      "name": "destroy-keeps-other-pause",
+      "value": {
+        "reason": "suspended",
+        "phase": "fallback",
+        "effective": "native",
+        "guarantees": {
+          "crossLayer": false,
+          "sharedSlots": false,
+          "hitCompleteness": "native-limited"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "fallback",
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "destroy-recovers-other",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "released-edit-resources",
+      "value": {
+        "entities": 1,
+        "canvas": 3,
+        "collectionListeners": 12
+      }
+    },
+    {
+      "name": "recreated",
+      "value": {
+        "reason": "active",
+        "phase": "active",
+        "effective": "strict-2d",
+        "guarantees": {
+          "crossLayer": true,
+          "sharedSlots": true,
+          "hitCompleteness": "complete"
+        },
+        "objects": [
+          {
+            "id": "backdrop",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 0,
+              "pickPriority": 0,
+              "orderIndex": 0
+            },
+            "reasons": []
+          },
+          {
+            "id": "target",
+            "phase": "active",
+            "effective": {
+              "layerOrder": 1,
+              "pickPriority": 0,
+              "orderIndex": 12
+            },
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "recreated-root-click",
+      "value": {
+        "events": [
+          "click:target"
+        ],
+        "roots": [
+          "target",
+          "backdrop"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "cesium": "1.134.1"
+}
