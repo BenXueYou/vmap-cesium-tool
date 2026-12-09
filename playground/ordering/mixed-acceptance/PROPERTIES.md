@@ -2,6 +2,7 @@
 
 状态列使用 **通过**、**条件支持**、**明确限制**、**失败**、**未执行**。条件支持表示代码有对应路径，实测仅覆盖列出的输入。以下依据 T17 浏览器结果、T17 对既有脚本的复跑以及明确点名的单测。其他历史记录用于解释契约和定位限制。
 
+<!-- #region overlay-properties -->
 | 类型 | 公开属性与操作 | 结论与证据 |
 | --- | --- | --- |
 | 全部 | `id`、`getId`、`getEntity`、`getOverlay`、`layerOrder`、`setOverlayOrder` | **通过**。九类地理图形加窗口均返回原类实例和根，九类覆盖 −1、0、换层、显隐和删除。安全整数边界、非整数、非有限数和十倍展开溢出由 `OverlayServiceLayerOrder.test.ts` 核验。窗口保持独立排序状态。 |
@@ -25,5 +26,6 @@
 | Ring | `lineWidth`、`glowWidth`、`speed` | **明确限制**。历史保留字段，当前渲染使用 `width` 和 `glowPower`。 |
 | InfoWindow | `content`、`setContent`、`onClick`、`closable`、`onClose`、`width`、`height`、`backgroundColor`、`color`、`font`、`className`、`style`、`showArrow`、`arrowSize` | **条件支持**。独立 DOM 层。T17 实点九类地理图形重叠区，T14 重跑内容、事件隔离、样式、关闭、同层置顶及新旧窗口。复杂 CSS、键盘、触摸及所有箭头尺寸未执行。 |
 | InfoWindow | `position`、`pixelOffset`、`positionOffset`、`hideWhenOutOfView`、`anchorHeight`、`anchorPixel`、`tailGap`、`updateInterval` | **条件支持**。验证移位和偏移、窗口与地理拾取边界、二维返回后重现。三维中位置依当前相机投影，全部朝向、避让、节流组合未执行。 |
+<!-- #endregion overlay-properties -->
 
 全局条件为二维、支持的椭球地形、可获取辅助 Canvas/WebGL 及可用资源。三维、变形、编辑暂停期间读取公开能力状态。新分层快照报告自己的命中保证，`OverlayService.pickOverlays().completeness` 的综合结果仍采用 `native-limited`，也包含原生候选可能受限的情形。浏览器和单测证据入口见 [验收说明](README.md)。

@@ -66,6 +66,8 @@ await mapPlugin.setMapService({
 
 ## 重构后的公开层次
 
+二维覆盖物可在添加时通过 `layerOrder` 分层。核心服务与兼容入口的用法见[二维覆盖物分层与拾取](vitepress/api/OverlayOrdering_API.md)。
+
 ### 1. 新 API
 
 - createMapPlugin

@@ -49,6 +49,7 @@ Chrome 158.0.8127.89、ANGLE Vulkan SwiftShader、Cesium 1.134.1、Windows build
 
 资源以公开能力状态的辅助 Viewer 数、DOM 附着 Canvas 和浏览器 `getContext` 观察为准。Canvas 累计数包括脱离 DOM 的中间捕获表面，它衡量分配而非内存占用。WebGL 使用弱引用与 `isContextLost()` 计数。清空后复测附着 Canvas、活动上下文及监听器。主 Viewer 销毁后，Chrome 一度仍报告主 WebGL 上下文未丢失但已脱离 DOM。辅助上下文随清空释放。主上下文最终回收时间及 Canvas 内存字节数未执行。
 
+<!-- #region capacity-samples -->
 | 对象 / 逻辑层 / 类型 | 初次就绪 | Viewer / 附着 Canvas / 活动 WebGL | 静态帧间隔 p95 | 12 Hz 顺序 p95 | 2 / 12 Hz 内容 p95 |
 | --- | ---: | --- | ---: | ---: | ---: |
 | 1 / 1 / 1 | 0.58 s | 2 / 3 / 2 | 33.3 ms | 16.8 ms | 未采样 |
@@ -59,6 +60,7 @@ Chrome 158.0.8127.89、ANGLE Vulkan SwiftShader、Cesium 1.134.1、Windows build
 | 72 / 36 / 9 | 19.35 s | 2 / 3 / 2 | 16.8 ms | 16.8 ms | 66.8 ms / 33.4 ms |
 | 108 / 108 / 9 | 31.28 s | 2 / 3 / 2 | 33.3 ms | 33.3 ms | 83.4 ms / 33.4 ms |
 | 144 / 144 / 9 | 40.78 s 仍准备中 | 2 / 3 / 2 | 未采样 | 未采样 | 未采样 |
+<!-- #endregion capacity-samples -->
 
 本次跑通的最大一档是 **108 个对象 / 108 层**。**144 个对象 / 144 层**在 40 秒等待窗结束后仍为 `preparing`，跨层和共享槽位保证均为 false。这个窗口用于测量就绪时间。产品目前没有可公开配置的对象数上限或相应超时回退。
 

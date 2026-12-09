@@ -16,7 +16,9 @@ title: Overlay Selection
 
 ## 候选排序
 
-当前实现的候选排序固定为：
+传入 `layerOrder` 的地理覆盖物先按层级，再按同层拾取优先级与稳定索引排序，有效分层候选优先于旧候选。窗口点击和回退规则见[二维覆盖物分层与拾取](../api/OverlayOrdering_API.md)。
+
+普通原生覆盖物之间按以下顺序处理：
 
 1. `pickPriority` 越大越优先
 2. `drillPick` 结果里视觉顺序更靠前者优先

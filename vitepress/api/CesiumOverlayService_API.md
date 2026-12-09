@@ -318,6 +318,19 @@ overlay.startOverlayEdit(true, {
 
 ## 创建覆盖物（add 系列）
 
+全部十个添加方法接受 `layerOrder`。显式传入后按对象启用分层，服务构造时可省略 `ordering`，返回值仍为原 `Entity`。
+
+```ts
+import { CesiumOverlayService } from "@xingm/vmap-cesium-toolbar";
+
+const overlays = new CesiumOverlayService(viewer);
+const circle = overlays.addCircle({ position: [116.39, 39.9], radius: 100, layerOrder: 0 });
+overlays.getCoreService().setOverlayOrder(circle, { layerOrder: 1 });
+overlays.setOverlayVisible(circle.id, false);
+```
+
+省略 `layerOrder` 时沿用旧行为。窗口、点击穿透、优先级及资源回退规则见[二维覆盖物分层与拾取](./OverlayOrdering_API.md)。
+
 > 以下方法都会把最终 id 写入内部 `overlayMap`，便于后续用 id 更新/删除。
 
 ```ts

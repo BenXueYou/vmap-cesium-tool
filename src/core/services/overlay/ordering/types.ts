@@ -64,7 +64,7 @@ export interface OverlayOrderingStatus {
 
 export interface OrderedOverlayPick<TCandidate = OrderedOverlay | NativeOverlayPick> {
   candidates: TCandidate[];
-  /** complete 仅保证当前二维图标/文字投影候选；原生几何仍有引擎限制。 */
+  /** 当前查询的命中完整性。混入原生候选时，遮挡对象可能受 Cesium 拾取限制。 */
   completeness: "complete" | "native-limited";
   status: OverlayOrderingStatus;
 }

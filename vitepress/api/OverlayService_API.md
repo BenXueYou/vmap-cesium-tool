@@ -43,8 +43,7 @@ interface OverlayServiceOptions {
 }
 ```
 
-`ordering` 为显式可选能力，省略时保持原默认行为。配置、公共接口及限制见
-[可选二维分层与统一点击](./OverlayOrdering_API.md)。
+`ordering` 配置旧平面会话。给任一添加方法传入合法的 `layerOrder` 即可按对象启用二维十槽位分层。用法、属性与就绪条件见[二维覆盖物分层与拾取](./OverlayOrdering_API.md)。
 
 ### OverlayPickingOptions
 
@@ -89,7 +88,10 @@ interface BaseOverlayOptions {
   selectionHighlight?: boolean | OverlayClickHighlightOptions;
   hoverHighlight?: boolean | OverlayHoverHighlightOptions;
   selectable?: boolean;
+  layerOrder?: number;
   pickPriority?: number;
+  orderIndex?: number;
+  interaction?: { group: string; priority?: number; enabled?: boolean };
   metadata?: Record<string, any>;
   layerKey?: string;
 }
@@ -101,7 +103,8 @@ interface BaseOverlayOptions {
 - `clickHighlight`: 兼容别名；和 `selectionHighlight` 同时传入时，以 `selectionHighlight` 为准
 - `hoverHighlight`: hover 样式
 - `selectable`: 是否允许参与 pointer / API selection
- - `pickPriority`: 重叠拾取优先级，数值越大越优先
+- `layerOrder` 决定分层地理覆盖物的显示顺序和交互第一顺序，InfoWindow 按独立窗口层处理
+- `pickPriority` 控制分层对象的同层交互，`orderIndex` 处理同层同优先级的稳定顺序
 
 默认样式：
 
@@ -287,7 +290,9 @@ hover / selected 关系：
 
 ## 候选排序
 
-重叠拾取排序固定为：
+分层地理候选依次按 `layerOrder` 降序、`pickPriority` 降序、`orderIndex` 升序，之后追加按旧规则排序的旧候选。窗口点击按实际接收事件的 DOM 区域处理。
+
+普通原生覆盖物之间沿用以下顺序：
 
 1. `pickPriority` 越大越优先
 2. `drillPick` 视觉顺序越靠前越优先

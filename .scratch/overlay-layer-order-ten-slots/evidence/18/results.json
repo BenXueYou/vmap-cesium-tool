@@ -1,0 +1,376 @@
+{
+  "browser": "158.0.8127.89",
+  "viewport": [
+    640,
+    480
+  ],
+  "dpr": 1,
+  "matrix": [
+    {
+      "kind": "marker",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": 0,
+      "pickPriority": 0,
+      "orderIndex": 0
+    },
+    {
+      "kind": "icon",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 1
+    },
+    {
+      "kind": "svg",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 2
+    },
+    {
+      "kind": "label",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 3
+    },
+    {
+      "kind": "polyline",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 4
+    },
+    {
+      "kind": "polygon",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 5
+    },
+    {
+      "kind": "rectangle",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 6
+    },
+    {
+      "kind": "circle",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 7
+    },
+    {
+      "kind": "ring",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 8
+    },
+    {
+      "kind": "window",
+      "entry": "core",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": null
+    },
+    {
+      "kind": "marker",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": 0,
+      "pickPriority": 0,
+      "orderIndex": 9
+    },
+    {
+      "kind": "icon",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 10
+    },
+    {
+      "kind": "svg",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 11
+    },
+    {
+      "kind": "label",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 12
+    },
+    {
+      "kind": "polyline",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 13
+    },
+    {
+      "kind": "polygon",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 14
+    },
+    {
+      "kind": "rectangle",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 15
+    },
+    {
+      "kind": "circle",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 16
+    },
+    {
+      "kind": "ring",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": 17
+    },
+    {
+      "kind": "window",
+      "entry": "legacy",
+      "original": true,
+      "sameClass": true,
+      "layerOrder": -1,
+      "pickPriority": 0,
+      "orderIndex": null
+    }
+  ],
+  "observations": [
+    {
+      "name": "old-only",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "events": [
+        "map",
+        "old"
+      ]
+    },
+    {
+      "name": "negative-layer-over-old",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "pick": {
+        "candidates": [
+          {
+            "id": "icon",
+            "layerOrder": -1
+          },
+          {
+            "id": "old",
+            "layerOrder": null
+          }
+        ],
+        "completeness": "native-limited"
+      },
+      "events": [
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "name": "transparent-pixel-through",
+      "point": {
+        "x": 320,
+        "y": 240
+      },
+      "pixel": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "pick": {
+        "candidates": [
+          {
+            "id": "old",
+            "layerOrder": null
+          }
+        ],
+        "completeness": "native-limited"
+      },
+      "events": [
+        "map",
+        "old"
+      ]
+    },
+    {
+      "name": "original-entity-update",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "pick": {
+        "candidates": [
+          {
+            "id": "icon",
+            "layerOrder": 0
+          },
+          {
+            "id": "old",
+            "layerOrder": null
+          }
+        ],
+        "completeness": "native-limited"
+      },
+      "events": [
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "name": "failed-order-keeps-committed-state",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "pick": {
+        "candidates": [
+          {
+            "id": "icon",
+            "layerOrder": 0
+          },
+          {
+            "id": "old",
+            "layerOrder": null
+          }
+        ],
+        "completeness": "native-limited"
+      },
+      "events": [
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "name": "old-window-over-new-geographic",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "events": [
+        "window"
+      ]
+    },
+    {
+      "name": "hidden-window-restores-geographic-click",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "events": [
+        "map",
+        "icon"
+      ]
+    },
+    {
+      "name": "removal-restores-old",
+      "point": {
+        "x": 345,
+        "y": 240
+      },
+      "pixel": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "events": [
+        "map",
+        "old"
+      ]
+    }
+  ],
+  "pageErrors": []
+}

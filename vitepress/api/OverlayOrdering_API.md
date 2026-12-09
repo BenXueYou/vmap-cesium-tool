@@ -1,14 +1,54 @@
-# 可选二维分层与统一点击
+# 二维覆盖物分层与拾取
 
-该接口已进入源码公共导出，本阶段未发布组件包。默认不启用。
-它提供受限的平面分层后端。第三阶段已增加当前机器的100/500/1000对象测量与兼容夹具，
-历史试验页面、夹具及证据已于2026-12-08清理；历史测量不能作为生产性能承诺。
-最终源码的可见浏览器兼容复测45项：29通过、15明确不支持、1接入阻塞。
-100/500/1000台静态和更新负载分别测量；高频全量换图仍存在严重长帧，
-native 1000台换图还触发本机纹理图集上限。上述是第三阶段历史数据。
-独立Label已增加受限二维支持，能力范围见下文；
-原私有ready备份流程仍不能直接严格接入；显式迁移到下文“图片替换事务”后可使用独立严格路径。
-2026-12-01图片替换专项的试验适配示例已随测试页面清理，接口契约见下文。
+## 按覆盖物启用
+
+创建二维 Viewer 后，给任一覆盖物的添加选项传入 `layerOrder` 即可启用分层。十个添加方法均支持这一用法，服务构造时可省略 `ordering`。
+
+```ts
+import { OverlayService } from "@xingm/vmap-cesium-toolbar";
+
+const overlays = new OverlayService(viewer);
+const marker = overlays.addMarker({
+  position: [116.39, 39.9],
+  layerOrder: 0,
+  selectable: true,
+});
+overlays.setOverlayOrder(marker.getEntity(), { layerOrder: 2 });
+const status = overlays.getOrdering()?.getStatus();
+```
+
+核心服务继续返回原覆盖物实例。兼容入口 `CesiumOverlayService` 继续返回原 `Entity`，通过 `getCoreService().setOverlayOrder(entity, order)` 更新，显隐和删除仍可使用兼容入口的原方法。
+
+| 字段 | 二维分层规则 |
+| --- | --- |
+| `layerOrder` | 数值较大的层在上，也是交互第一排序条件。支持零和负值。值、十倍展开以及加最大槽位偏移后的结果须为安全整数。 |
+| `pickPriority` | 同层交互第二排序条件，有限数值，越大越优先，默认 0。显示顺序独立于此字段。 |
+| `orderIndex` | 同层且同拾取优先级时，数值较小的候选优先。省略时采用稳定登记顺序。 |
+
+每个逻辑层的覆盖物共享槽位 0–9。同一层的面填充共享槽位 0，全部边框在其上方共享槽位 1。圆环主线和内线分别使用槽位 1 和 2，点、图标、文字及独立线使用槽位 0。同槽位使用稳定绘制顺序。第十级及之后的组成部分仍绘制在槽位 9。较高逻辑层的全部成员在较低逻辑层的全部成员上方。
+
+### 点击与共存
+
+- `layerOrder` 只启用分层。点击仍依各添加入口既有的 `selectable`、回调以及交互启用条件。可用分组筛选资格，分层候选的顺序由表中的三字段决定。
+- 命中的填充、边框等成员先归到同一个根，再参与候选排序。有效的分层候选先于旧候选。默认点击消费 `pickOverlays(screenPosition).candidates` 的第一项，`onOverlayClick` 可读取同一份顺序。不可交互、隐藏或透明像素可穿透。
+- 省略 `layerOrder` 的地理覆盖物沿用原显示与交互规则，仍可作为基础内容。就绪的分层地理覆盖物即使使用负值也显示在基础内容上方。旧会话保留其分组独占和排序规则。
+- InfoWindow 始终浮在本服务体系的地理覆盖物上方。窗口之间显式分层的窗口在旧窗口上方，层值越大越靠上。新窗口同层时初始后创建者在前，点击在该层内置顶，`pickPriority` 不变。窗口实际接收点击的区域阻止同次点击传到地理覆盖物和地图，区域外仍走地图拾取。核心实例可用 `getWindowOrderingStatus()` 查询窗口状态。
+
+### 更新和状态
+
+使用 `setOverlayOrder(root, { layerOrder, pickPriority })` 更新整组成员。服务先校验并准备，再同步切换显示顺序与命中顺序。失败保留先前已提交的顺序。需要更换图片时使用覆盖物的更新接口或排序会话的图片事务，并等待准备结果。
+
+从 `getOrdering()?.getStatus()` 读取 `phase`、`reason`、`guarantees` 和各对象的 `configured`、`effective`、`reasons`。准备中可暂时显示原生内容。二维就绪后以 `guarantees.crossLayer` 和 `guarantees.sharedSlots` 判断视觉保证；旧会话状态可在 `legacy` 下独立查询。三维、场景变形、编辑或绘制暂停以及不支持的资源会使地理覆盖物退出严格排序，返回二维且资源准备完毕后恢复。十槽位快照就绪时可报告 `hitCompleteness: "complete"`；混合服务的 `pickOverlays().completeness` 仍为 `native-limited`，Cesium 原生命中可能遗漏遮挡候选。
+
+### 属性、后端与实测资源
+
+各类型已观察的属性、条件与限制见[公开属性与容量](./OverlayOrderingEvidence.md)。Polygon 与 Circle 支持 `entity`、`primitive`、`auto`，贴地纯色等符合条件时可用 Primitive，图案、样式或高度条件可能选择 Entity。查询 `status.objects[].backend` 可区分请求、选型、实际后端及原因。Rectangle 的显式 `primitive` 和分层 Circle 的 `segments` 有明确限制。
+
+混合验收覆盖 79 个场景、959 条观测和 8 档容量。跑通的最高档为 108 个对象 / 108 层，在该环境中用时 31.28 秒；144 个对象 / 144 层在 40 秒等待窗结束时仍在准备。环境、逐档数据与测量限制见[公开属性与容量](./OverlayOrderingEvidence.md#容量实测)。
+
+## 旧平面排序会话
+
+以下接口用于已有的 `createOverlayOrdering` 平面会话及手动登记的 Entity。组件添加方法的显式 `layerOrder` 遵循上面的按对象规则。
 
 ## 适用能力
 
@@ -75,7 +115,7 @@ const overlays = new OverlayService(viewer, {
 同 Viewer 共享管理器和一个 LEFT_CLICK 协调器。无参数或空配置加入已有配置，
 显式不同配置立即报错。首个存活会话是控制器，可修改模式和交互分组；
 其销毁后控制权按创建顺序转移。其余会话只管理自己的登记。
-`OverlayService` 省略 ordering 时完全保留旧默认拾取、16项上限和旧选择入口。
+`OverlayService` 在只有普通原生覆盖物时沿用原生拾取、默认 16 项上限和原选择入口。
 即使 `ordering.mode === "native"`，新接口也使用显式登记元数据排序，不能把它称为纯原生拾取。
 
 ```ts
@@ -103,7 +143,7 @@ ordering.destroy(); // 同时移除本会话订阅和暂停令牌，幂等
 `root` 为显式逻辑根，默认 entity；根和子实体/备份纹理分别登记，候选按根去重。
 备份必须使用与原对象一致的顺序及交互元数据。
 
-## OverlayService 集成
+## 旧会话与服务共用
 
 ```ts
 const icon = overlays.addIcon({
@@ -122,17 +162,9 @@ overlays.onOverlayClick(handleOrderedClick);
 overlays.getOrdering()?.getStatus();
 ```
 
-BaseOverlayOptions 新增可选 layerOrder、orderIndex、interaction。
-启用 ordering 的服务仅自动登记显式提供 layerOrder 的覆盖物及其已知复合子实体。
-省略 interaction 表示仅展示；省略 orderIndex 采用登记顺序，倒序重建要显式保留原输入索引。
-服务的显式 `setOverlayOrder` 是运行时顺序更新入口，样式 update 不隐式更新顺序。
-服务内自动登记失败会撤销本次创建的覆盖物，避免产生失去管理的对象。
-外部 Entity 可用服务的 attachOrderedEntity，解绑仍不删除。
-旧 OverlayServiceAdapter、libs/CesiumOverlayService 的 addIcon 等仍返回原 Entity；
-显式 ordering 配置透传到核心服务。可通过已有 `getCoreService()` 使用新的顺序/拾取接口，
-公共新接口也可独立作用于其返回值，不必改变旧返回契约。
+服务显式配置 `ordering` 时可以用 `attachOrderedEntity` 将外部 Entity 登记到旧平面会话，解绑保留实体。示例中的图标通过 `addIcon` 启用十槽位，可与该会话共存。
 
-## 显示与交互分开
+## 旧会话的分组与交互
 
 ```ts
 ordering.setInteractionGroups(["items", "symbols"]);
@@ -171,12 +203,10 @@ status 表示模式/能力，不是所有几何纹理的 ready 保证。
 仅有旧对象的服务也会参与混合拾取。独立的 `createOverlayOrdering` 会话继续提供旧平面候选及事件。
 混合候选的 `status` 描述统一分层。服务拥有旧会话时，`status.legacy` 与 `getStatus().legacy` 也提供旧会话状态。
 独立旧会话的状态从该会话查询。
-点击防抖和 selectable 继续生效；
-最高交互组不允许选中时不会穿透选择较低组。
+点击防抖和 selectable 继续生效。旧会话保留最高交互组独占。
 仅一个服务拥有某根实体，所以不会同时回调图标与底下设备。
 应用层可使用统一事件处理列表，再由服务选择单个目标。
 **协调器无法阻止未接入的业务独立 ScreenSpaceEventHandler，也不接管 Cesium 默认 selectedEntity 事件。**
-接入时禁用重复的业务选择 handler 和原有无人机 DOM 镜像。
 
 ## 编辑、绘制与按需绘制
 
@@ -313,23 +343,3 @@ unsupported:error 在登记/切换/不兼容的顺序更新时抛 OverlayOrderin
 unsupported:native 对已知不支持特性允许登记但整场回退；不能局部静默分层。
 修正全部能力问题且回到二维后自动恢复。
 不启用 ordering 的旧服务与适配器无需修改。
-
-## 业务最小接入
-
-1. Viewer 创建后统一建立控制会话；业务 hooks 仅传层级、交互组和原始数据。
-   区域/范围在20、轨迹在30、设备在10、飞机与飞手在40。
-2. 设备顺序仍由 `candidate = device.online ?? device.status ?? 0`、
-   `Number(candidate) === 1` 计算0/1优先级；同状态传原输入索引。
-   状态及图片更新时同步 setOverlayOrder/invalidateImage。
-3. 原图标、Label、GLSL轨迹、范围特效和私有 ready 备份先逐项检查能力，
-   不支持项选择显式 native 回退；不要悄悄删名称、替换特效或改变高度。
-4. useLargeScreenDeviceSelector 收敛为组件统一点击入口，保持 deviceNo 的业务去重，
-   对同一候选数组生成 InfoWindowChain 卡片和同索引回调。
-5. 单独验收 id、deviceId、deviceNo、registrationId 各不相同时，
-   卡片→详情/反制/光电参数的原值及来源完全一致；不修改请求兜底和字段映射。
-
-本阶段业务仓库只读，没有修改业务代码或执行业务请求链路。
-业务独立名称与雷达距离/角度Label的限定属性已有专项夹具与二维支持；
-不支持的Label属性仍然error明确拒绝/native整场回退。
-完整业务雷达、服务端产品图片、备份无闪烁和业务端到端仍未通过接入验收。
-当前机器规模数据不能代替目标硬件与完整业务场景容量验收。
