@@ -130,10 +130,17 @@ export class Ring extends BaseOverlay {
   }
 
   private addInnerLine(polyline: Cesium.PolylineGraphics.ConstructorOptions): Entity {
+    const ordered = this.options.layerOrder !== undefined;
     const inner = new Cesium.Entity({
-      parent: this.options.layerOrder !== undefined ? this.entity : undefined,
+      parent: ordered ? this.entity : undefined,
       polyline,
-    });
+    }) as OverlayEntity;
+    if (ordered) {
+      const root = this.entity as OverlayEntity;
+      inner._clickHighlight = root._clickHighlight;
+      inner._selectionHighlight = root._selectionHighlight;
+      inner._hoverHighlight = root._hoverHighlight;
+    }
     try {
       return this.viewer.entities.add(inner);
     } catch (error) {

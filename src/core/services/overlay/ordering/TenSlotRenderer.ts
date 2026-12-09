@@ -365,12 +365,19 @@ export class TenSlotRenderer {
         }
         try {
           scene.groundPrimitives.add(primitive);
-          this.render(time);
-          if (!primitive.ready) this.render(time);
-          if (!primitive.ready) throw new Error("ground-primitive-not-ready");
+          // The primitive can be ready before the auxiliary globe supplies terrain depth.
+          const started = performance.now();
+          let readyFrames = 0;
+          while (readyFrames < 4) {
+            await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+            if (this.destroyed || cancelled()) throw new Error("分层准备已失效");
+            this.render(time);
+            readyFrames = primitive.ready && scene.globe.tilesLoaded ? readyFrames + 1 : 0;
+            if (performance.now() - started > 15000) throw new Error("ground-primitive-not-ready");
+          }
           rasters.push({ ...this.captureMember(entry, slot, time), backend: "primitive" });
         } finally {
-          scene.groundPrimitives.remove(primitive);
+          if (!this.destroyed) scene.groundPrimitives.remove(primitive);
           if (!primitive.isDestroyed()) primitive.destroy();
         }
       }

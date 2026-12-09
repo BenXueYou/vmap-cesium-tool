@@ -137,6 +137,7 @@ export class Circle extends BaseOverlay {
 
   private circleOptions: CircleOptions;
   private innerEntity?: Entity;
+  private sourceRemovalListener?: Cesium.Event.RemoveCallback;
   private primitiveMode = false;
   private primitiveManager: CirclePrimitiveManager | null = null;
 
@@ -161,6 +162,11 @@ export class Circle extends BaseOverlay {
     // 设置覆盖物类型标识
     if (!this.primitiveMode) {
       (this.entity as any)._overlayType = 'circle';
+    }
+    if (ordered) {
+      this.sourceRemovalListener = viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
+        if (removed.includes(this.entity) && this.innerEntity) this.remove();
+      });
     }
   }
 
@@ -883,6 +889,8 @@ export class Circle extends BaseOverlay {
    */
   remove(): void {
     if (this.destroyed) return;
+    this.sourceRemovalListener?.();
+    this.sourceRemovalListener = undefined;
 
     if (this.primitiveMode) {
       try {

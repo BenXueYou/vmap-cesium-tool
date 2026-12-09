@@ -54,6 +54,7 @@ export class Rectangle extends BaseOverlay {
   }
   private rectangleOptions: RectangleOptions;
   private innerEntity?: Entity;
+  private sourceRemovalListener?: Cesium.Event.RemoveCallback;
 
   constructor(viewer: Viewer, options: RectangleOptions) {
     super(viewer, options);
@@ -72,6 +73,11 @@ export class Rectangle extends BaseOverlay {
     
     // 设置覆盖物类型标识
     (this.entity as any)._overlayType = 'rectangle';
+    if (options.layerOrder !== undefined) {
+      this.sourceRemovalListener = viewer.entities.collectionChanged.addEventListener((_collection, _added, removed) => {
+        if (removed.includes(this.entity) && this.innerEntity) this.remove();
+      });
+    }
   }
 
   /**
@@ -569,6 +575,8 @@ export class Rectangle extends BaseOverlay {
    */
   remove(): void {
     if (this.destroyed) return;
+    this.sourceRemovalListener?.();
+    this.sourceRemovalListener = undefined;
     
     // 移除内层实体
     if (this.innerEntity) {
