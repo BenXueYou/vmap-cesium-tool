@@ -66,7 +66,7 @@ try {
   assert.equal(await call("setOrder", 0), true);
   await ready();
   await observe("original-entity-update", overlap, [0, 0, 255, 255], "icon", [{ id: "icon", layerOrder: 0 }, oldCandidate]);
-  await assert.rejects(call("setOrder", 0.5));
+  await assert.rejects(call("setOrder", 0.5), /layerOrder 必须为安全整数/);
   await observe("failed-order-keeps-committed-state", overlap, [0, 0, 255, 255], "icon", [{ id: "icon", layerOrder: 0 }, oldCandidate]);
 
   assert.equal(await call("addWindow"), true);

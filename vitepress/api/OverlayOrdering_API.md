@@ -23,22 +23,37 @@ const status = overlays.getOrdering()?.getStatus();
 | --- | --- |
 | `layerOrder` | 数值较大的层在上，也是交互第一排序条件。支持零和负值。值、十倍展开以及加最大槽位偏移后的结果须为安全整数。 |
 | `pickPriority` | 同层交互第二排序条件，有限数值，越大越优先，默认 0。显示顺序独立于此字段。 |
-| `orderIndex` | 同层且同拾取优先级时，数值较小的候选优先。省略时采用稳定登记顺序。 |
+| `orderIndex` | 有限数值。同层且同拾取优先级时，数值较小的候选优先。省略时采用稳定登记顺序。 |
 
-每个逻辑层的覆盖物共享槽位 0–9。同一层的面填充共享槽位 0，全部边框在其上方共享槽位 1。圆环主线和内线分别使用槽位 1 和 2，点、图标、文字及独立线使用槽位 0。同槽位使用稳定绘制顺序。第十级及之后的组成部分仍绘制在槽位 9。较高逻辑层的全部成员在较低逻辑层的全部成员上方。
+每个逻辑层的覆盖物共享槽位 0–9。同一层的面填充共享槽位 0，全部边框在其上方共享槽位 1。圆环主线和内线分别使用槽位 1 和 2，点、图标、文字及独立线使用槽位 0。同槽位按稳定索引从小到大绘制，后绘制的成员在上。第十级及之后的组成部分仍绘制在槽位 9。较高逻辑层的全部成员在较低逻辑层的全部成员上方。
 
 ### 点击与共存
 
-- `layerOrder` 只启用分层。点击仍依各添加入口既有的 `selectable`、回调以及交互启用条件。可用分组筛选资格，分层候选的顺序由表中的三字段决定。
+- `layerOrder` 只启用分层。点击仍依各添加入口既有的 `selectable`、回调以及交互启用条件。可用分组筛选资格。分层候选按表中的三字段排序，组优先级不会抢占或独占新候选。
 - 命中的填充、边框等成员先归到同一个根，再参与候选排序。有效的分层候选先于旧候选。默认点击消费 `pickOverlays(screenPosition).candidates` 的第一项，`onOverlayClick` 可读取同一份顺序。不可交互、隐藏或透明像素可穿透。
 - 省略 `layerOrder` 的地理覆盖物沿用原显示与交互规则，仍可作为基础内容。就绪的分层地理覆盖物即使使用负值也显示在基础内容上方。旧会话保留其分组独占和排序规则。
-- InfoWindow 始终浮在本服务体系的地理覆盖物上方。窗口之间显式分层的窗口在旧窗口上方，层值越大越靠上。新窗口同层时初始后创建者在前，点击在该层内置顶，`pickPriority` 不变。窗口实际接收点击的区域阻止同次点击传到地理覆盖物和地图，区域外仍走地图拾取。核心实例可用 `getWindowOrderingStatus()` 查询窗口状态。
+- InfoWindow 始终浮在本服务体系的地理覆盖物上方。窗口之间显式分层的窗口在旧窗口上方，层值越大越靠上。新窗口同层时初始后创建者在前，点击在该层内置顶，`pickPriority` 不变。旧窗口仍可在旧窗口之间点击置顶，新窗口保持在上方。窗口实际接收点击的区域阻止同次点击传到地理覆盖物和地图，区域外仍走地图拾取。核心实例可用 `getWindowOrderingStatus()` 查询窗口状态。
 
 ### 更新和状态
 
-使用 `setOverlayOrder(root, { layerOrder, pickPriority })` 更新整组成员。服务先校验并准备，再同步切换显示顺序与命中顺序。失败保留先前已提交的顺序。需要更换图片时使用覆盖物的更新接口或排序会话的图片事务，并等待准备结果。
+使用 `setOverlayOrder(root, { layerOrder, pickPriority })` 更新整组成员。服务先校验并准备，再同步切换显示顺序与命中顺序。失败保留先前已提交的顺序。更换十槽位图标时可调用 `Icon.setImage`，并观察准备状态。下文的图片事务说明适用于旧平面会话。
 
 从 `getOrdering()?.getStatus()` 读取 `phase`、`reason`、`guarantees` 和各对象的 `configured`、`effective`、`reasons`。准备中可暂时显示原生内容。二维就绪后以 `guarantees.crossLayer` 和 `guarantees.sharedSlots` 判断视觉保证；旧会话状态可在 `legacy` 下独立查询。三维、场景变形、编辑或绘制暂停以及不支持的资源会使地理覆盖物退出严格排序，返回二维且资源准备完毕后恢复。十槽位快照就绪时可报告 `hitCompleteness: "complete"`；混合服务的 `pickOverlays().completeness` 仍为 `native-limited`，Cesium 原生命中可能遗漏遮挡候选。
+
+### 编辑、绘制与场景切换
+
+在 `OverlayService` 上开始编辑或通过 Draw、Mark 开始绘制时，共享 Viewer 的排序暂停。状态为
+`suspended`，源覆盖物、绘制预览和编辑句柄交给 Cesium 原生显示与交互。此时排序候选为空，
+`guarantees` 中的跨层与共享槽位保证均为 false，命中完整性为 `native-limited`。
+直到该 Viewer 的最后一个暂停令牌释放，排序才可恢复。
+
+编辑中的几何变化仍即时生效并触发现有 `change` 回调。`stopOverlayEdit()`、双击或关闭编辑模式
+结束会话，并按原有语义触发 `end`，保留已经应用的几何变化。恢复期间，发生几何变化的对象
+使用当前源几何完成准备，并同步提交像素和根拾取。若重新捕获失败，源几何继续以原生方式显示。
+
+开始维度切换时即发布 `scene-mode` 回退，三维期间延续该状态。回到二维后可先观察到
+`preparing`，在渲染准备完成后，`active` 表示跨层、共享槽位和完整命中保证恢复。
+维度切换期间若仍有编辑或绘制会话持有暂停令牌，状态优先显示 `suspended`。
 
 ### 属性、后端与实测资源
 
@@ -50,7 +65,7 @@ const status = overlays.getOrdering()?.getStatus();
 
 以下接口用于已有的 `createOverlayOrdering` 平面会话及手动登记的 Entity。组件添加方法的显式 `layerOrder` 遵循上面的按对象规则。
 
-## 适用能力
+### 适用能力
 
 - `billboard` 平面内按 `layerOrder` 降序、`pickPriority` 降序、`orderIndex` 升序显示和拾取。
 - 不同平面按 `layerOrder` 叠放；每个 `geometry` 平面使用独立透明 Cesium Viewer。
@@ -64,10 +79,9 @@ const status = overlays.getOrdering()?.getStatus();
   文字、字体、颜色、描边、背景及 padding、水平原点、TOP/CENTER/BOTTOM、
   pixelOffset、scale、distanceDisplayCondition 按当前帧读取。
   必须显式 `disableDepthTestDistance: Infinity`，heightReference 为 NONE、eyeOffset 为零；
-  字体限定为业务已验的 `14px sans-serif` / `16px sans-serif`，其他字体明确报错或整场回退。
+  字体限定为实测的 `14px sans-serif` / `16px sans-serif`，其他字体明确报错或整场回退。
   BASELINE、各种 byDistance 与几何同 Entity 的 Label 不支持，报错或整场回退。
   文字通过浏览器 Canvas 测量/光栅化，非 Cesium SDF 像素复刻，描边边缘、字距可能不同。
-  当前真实验收覆盖业务的14/16px sans-serif中文名称、多行倒计时及数字/角度。
   不保证任意字体、文字排版和多语言与原生完全一致，依赖原生字形效果时应整场native。
 - 仅支持椭球地形。Point、Model、任意 Primitive、粒子及非零 Billboard eyeOffset、
   alignedAxis、贴地 Billboard、distanceDisplayCondition、各种 byDistance、imageSubRegion、
@@ -82,14 +96,11 @@ const status = overlays.getOrdering()?.getStatus();
 
 示例默认四平面：10 图标、20 几何、30 几何、40 图标。
 几何按需创建辅助 Viewer；示例共三个 WebGL 上下文、两个屏幕 Canvas。
-该成本比实验参照更高，优点是轨迹/区域跨平面顺序明确。
-当前机器已执行100/500/1000对象、分散/重叠/屏外、运动与刷新帧时间分位数测量，
-并不等于这些规模均满足生产要求。低端硬件、移动端、上下文丢失和长时间稳定性未验收。
 连续变形、多世界、日期变更线、真实地形/3DTiles和非标准投影未专项验收。
 几何解绑删除对应镜像；编辑/维度暂停保留隐藏镜像、同步数据源，恢复时复用。
 几何属性改变或跨平面调整后仍需异步就绪。频繁几何增删尚不具备性能验收。
 
-## 创建与所有权
+### 创建与所有权
 
 ```ts
 import {
@@ -143,14 +154,14 @@ ordering.destroy(); // 同时移除本会话订阅和暂停令牌，幂等
 `root` 为显式逻辑根，默认 entity；根和子实体/备份纹理分别登记，候选按根去重。
 备份必须使用与原对象一致的顺序及交互元数据。
 
-## 旧会话与服务共用
+### 与服务共用
 
 ```ts
 const icon = overlays.addIcon({
   position: [116.39, 39.9],
   image: canvas,
   layerOrder: 10,
-  pickPriority: 1, // 复用既有字段；组件不解释在线枚举
+  pickPriority: 1, // 复用既有字段；数值较大者同层交互优先
   orderIndex: inputIndex,
   interaction: { group: "items" },
   onClick: handleClick,
@@ -164,7 +175,7 @@ overlays.getOrdering()?.getStatus();
 
 服务显式配置 `ordering` 时可以用 `attachOrderedEntity` 将外部 Entity 登记到旧平面会话，解绑保留实体。示例中的图标通过 `addIcon` 启用十槽位，可与该会话共存。
 
-## 旧会话的分组与交互
+### 分组与交互
 
 ```ts
 ordering.setInteractionGroups(["items", "symbols"]);
@@ -204,11 +215,10 @@ status 表示模式/能力，不是所有几何纹理的 ready 保证。
 混合候选的 `status` 描述统一分层。服务拥有旧会话时，`status.legacy` 与 `getStatus().legacy` 也提供旧会话状态。
 独立旧会话的状态从该会话查询。
 点击防抖和 selectable 继续生效。旧会话保留最高交互组独占。
-仅一个服务拥有某根实体，所以不会同时回调图标与底下设备。
 应用层可使用统一事件处理列表，再由服务选择单个目标。
 **协调器无法阻止未接入的业务独立 ScreenSpaceEventHandler，也不接管 Cesium 默认 selectedEntity 事件。**
 
-## 编辑、绘制与按需绘制
+### 编辑、绘制与按需绘制
 
 OverlayService 编辑、setDrawInteractionActive 及 DrawService 绘制时自动申请 Viewer 级暂停令牌：
 恢复原生显示，协调器暂停派发，原生编辑控制点照常工作，结束后恢复分层。
@@ -241,19 +251,13 @@ ordering.invalidateImage(entity);
 纹理按引用、src、尺寸、revision、Color 缓存；图片/颜色变化时复制和回读一次，
 相机移动/旋转/缩放/拾取不逐帧 getImageData。同一 HTMLImageElement 换 src 会重建；
 尚未解码的新图暂用旧快照，load 后请求绘制。Canvas 仍是同一对象时由 revision 确认修改。
-异步业务响应是否过期仍由业务检查，样例有 revision 防止旧结果覆盖重建后的对象。
 CallbackProperty 的持续动画需要应用继续驱动帧，不能把 requestRender 模式当作动画时钟。
 
 污染图片、加载失败、初始化/渲染错误会通过状态报告并恢复原生；
 修正图片后 invalidateImage 或更换属性可重试。不会静默吞掉错误并继续宣称严格分层有效。
-该缓存不等同于 Cesium 原生 Billboard atlas 的 ready；
-业务现有依赖私有 collection.ready 的备份流程已在忠实夹具中确认阻塞：
-严格分层接管后备份的 Graphics.show 为false，120个真实绘制帧后仍不ready，
-待提交新图未应用；原生对照可结束。不能直接叠加运行，也不能把decode当成原生上传完成。
-本轮独立严格图片路径与保留原生ready分支的显式适配见下文；
-原业务必须迁移后才能使用，旧流程本身没有被隐式修改。
+缓存就绪后可查询排序状态。Cesium 原生 Billboard 图集有独立的资源生命周期。
 
-## 图片替换事务
+### 图片替换事务
 
 `replaceImage` 是新的显式图片写入入口。只在本会话拥有该实体且当前
 `getStatus().effective === "strict-2d"` 时开始；错误所有者、未登记、没有生效的strict
@@ -296,23 +300,15 @@ Canvas输入则在每次调用时冻结像素。
 提交只证明Canvas绘制命令已成功发出，屏外裁剪不代表用户已看见像素。
 
 native期间不能新建此事务，也不提供通用原生atlas ready通知。
-业务适配时，应在native保留原图片更新器的ready/parent流程，在strict调用本接口；
-有效模式改变时取消旧分支并重放最新输入，dispose同时清理分支和状态订阅。
-所有updater须先dispose，再detach/删除实体，不能让原生备份与strict事务并行。
-业务实际待替换点为 `useLargeScreenDeviceRenderer.ts` 创建 `createDeviceBillboardImageUpdater` 的工厂调用，
-既有imageKey/缓存身份校验、copy Canvas、update/dispose调用和独立名称继续保留。
-业务仓库本轮只读，尚未实际接入。
-
-专项历史验证包含真实浏览器35项、兼容矩阵47项及同场24图标/37Label图片更新成本；
-相关试验记录已清理，不能代替后续业务接入验证。
+同一对象应使用一条图片更新路径，解绑前可取消尚未提交的事务。
 事务引入一份待处理快照/alpha和每活跃图标平面一个额外屏幕缓冲；
-它修复ready等待路径，不解决高频全量换图容量问题。
+全量换图时仍需计入解码、复制及绘制成本。
 
 已经加载失败且无有效像素的 HTMLImageElement 会被能力检查报告。
 运行时失败回退时，该无效图标保持隐藏，避免引擎atlas因0尺寸停止渲染；
 其他对象恢复原生。修复图片后恢复分层；解绑仍恢复调用方原有show和image Property。
 
-## 状态与错误
+### 状态与错误
 
 ```ts
 ordering.setMode("strict-2d");
@@ -322,21 +318,6 @@ const offStatus = ordering.onStatusChange((status) => {
   // issues: string[]
 });
 ```
-
-### 编辑、绘制与场景切换
-
-在 `OverlayService` 上开始编辑或通过 Draw、Mark 开始绘制时，共享 Viewer 的排序暂停。状态为
-`suspended`，源覆盖物、绘制预览和编辑句柄交给 Cesium 原生显示与交互。此时排序候选为空，
-`guarantees` 中的跨层与共享槽位保证均为 false，命中完整性为 `native-limited`。
-直到该 Viewer 的最后一个暂停令牌释放，排序才可恢复。
-
-编辑中的几何变化仍即时生效并触发现有 `change` 回调。`stopOverlayEdit()`、双击或关闭编辑模式
-结束会话，并按原有语义触发 `end`，保留已经应用的几何变化。恢复期间，发生几何变化的对象
-使用当前源几何完成准备，并同步提交像素和根拾取。若重新捕获失败，源几何继续以原生方式显示。
-
-开始维度切换时即发布 `scene-mode` 回退，三维期间延续该状态。回到二维后可先观察到
-`preparing`，在渲染准备完成后，`active` 表示跨层、共享槽位和完整命中保证恢复。
-维度切换期间若仍有编辑或绘制会话持有暂停令牌，状态优先显示 `suspended`。
 
 unsupported:error 在登记/切换/不兼容的顺序更新时抛 OverlayOrderingCapabilityError；
 运行时属性改变、异步纹理或渲染错误通过状态报告、整场回退，不在渲染回调抛异常。

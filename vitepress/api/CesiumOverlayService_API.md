@@ -5,12 +5,10 @@
 `CesiumOverlayService` 是覆盖物统一管理服务：
 
 - 统一创建/更新/删除覆盖物（点、文字、图标、SVG、信息窗、线、面、矩形、圆、圆环等）
-- 统一管理覆盖物 id（内部 `overlayMap`）
+- 根据覆盖物 ID 查询和管理覆盖物
 - 提供点击/悬浮高亮能力（clickHighlight / hoverHighlight）
 - 内置点击与 hover 拾取处理（与绘制模块有冲突规避）
-- 编辑模式与句柄能力统一转发到新的 `OverlayService`，不维护独立编辑内核
-
-源码位于 `src/libs/CesiumOverlayService.ts`，各覆盖物工具类位于 `src/libs/overlay/*`。
+- 编辑、句柄与分层操作沿用 `OverlayService` 的行为
 
 ## 基本用法
 
@@ -59,13 +57,15 @@ overlay.destroy();
 ## 构造函数
 
 ```ts
-constructor(viewer: Cesium.Viewer, options?: CesiumOverlayServiceOptions)
+constructor(viewer: Cesium.Viewer, options?: LegacyCesiumOverlayServiceOptions)
 ```
 
-### CesiumOverlayServiceOptions
+### LegacyCesiumOverlayServiceOptions
+
+此类型从包顶层导出，继承 [OverlayServiceOptions](./OverlayService_API.md#overlayserviceoptions)，包括 `picking` 和用于旧平面会话的可选 `ordering`。兼容编辑回调接收根 Entity，兼容编辑选项仍可通过构造参数设置。
 
 ```ts
-export interface CesiumOverlayServiceOptions {
+export interface LegacyCesiumOverlayServiceOptions extends OverlayServiceOptions {
   /**
    * 是否启用实体 hover 处理器（MOUSE_MOVE 下会执行 pick/drillPick 并触发 hover 高亮）。
    * 大屏/高负载场景可考虑关闭以规避 Cesium 在 primitive 重建窗口期的边界问题。
@@ -77,12 +77,13 @@ export interface CesiumOverlayServiceOptions {
    * 覆盖物编辑模式下：一次拖拽结束（LEFT_UP）且几何发生变化时触发。
    * 参数为“已回写后的覆盖物 entity”。
    */
-  onOverlayEditChange?: (entity: OverlayEntity) => void;
+  onOverlayEditChange?: (entity: Entity & OverlayEntity) => void;
+  onOverlayEditEnd?: (entity: Entity & OverlayEntity | null) => void;
 
   /**
    * 覆盖物编辑模式下：句柄的配置项
    */
-  overlayEditOptions?: OverlayEditOptions;
+  overlayEditOptions?: Record<string, any>;
 }
 ```
 
