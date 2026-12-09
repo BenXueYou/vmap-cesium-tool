@@ -56,6 +56,7 @@ export class MarkService {
   private editState: EditState | null = null;
   private readonly continuous: boolean;
   private nextDrawTimer?: number;
+  private drawRevision = 0;
   private drawSuspendedOverlayHover: boolean | null = null;
   private drawSuspendedOverlaySelection: boolean | null = null;
 
@@ -89,6 +90,7 @@ export class MarkService {
       }
 
       const context = this.activeDrawContext;
+      const revision = this.drawRevision;
       this.activeDrawContext = null;
       this.resumeOverlayInteractionsAfterDraw();
       if (!result) {
@@ -107,18 +109,18 @@ export class MarkService {
       this.applyStyle(result.entity, context.type, context.options.color || this.colors[context.type]);
       this.entities.set(String(result.entity.id), result.entity);
       const drawResult = buildMarkDrawResult(result.entity, context.options.outputCoordSystem || 'WGS84');
-      if (this.continuous && context.type !== 'point') {
-        this.nextDrawTimer = window.setTimeout(() => {
-          this.nextDrawTimer = undefined;
-          this.startDrawing(context.type, context.options);
-        }, 0);
-      }
       if (context.options.workAreaKind) {
         options.callbacks?.onWorkAreaDrawEnd?.(drawResult);
       }
       options.callbacks?.onDrawEnd?.(drawResult);
       context.options.onComplete?.(drawResult);
 
+      if (this.continuous && context.type !== 'point' && revision === this.drawRevision) {
+        this.nextDrawTimer = window.setTimeout(() => {
+          this.nextDrawTimer = undefined;
+          this.startDrawing(context.type, context.options);
+        }, 0);
+      }
     });
   }
 
@@ -211,6 +213,7 @@ export class MarkService {
   }
 
   stopDraw(): void {
+    this.drawRevision++;
     if (this.nextDrawTimer !== undefined) {
       window.clearTimeout(this.nextDrawTimer);
       this.nextDrawTimer = undefined;

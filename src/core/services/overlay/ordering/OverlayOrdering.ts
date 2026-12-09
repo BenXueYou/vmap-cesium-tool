@@ -1,5 +1,6 @@
 import * as Cesium from "cesium";
 import { getOrderingPause } from "./OrderingPause";
+import { isOrderingScene2D, watchOrderingSceneMode } from "./OrderingSceneMode";
 import { findTenSlotOrdering } from "./TenSlotOrdering";
 import { destroyAuxiliaryViewer } from "./auxiliaryViewer";
 import { OrderedIconPlane } from "./OrderedIconPlane";
@@ -107,8 +108,11 @@ class OverlayOrderingManager {
       }),
       viewer.scene.preRender.addEventListener(() => this.prepare()),
       viewer.scene.postRender.addEventListener(() => this.render()),
-      viewer.scene.morphStart.addEventListener(() => this.restore()),
-      viewer.scene.morphComplete.addEventListener(() => this.requestRender()),
+      watchOrderingSceneMode(viewer.scene, morphing => {
+        if (morphing) this.restore();
+        this.notify();
+        this.requestRender();
+      }),
     );
     this.handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     this.handler.setInputAction((event: { position: Cesium.Cartesian2 }) => {
@@ -205,7 +209,7 @@ class OverlayOrderingManager {
     ).concat([...this.runtimeIssues]);
     const reason = this.pause.paused ? "suspended"
       : this.options.mode === "native" ? "requested"
-        : this.viewer.scene.mode !== Cesium.SceneMode.SCENE2D ? "scene-mode"
+        : !isOrderingScene2D(this.viewer.scene) ? "scene-mode"
           : issues.length ? "unsupported" : "active";
     return {
       requested: this.options.mode,

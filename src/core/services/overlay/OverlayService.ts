@@ -337,6 +337,7 @@ export class OverlayService {
   private trackedGraphicsProperties?: WeakMap<object, Set<string>>;
   private styleMutationTrackingSuspendedCount = 0;
   private drawInteractionActive = false;
+  private destroyed = false;
   private cameraHoverSuspended = false;
   private removeCameraMoveStartListener: (() => void) | null = null;
   private removeCameraMoveEndListener: (() => void) | null = null;
@@ -1050,6 +1051,7 @@ export class OverlayService {
    * 绘制进行时暂停 hover 与 pointer selection，结束后按最近位置恢复 hover。
    */
   setDrawInteractionActive(active: boolean): void {
+    if (this.destroyed) return;
     const next = !!active;
     if (this.drawInteractionActive === next) {
       return;
@@ -1057,18 +1059,25 @@ export class OverlayService {
 
     this.drawInteractionActive = next;
     if (next) {
-      this.releaseOrderingDraw = this.suspendOrdering();
+      const release = this.suspendOrdering();
+      if (!this.drawInteractionActive || this.releaseOrderingDraw) {
+        release();
+        return;
+      }
+      this.releaseOrderingDraw = release;
       this.cancelPendingHoverFrame();
       this.clearHoverTargets();
       return;
     }
 
-    this.releaseOrderingDraw?.();
+    const release = this.releaseOrderingDraw;
     this.releaseOrderingDraw = undefined;
+    release?.();
     this.resumeHoverAfterInteractionPause();
   }
 
   setOverlayEditMode(enabled: boolean, overlayEditOptions?: OverlayEditOptions): void {
+    if (this.destroyed) return;
     this.overlayEditEnabled = !!enabled;
     if (overlayEditOptions) {
       this.overlayEditOptions = mergeOverlayEditOptions(this.overlayEditOptions, overlayEditOptions);
@@ -1084,6 +1093,7 @@ export class OverlayService {
   }
 
   startOverlayEdit(entityOrId: OverlayEntity | Entity | string | number, overlayEditOptions?: OverlayEditOptions): boolean {
+    if (this.destroyed) return false;
     const target = this.resolveEditableOverlay(entityOrId);
     if (!target) {
       return false;
@@ -1095,6 +1105,7 @@ export class OverlayService {
     }
 
     this.stopOverlayEdit();
+    if (this.destroyed || this.overlayEditState) return false;
     this.clearPolygonNoIntersectionHint();
     const mergedEditOptions = mergeOverlayEditOptions(this.overlayEditOptions, overlayEditOptions || {});
 
@@ -1124,12 +1135,6 @@ export class OverlayService {
 
     this.overlayEditEnabled = true;
     this.overlayEditState = state;
-    const releaseOrdering = this.suspendOrdering();
-    if (this.overlayEditState !== state) {
-      releaseOrdering();
-      return false;
-    }
-    state.releaseOrdering = releaseOrdering;
     const { handler } = state;
     try {
       state.removeTargetListener = this.viewer.entities.collectionChanged?.addEventListener((_collection, _added, removed) => {
@@ -1141,6 +1146,12 @@ export class OverlayService {
           }
         }
       });
+      const releaseOrdering = this.suspendOrdering();
+      if (this.overlayEditState !== state) {
+        releaseOrdering();
+        return false;
+      }
+      state.releaseOrdering = releaseOrdering;
       this.createEditHandles(state);
     } catch (error) {
       this.disposeOverlayEdit(state);
@@ -1178,6 +1189,7 @@ export class OverlayService {
         }
         this.rebuildEditHandles(state);
         this.emitOverlayEditChange(state);
+        if (this.overlayEditState !== state) return;
         state.activeHandleIndex = insertIndex;
         state.isDragging = true;
         state.cameraState = this.suspendCameraControls();
@@ -1215,6 +1227,7 @@ export class OverlayService {
       if (!applied) {
         return;
       }
+      state.geometryChanged = true;
       this.syncEditHandles(state);
       this.emitOverlayEditChange(state);
       this.viewer.scene.requestRender();
@@ -1789,11 +1802,18 @@ export class OverlayService {
   }
 
   private rebuildEditHandles(state: OverlayEditState): void {
+    state.geometryChanged = true;
     state.handles.forEach((handle) => {
       this.viewer.entities.remove(handle);
     });
     state.handles = [];
-    this.createEditHandles(state);
+    try {
+      this.createEditHandles(state);
+    } catch (error) {
+      try { this.stopOverlayEdit(); }
+      catch (cleanupError) { console.warn('[OverlayService] edit end after handle preparation failed:', cleanupError); }
+      throw error;
+    }
   }
 
   private resolveEditHandlePosition(
@@ -1848,10 +1868,12 @@ export class OverlayService {
     const first = this.resolvePickedEditHandle(this.viewer.scene.pick(position));
     if (first) return first;
     // With ordering paused Cesium may return a source marker before its colocated handle.
-    for (const picked of this.safeDrillPick(position)) {
-      const handle = this.resolvePickedEditHandle(picked);
-      if (handle) return handle;
-    }
+    try {
+      for (const picked of this.viewer.scene.drillPick(position)) {
+        const handle = this.resolvePickedEditHandle(picked);
+        if (handle) return handle;
+      }
+    } catch { /* Native picking can be unavailable during scene transitions. */ }
     return null;
   }
 
@@ -2089,7 +2111,6 @@ export class OverlayService {
   }
 
   private emitOverlayEditChange(state: OverlayEditState): void {
-    state.geometryChanged = true;
     this.options.onOverlayEditChange?.(state.entity);
     state.options.onOverlayEditChange?.(state.entity);
     state.options.onChange?.(state.entity);
@@ -3712,6 +3733,8 @@ export class OverlayService {
    * 销毁服务
    */
   destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
     const shared = OverlayService.viewerInteractions.get(this.viewer);
     shared?.services.delete(this);
     if (shared?.services.size === 0) {

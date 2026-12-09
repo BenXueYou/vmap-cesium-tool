@@ -96,14 +96,16 @@ describe("OverlayService logical layer contract", () => {
 
   it("publishes native fallback at morph start before Cesium updates scene.mode", () => {
     const viewer = sharedViewer();
-    const service = fixture(false, viewer);
+    const service = fixture(true, viewer);
     service.addMarker({ id: "point", position: [120, 30], layerOrder: 0 });
     const view = service.getOrdering()!;
+    view.setMode("strict-2d");
     const reasons: string[] = [];
     viewer.scene.mode = Cesium.SceneMode.SCENE2D;
     view.onStatusChange(status => reasons.push(status.reason));
     viewer.scene.morphStart.raiseEvent();
     expect(view.getStatus()).toMatchObject({ reason: "scene-mode", phase: "fallback", effective: "native",
+      legacy: { reason: "scene-mode", effective: "native" },
       guarantees: { crossLayer: false, sharedSlots: false, hitCompleteness: "native-limited" } });
     expect(reasons).toEqual(["preparing", "scene-mode"]);
     viewer.scene.mode = Cesium.SceneMode.SCENE3D;
@@ -113,6 +115,20 @@ describe("OverlayService logical layer contract", () => {
     viewer.scene.mode = Cesium.SceneMode.SCENE2D;
     viewer.scene.morphComplete.raiseEvent();
     expect(reasons).toEqual(["preparing", "scene-mode", "preparing"]);
+  });
+
+  it("releases edit preparation if a synchronous status observer removes the target", () => {
+    const viewer = sharedViewer();
+    const owner = fixture(false, viewer);
+    const other = fixture(false, viewer);
+    const target = owner.addMarker({ id: "edit", position: [120, 30], layerOrder: 1 });
+    other.addMarker({ id: "other", position: [120, 30], layerOrder: 0 });
+    other.getOrdering()!.onStatusChange(status => {
+      if (status.reason === "suspended") viewer.entities.remove(target.getEntity());
+    });
+    expect(owner.startOverlayEdit("edit")).toBe(false);
+    expect(other.getOrdering()!.getStatus().reason).toBe("scene-mode");
+    expect(viewer.entities.values.map(entity => entity.id)).toEqual(["other"]);
   });
 
   it("releases the draw pause if the draw-start callback rejects preparation", () => {

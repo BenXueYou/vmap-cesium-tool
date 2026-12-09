@@ -52,6 +52,7 @@ export type {
  */
 export class DrawService {
   private releaseOrdering?: () => void;
+  private destroyed = false;
   // 私有属性：存储绘图会话数据
   private readonly store = new DrawSessionStore();
   // 私有属性：交互控制器，处理绘图过程中的用户交互
@@ -118,6 +119,7 @@ export class DrawService {
    * @param options - 绘图选项
    */
   startDrawing(mode: DrawMode, options: DrawOptions = {}): void {
+    if (this.destroyed) return;
     if (this.store.isDrawing()) {
       this.endDrawing();
     }
@@ -421,6 +423,8 @@ export class DrawService {
   }
 
   destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
     this.cancelDrawing();
     this.clearAll();
     this.interactionController.destroy();
@@ -474,15 +478,30 @@ export class DrawService {
       }
     }
 
-    const artifacts = this.entityFactory.createFinal(mode, positions, resolveMeasurementTheme(this.store.getOptions()));
-    let result: DrawResult | null = null;
-    if (artifacts) {
-      this.entityRegistry.bindAuxiliary(artifacts.primary, artifacts.auxiliary);
-      this.store.registerFinished(artifacts.primary, artifacts.auxiliary);
+    let result: DrawResult | null;
+    try {
+      result = this.prepareDrawResult(mode, positions);
+    } catch (error) {
+      this.endDrawing();
+      this.emitDrawEnd(null);
+      throw error;
+    }
+    this.endDrawing();
+    this.emitDrawEnd(result);
+  }
+
+  private prepareDrawResult(mode: NonNullable<DrawMode>, positions: Cartesian3[]): DrawResult | null {
+    const entities = this.viewer.entities;
+    // Batch changes so observers see either the complete artifact or no additions.
+    const existing = new Set(entities.values);
+    entities.suspendEvents?.();
+    try {
+      const artifacts = this.entityFactory.createFinal(mode, positions, resolveMeasurementTheme(this.store.getOptions()));
+      if (!artifacts) return null;
       const outputPositions = this.getOutputPositions(mode, positions);
       const geographicPositions = positionsToLngLats(outputPositions, this.store.getOptions()?.outputCoordSystem || 'WGS84');
       const outputCoordSystem = this.store.getOptions()?.outputCoordSystem || 'WGS84';
-      result = {
+      const result: DrawResult = {
         type: mode,
         entity: artifacts.primary,
         positions: outputPositions,
@@ -493,10 +512,17 @@ export class DrawService {
         ...(mode === 'rectangle' ? { area: calculateRectangleArea(outputPositions) } : {}),
         ...(mode === 'circle' ? this.resolveCircleMetrics(positions) : {}),
       };
+      this.entityRegistry.bindAuxiliary(artifacts.primary, artifacts.auxiliary);
+      this.store.registerFinished(artifacts.primary, artifacts.auxiliary);
+      return result;
+    } catch (error) {
+      entities.values?.slice().forEach(entity => {
+        if (!existing.has(entity)) entities.remove(entity);
+      });
+      throw error;
+    } finally {
+      entities.resumeEvents?.();
     }
-
-    this.endDrawing();
-    this.emitDrawEnd(result);
   }
 
   private renderPreview(previewPoint?: Cartesian3): void {

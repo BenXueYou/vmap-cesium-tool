@@ -77,6 +77,7 @@ function createViewerStub() {
       pickEllipsoid: vi.fn(() => null),
     },
     entities: {
+      get values() { return entities; },
       add(options: InstanceType<typeof Cesium.Entity> | Cesium.Entity.ConstructorOptions) {
         const entity = options instanceof Cesium.Entity ? options : new Cesium.Entity(options);
         if (entity.polygon) {
@@ -182,5 +183,32 @@ describe('DrawService polygon preview', () => {
     handler.trigger(Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK, { position: { x: 30, y: 10 } });
 
     expect(onDrawEnd).toHaveBeenCalledWith(expect.objectContaining({ type: 'polygon' }));
+  });
+
+  it('rolls back partially created line artifacts and reports failed completion', () => {
+    installCanvasStub();
+    const { entities, globePick, viewer } = createViewerStub();
+    const service = new DrawService(viewer);
+    const ended = vi.fn();
+    service.onDrawEnd(ended);
+    service.startDrawingLine();
+    const endpoint = Cesium.Cartesian3.fromDegrees(120.02, 30);
+    triggerTwoClicksAndPreview(globePick, endpoint);
+
+    const add = viewer.entities.add.bind(viewer.entities);
+    vi.spyOn(viewer.entities, 'add')
+      .mockImplementationOnce(add)
+      .mockImplementationOnce(() => { throw new Error('final artifact rejected'); });
+    const handler = FakeScreenSpaceEventHandler.instances[0];
+    globePick.mockReturnValueOnce(endpoint);
+    expect(() => handler.trigger(Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK, { position: { x: 30, y: 10 } }))
+      .toThrow('final artifact rejected');
+    expect(ended).toHaveBeenCalledExactlyOnceWith(null);
+    expect(service.isDrawingMode()).toBe(false);
+    expect(service.getFinishedEntities()).toEqual([]);
+    expect(entities).toEqual([]);
+    service.startDrawingLine();
+    expect(service.isDrawingMode()).toBe(true);
+    service.destroy();
   });
 });
