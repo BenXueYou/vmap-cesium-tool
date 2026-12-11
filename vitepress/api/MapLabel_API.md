@@ -1,28 +1,6 @@
-# MapLabel API 文档
+# Label API
 
-## 概述
-
-`MapLabel` 用于创建和管理文本标签（Cesium `Entity.label`）。
-
-## 导入方式
-
-```ts
-import { MapLabel } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const labelTool = new MapLabel(viewer);
-const label = labelTool.add({
-  position: [116.3974, 39.9093],
-  text: '北京',
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Label` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## LabelOptions
 
@@ -48,84 +26,43 @@ constructor(viewer: Cesium.Viewer)
 - `onClick`: (entity: Entity) => void
 - `id`: string
 
-> OverlayPosition 说明见 [CesiumOverlayService API](/api/CesiumOverlayService_API)。
+> 公共选项及交互资格见 [BaseOverlayOptions](./OverlayService_API.md#baseoverlayoptions)。
 
-## 方法
+## 分层
 
-### add
+在 `OverlayService.addLabel` 的 `LabelOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-```ts
-add(options: LabelOptions): Cesium.Entity
-```
+字形、描边和背景一起使用槽位 0。文本为空时，对象状态可报告 `empty-label`。使用自定义字体时先完成字体注册，再创建或更新标签。
 
-创建文本标签并返回实体。
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-### updatePosition
+## 实例方法
 
 ```ts
-updatePosition(entity: Entity, position: OverlayPosition): void
+setPosition(position: OverlayPosition): void
+setText(text: string): void
+update(options: Partial<LabelOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新标签位置。
-
-### updateText
-
-```ts
-updateText(entity: Entity, text: string): void
-```
-
-更新文本内容。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<LabelOptions, 'fillColor' | 'outlineColor' | 'outlineWidth' | 'font' | 'scale'>>): void
-```
-
-更新标签样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除标签。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const label = overlay.label.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const label = overlays.addLabel({
   position: [116.3974, 39.9093],
   text: '北京',
-  font: '16px sans-serif',
-  showBackground: true,
+  layerOrder: 0,
 });
 
-overlay.label.updateText(label, '上海');
-```
-
-## 常见用法组合示例
-
-### 1) 创建 + 更新文本 + 更新位置
-
-```ts
-const label = overlay.label.add({
-  position: [116.3974, 39.9093],
-  text: '北京',
-  showBackground: true,
-});
-
-overlay.label.updateText(label, '上海');
-overlay.label.updatePosition(label, [121.4737, 31.2304]);
-```
-
-### 2) 更新样式
-
-```ts
-overlay.label.updateStyle(label, {
-  font: '16px sans-serif',
-  outlineWidth: 3,
-  scale: 1.1,
-});
+label.setText('北京市');
+label.update({ font: '16px sans-serif' });
+overlays.setOverlayOrder(label.getEntity(), { layerOrder: 2 });
 ```

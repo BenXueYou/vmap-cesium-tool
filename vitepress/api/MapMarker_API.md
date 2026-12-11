@@ -1,28 +1,6 @@
-# MapMarker API 文档
+# Marker API
 
-## 概述
-
-`MapMarker` 用于创建和管理点标记（Cesium `Entity.point`）。
-
-## 导入方式
-
-```ts
-import { MapMarker } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const markerTool = new MapMarker(viewer);
-const marker = markerTool.add({
-  position: [116.3974, 39.9093],
-  pixelSize: 10,
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Marker` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## MarkerOptions
 
@@ -39,76 +17,42 @@ constructor(viewer: Cesium.Viewer)
 - `onClick`: (entity: Entity) => void
 - `id`: string
 
-> OverlayPosition 说明见 [CesiumOverlayService API](/api/CesiumOverlayService_API)。
+> 公共选项及交互资格见 [BaseOverlayOptions](./OverlayService_API.md#baseoverlayoptions)。
 
-## 方法
+## 分层
 
-### add
+在 `OverlayService.addMarker` 的 `MarkerOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-```ts
-add(options: MarkerOptions): Cesium.Entity
-```
+点标记的填充和描边一起使用槽位 0。修改位置、像素尺寸和颜色后，可通过分层状态查询新画面是否就绪。
 
-创建点标记并返回实体。若未提供 `id`，内部会生成唯一 id。
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-### updatePosition
+## 实例方法
 
 ```ts
-updatePosition(entity: Entity, position: OverlayPosition): void
+setPosition(position: OverlayPosition): void
+update(options: Partial<MarkerOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新点位置。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<MarkerOptions, 'color' | 'outlineColor' | 'outlineWidth' | 'pixelSize'>>): void
-```
-
-更新点样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除点标记。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const marker = overlay.marker.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const marker = overlays.addMarker({
   position: [116.3974, 39.9093],
-  pixelSize: 12,
-  color: '#ff3b30',
-  clickHighlight: true,
+  pixelSize: 10,
+  layerOrder: 0,
 });
 
-overlay.marker.updatePosition(marker, [121.4737, 31.2304]);
-```
-
-## 常见用法组合示例
-
-### 1) 创建 + 点击高亮 + 更新位置
-
-```ts
-const marker = overlay.marker.add({
-  position: [116.3974, 39.9093],
-  color: '#ff3b30',
-  clickHighlight: true,
-  onClick: (entity) => console.log('marker', entity.id),
-});
-
-overlay.marker.updatePosition(marker, [121.4737, 31.2304]);
-```
-
-### 2) 更新样式
-
-```ts
-overlay.marker.updateStyle(marker, {
-  pixelSize: 14,
-  outlineColor: '#ffffff',
-  outlineWidth: 3,
-});
+marker.setPosition([116.40, 39.91]);
+marker.update({ pixelSize: 14, color: '#e53935' });
+overlays.setOverlayOrder(marker.getEntity(), { layerOrder: 2 });
 ```

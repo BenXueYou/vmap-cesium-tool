@@ -1,27 +1,6 @@
-# MapPolyline API 文档
+# Polyline API
 
-## 概述
-
-`MapPolyline` 用于创建和管理折线覆盖物（Cesium `Entity.polyline`）。
-
-## 导入方式
-
-```ts
-import { MapPolyline } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const polylineTool = new MapPolyline(viewer);
-const line = polylineTool.add({
-  positions: [[116.3, 39.9], [116.4, 39.95]],
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Polyline` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## PolylineOptions
 
@@ -34,73 +13,42 @@ constructor(viewer: Cesium.Viewer)
 - `onClick`: (entity: Entity) => void
 - `id`: string
 
-> OverlayPosition 说明见 [CesiumOverlayService API](/api/CesiumOverlayService_API)。
+> 公共选项及交互资格见 [BaseOverlayOptions](./OverlayService_API.md#baseoverlayoptions)。
 
-## 方法
+## 分层
 
-### add
+在 `OverlayService.addPolyline` 的 `PolylineOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-```ts
-add(options: PolylineOptions): Cesium.Entity
-```
+整条线及其材质效果使用槽位 0。支持贴地和非贴地折线的分层，样式能力以材质和状态为准。例如图片或自定义材质会报告限制。
 
-创建折线并返回实体。
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-### updatePositions
+## 实例方法
 
 ```ts
-updatePositions(entity: Entity, positions: OverlayPosition[]): void
+setPositions(positions: OverlayPosition[]): void
+update(options: Partial<PolylineOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新折线坐标点。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<PolylineOptions, 'width' | 'material'>>): void
-```
-
-更新折线样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除折线。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const line = overlay.polyline.add({
-  positions: [[116.3, 39.9], [116.4, 39.95]],
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const polyline = overlays.addPolyline({
+  positions: [[116.3974, 39.9093], [116.42, 39.92]],
   width: 3,
-  material: '#00a2ff',
+  layerOrder: 0,
 });
 
-overlay.polyline.updatePositions(line, [[116.3, 39.9], [116.5, 40.0]]);
-```
-
-## 常见用法组合示例
-
-### 1) 贴地折线 + 更新点
-
-```ts
-const line = overlay.polyline.add({
-  positions: [[116.3, 39.9], [116.4, 40.0], [116.5, 40.1]],
-  clampToGround: true,
-  material: '#00a2ff',
-});
-
-overlay.polyline.updatePositions(line, [[116.3, 39.9], [116.6, 40.1]]);
-```
-
-### 2) 更新样式
-
-```ts
-overlay.polyline.updateStyle(line, {
-  width: 4,
-  material: '#ff3b30',
-});
+polyline.setPositions([[116.3974, 39.9093], [116.44, 39.92]]);
+polyline.update({ width: 5 });
+overlays.setOverlayOrder(polyline.getEntity(), { layerOrder: 2 });
 ```

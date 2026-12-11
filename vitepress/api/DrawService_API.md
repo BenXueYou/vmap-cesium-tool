@@ -313,6 +313,8 @@ startDrawingCircle(options?: DrawOptions): void
 - 绘制过程中会创建预览实体、顶点标记和提示气泡
 - 当前默认通过双击结束绘制
 
+绘制期间，同一 Viewer 的地理覆盖物分层暂停，预览和编辑句柄使用原生显示。完成或取消会释放本次绘制持有的暂停；最后一个暂停释放且渲染准备完成后，分层恢复。[编辑、绘制与场景切换](./OverlayOrdering_API.md#编辑、绘制与场景切换)
+
 ### 结束与取消
 
 #### endDrawing

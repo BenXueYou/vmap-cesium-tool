@@ -1,28 +1,6 @@
-# MapCircle API 文档
+# Circle API
 
-## 概述
-
-`MapCircle` 用于创建和管理圆形覆盖物，支持 `entity` 与 `primitive` 模式，并支持粗边框模式。
-
-## 导入方式
-
-```ts
-import { MapCircle } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const circleTool = new MapCircle(viewer);
-const circle = circleTool.add({
-  position: [116.3974, 39.9093],
-  radius: 800,
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Circle` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## CircleOptions
 
@@ -44,129 +22,41 @@ constructor(viewer: Cesium.Viewer)
 - `layerKey`: string（primitive 分层渲染 key）
 - `id`: string
 
-### renderMode 说明
+## 分层
 
-- `auto`：当前行为等同 entity，但在满足条件时可能切换到 primitive。
-- `primitive`：适用于大批量静态贴地；要求粗边框 + 纯色材质。
+在 `OverlayService.addCircle` 的 `CircleOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-## 方法
+填充使用槽位 0，边框使用槽位 1，命中归到同一个根。`entity` 使用 Entity。`auto` 或 `primitive` 在严格二维中可用地面 Primitive 绘制符合条件的无显式高度的纯色贴地圆。原生薄边框、非贴地、显式高度、拉伸或受支持的非纯色材质可使用 Entity 继续分层。通过 `status.objects[].backend` 查询选型；分层时显式 `segments` 会报告 `unsupported-property:circle.segments`。省略 `layerOrder` 的原生 Primitive 批次继续应用 `segments`。
 
-### add
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-```ts
-add(options: CircleOptions): Cesium.Entity
-```
-
-创建圆并返回实体。
-
-### updatePosition
+## 实例方法
 
 ```ts
-updatePosition(entity: Entity, position: OverlayPosition): void
+setPosition(position: OverlayPosition): void
+setRadius(radius: number): void
+update(options: Partial<CircleOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新圆心位置。
-
-### updateRadius
-
-```ts
-updateRadius(entity: Entity, radius: number): void
-```
-
-更新半径（米）。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<CircleOptions, 'material' | 'outline' | 'outlineColor' | 'outlineWidth'>>): void
-```
-
-更新样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除圆。
-
-### setPrimitiveVisible
-
-```ts
-setPrimitiveVisible(entity: Entity, visible: boolean): void
-```
-
-仅对 primitive 圆生效，切换可见性。
-
-### applyPrimitiveHighlight
-
-```ts
-applyPrimitiveHighlight(entity: OverlayEntity, hlColor: Cesium.Color, fillAlpha: number): void
-```
-
-对 primitive 圆应用高亮样式。
-
-### restorePrimitiveHighlight
-
-```ts
-restorePrimitiveHighlight(entity: OverlayEntity): void
-```
-
-恢复 primitive 高亮样式。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const circle = overlay.circle.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const circle = overlays.addCircle({
   position: [116.3974, 39.9093],
   radius: 800,
-  outlineWidth: 2,
+  layerOrder: 0,
 });
 
-overlay.circle.updateRadius(circle, 1200);
-```
-
-## 常见用法组合示例
-
-### 1) 创建 + 更新 + 点击高亮
-
-```ts
-const circle = overlay.circle.add({
-  position: [116.3974, 39.9093],
-  radius: 800,
-  outlineWidth: 2,
-  clickHighlight: true,
-  onClick: (entity) => {
-    console.log('circle clicked', entity.id);
-  },
-});
-
-overlay.circle.updatePosition(circle, [116.40, 39.90]);
-overlay.circle.updateRadius(circle, 1200);
-```
-
-### 2) 贴地粗边框 + 纯色材质（适配 primitive）
-
-```ts
-const circle = overlay.circle.add({
-  position: [116.3974, 39.9093],
-  radius: 1500,
-  outlineWidth: 6,
-  outlineColor: '#00f5ff',
-  material: '#0a84ff',
-  clampToGround: true,
-  renderMode: 'auto',
-});
-```
-
-### 3) 悬空圆（非贴地）
-
-```ts
-const circle = overlay.circle.add({
-  position: [116.3974, 39.9093, 200],
-  radius: 1000,
-  clampToGround: false,
-  heightReference: Cesium.HeightReference.NONE,
-});
+circle.setRadius(1000);
+circle.update({ outlineColor: '#ffffff' });
+overlays.setOverlayOrder(circle.getEntity(), { layerOrder: 2 });
 ```

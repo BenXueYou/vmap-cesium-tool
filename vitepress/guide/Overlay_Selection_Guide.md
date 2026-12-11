@@ -4,7 +4,7 @@ title: Overlay Selection
 
 # Overlay Selection 与重叠拾取
 
-这份说明对应 1.x 当前已经落地的 overlay selection 行为。它补齐了 research guide 里的最终产品语义，适合直接给业务接入方看。
+覆盖物服务提供点击选中、悬停高亮和重叠候选排序。
 
 ## 当前行为摘要
 
@@ -16,7 +16,7 @@ title: Overlay Selection
 
 ## 候选排序
 
-传入 `layerOrder` 的地理覆盖物先按层级，再按同层拾取优先级与稳定索引排序，有效分层候选优先于旧候选。窗口点击和回退规则见[二维覆盖物分层与拾取](../api/OverlayOrdering_API.md)。
+传入 `layerOrder` 的地理覆盖物依次按 `layerOrder` 降序、`pickPriority` 降序、`orderIndex` 升序排列，有效分层候选优先于旧候选。若要展示同一次点击的候选列表，可订阅 `onOverlayClick` 并按原顺序使用 `event.candidates`。窗口点击和回退规则见[二维覆盖物分层与拾取](../api/OverlayOrdering_API.md)。
 
 普通原生覆盖物之间按以下顺序处理：
 
@@ -55,8 +55,8 @@ const mapPlugin = createMapPlugin("cesiumContainer", {
 - `enabled`: pointer hover 和 pointer selection 的总开关
 - `hover`: pointer hover 开关
 - `selection`: pointer click selection 开关
-- `pickWidth` / `pickHeight`: 每次 drill pick 的像素窗口，默认 `3 x 3`
-- `drillLimit`: 每次 drill pick 的最大原始命中数，默认 `16`
+- `pickWidth` / `pickHeight`: 原生拾取的像素窗口，默认 `3 x 3`
+- `drillLimit`: 每次原生拾取的最大原始命中数，默认 `16`
 - `clickDebounceMs`: 点击防抖，默认 `250`
 
 兼容说明：
@@ -196,14 +196,4 @@ pointer click 的顺序固定为：
 - editing 中：暂停正常 hover / selection；edit target 会被强制 selected
 - service destroy：静默清空 selection，不发晚到事件
 
-## Playground 与性能
-
-playground 已提供：
-
-- 基础 selection 验证场景
-- 重叠优先级验证场景
-- `12,000 Entity / 12,000 Primitive / 6,000+6,000 Mixed` benchmark 生成器
-
-性能验收步骤与当前记录见：
-
-- [12,000 Overlay 性能验收](/guide/Overlay_Selection_Performance_Acceptance)
+按覆盖物设置层序和拾取优先级的方法见[二维覆盖物分层与拾取](/api/OverlayOrdering_API)。

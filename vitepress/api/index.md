@@ -32,6 +32,7 @@ title: API
 - [i18n（多语言）](/api/I18n_API)
 - [ToolbarService（工具栏服务）](/api/ToolbarService_API)
 - [OverlayService（覆盖物服务）](/api/OverlayService_API)
+- [二维覆盖物分层与拾取](/api/OverlayOrdering_API)
 - [DrawService（绘制服务）](/api/DrawService_API)
 - [多厂商与坐标 API](/api/MapProvider_API)
 - [MarkService / CesiumMapMark API](/api/MarkService_API)
@@ -46,16 +47,16 @@ title: API
 ### 实体与图层参考
 
 - [PointClusterLayer（点聚合）](/api/CesiumPointClusterLayer_API)
-- [MapMarker（点标记）](/api/MapMarker_API)
-- [MapLabel（文本标签）](/api/MapLabel_API)
-- [MapIcon（图标）](/api/MapIcon_API)
-- [MapSVG（SVG 图标）](/api/MapSVG_API)
-- [MapInfoWindow（信息窗）](/api/MapInfoWindow_API)
-- [MapPolyline（折线）](/api/MapPolyline_API)
-- [MapPolygon（多边形）](/api/MapPolygon_API)
-- [MapRectangle（矩形）](/api/MapRectangle_API)
-- [MapCircle（圆）](/api/MapCircle_API)
-- [MapRing（圆环）](/api/MapRing_API)
+- [Marker（点标记）](/api/MapMarker_API)
+- [Label（文本标签）](/api/MapLabel_API)
+- [Icon（图标）](/api/MapIcon_API)
+- [SVG（SVG 图标）](/api/MapSVG_API)
+- [InfoWindow（信息窗）](/api/MapInfoWindow_API)
+- [Polyline（折线）](/api/MapPolyline_API)
+- [Polygon（多边形）](/api/MapPolygon_API)
+- [Rectangle（矩形）](/api/MapRectangle_API)
+- [Circle（圆）](/api/MapCircle_API)
+- [Ring（圆环）](/api/MapRing_API)
 
 ## 兼容导出说明
 

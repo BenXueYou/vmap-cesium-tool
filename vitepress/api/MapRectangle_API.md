@@ -1,27 +1,6 @@
-# MapRectangle API 文档
+# Rectangle API
 
-## 概述
-
-`MapRectangle` 用于创建和管理矩形覆盖物，支持 `entity` 与 `primitive` 模式。
-
-## 导入方式
-
-```ts
-import { MapRectangle } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const rectTool = new MapRectangle(viewer);
-const rect = rectTool.add({
-  coordinates: Cesium.Rectangle.fromDegrees(116.3, 39.9, 116.6, 40.1),
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Rectangle` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## RectangleOptions
 
@@ -39,101 +18,43 @@ constructor(viewer: Cesium.Viewer)
 - `clickHighlight`: boolean | { color?: Color | string; fillAlpha?: number }，默认 false
 - `hoverHighlight`: boolean | { color?: Color | string; fillAlpha?: number }，默认 false
 - `onClick`: (entity: Entity) => void
-- `layerKey`: string（primitive 分层渲染 key）
 - `id`: string
 
-### renderMode 说明
+## 分层
 
-- `auto`：在“粗边框 + 贴地 + 纯色材质”场景下自动使用 primitive。
-- `primitive`：适用于大批量静态贴地；不支持 extrudedHeight 或复杂材质。
+在 `OverlayService.addRectangle` 的 `RectangleOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-## 方法
+普通和粗边框矩形共用同一接口。填充使用槽位 0，边框使用槽位 1，命中归到同一个根。可用 `update` 调整 `outline` 和 `outlineWidth`。从普通矩形切换为粗边框时，若当前非零或动态旋转无法延续，更新会同步抛错并保留原状态。分层 Rectangle 对显式 `renderMode: 'primitive'` 报告 `unsupported-property:rectangle.renderMode`。
 
-### add
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-```ts
-add(options: RectangleOptions): Cesium.Entity
-```
-
-创建矩形并返回实体。
-
-### updateCoordinates
+## 实例方法
 
 ```ts
-updateCoordinates(entity: Entity, coordinates: Cesium.Rectangle): void
+setCoordinates(coordinates: Cesium.Rectangle): void
+update(options: Partial<RectangleOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新矩形范围。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<RectangleOptions, 'material' | 'outline' | 'outlineColor' | 'outlineWidth'>>): void
-```
-
-更新样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除矩形。
-
-### setPrimitiveVisible
-
-```ts
-setPrimitiveVisible(entity: Entity, visible: boolean): void
-```
-
-仅对 primitive 矩形生效，切换可见性。
-
-### applyPrimitiveHighlight
-
-```ts
-applyPrimitiveHighlight(entity: OverlayEntity, hlColor: Cesium.Color, fillAlpha: number): void
-```
-
-对 primitive 矩形应用高亮样式。
-
-### restorePrimitiveHighlight
-
-```ts
-restorePrimitiveHighlight(entity: OverlayEntity): void
-```
-
-恢复 primitive 高亮样式。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const rect = overlay.rectangle.add({
-  coordinates: Cesium.Rectangle.fromDegrees(116.3, 39.9, 116.6, 40.1),
-  outlineWidth: 2,
+import { Rectangle as CesiumRectangle } from 'cesium';
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const rectangle = overlays.addRectangle({
+  coordinates: CesiumRectangle.fromDegrees(116.3, 39.9, 116.6, 40.1),
+  outlineWidth: 8,
+  layerOrder: 0,
 });
 
-overlay.rectangle.updateCoordinates(rect, Cesium.Rectangle.fromDegrees(116.2, 39.8, 116.7, 40.2));
-```
-
-## 常见用法组合示例
-
-### 1) 粗边框 + 贴地（适配 primitive）
-
-```ts
-const rect = overlay.rectangle.add({
-  coordinates: Cesium.Rectangle.fromDegrees(116.3, 39.9, 116.6, 40.1),
-  outlineWidth: 4,
-  outlineColor: '#00f5ff',
-  material: '#0a84ff',
-  clampToGround: true,
-  renderMode: 'auto',
-});
-```
-
-### 2) 更新范围 + 更新样式
-
-```ts
-overlay.rectangle.updateCoordinates(rect, Cesium.Rectangle.fromDegrees(116.2, 39.8, 116.7, 40.2));
-overlay.rectangle.updateStyle(rect, { outlineWidth: 2, outlineColor: '#ffcc00' });
+rectangle.setCoordinates(CesiumRectangle.fromDegrees(116.3, 39.9, 116.7, 40.1));
+rectangle.update({ outlineWidth: 1 });
+overlays.setOverlayOrder(rectangle.getEntity(), { layerOrder: 2 });
 ```

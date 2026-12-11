@@ -129,6 +129,8 @@ interface BaseOverlayOptions {
 - `onOverlayEditEnd`：停止编辑时触发
 - 编辑开始时会强制接管 selected，reason 为 `edit-start`
 
+编辑会暂停同一 Viewer 的地理覆盖物分层。编辑结束后待当前几何重新准备完成，即可恢复分层。用 `getOrdering()?.getStatus()` 判断暂停、准备与生效状态。[编辑、绘制与场景切换](./OverlayOrdering_API.md#编辑、绘制与场景切换)
+
 ## 创建方法
 
 ```ts
@@ -144,11 +146,9 @@ addCircle(options: CircleOptions): Circle
 addRing(options: RingOptions): Ring
 ```
 
-所有创建方法都会：
+创建方法返回覆盖物实例。传入 `layerOrder` 可按对象启用二维分层，`pickPriority` 和 `orderIndex` 可省略。复合图形的成员命中统一归到根 Entity，交互资格遵循各入口的选项。
 
-- 自动注册 root overlay id
-- 自动绑定复合图形的 `_highlightEntities`
-- 自动纳入 hover / selection 拾取体系
+类型参考：[Marker](./MapMarker_API.md) · [Label](./MapLabel_API.md) · [Icon](./MapIcon_API.md) · [SVG](./MapSVG_API.md) · [InfoWindow](./MapInfoWindow_API.md) · [Polyline](./MapPolyline_API.md) · [Polygon](./MapPolygon_API.md) · [Rectangle](./MapRectangle_API.md) · [Circle](./MapCircle_API.md) · [Ring](./MapRing_API.md)
 
 ### Circle 的二维分层
 
@@ -167,6 +167,22 @@ addRing(options: RingOptions): Ring
 - `renderMode: 'primitive'` 和默认的 `'auto'` 在严格二维中使用 Cesium 地面 Primitive 绘制支持的纯色贴地填充和粗边框。薄边框、高度偏移、非贴地、拉伸及受支持的非纯色材质由 Entity 绘制，保留原有图形属性和十槽位排序。
 - `getOrdering()?.getStatus().objects` 中 Polygon 的 `backend` 给出 `requested`、`selected`、`effective` 和 `reasons`。查询 `phase` 和 `guarantees` 可区分准备中、已生效及原生回退。离开严格二维时，已分层 Polygon 使用其原生 Entity 图形。
 - 省略 `layerOrder` 时沿用原生后端选择和 Primitive 批次。已有 `layerKey` 用于这条原生批次路径。
+
+## 分层方法
+
+```ts
+setOverlayOrder(entityOrId: Entity | string, order: Partial<OverlayOrder>): boolean
+pickOverlays(position: Cesium.Cartesian2): OrderedOverlayPick
+onOverlayClick(listener: (event: OrderedOverlayClick) => void): () => void
+getOrdering(): OverlayOrderingSession | undefined
+```
+
+- 用 `setOverlayOrder` 修改已分层地理覆盖物或窗口的顺序。地理覆盖物使用根 Entity 或当前服务登记的 ID。部分更新可只传需要修改的字段。
+- `pickOverlays` 接收屏幕位置，返回 `candidates`、`completeness` 和 `status`。新分层候选优先，旧原生候选的 `layerOrder` 为 `undefined`。准备完成前应结合状态判断当前画面和拾取能力。
+- `onOverlayClick` 提供该次点击的 `position` 和同一顺序的候选。调用返回的函数可取消订阅。需要展示多个候选时，直接消费 `event.candidates`。
+- `getOrdering` 用于查询状态、设置交互组及执行图片替换。在尚无排序会话时返回 `undefined`。窗口状态通过 `InfoWindow.getWindowOrderingStatus()` 查询。
+
+[二维覆盖物分层与拾取](./OverlayOrdering_API.md)
 
 ## 查询与销毁
 
@@ -390,5 +406,5 @@ overlayService.refreshHover();
 ## 相关文档
 
 - [Overlay Selection 与重叠拾取](/guide/Overlay_Selection_Guide)
-- [12,000 Overlay 性能验收](/guide/Overlay_Selection_Performance_Acceptance)
+- [二维覆盖物分层与拾取](/api/OverlayOrdering_API)
 - [迁移指南](/guide/Migration_Guide)

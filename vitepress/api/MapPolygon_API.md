@@ -1,27 +1,6 @@
-# MapPolygon API 文档
+# Polygon API
 
-## 概述
-
-`MapPolygon` 用于创建和管理多边形覆盖物，支持 `entity` 与 `primitive` 模式。
-
-## 导入方式
-
-```ts
-import { MapPolygon } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const polygonTool = new MapPolygon(viewer);
-const poly = polygonTool.add({
-  positions: [[116.3, 39.9], [116.5, 39.9], [116.4, 40.1]],
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Polygon` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## PolygonOptions
 
@@ -40,101 +19,42 @@ constructor(viewer: Cesium.Viewer)
 - `layerKey`: string（primitive 分层渲染 key）
 - `id`: string
 
-> OverlayPosition 说明见 [CesiumOverlayService API](/api/CesiumOverlayService_API)。
+> 公共选项及交互资格见 [BaseOverlayOptions](./OverlayService_API.md#baseoverlayoptions)。
 
-### renderMode 说明
+## 分层
 
-- `auto`：在“粗边框 + 贴地 + 纯色材质”场景下自动使用 primitive；否则使用 entity。
-- `primitive`：适用于大批量静态贴地；不支持 extrudedHeight 或复杂材质。
+在 `OverlayService.addPolygon` 的 `PolygonOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-## 方法
+填充使用槽位 0，细边框和粗边框均使用槽位 1，命中归到同一个根。`entity` 使用 Entity。`auto` 或 `primitive` 在严格二维中可用地面 Primitive 绘制符合条件的纯色贴地面；薄边框、非贴地、高度偏移、拉伸或受支持的非纯色材质可使用 Entity 继续分层。通过 `status.objects[].backend` 查询请求、选型和当前后端。省略 `layerOrder` 时可继续使用原生 Primitive 批次和 `layerKey`。
 
-### add
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-```ts
-add(options: PolygonOptions): Cesium.Entity
-```
-
-创建多边形并返回实体。
-
-### updatePositions
+## 实例方法
 
 ```ts
-updatePositions(entity: Entity, positions: OverlayPosition[]): void
+setPositions(positions: OverlayPosition[]): void
+update(options: Partial<PolygonOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新多边形顶点。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<PolygonOptions, 'material' | 'outline' | 'outlineColor' | 'outlineWidth'>>): void
-```
-
-更新样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除多边形。
-
-### setPrimitiveVisible
-
-```ts
-setPrimitiveVisible(entity: Entity, visible: boolean): void
-```
-
-仅对 primitive 多边形生效，切换可见性。
-
-### applyPrimitiveHighlight
-
-```ts
-applyPrimitiveHighlight(entity: OverlayEntity, hlColor: Cesium.Color, fillAlpha: number): void
-```
-
-对 primitive 多边形应用高亮样式。
-
-### restorePrimitiveHighlight
-
-```ts
-restorePrimitiveHighlight(entity: OverlayEntity): void
-```
-
-恢复 primitive 高亮样式。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const poly = overlay.polygon.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const polygon = overlays.addPolygon({
   positions: [[116.3, 39.9], [116.5, 39.9], [116.4, 40.1]],
-  material: '#ffcc00',
-  outlineWidth: 2,
+  material: '#ff8800',
+  layerOrder: 0,
 });
 
-overlay.polygon.updatePositions(poly, [[116.3, 39.9], [116.6, 39.9], [116.4, 40.1]]);
-```
-
-## 常见用法组合示例
-
-### 1) 粗边框 + 贴地（适配 primitive）
-
-```ts
-const poly = overlay.polygon.add({
-  positions: [[116.3, 39.9], [116.6, 39.9], [116.5, 40.1]],
-  outlineWidth: 4,
-  outlineColor: '#00f5ff',
-  material: '#0a84ff',
-  clampToGround: true,
-  renderMode: 'auto',
-});
-```
-
-### 2) 更新坐标 + 更新样式
-
-```ts
-overlay.polygon.updatePositions(poly, [[116.2, 39.9], [116.7, 39.9], [116.4, 40.2]]);
-overlay.polygon.updateStyle(poly, { outlineWidth: 2, outlineColor: '#ffcc00' });
+polygon.setPositions([[116.3, 39.9], [116.6, 39.9], [116.4, 40.1]]);
+polygon.update({ outlineColor: '#ffffff' });
+overlays.setOverlayOrder(polygon.getEntity(), { layerOrder: 2 });
 ```

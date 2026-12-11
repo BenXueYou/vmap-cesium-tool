@@ -1,33 +1,11 @@
-# MapIcon API 文档
+# Icon API
 
-## 概述
-
-`MapIcon` 用于创建和管理图标覆盖物（Cesium `Entity.billboard`）。
-
-## 导入方式
-
-```ts
-import { MapIcon } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const iconTool = new MapIcon(viewer);
-const icon = iconTool.add({
-  position: [116.3974, 39.9093],
-  image: '/icons/pin.png',
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Icon` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## IconOptions
 
 - `position`: OverlayPosition（必填）
-- `image`: string（必填，URL 或 base64）
+- `image` 为必填项，类型为 `IconImage`，支持图片 URL、data URL、`HTMLCanvasElement` 和 `HTMLImageElement`。
 - `width`: number
 - `height`: number
 - `scale`: number，默认 1.0
@@ -44,83 +22,43 @@ constructor(viewer: Cesium.Viewer)
 - `onClick`: (entity: Entity) => void
 - `id`: string
 
-> OverlayPosition 说明见 [CesiumOverlayService API](/api/CesiumOverlayService_API)。
+> 公共选项及交互资格见 [BaseOverlayOptions](./OverlayService_API.md#baseoverlayoptions)。
 
-## 方法
+## 分层
 
-### add
+在 `OverlayService.addIcon` 的 `IconOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-```ts
-add(options: IconOptions): Cesium.Entity
-```
+图标使用槽位 0，透明像素允许命中下方符合条件的覆盖物。图片需可解码且允许读取像素。需要等待换图提交或取消请求时，可使用[分层换图事务](./OverlayOrdering_API.md#图标和-svg-换图)。
 
-创建图标并返回实体。
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-### updatePosition
+## 实例方法
 
 ```ts
-updatePosition(entity: Entity, position: OverlayPosition): void
+setPosition(position: OverlayPosition): void
+setImage(image: IconImage): void
+update(options: Partial<IconOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新图标位置。
-
-### updateImage
-
-```ts
-updateImage(entity: Entity, image: string): void
-```
-
-更新图标图片。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<Pick<IconOptions, 'scale' | 'rotation' | 'color'>>): void
-```
-
-更新图标样式。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除图标。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const icon = overlay.icon.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const icon = overlays.addIcon({
   position: [116.3974, 39.9093],
   image: '/icons/pin.png',
-  scale: 1.2,
+  layerOrder: 0,
 });
 
-overlay.icon.updateImage(icon, '/icons/pin-active.png');
-```
-
-## 常见用法组合示例
-
-### 1) 创建 + 更新图片 + 更新位置
-
-```ts
-const icon = overlay.icon.add({
-  position: [116.3974, 39.9093],
-  image: '/icons/pin.png',
-  scale: 1.1,
-});
-
-overlay.icon.updateImage(icon, '/icons/pin-active.png');
-overlay.icon.updatePosition(icon, [121.4737, 31.2304]);
-```
-
-### 2) 更新样式（缩放/旋转/着色）
-
-```ts
-overlay.icon.updateStyle(icon, {
-  scale: 1.3,
-  rotation: Math.PI / 6,
-  color: '#00a2ff',
-});
+icon.setImage('/icons/pin-active.png');
+icon.update({ scale: 1.2 });
+overlays.setOverlayOrder(icon.getEntity(), { layerOrder: 2 });
 ```

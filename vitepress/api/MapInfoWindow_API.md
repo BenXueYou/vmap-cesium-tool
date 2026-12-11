@@ -1,31 +1,6 @@
-# MapInfoWindow API 文档
+# InfoWindow API
 
-## 概述
-
-`MapInfoWindow` 用于创建和管理基于 HTML 的信息窗。
-
-## 导入方式
-
-```ts
-import { MapInfoWindow } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const container = viewer.container;
-const infoTool = new MapInfoWindow(viewer, container);
-const win = infoTool.add({
-  position: [116.3974, 39.9093],
-  content: '北京',
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer, container: HTMLElement)
-```
-
-`container` 需要是有效的 DOM 容器，通常与 `viewer.canvas` 同级或包裹，并具备 `position: relative`。
+用 `OverlayService` 创建覆盖物，并通过返回的 `InfoWindow` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## InfoWindowOptions
 
@@ -43,7 +18,7 @@ constructor(viewer: Cesium.Viewer, container: HTMLElement)
 - `color`: string
 - `font`: string
 - `className`: string（自定义 class）
-- `style`: Partial<CSSStyleDeclaration />
+- `style` 的类型为 `Partial<CSSStyleDeclaration>`。
 - `showArrow`: boolean，默认 false
 - `arrowSize`: number，默认 8
 - `positionOffset`: 位置方向，默认 top
@@ -53,127 +28,46 @@ constructor(viewer: Cesium.Viewer, container: HTMLElement)
 - `tailGap`: number，默认 8
 - `updateInterval`: number，默认 0
 
-> OverlayPosition 说明见 [CesiumOverlayService API](/api/CesiumOverlayService_API)。
+> 公共选项及交互资格见 [BaseOverlayOptions](./OverlayService_API.md#baseoverlayoptions)。
 
-## 方法
+## 分层
 
-### setDefaultUpdateInterval
+在 `OverlayService.addInfoWindow` 的 `InfoWindowOptions` 中传入 `layerOrder` 即可按对象启用。可使用零与负值。服务构造时可省略 `ordering`。
 
-```ts
-setDefaultUpdateInterval(ms: number): void
-```
+窗口始终浮在同一 Viewer 的地理覆盖物上方。`layerOrder` 只比较窗口：显式分层的窗口高于旧窗口，含负层；同层初始后创建者在前，点击后在本层内置顶。旧窗口仍可在旧窗口之间点击置顶。`pickPriority` 与 `orderIndex` 可记录，窗口堆叠使用层值和同层置顶顺序。窗口实际接收点击的区域会拦住同次地图和覆盖物点击。
 
-设置未指定 `updateInterval` 时的默认节流间隔。
+`getWindowOrderingStatus()` 返回 `phase`、`layerOrder`、`pickPriority` 和可选的 `orderIndex`。`phase` 为 `legacy`、`active` 或 `removed`。只创建窗口时可直接从实例读取状态，用 `isVisible()` 单独查询可见性。
 
-### forceUpdateAll
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-```ts
-forceUpdateAll(): void
-```
-
-强制刷新全部信息窗位置。
-
-### bringToFront
+## 实例方法
 
 ```ts
-bringToFront(entity: Entity): void
+setPosition(position: OverlayPosition): void
+setContent(content: string | HTMLElement): void
+getWindowOrderingStatus(): { phase: 'legacy' | 'active' | 'removed'; layerOrder?: number; pickPriority: number; orderIndex?: number }
+update(options: Partial<InfoWindowOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-将指定信息窗置于最上层。
-
-### add
-
-```ts
-add(options: InfoWindowOptions): Entity
-```
-
-创建信息窗并返回实体。
-
-### updatePosition
-
-```ts
-updatePosition(entity: Entity, position: OverlayPosition): void
-```
-
-更新位置。
-
-### updateContent
-
-```ts
-updateContent(entity: Entity, content: string | HTMLElement): void
-```
-
-更新内容。
-
-### setVisible
-
-```ts
-setVisible(entity: Entity, visible: boolean): void
-```
-
-设置显隐。
-
-### show / hide
-
-```ts
-show(entity: Entity): void
-hide(entity: Entity): void
-```
-
-显示或隐藏信息窗。
-
-### remove
-
-```ts
-remove(entity: Entity): void
-```
-
-移除信息窗。
-
-### destroy
-
-```ts
-destroy(): void
-```
-
-销毁管理器并清理资源。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const win = overlay.infoWindow.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const win = overlays.addInfoWindow({
   position: [116.3974, 39.9093],
   content: '北京',
-  showArrow: true,
+  layerOrder: 0,
 });
 
-overlay.infoWindow.updateContent(win, '上海');
-```
-
-## 常见用法组合示例
-
-### 1) 创建 + 更新内容 + 显隐控制
-
-```ts
-const win = overlay.infoWindow.add({
-  position: [116.3974, 39.9093],
-  content: '北京',
-  showArrow: true,
-});
-
-overlay.infoWindow.updateContent(win, '上海');
-overlay.infoWindow.setVisible(win, false);
-overlay.infoWindow.setVisible(win, true);
-```
-
-### 2) 自定义样式 + 关闭按钮
-
-```ts
-const win = overlay.infoWindow.add({
-  position: [116.4, 39.9],
-  content: '<b>自定义样式</b>',
-  closable: true,
-  className: 'custom-info-window',
-  style: { padding: '8px 10px', borderRadius: '6px' },
-});
+win.setContent('北京市');
+win.update({ layerOrder: 2 });
+const windowStatus = win.getWindowOrderingStatus();
 ```

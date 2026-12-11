@@ -89,6 +89,8 @@ mark.clearAll();
 
 编辑模式会显示控制点，但实际编辑由 `OverlayService` 统一执行；`MarkService` 只同步标绘元数据和结果回调，`CesiumMapMark` 兼容入口也走同一条链路。
 
+开始标绘或编辑会暂停同一 Viewer 的地理覆盖物分层。绘制完成、取消或退出当前编辑会释放对应暂停。已应用的编辑几何会用于二维分层恢复。[编辑、绘制与场景切换](./OverlayOrdering_API.md#编辑、绘制与场景切换)
+
 默认句柄语义与 `OverlayService` 保持一致：
 
 - `point`: 绿色 `move`

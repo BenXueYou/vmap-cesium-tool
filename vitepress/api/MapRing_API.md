@@ -1,28 +1,6 @@
-# MapRing API 文档
+# Ring API
 
-## 概述
-
-`MapRing` 用于创建和管理发光圆环（polyline + glow）。
-
-## 导入方式
-
-```ts
-import { MapRing } from '@xingm/vmap-cesium-toolbar';
-```
-
-```ts
-const ringTool = new MapRing(viewer);
-const ring = ringTool.add({
-  position: [116.3974, 39.9093],
-  radius: 1000,
-});
-```
-
-## 构造函数
-
-```ts
-constructor(viewer: Cesium.Viewer)
-```
+用 `OverlayService` 创建覆盖物，并通过返回的 `Ring` 实例更新。兼容入口 `CesiumOverlayService` 返回根 `Entity`。
 
 ## RingOptions
 
@@ -38,8 +16,6 @@ constructor(viewer: Cesium.Viewer)
 - `dashPattern`: number
 - `gapColor`: Color | string
 - `width`: number（外层线宽）
-- `glowWidth`: number（外层发光线宽，优先于 width）
-- `lineWidth`: number（内层实线线宽）
 - `glowPower`: number（0-1）
 - `clampToGround`: boolean，默认 true
 - `segments`: number，默认 128
@@ -48,91 +24,41 @@ constructor(viewer: Cesium.Viewer)
 - `hoverHighlight`: boolean | { color?: Color | string; fillAlpha?: number }，默认 false
 - `id`: string
 
-## 方法
+## 分层
 
-### add
+在 `OverlayService.addRing` 的 `RingOptions` 中传入 `layerOrder` 即可按对象启用。也可传入同层拾取优先级 `pickPriority`、稳定顺序 `orderIndex` 和交互分组 `interaction`。服务构造时可省略 `ordering`。
 
-```ts
-add(options: RingOptions): Cesium.Entity
-```
+发光主线使用槽位 1，内线使用槽位 2，命中归到同一个根。使用 `update` 调整内线开关、实线或虚线样式。当前发光渲染使用 `width` 和 `glowPower`；`lineWidth`、`glowWidth` 和 `speed` 是保留字段。
 
-创建圆环并返回实体。
+[排序字段、状态与更新](./OverlayOrdering_API.md)
 
-### updatePosition
+## 实例方法
 
 ```ts
-updatePosition(entity: Entity, position: OverlayPosition): void
+setPosition(position: OverlayPosition): void
+setRadius(radius: number): void
+update(options: Partial<RingOptions>): void
+getEntity(): Entity
+getId(): string
+setVisible(show: boolean): void
+remove(): void
 ```
 
-更新圆心位置。
-
-### updateRadius
-
-```ts
-updateRadius(entity: Entity, radius: number): void
-```
-
-更新半径（米）。
-
-### updateStyle
-
-```ts
-updateStyle(entity: Entity, options: Partial<RingOptions>): void
-```
-
-更新圆环样式（颜色/线型/发光/宽度等）。
-
-### setVisible
-
-```ts
-setVisible(entity: Entity, visible: boolean): void
-```
-
-切换圆环可见性。
-
-### remove
-
-```ts
-remove(entityOrId: Entity | string): boolean
-```
-
-移除圆环。
+由服务创建的覆盖物可使用 `overlays.removeOverlay(instance.getId())` 删除，由服务同时清理覆盖物登记。
 
 ## 示例
 
 ```ts
-const ring = overlay.ring.add({
+import { OverlayService } from '@xingm/vmap-cesium-toolbar';
+
+const overlays = new OverlayService(viewer);
+const ring = overlays.addRing({
   position: [116.3974, 39.9093],
   radius: 1000,
-  color: '#00f5ff',
-  glowPower: 0.3,
+  layerOrder: 0,
 });
 
-overlay.ring.updateRadius(ring, 1500);
-```
-
-## 常见用法组合示例
-
-### 1) 发光圆环 + 贴地
-
-```ts
-const ring = overlay.ring.add({
-  position: [116.3974, 39.9093],
-  radius: 1000,
-  color: '#00f5ff',
-  glowPower: 0.3,
-  clampToGround: true,
-});
-```
-
-### 2) 虚线内层 + 样式调整
-
-```ts
-overlay.ring.updateStyle(ring, {
-  lineStyle: 'dashed',
-  lineMaterialMode: 'dash',
-  dashLength: 12,
-  lineColor: '#ffffff',
-  glowWidth: 6,
-});
+ring.setRadius(1500);
+ring.update({ showInnerLine: true, lineStyle: 'dashed', lineMaterialMode: 'dash' });
+overlays.setOverlayOrder(ring.getEntity(), { layerOrder: 2 });
 ```

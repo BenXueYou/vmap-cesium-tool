@@ -31,6 +31,7 @@ export default defineConfig({
             { text: 'i18n', link: '/api/I18n_API' },
             { text: 'ToolbarService', link: '/api/ToolbarService_API' },
             { text: 'OverlayService', link: '/api/OverlayService_API' },
+            { text: '二维覆盖物分层与拾取', link: '/api/OverlayOrdering_API' },
             { text: 'DrawService', link: '/api/DrawService_API' },
             { text: '多厂商与坐标', link: '/api/MapProvider_API' },
             { text: 'MarkService / CesiumMapMark', link: '/api/MarkService_API' },

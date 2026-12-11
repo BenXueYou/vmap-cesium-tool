@@ -319,18 +319,20 @@ overlay.startOverlayEdit(true, {
 
 ## 创建覆盖物（add 系列）
 
-全部十个添加方法接受 `layerOrder`。显式传入后按对象启用分层，服务构造时可省略 `ordering`，返回值仍为原 `Entity`。
+全部十个添加方法接受 `layerOrder`，包括零和负层。显式传入后按对象启用分层，服务构造时可省略 `ordering`，返回值仍为根 `Entity`。可选的 `pickPriority`、`orderIndex` 参与地理覆盖物的同层候选排序。
 
 ```ts
 import { CesiumOverlayService } from "@xingm/vmap-cesium-toolbar";
 
 const overlays = new CesiumOverlayService(viewer);
 const circle = overlays.addCircle({ position: [116.39, 39.9], radius: 100, layerOrder: 0 });
-overlays.getCoreService().setOverlayOrder(circle, { layerOrder: 1 });
+const core = overlays.getCoreService();
+core.setOverlayOrder(circle, { layerOrder: 1 });
+const status = core.getOrdering()?.getStatus();
 overlays.setOverlayVisible(circle.id, false);
 ```
 
-省略 `layerOrder` 时沿用旧行为。窗口、点击穿透、优先级及资源回退规则见[二维覆盖物分层与拾取](./OverlayOrdering_API.md)。
+省略 `layerOrder` 时沿用旧行为。需要读取候选时使用 `core.pickOverlays(screenPosition)`。窗口实例和状态可通过 `core.getOverlay(id)` 找到后查询。[二维覆盖物分层与拾取](./OverlayOrdering_API.md) · [InfoWindow API](./MapInfoWindow_API.md)
 
 > 以下方法都会把最终 id 写入内部 `overlayMap`，便于后续用 id 更新/删除。
 
