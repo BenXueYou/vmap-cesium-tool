@@ -1,13 +1,24 @@
 import * as Cesium from 'cesium';
 import type { Cartesian3, Cartographic, Color, MaterialProperty, Rectangle, Entity } from 'cesium';
 import type { I18nLike } from '../i18n';
+import type { OverlayPickingOptions } from './services/overlay/OverlayService';
 import type { ToolbarCallbacks } from './services/toolbar/types';
 import type {
   BaseMapConfig,
   BaseMapProviderId,
+  CapabilityStatus,
   MapAuthConfig,
+  MapServiceConfig,
+  MapServiceProvider,
+  MapServiceValidationCode,
+  MapServiceValidationOptions,
+  MapServiceValidationResult,
+  MapServiceUpdateResult,
   MapProviderContext,
   OfflineCameraBoundsConfig,
+  OnlineMapServiceConfig,
+  OnlineMapServiceProvider,
+  PrivateMapServiceConfig,
   BaseMapRectangle,
 } from './mapProviders/types';
 import type { CoordSystem, LngLat } from './mapProviders/coordinates/types';
@@ -126,6 +137,10 @@ export interface SearchResult {
   latitude: number;
   height?: number;
   coordSystem?: CoordSystem;
+}
+
+export interface MapSearchResult extends SearchResult {
+  provider: OnlineMapServiceProvider;
 }
 
 // ==================== 测量相关类型 ====================
@@ -400,12 +415,16 @@ export interface MapPluginOptions {
   camera?: CameraConfig;
   /** 图层配置 */
   layers?: LayersConfig;
+  /** 新地图服务配置 */
+  mapService?: MapServiceConfig;
   /** 新版底图配置 */
   baseMap?: BaseMapConfig;
   /** 多厂商鉴权配置 */
   mapAuth?: MapAuthConfig;
   /** 内置多厂商搜索；默认关闭，自定义 onSearch 优先 */
   providerSearch?: ProviderSearchOptions;
+  /** 新 mapService 模式下的标准搜索选中通知 */
+  onSearchResultSelected?: (result: MapSearchResult) => void;
   /** Cesium credit/版权区域；默认显示 */
   credits?: CreditsOptions;
   /** Cesium Ion Token */
@@ -448,6 +467,8 @@ export interface OverlayPluginOptions {
   enableHoverHandler?: boolean;
   /** 点击节流间隔 */
   clickPickMinIntervalMs?: number;
+  /** 覆盖物拾取集中配置 */
+  picking?: OverlayPickingOptions;
 }
 
 /**
@@ -759,8 +780,18 @@ export type {
   Cesium,
   BaseMapConfig,
   BaseMapProviderId,
+  CapabilityStatus,
   MapAuthConfig,
+  MapServiceConfig,
+  MapServiceProvider,
+  MapServiceValidationCode,
+  MapServiceValidationOptions,
+  MapServiceValidationResult,
+  MapServiceUpdateResult,
   MapProviderContext,
+  OnlineMapServiceConfig,
+  OnlineMapServiceProvider,
+  PrivateMapServiceConfig,
   OfflineCameraBoundsConfig,
   BaseMapRectangle,
   CoordSystem,

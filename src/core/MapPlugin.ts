@@ -9,6 +9,7 @@ import type {
   BaiduLayerConfig,
   CustomLayerConfig,
   LayersConfig,
+  MapServiceConfig,
   MapType,
   MapPluginOptions,
   MapPluginServicesOptions,
@@ -21,8 +22,10 @@ import type {
   ToolbarPluginOptions,
   ProviderSearchOptions,
   CreditsOptions,
+  MapSearchResult,
+  SearchResult,
 } from './types';
-import { 
+import {
   DEFAULT_CAMERA_CONFIG,
   DEFAULT_PROVIDER_TYPE,
 } from './constants';
@@ -47,6 +50,57 @@ import {
 } from './mapProviders/registry';
 import { coordinateService } from './mapProviders/coordinates/CoordinateService';
 import { normalizeMapAuth, ProviderSearchService } from './mapProviders/ProviderSearchService';
+import {
+  MapServiceConfigError,
+  normalizeMapServiceConfig,
+  resolveConfiguredMapService,
+  resolveLegacyMapService,
+  type ResolvedMapService,
+} from './mapProviders/mapService';
+import type {
+  MapServiceProvider,
+  MapServiceUpdateResult,
+  MapServiceValidationCode,
+  MapServiceValidationResult,
+  OnlineMapServiceProvider,
+} from './mapProviders/types';
+import {
+  getDefaultMapServiceSearchCapability,
+  validateMapService,
+} from './mapProviders/validation';
+
+const MAP_SERVICE_SEARCH_META = Symbol('mapServiceSearchMeta');
+
+type SearchResultWithMapServiceMeta = SearchResult & {
+  [MAP_SERVICE_SEARCH_META]?: {
+    generation: number;
+    provider: OnlineMapServiceProvider;
+  };
+};
+
+interface ResolvedMapRuntimeState {
+  mapConfigMode: 'legacy' | 'mapService';
+  mapServiceConfig?: MapServiceConfig;
+  mapService: ResolvedMapService;
+  baseMapConfig: BaseMapConfig;
+  mapAuthConfig: MapAuthConfig | undefined;
+  layersConfig: LayersConfig;
+  toolbarMapTypes: MapType[];
+  currentMapTypeId: string;
+  placeNameVisible: boolean;
+  nonForcedPlaceNameVisible: boolean;
+}
+
+interface PreparedMapServiceSwitch {
+  runtimeState: ResolvedMapRuntimeState;
+  providers: Cesium.ImageryProvider[];
+  terrainProvider: Cesium.TerrainProvider | null;
+}
+
+interface ViewerLayerSnapshot {
+  imageryProviders: Cesium.ImageryProvider[];
+  terrainProvider: Cesium.TerrainProvider;
+}
 
 interface InitialCenter {
   longitude: number;
@@ -145,16 +199,26 @@ class PluginMapController {
  * 负责整合所有地图功能，提供统一的 API 接口
  */
 export class MapPlugin {
+  private static readonly LEGACY_MAP_SERVICE_FIELDS: ReadonlyArray<keyof MapPluginOptions> = [
+    'layers',
+    'baseMap',
+    'mapAuth',
+  ];
+
   private viewer: Cesium.Viewer | null = null;
   private containerId: string;
   
   // 分层配置
   private viewerOptions: Cesium.Viewer.ConstructorOptions;
   private cameraConfig: CameraConfig;
-  private layersConfig: LayersConfig;
-  private baseMapConfig: BaseMapConfig;
+  private layersConfig!: LayersConfig;
+  private baseMapConfig!: BaseMapConfig;
   private mapAuthConfig: MapAuthConfig | undefined;
+  private mapService!: ResolvedMapService;
+  private mapServiceConfig: MapServiceConfig | undefined;
+  private mapConfigMode: 'legacy' | 'mapService' = 'legacy';
   private providerSearchConfig: ProviderSearchOptions;
+  private onSearchResultSelected?: (result: MapSearchResult) => void;
   private creditsConfig: CreditsOptions;
   private cesiumToken: string;
   
@@ -165,10 +229,10 @@ export class MapPlugin {
   private noFlyZoneConfig: NoFlyZonePluginOptions;
   private initialCenter: InitialCenter;
   private toolbarController: PluginMapController | null = null;
-  private toolbarMapTypes: MapType[];
-  private currentMapTypeId: string;
-  private placeNameVisible: boolean;
-  private nonForcedPlaceNameVisible: boolean;
+  private toolbarMapTypes!: MapType[];
+  private currentMapTypeId!: string;
+  private placeNameVisible!: boolean;
+  private nonForcedPlaceNameVisible!: boolean;
   private noFlyZoneVisible = false;
   private noFlyZoneDataSource: Cesium.CustomDataSource | null = null;
   private noFlyZoneLoadPromise: Promise<Cesium.CustomDataSource> | null = null;
@@ -176,6 +240,7 @@ export class MapPlugin {
   private sceneModeListenerDispose: (() => void) | null = null;
   private offlineCleanup: (() => void) | null = null;
   private layerRequestVersion = 0;
+  private mapServiceSearchGeneration = 0;
 
   private toolbarService: ToolbarService | null = null;
   private overlayService: OverlayService | null = null;
@@ -197,30 +262,48 @@ export class MapPlugin {
     // 解析分层配置
     this.viewerOptions = options.viewerOptions || {};
     this.cameraConfig = this.mergeCameraConfig(options.camera);
-    this.layersConfig = this.mergeLayersConfig(options.layers);
-    this.baseMapConfig = this.resolveBaseMapConfig(options);
-    this.mapAuthConfig = normalizeMapAuth(options.mapAuth);
-    this.providerSearchConfig = options.providerSearch || {};
-    this.creditsConfig = { visible: true, ...(options.credits || {}) };
-    this.cesiumToken = options.cesiumToken || '';
     this.servicesConfig = options.services || {};
     this.toolbarLayersMenuConfig = this.getToolbarLayersMenuConfig(options.services?.toolbar);
+
+    if (options.mapService) {
+      this.assertNoMixedMapServiceConfig(options);
+      const normalizedMapService = normalizeMapServiceConfig(options.mapService);
+      this.applyResolvedMapService(
+        resolveConfiguredMapService(normalizedMapService),
+        'mapService',
+        normalizedMapService,
+      );
+    } else {
+      this.applyResolvedMapService(
+        resolveLegacyMapService({
+          baseMap: this.resolveBaseMapConfig(options),
+          mapAuth: normalizeMapAuth(options.mapAuth),
+        }),
+        'legacy',
+      );
+    }
+
+    this.providerSearchConfig = options.providerSearch || {};
+    this.onSearchResultSelected = options.onSearchResultSelected;
+    this.creditsConfig = { visible: true, ...(options.credits || {}) };
+    this.cesiumToken = options.cesiumToken || '';
     this.noFlyZoneConfig = this.resolveNoFlyZoneConfig(options.noFlyZone);
     this.initialCenter = this.toInitialCenter(this.cameraConfig);
-    this.toolbarMapTypes = withDefaultMapTypeThumbnails(
-      this.toolbarLayersMenuConfig.mapTypes
-        || baseMapRegistry.getMapTypes(this.baseMapConfig, this.mapAuthConfig),
-    );
-    this.currentMapTypeId = this.resolveCurrentMapTypeId();
-    this.nonForcedPlaceNameVisible = this.toolbarLayersMenuConfig.defaultPlaceNameChecked
-      ?? this.resolvePlaceNameVisible();
-    this.placeNameVisible = this.getCurrentToolbarMapType()?.forcePlaceName
-      ? true
-      : this.nonForcedPlaceNameVisible;
     this.noFlyZoneVisible = this.noFlyZoneConfig.visible ?? false;
     
     // 工具栏和样式配置（保持向后兼容）
     this.toolbarConfig = this.getToolbarConfig(options.services?.toolbar);
+  }
+
+  private assertNoMixedMapServiceConfig(options: Partial<MapPluginOptions>): void {
+    const mixedFields = MapPlugin.LEGACY_MAP_SERVICE_FIELDS.filter((field) => options[field] !== undefined);
+    if (!mixedFields.length) {
+      return;
+    }
+
+    throw new MapServiceConfigError(
+      `mapService 不能与旧配置同时使用: ${mixedFields.join(', ')}`,
+    );
   }
 
   private getToolbarConfig(toolbarOptions?: boolean | ToolbarPluginOptions): ToolbarConfig {
@@ -378,6 +461,80 @@ export class MapPlugin {
     return result;
   }
 
+  private buildLayersConfigForBaseMap(baseMap: BaseMapConfig): LayersConfig {
+    switch (baseMap.provider) {
+      case 'gaode':
+        return {
+          type: 'gaode',
+          gaode: {
+            mapTypeId: (baseMap.type as 'vector' | 'satellite' | 'terrain' | undefined) || 'satellite',
+            token: baseMap.key || baseMap.token,
+            sk: baseMap.sk,
+            showLabel: baseMap.showLabel ?? true,
+          },
+        };
+      case 'tencent':
+        return {
+          type: 'tencent',
+          tencent: {
+            mapTypeId: (baseMap.type as 'vector' | 'satellite' | undefined) || 'satellite',
+            key: baseMap.key,
+            token: baseMap.token,
+            showLabel: baseMap.showLabel ?? true,
+          },
+        };
+      case 'google':
+        return {
+          type: 'google',
+          google: {
+            mapTypeId: (baseMap.type as 'roadmap' | 'satellite' | undefined) || 'roadmap',
+            apiKey: baseMap.key || baseMap.token,
+            showLabel: baseMap.showLabel ?? false,
+          },
+        };
+      case 'baidu':
+        return {
+          type: 'baidu',
+          baidu: {
+            mapTypeId: (baseMap.type as 'normal' | 'satellite' | 'terrain' | undefined) || 'satellite',
+            token: baseMap.ak || baseMap.key || baseMap.token,
+            sk: baseMap.sk,
+            showLabel: baseMap.showLabel ?? true,
+          },
+        };
+      case 'custom':
+        return {
+          type: 'custom',
+          custom: {
+            providers: baseMap.providers || [],
+            type: baseMap.type as 'xyz' | 'wmts' | 'imageryProviders' | undefined,
+            mode: baseMap.mode,
+            customUrl: baseMap.customUrl,
+            urlTemplate: baseMap.urlTemplate,
+            rectangle: baseMap.rectangle,
+            minimumLevel: baseMap.minimumLevel,
+            maximumLevel: baseMap.maximumLevel,
+            credit: baseMap.credit,
+            cameraBounds: baseMap.cameraBounds,
+            wmtsLayer: baseMap.wmtsLayer,
+            wmtsStyle: baseMap.wmtsStyle,
+            wmtsFormat: baseMap.wmtsFormat,
+            tileMatrixSetId: baseMap.tileMatrixSetId,
+          },
+        };
+      default:
+        return {
+          type: 'tdt',
+          tdt: {
+            mapTypeId: (baseMap.type as 'vec' | 'img' | 'ter' | 'tdt3d' | undefined) || 'img',
+            token: baseMap.token || baseMap.key || '',
+            sk: baseMap.sk,
+            showLabel: baseMap.showLabel ?? true,
+          },
+        };
+    }
+  }
+
   private resolveBaseMapConfig(options: Partial<MapPluginOptions>): BaseMapConfig {
     if (options.baseMap) {
       const provider = normalizeProviderId(options.baseMap.provider);
@@ -450,12 +607,12 @@ export class MapPlugin {
     }
   }
 
-  private resolveCurrentMapTypeId(): string {
-    return resolveMapTypeId(this.baseMapConfig);
+  private resolveCurrentMapTypeId(baseMapConfig: BaseMapConfig = this.baseMapConfig): string {
+    return resolveMapTypeId(baseMapConfig);
   }
 
-  private resolvePlaceNameVisible(): boolean {
-    return this.baseMapConfig.showLabel ?? false;
+  private resolvePlaceNameVisible(baseMapConfig: BaseMapConfig = this.baseMapConfig): boolean {
+    return baseMapConfig.showLabel ?? false;
   }
 
   private getToolbarMapTypes() {
@@ -466,25 +623,270 @@ export class MapPlugin {
     return this.toolbarMapTypes.find((mapType) => mapType.id === this.currentMapTypeId);
   }
 
-  private getLayerToken(): string {
-    switch (this.baseMapConfig.provider) {
-      case 'tdt':
-        return this.baseMapConfig.token || this.mapAuthConfig?.tdt?.token || '';
-      case 'gaode':
-        return this.baseMapConfig.key || this.mapAuthConfig?.gaode?.key || '';
-      case 'tencent':
-        return this.baseMapConfig.key || this.mapAuthConfig?.tencent?.key || '';
-      case 'baidu':
-        return this.baseMapConfig.ak || this.mapAuthConfig?.baidu?.ak || '';
-      case 'google':
-        return this.baseMapConfig.key || this.mapAuthConfig?.google?.apiKey || '';
-      default:
-        return this.baseMapConfig.token || this.baseMapConfig.key || '';
+  private resolveToolbarMapTypes(mapService: ResolvedMapService): MapType[] {
+    return withDefaultMapTypeThumbnails(
+      this.toolbarLayersMenuConfig.mapTypes
+        || baseMapRegistry.getMapTypes(mapService.baseMap, mapService.auth, this.viewer || undefined),
+    );
+  }
+
+  private refreshToolbarMapTypes(): void {
+    this.toolbarMapTypes = this.resolveToolbarMapTypes(this.mapService);
+  }
+
+  private buildResolvedMapRuntimeState(
+    mapService: ResolvedMapService,
+    mode: 'legacy' | 'mapService',
+    mapServiceConfig?: MapServiceConfig,
+  ): ResolvedMapRuntimeState {
+    const baseMapConfig = mapService.baseMap;
+    const toolbarMapTypes = this.resolveToolbarMapTypes(mapService);
+    const currentMapTypeId = this.resolveCurrentMapTypeId(baseMapConfig);
+    const resolvedPlaceNameVisible = this.toolbarLayersMenuConfig.defaultPlaceNameChecked
+      ?? this.resolvePlaceNameVisible(baseMapConfig);
+    const currentToolbarMapType = toolbarMapTypes.find((mapType) => mapType.id === currentMapTypeId);
+    const isForcedMapType = !!currentToolbarMapType?.forcePlaceName;
+    const nonForcedPlaceNameVisible = resolvedPlaceNameVisible;
+    const placeNameVisible = isForcedMapType ? true : resolvedPlaceNameVisible;
+
+    return {
+      mapConfigMode: mode,
+      mapServiceConfig: mapServiceConfig ? { ...mapServiceConfig } : undefined,
+      mapService,
+      baseMapConfig,
+      mapAuthConfig: mapService.auth,
+      layersConfig: this.buildLayersConfigForBaseMap(baseMapConfig),
+      toolbarMapTypes,
+      currentMapTypeId,
+      placeNameVisible,
+      nonForcedPlaceNameVisible,
+    };
+  }
+
+  private applyResolvedMapRuntimeState(state: ResolvedMapRuntimeState): void {
+    this.mapConfigMode = state.mapConfigMode;
+    this.mapServiceConfig = state.mapServiceConfig ? { ...state.mapServiceConfig } : undefined;
+    this.mapService = state.mapService;
+    this.baseMapConfig = state.baseMapConfig;
+    this.mapAuthConfig = state.mapAuthConfig;
+    this.layersConfig = state.layersConfig;
+    this.toolbarMapTypes = state.toolbarMapTypes;
+    this.currentMapTypeId = state.currentMapTypeId;
+    this.placeNameVisible = state.placeNameVisible;
+    this.nonForcedPlaceNameVisible = state.nonForcedPlaceNameVisible;
+  }
+
+  private applyResolvedMapService(
+    mapService: ResolvedMapService,
+    mode: 'legacy' | 'mapService',
+    mapServiceConfig?: MapServiceConfig,
+  ): void {
+    this.applyResolvedMapRuntimeState(
+      this.buildResolvedMapRuntimeState(mapService, mode, mapServiceConfig),
+    );
+  }
+
+  private syncMapServiceState(): void {
+    this.applyResolvedMapService(
+      resolveLegacyMapService({
+        baseMap: this.baseMapConfig,
+        mapAuth: this.mapAuthConfig,
+      }),
+      'legacy',
+    );
+  }
+
+  private assertLegacyMutationAllowed(methodName: string): void {
+    if (this.mapConfigMode === 'mapService') {
+      throw new MapServiceConfigError(
+        `${methodName} 不能在 mapService 模式下调用，请改用 setMapService()`,
+      );
     }
   }
 
+  private getLayerToken(): string {
+    return this.mapService.credentials.serviceKey;
+  }
+
   private getLayerSk(): string {
-    return this.baseMapConfig.sk || this.mapAuthConfig?.tdt?.sk || '';
+    return this.mapService.credentials.secureKey;
+  }
+
+  private supportsMapServiceToolbarSearch(): boolean {
+    return this.mapConfigMode === 'mapService'
+      && !this.mapService.isOffline
+      && (
+        this.mapService.provider === 'tdt'
+        || this.mapService.provider === 'gaode'
+        || this.mapService.provider === 'baidu'
+        || this.mapService.provider === 'tencent'
+        || this.mapService.provider === 'google'
+      );
+  }
+
+  private invalidateMapServiceSearches(): void {
+    this.mapServiceSearchGeneration += 1;
+  }
+
+  private attachMapServiceSearchMeta(results: SearchResult[]): SearchResult[] {
+    if (
+      this.mapService.provider !== 'tdt'
+      && this.mapService.provider !== 'gaode'
+      && this.mapService.provider !== 'baidu'
+      && this.mapService.provider !== 'tencent'
+      && this.mapService.provider !== 'google'
+    ) {
+      return results;
+    }
+
+    const generation = this.mapServiceSearchGeneration;
+    const provider = this.mapService.provider;
+
+    return results.map((result) => {
+      if (!result || typeof result !== 'object') {
+        return result;
+      }
+
+      Object.defineProperty(result, MAP_SERVICE_SEARCH_META, {
+        configurable: true,
+        enumerable: false,
+        value: {
+          generation,
+          provider,
+        },
+      });
+      return result;
+    });
+  }
+
+  private isStaleMapServiceSearchResult(result: SearchResultWithMapServiceMeta): boolean {
+    const meta = result?.[MAP_SERVICE_SEARCH_META];
+    if (!meta) {
+      return false;
+    }
+
+    return meta.generation !== this.mapServiceSearchGeneration
+      || meta.provider !== this.mapService.provider;
+  }
+
+  private createToolbarSearchService(): ProviderSearchService | null {
+    if (this.supportsMapServiceToolbarSearch()) {
+      return new ProviderSearchService(this.providerSearchConfig);
+    }
+
+    if (this.mapConfigMode === 'legacy' && this.providerSearchConfig.enabled) {
+      return new ProviderSearchService(this.providerSearchConfig);
+    }
+
+    return null;
+  }
+
+  private buildToolbarCallbacks(
+    callbacks: ToolbarCallbacks = {},
+  ): ToolbarCallbacks {
+    if (this.mapConfigMode === 'mapService' && callbacks.onSearch) {
+      throw new MapServiceConfigError(
+        'mapService 模式下不支持通过 callbacks.onSearch 接管搜索，请改用 onSearchResultSelected',
+      );
+    }
+
+    const resolvedCallbacks: ToolbarCallbacks = { ...callbacks };
+    const providerSearchService = this.createToolbarSearchService();
+
+    if (providerSearchService && !resolvedCallbacks.onSearch) {
+      resolvedCallbacks.onSearch = async (query: string) => {
+        if (this.mapConfigMode !== 'mapService') {
+          return providerSearchService.search(query, this.mapService);
+        }
+
+        const generation = this.mapServiceSearchGeneration;
+        const service = this.mapService;
+        const results = await providerSearchService.search(query, service);
+        if (
+          generation !== this.mapServiceSearchGeneration
+          || service !== this.mapService
+          || service.provider !== this.mapService.provider
+        ) {
+          return [];
+        }
+
+        return this.attachMapServiceSearchMeta(results);
+      };
+    }
+
+    if (this.supportsMapServiceToolbarSearch()) {
+      resolvedCallbacks.onResultSelect = async (result) => {
+        const selectedResult = this.handleMapServiceSearchSelection(result);
+        if (selectedResult) {
+          callbacks.onSelect?.(selectedResult);
+        }
+      };
+    }
+
+    return resolvedCallbacks;
+  }
+
+  private handleMapServiceSearchSelection(result: {
+    name: string;
+    address: string;
+    longitude: number;
+    latitude: number;
+    height?: number;
+    coordSystem?: 'WGS84' | 'GCJ02' | 'BD09';
+  }): MapSearchResult | null {
+    if (this.isStaleMapServiceSearchResult(result as SearchResultWithMapServiceMeta)) {
+      return null;
+    }
+
+    const viewer = this.viewer;
+    if (!viewer) {
+      return null;
+    }
+
+    const point = coordinateService.toWGS84(
+      {
+        longitude: Number(result.longitude),
+        latitude: Number(result.latitude),
+        height: Number.isFinite(Number(result.height)) ? Number(result.height) : undefined,
+      },
+      result.coordSystem || 'WGS84',
+    );
+    const currentHeight = viewer.camera.positionCartographic?.height;
+    const height = typeof currentHeight === 'number' && Number.isFinite(currentHeight) && currentHeight > 0
+      ? currentHeight
+      : (point.height ?? 2000);
+
+    viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(point.longitude, point.latitude, height),
+      orientation: {
+        heading: viewer.camera.heading,
+        pitch: viewer.camera.pitch,
+        roll: viewer.camera.roll,
+      },
+      duration: 1.2,
+    });
+
+    if (
+      this.mapService.provider === 'tdt'
+      || this.mapService.provider === 'gaode'
+      || this.mapService.provider === 'baidu'
+      || this.mapService.provider === 'tencent'
+      || this.mapService.provider === 'google'
+    ) {
+      const selectedResult: MapSearchResult = {
+        provider: this.mapService.provider,
+        name: result.name,
+        address: result.address,
+        longitude: point.longitude,
+        latitude: point.latitude,
+        height,
+        coordSystem: 'WGS84',
+      };
+      this.onSearchResultSelected?.(selectedResult);
+      return selectedResult;
+    }
+
+    return null;
   }
 
   private resetTerrainProvider(): void {
@@ -595,6 +997,116 @@ export class MapPlugin {
       console.warn('创建三维路网实例失败:', error);
       this.currentGeoWTFS = null;
     }
+  }
+
+  private captureViewerLayerSnapshot(): ViewerLayerSnapshot | null {
+    if (!this.viewer) {
+      return null;
+    }
+
+    const imageryProviders: Cesium.ImageryProvider[] = [];
+    for (let index = 0; index < this.viewer.imageryLayers.length; index += 1) {
+      const layer = this.viewer.imageryLayers.get(index);
+      if (layer?.imageryProvider) {
+        imageryProviders.push(layer.imageryProvider);
+      }
+    }
+
+    return {
+      imageryProviders,
+      terrainProvider: this.viewer.terrainProvider,
+    };
+  }
+
+  private restoreViewerLayerSnapshot(snapshot: ViewerLayerSnapshot | null): void {
+    if (!this.viewer || !snapshot) {
+      return;
+    }
+
+    this.viewer.imageryLayers.removeAll();
+    snapshot.imageryProviders.forEach((provider) => {
+      this.viewer!.imageryLayers.addImageryProvider(provider);
+    });
+    this.applyTerrainProvider(snapshot.terrainProvider);
+    this.applyOfflineConstraints();
+    this.syncCreditDisplay();
+    void this.syncGeoWTFS();
+  }
+
+  private resolveMapTypeForRuntimeState(runtimeState: ResolvedMapRuntimeState): MapType {
+    const mapType = baseMapRegistry.getMapTypeById(
+      runtimeState.currentMapTypeId,
+      runtimeState.mapService.baseMap,
+      runtimeState.mapService.auth,
+      this.viewer || undefined,
+    ) || baseMapRegistry.getMapTypes(
+      runtimeState.mapService.baseMap,
+      runtimeState.mapService.auth,
+      this.viewer || undefined,
+    )[0];
+
+    if (!mapType) {
+      throw new Error(`未找到可用地图类型: ${runtimeState.currentMapTypeId}`);
+    }
+
+    return mapType;
+  }
+
+  private async prepareMapServiceSwitch(
+    mapService: ResolvedMapService,
+    mapServiceConfig?: MapServiceConfig,
+  ): Promise<PreparedMapServiceSwitch> {
+    const runtimeState = this.buildResolvedMapRuntimeState(mapService, 'mapService', mapServiceConfig);
+    return this.preparePreparedMapServiceSwitch(runtimeState);
+  }
+
+  private async preparePreparedMapServiceSwitch(
+    runtimeState: ResolvedMapRuntimeState,
+  ): Promise<PreparedMapServiceSwitch> {
+    const viewer = this.viewer;
+    if (!viewer) {
+      return {
+        runtimeState,
+        providers: [],
+        terrainProvider: null,
+      };
+    }
+
+    const mapType = this.resolveMapTypeForRuntimeState(runtimeState);
+    if (mapType.id === 'tdt3d') {
+      await ensureTDT3DExtensionLoaded();
+    }
+
+    const context = {
+      viewer,
+      baseMap: runtimeState.mapService.baseMap,
+      auth: runtimeState.mapService.auth,
+      service: runtimeState.mapService,
+    };
+    const providers = await Promise.resolve(mapType.provider(context));
+    const terrainProvider = mapType.terrainProvider
+      ? await Promise.resolve(mapType.terrainProvider(context))
+      : null;
+
+    return {
+      runtimeState,
+      providers: runtimeState.placeNameVisible ? providers : providers.slice(0, 1),
+      terrainProvider,
+    };
+  }
+
+  private applyPreparedMapServiceSwitch(prepared: PreparedMapServiceSwitch): void {
+    if (!this.viewer) {
+      return;
+    }
+
+    this.viewer.imageryLayers.removeAll();
+    prepared.providers.forEach((provider) => {
+      this.viewer!.imageryLayers.addImageryProvider(provider);
+    });
+    this.applyTerrainProvider(prepared.terrainProvider);
+    this.applyOfflineConstraints();
+    this.syncCreditDisplay();
   }
 
   private async refreshLayersAndGeoWTFS(): Promise<void> {
@@ -731,15 +1243,12 @@ export class MapPlugin {
       return;
     }
 
-    const isOffline = this.baseMapConfig.provider === 'custom' && this.baseMapConfig.mode === 'offline';
-    if (isOffline) {
+    if (this.mapService.isOffline) {
       this.toolbarService.hideButton('search');
-      this.toolbarService.hideButton('layers');
       return;
     }
 
     this.toolbarService.showButton('search');
-    this.toolbarService.showButton('layers');
   }
 
   private async setMapType(mapTypeId: string): Promise<void> {
@@ -876,44 +1385,26 @@ export class MapPlugin {
   private async addLayers(): Promise<void> {
     if (!this.viewer) return;
     const requestVersion = ++this.layerRequestVersion;
-    const mapType = baseMapRegistry.getMapTypeById(
-      this.currentMapTypeId,
-      this.baseMapConfig,
-      this.mapAuthConfig,
-      this.viewer,
-    ) || baseMapRegistry.getMapTypes(this.baseMapConfig, this.mapAuthConfig, this.viewer)[0];
-
-    if (!mapType) {
-      throw new Error(`未找到可用地图类型: ${this.currentMapTypeId}`);
-    }
-
-    if (mapType.id === 'tdt3d') {
-      await ensureTDT3DExtensionLoaded();
-    }
-
-    const context = {
-      viewer: this.viewer,
-      baseMap: this.baseMapConfig,
-      auth: this.mapAuthConfig,
-    };
-    const providers = await Promise.resolve(mapType.provider(context));
-    const terrainProvider = mapType.terrainProvider
-      ? await Promise.resolve(mapType.terrainProvider(context))
-      : null;
+    const prepared = await this.preparePreparedMapServiceSwitch(
+      {
+        mapConfigMode: this.mapConfigMode,
+        mapServiceConfig: this.mapServiceConfig ? { ...this.mapServiceConfig } : undefined,
+        mapService: this.mapService,
+        baseMapConfig: this.baseMapConfig,
+        mapAuthConfig: this.mapAuthConfig,
+        layersConfig: this.layersConfig,
+        toolbarMapTypes: this.toolbarMapTypes,
+        currentMapTypeId: this.currentMapTypeId,
+        placeNameVisible: this.placeNameVisible,
+        nonForcedPlaceNameVisible: this.nonForcedPlaceNameVisible,
+      },
+    );
 
     if (requestVersion !== this.layerRequestVersion || !this.viewer) {
       return;
     }
 
-    this.viewer.imageryLayers.removeAll();
-    providers
-      .slice(0, this.placeNameVisible ? providers.length : 1)
-      .forEach((provider) => {
-        this.viewer!.imageryLayers.addImageryProvider(provider);
-      });
-    this.applyTerrainProvider(terrainProvider);
-    this.applyOfflineConstraints();
-    this.syncCreditDisplay();
+    this.applyPreparedMapServiceSwitch(prepared);
   }
 
   /**
@@ -1088,10 +1579,14 @@ export class MapPlugin {
     return {
       viewerOptions: { ...this.viewerOptions },
       camera: { ...this.cameraConfig },
-      layers: { ...this.layersConfig },
-      baseMap: { ...this.baseMapConfig },
-      mapAuth: this.mapAuthConfig ? { ...this.mapAuthConfig } : undefined,
+      layers: this.mapConfigMode === 'legacy' ? { ...this.layersConfig } : undefined,
+      mapService: this.mapServiceConfig ? { ...this.mapServiceConfig } : undefined,
+      baseMap: this.mapConfigMode === 'legacy' ? { ...this.baseMapConfig } : undefined,
+      mapAuth: this.mapConfigMode === 'legacy' && this.mapAuthConfig
+        ? { ...this.mapAuthConfig }
+        : undefined,
       providerSearch: { ...this.providerSearchConfig },
+      onSearchResultSelected: this.onSearchResultSelected,
       credits: { ...this.creditsConfig },
       cesiumToken: this.cesiumToken,
       noFlyZone: { ...this.noFlyZoneConfig },
@@ -1115,11 +1610,13 @@ export class MapPlugin {
    * 更新图层配置
    */
   updateLayers(config: Partial<LayersConfig>): void {
+    this.assertLegacyMutationAllowed('updateLayers');
     this.layersConfig = this.mergeLayersConfig(config);
     this.baseMapConfig = this.resolveBaseMapConfig({
       layers: this.layersConfig,
       mapAuth: this.mapAuthConfig,
     });
+    this.syncMapServiceState();
     this.currentMapTypeId = this.resolveCurrentMapTypeId();
     const mapType = this.getCurrentToolbarMapType();
     const isForcedMapType = !!mapType?.forcePlaceName;
@@ -1140,12 +1637,15 @@ export class MapPlugin {
     this.syncOfflineToolbarState();
   }
 
+  /** @deprecated mapService 模式请使用 setMapService()。 */
   updateBaseMap(baseMap: Partial<BaseMapConfig>): void {
+    this.assertLegacyMutationAllowed('updateBaseMap');
     this.baseMapConfig = {
       ...this.baseMapConfig,
       ...baseMap,
       provider: normalizeProviderId(baseMap.provider || this.baseMapConfig.provider),
     };
+    this.syncMapServiceState();
     this.currentMapTypeId = this.resolveCurrentMapTypeId();
     this.placeNameVisible = this.resolvePlaceNameVisible();
     if (this.isInitialized) {
@@ -1155,7 +1655,9 @@ export class MapPlugin {
     this.syncOfflineToolbarState();
   }
 
+  /** @deprecated mapService 模式请使用 setMapService()。 */
   updateMapAuth(mapAuth: MapAuthConfig): void {
+    this.assertLegacyMutationAllowed('updateMapAuth');
     const normalized = normalizeMapAuth(mapAuth) || {};
     const nextAuth = { ...(this.mapAuthConfig || {}) };
     (['tdt', 'gaode', 'tencent', 'baidu', 'google'] as const).forEach((provider) => {
@@ -1164,6 +1666,7 @@ export class MapPlugin {
       }
     });
     this.mapAuthConfig = nextAuth;
+    this.syncMapServiceState();
 
     const currentProvider = this.baseMapConfig.provider;
     const affectsCurrentProvider = currentProvider !== 'custom'
@@ -1174,11 +1677,222 @@ export class MapPlugin {
     this.updateToolbarLayerState();
   }
 
-  /** 替换全部厂商鉴权，适合单一当前服务商配置。 */
+  /** @deprecated mapService 模式请使用 setMapService()。 */
   setMapAuth(mapAuth: MapAuthConfig): void {
+    this.assertLegacyMutationAllowed('setMapAuth');
     this.mapAuthConfig = normalizeMapAuth(mapAuth);
+    this.syncMapServiceState();
     if (this.isInitialized) void this.refreshLayersAndGeoWTFS();
     this.updateToolbarLayerState();
+  }
+
+  private isEquivalentMapServiceConfig(
+    left?: MapServiceConfig,
+    right?: MapServiceConfig,
+  ): boolean {
+    if (!left || !right || left.provider !== right.provider) {
+      return false;
+    }
+
+    if (left.provider === 'private' && right.provider === 'private') {
+      return left.offlineMapUrl === right.offlineMapUrl;
+    }
+
+    if (left.provider === 'private' || right.provider === 'private') {
+      return false;
+    }
+
+    return left.serviceKey === right.serviceKey && left.secureKey === right.secureKey;
+  }
+
+  private mapSwitchErrorToCode(error: unknown): MapServiceValidationCode {
+    if (error instanceof MapServiceConfigError) {
+      return 'INVALID_CONFIG';
+    }
+
+    const message = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+    if (message.includes('proxy') || message.includes('gateway')) {
+      return 'PROXY_REQUIRED';
+    }
+    if (
+      message.includes('network')
+      || message.includes('timeout')
+      || message.includes('failed to fetch')
+      || message.includes('fetch failed')
+    ) {
+      return 'NETWORK_ERROR';
+    }
+    if (
+      message.includes('invalid key')
+      || message.includes('api key')
+      || message.includes('permission denied')
+      || message.includes('credential')
+      || message.includes('密钥')
+      || message.includes('鉴权')
+    ) {
+      return 'INVALID_CREDENTIALS';
+    }
+    if (
+      message.includes('referer')
+      || message.includes('referrer')
+      || message.includes('billing')
+      || message.includes('forbidden')
+      || message.includes('blocked')
+      || message.includes('restriction')
+    ) {
+      return 'CLIENT_RESTRICTION';
+    }
+    return 'SERVICE_UNAVAILABLE';
+  }
+
+  private buildMapServiceUpdateResult(
+    provider: MapServiceProvider,
+    overrides: Partial<Omit<MapServiceUpdateResult, 'capabilities' | 'provider'>> & {
+      capabilities?: {
+        basemap?: Partial<MapServiceUpdateResult['capabilities']['basemap']>;
+        search?: Partial<MapServiceUpdateResult['capabilities']['search']>;
+      };
+    },
+  ): MapServiceUpdateResult {
+    return {
+      ok: overrides.ok ?? false,
+      provider,
+      code: overrides.code,
+      changed: overrides.changed ?? false,
+      capabilities: {
+        basemap: {
+          status: 'unknown',
+          ...overrides.capabilities?.basemap,
+        },
+        search: {
+          ...getDefaultMapServiceSearchCapability(provider),
+          ...overrides.capabilities?.search,
+        },
+      },
+    };
+  }
+
+  private buildSuccessfulMapServiceUpdateResult(
+    mapService: MapServiceConfig,
+    changed: boolean,
+    validated?: MapServiceValidationResult,
+  ): MapServiceUpdateResult {
+    if (validated) {
+      return {
+        ...validated,
+        changed,
+      };
+    }
+
+    return this.buildMapServiceUpdateResult(mapService.provider, {
+      ok: true,
+      changed,
+      capabilities: {
+        basemap: {
+          status: 'available',
+          credentialVerified: mapService.provider === 'private' ? undefined : false,
+        },
+      },
+    });
+  }
+
+  private buildFailedMapServiceUpdateResult(
+    mapService: MapServiceConfig,
+    error: unknown,
+  ): MapServiceUpdateResult {
+    return this.buildMapServiceUpdateResult(mapService.provider, {
+      ok: false,
+      changed: false,
+      code: this.mapSwitchErrorToCode(error),
+      capabilities: {
+        basemap: {
+          status: 'unavailable',
+          message: error instanceof Error ? error.message : String(error),
+        },
+      },
+    });
+  }
+
+  private async validateMapServiceForSwitch(
+    mapService: MapServiceConfig,
+  ): Promise<MapServiceValidationResult | null> {
+    if (
+      mapService.provider === 'tdt'
+      || mapService.provider === 'google'
+      || mapService.provider === 'private'
+    ) {
+      return validateMapService(mapService);
+    }
+
+    return null;
+  }
+
+  async setMapService(mapService: MapServiceConfig): Promise<MapServiceUpdateResult> {
+    const normalizedMapService = normalizeMapServiceConfig(mapService);
+    const changed = !this.isEquivalentMapServiceConfig(this.mapServiceConfig, normalizedMapService);
+    this.invalidateMapServiceSearches();
+
+    if (!changed && this.mapConfigMode === 'mapService') {
+      return this.buildSuccessfulMapServiceUpdateResult(normalizedMapService, false);
+    }
+
+    const validationResult = await this.validateMapServiceForSwitch(normalizedMapService);
+    if (validationResult && !validationResult.ok) {
+      return {
+        ...validationResult,
+        changed: false,
+      };
+    }
+
+    const resolvedMapService = resolveConfiguredMapService(normalizedMapService);
+
+    if (!this.isInitialized || !this.viewer) {
+      this.applyResolvedMapService(
+        resolvedMapService,
+        'mapService',
+        normalizedMapService,
+      );
+      this.updateToolbarLayerState();
+      this.syncOfflineToolbarState();
+      return this.buildSuccessfulMapServiceUpdateResult(
+        normalizedMapService,
+        true,
+        validationResult || undefined,
+      );
+    }
+
+    const previousRuntimeState = this.buildResolvedMapRuntimeState(
+      this.mapService,
+      this.mapConfigMode,
+      this.mapServiceConfig,
+    );
+    const previousViewerSnapshot = this.captureViewerLayerSnapshot();
+
+    try {
+      const preparedSwitch = await this.prepareMapServiceSwitch(
+        resolvedMapService,
+        normalizedMapService,
+      );
+      this.applyResolvedMapRuntimeState(preparedSwitch.runtimeState);
+      try {
+        this.applyPreparedMapServiceSwitch(preparedSwitch);
+        await this.syncGeoWTFS();
+      } catch (error) {
+        this.applyResolvedMapRuntimeState(previousRuntimeState);
+        this.restoreViewerLayerSnapshot(previousViewerSnapshot);
+        throw error;
+      }
+
+      this.updateToolbarLayerState();
+      this.syncOfflineToolbarState();
+      return this.buildSuccessfulMapServiceUpdateResult(
+        normalizedMapService,
+        true,
+        validationResult || undefined,
+      );
+    } catch (error) {
+      return this.buildFailedMapServiceUpdateResult(normalizedMapService, error);
+    }
   }
 
   /** 运行时更新 Cesium credit/版权区域显示状态。 */
@@ -1195,12 +1909,8 @@ export class MapPlugin {
       return this.toolbarService;
     }
 
+    const callbacks = this.buildToolbarCallbacks(options.callbacks || {});
     const viewer = this.ensureViewer();
-    const callbacks: ToolbarCallbacks = { ...(options.callbacks || {}) };
-    if (!callbacks.onSearch && this.providerSearchConfig.enabled) {
-      const providerSearchService = new ProviderSearchService(this.providerSearchConfig);
-      callbacks.onSearch = (query: string) => providerSearchService.search(query, this.baseMapConfig, this.mapAuthConfig);
-    }
     const toolbarOptions: ToolbarServiceOptions = {
       toolbarStyle: {
         ...DEFAULT_TOOLBAR_STYLE,
@@ -1274,6 +1984,7 @@ export class MapPlugin {
     this.overlayService = new OverlayService(viewer, {
       enableHoverHandler: options.enableHoverHandler,
       clickPickMinIntervalMs: options.clickPickMinIntervalMs,
+      picking: options.picking,
     });
     return this.overlayService;
   }

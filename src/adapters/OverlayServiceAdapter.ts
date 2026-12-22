@@ -56,11 +56,12 @@ export class OverlayServiceAdapter {
 
   constructor(viewer: Viewer, options: LegacyCesiumOverlayServiceOptions = {}) {
     this.viewer = viewer;
-    this.hoverEnabled = options.enableHoverHandler ?? true;
+    this.hoverEnabled = options.picking?.hover ?? options.enableHoverHandler ?? true;
     this.overlayEditOptions = options.overlayEditOptions;
     this.overlayService = new OverlayService(viewer, {
       enableHoverHandler: this.hoverEnabled,
       clickPickMinIntervalMs: options.clickPickMinIntervalMs,
+      picking: options.picking,
       onOverlayEditChange: options.onOverlayEditChange as any,
       onOverlayEditEnd: options.onOverlayEditEnd as any,
     });
@@ -241,6 +242,57 @@ export class OverlayServiceAdapter {
    */
   getAllOverlayIds(): string[] {
     return this.overlayService.getAllOverlayIds();
+  }
+
+  getSelectedOverlay(): Entity | null {
+    return this.overlayService.getSelectedOverlay() as Entity | null;
+  }
+
+  getSelectedOverlayId(): string | null {
+    return this.overlayService.getSelectedOverlayId();
+  }
+
+  selectOverlay(entityOrId: OverlayEntity | Entity | string | number): boolean {
+    const target = this.resolveOverlayEntity(entityOrId);
+    if (!target) {
+      return false;
+    }
+
+    return this.overlayService.selectOverlay(target);
+  }
+
+  clearSelection(): boolean {
+    return this.overlayService.clearSelection();
+  }
+
+  setOverlaySelectable(entityOrId: OverlayEntity | Entity | string | number, selectable: boolean): boolean {
+    const target = this.resolveOverlayEntity(entityOrId);
+    if (!target) {
+      return false;
+    }
+
+    return this.overlayService.setOverlaySelectable(target, selectable);
+  }
+
+  setSelectionEnabled(enabled: boolean): void {
+    this.overlayService.setSelectionEnabled(enabled);
+  }
+
+  setOverlayPickPriority(entityOrId: OverlayEntity | Entity | string | number, pickPriority: number): boolean {
+    const target = this.resolveOverlayEntity(entityOrId);
+    if (!target) {
+      return false;
+    }
+
+    return this.overlayService.setOverlayPickPriority(target, pickPriority);
+  }
+
+  refreshHover(): boolean {
+    return this.overlayService.refreshHover();
+  }
+
+  onSelectionChange(listener: (event: any) => void): () => void {
+    return this.overlayService.onSelectionChange(listener);
   }
 
   toggleOverlayHighlight(

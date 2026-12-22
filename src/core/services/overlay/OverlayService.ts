@@ -11,6 +11,8 @@ import { Rectangle, type RectangleOptions } from '../../entities/Rectangle';
 import { Circle, type CircleOptions } from '../../entities/Circle';
 import { Ring, type RingOptions } from '../../entities/Ring';
 import type { OverlayClickHighlightOptions, OverlayEntity } from '../../entities/BaseOverlay';
+import { resolveOverlayPickCandidates } from './OverlayPickResolver';
+import { PickGovernor, type PickGovernorOptions } from '../../../utils/PickGovernor';
 
 type OverlayInstance = Marker | Label | Icon | SVG | InfoWindow | Polyline | Polygon | Rectangle | Circle | Ring;
 
@@ -47,18 +49,75 @@ interface OverlayGraphicsSnapshot {
   };
 }
 
+type HighlightSnapshotSection = keyof OverlayGraphicsSnapshot;
+type HighlightSnapshotKey<TSection extends HighlightSnapshotSection> = keyof NonNullable<OverlayGraphicsSnapshot[TSection]>;
+
+const DEFAULT_HOVER_HIGHLIGHT_COLOR = '#FFD54F';
+const DEFAULT_SELECTION_HIGHLIGHT_COLOR = '#00E5FF';
+
 /**
  * 覆盖物服务选项
  */
 export interface OverlayServiceOptions {
   /** 是否启用 hover 处理器（默认 true） */
   enableHoverHandler?: boolean;
-  /** 点击节流间隔（毫秒，默认 120） */
+  /** 点击防抖/节流间隔（毫秒，默认 250） */
   clickPickMinIntervalMs?: number;
+  /** 拾取交互的集中配置，旧的平铺选项仍可继续使用。 */
+  picking?: OverlayPickingOptions;
   /** 覆盖物编辑变化回调 */
   onOverlayEditChange?: (entity: Entity) => void;
   /** 覆盖物编辑结束回调 */
   onOverlayEditEnd?: (entity: Entity | null) => void;
+}
+
+/**
+ * 覆盖物拾取配置。
+ *
+ * `enabled` 是 hover 和点击指针交互的总开关；`hover` 和 `selection`
+ * 分别控制两类指针交互。尺寸和数量配置会直接约束每次 drill picking
+ * 的工作量。
+ */
+export interface OverlayPickingOptions {
+  enabled?: boolean;
+  hover?: boolean;
+  selection?: boolean;
+  pickWidth?: number;
+  pickHeight?: number;
+  drillLimit?: number;
+  clickDebounceMs?: number;
+  governorProfiles?: PickGovernorOptions['profiles'];
+}
+
+export type OverlaySelectionChangeReason =
+  | 'pointer-select'
+  | 'pointer-toggle-off'
+  | 'empty-click'
+  | 'api-select'
+  | 'api-clear'
+  | 'hidden'
+  | 'removed'
+  | 'disabled'
+  | 'edit-start';
+
+export interface OverlaySelectionChangeEvent {
+  current: OverlayEntity | null;
+  previous: OverlayEntity | null;
+  currentId: string | null;
+  previousId: string | null;
+  reason: OverlaySelectionChangeReason;
+}
+
+type OverlaySelectionChangeListener = (event: OverlaySelectionChangeEvent) => void;
+
+interface ResolvedOverlayPickingOptions {
+  enabled: boolean;
+  hover: boolean;
+  selection: boolean;
+  pickWidth: number;
+  pickHeight: number;
+  drillLimit: number;
+  clickDebounceMs: number;
 }
 
 type OverlayEditKind = 'point' | 'polyline' | 'polygon' | 'rectangle' | 'circle';
@@ -125,16 +184,30 @@ export class OverlayService {
   private overlays: Map<string, OverlayInstance> = new Map();
   private entityOverlayMap: Map<Entity, OverlayInstance> = new Map();
   private options: Required<OverlayServiceOptions>;
+  private readonly picking: ResolvedOverlayPickingOptions;
+  private readonly pickGovernor: PickGovernor;
   private hoverEnabled: boolean;
+  private selectionEnabled: boolean;
+  private readonly creationOrderById = new Map<string, number>();
+  private nextCreationOrder = 1;
   private nextId = 1;
   private clickHandler: Cesium.ScreenSpaceEventHandler | null = null;
   private hoverHandler: Cesium.ScreenSpaceEventHandler | null = null;
   private clickHighlightTargets: Entity[] = [];
   private hoverHighlightTargets: Entity[] = [];
+  private selectedOverlayId: string | null = null;
+  private readonly selectionListeners = new Set<OverlaySelectionChangeListener>();
   private lastClickPickAt = 0;
   private pendingHoverRaf: number | null = null;
   private pendingHoverPosition: Cesium.Cartesian2 | null = null;
+  private lastHoverPosition: Cesium.Cartesian2 | null = null;
   private readonly highlightCache = new WeakMap<Entity, OverlayGraphicsSnapshot>();
+  private trackedGraphicsProperties?: WeakMap<object, Set<string>>;
+  private styleMutationTrackingSuspendedCount = 0;
+  private drawInteractionActive = false;
+  private cameraHoverSuspended = false;
+  private removeCameraMoveStartListener: (() => void) | null = null;
+  private removeCameraMoveEndListener: (() => void) | null = null;
   private overlayEditEnabled = false;
   private overlayEditOptions: Record<string, any> = {};
   private overlayEditState: OverlayEditState | null = null;
@@ -155,11 +228,27 @@ export class OverlayService {
     this.viewer = viewer;
     this.options = {
       enableHoverHandler: options.enableHoverHandler ?? true,
-      clickPickMinIntervalMs: options.clickPickMinIntervalMs ?? 120,
+      clickPickMinIntervalMs: options.clickPickMinIntervalMs ?? 250,
+      picking: options.picking ?? {},
       onOverlayEditChange: options.onOverlayEditChange ?? (() => undefined),
       onOverlayEditEnd: options.onOverlayEditEnd ?? (() => undefined),
     };
-    this.hoverEnabled = this.options.enableHoverHandler;
+    const grouped = options.picking ?? {};
+    this.picking = {
+      enabled: grouped.enabled ?? true,
+      hover: grouped.hover ?? options.enableHoverHandler ?? true,
+      selection: grouped.selection ?? true,
+      pickWidth: this.normalizePositiveInteger(grouped.pickWidth, 3),
+      pickHeight: this.normalizePositiveInteger(grouped.pickHeight, 3),
+      drillLimit: this.normalizePositiveInteger(grouped.drillLimit, 16),
+      clickDebounceMs: this.normalizeNonNegativeNumber(
+        grouped.clickDebounceMs,
+        options.clickPickMinIntervalMs ?? 250,
+      ),
+    };
+    this.pickGovernor = new PickGovernor({ profiles: grouped.governorProfiles });
+    this.hoverEnabled = this.picking.enabled && this.picking.hover;
+    this.selectionEnabled = true;
 
     // 初始化各个工厂
     this.markerFactory = new MarkerFactory(viewer, this);
@@ -178,6 +267,7 @@ export class OverlayService {
       this.setupHoverHandler();
     }
     this.setupClickHandler();
+    this.setupCameraHoverLifecycle();
   }
 
   /**
@@ -191,7 +281,18 @@ export class OverlayService {
    * 注册覆盖物
    */
   registerOverlay(id: string, overlay: OverlayInstance): void {
+    if (this.overlays.has(id)) {
+      throw new Error(`[OverlayService] duplicate overlay id: ${id}`);
+    }
+
     this.overlays.set(id, overlay);
+    if (!this.creationOrderById.has(id)) {
+      this.creationOrderById.set(id, this.nextCreationOrder++);
+    }
+    const rootEntity = overlay.getEntity() as OverlayEntity;
+    if (!Number.isFinite(rootEntity._pickPriority)) {
+      rootEntity._pickPriority = 0;
+    }
     this.bindOverlayEntities(overlay);
   }
 
@@ -204,6 +305,7 @@ export class OverlayService {
       this.unbindOverlayEntities(overlay);
     }
     this.overlays.delete(id);
+    this.creationOrderById.delete(id);
   }
 
   /**
@@ -218,6 +320,158 @@ export class OverlayService {
    */
   getAllOverlayIds(): string[] {
     return Array.from(this.overlays.keys());
+  }
+
+  /**
+   * 获取当前选中的覆盖物根实体。
+   */
+  getSelectedOverlay(): OverlayEntity | null {
+    if (!this.selectedOverlayId) {
+      return null;
+    }
+
+    return this.getOverlay(this.selectedOverlayId)?.getEntity() as OverlayEntity | null;
+  }
+
+  /**
+   * 获取当前选中的覆盖物 ID。
+   */
+  getSelectedOverlayId(): string | null {
+    return this.selectedOverlayId;
+  }
+
+  /**
+   * 订阅选中态变化。
+   */
+  onSelectionChange(listener: OverlaySelectionChangeListener): () => void {
+    this.selectionListeners.add(listener);
+    return () => {
+      this.selectionListeners.delete(listener);
+    };
+  }
+
+  /**
+   * 通过实体或 ID 选中覆盖物。
+   */
+  selectOverlay(entityOrId: OverlayEntity | Entity | string): boolean {
+    if (this.overlayEditState) {
+      this.stopOverlayEdit();
+    }
+
+    const entity = this.resolveSelectionEntity(entityOrId);
+    if (!entity) {
+      return false;
+    }
+
+    if (this.selectedOverlayId === String(entity.id)) {
+      return true;
+    }
+
+    this.commitSelection(entity, 'api-select');
+    return true;
+  }
+
+  /**
+   * 清空当前选中态。
+   */
+  clearSelection(): boolean {
+    if (this.overlayEditState) {
+      this.stopOverlayEdit();
+    }
+
+    if (!this.selectedOverlayId) {
+      return false;
+    }
+
+    this.commitSelection(null, 'api-clear');
+    return true;
+  }
+
+  /**
+   * 设置覆盖物是否允许参与 pointer / API 选中。
+   */
+  setOverlaySelectable(entityOrId: OverlayEntity | Entity | string, selectable: boolean): boolean {
+    const entity = this.resolveOverlayEntity(entityOrId);
+    if (!entity || typeof entity.id !== 'string') {
+      return false;
+    }
+
+    const overlay = this.overlays.get(String(entity.id));
+    if (!overlay) {
+      return false;
+    }
+
+    const root = overlay.getEntity() as OverlayEntity;
+    root._selectable = !!selectable;
+
+    if (!selectable && this.selectedOverlayId === String(root.id) && !this.isSelectionOwnedByEditTarget(root)) {
+      this.commitSelection(null, 'disabled');
+    }
+
+    return true;
+  }
+
+  /**
+   * 动态开启/关闭 pointer selection。
+   */
+  setSelectionEnabled(enabled: boolean): void {
+    this.selectionEnabled = !!enabled;
+  }
+
+  /**
+   * 获取当前 pointer selection 开关状态。
+   */
+  isSelectionEnabled(): boolean {
+    return this.selectionEnabled;
+  }
+
+  /**
+   * 运行时更新覆盖物的拾取优先级。
+   */
+  setOverlayPickPriority(entityOrId: OverlayEntity | Entity | string, pickPriority: number): boolean {
+    if (!Number.isFinite(pickPriority)) {
+      return false;
+    }
+
+    const entity = this.resolveOverlayEntity(entityOrId);
+    if (!entity || typeof entity.id !== 'string') {
+      return false;
+    }
+
+    const overlay = this.overlays.get(String(entity.id));
+    if (!overlay) {
+      return false;
+    }
+
+    const root = overlay.getEntity() as OverlayEntity;
+    if (root._pickPriority === pickPriority) {
+      return true;
+    }
+
+    root._pickPriority = pickPriority;
+    if (this.isHoverInteractionAvailable()) {
+      this.refreshHover();
+    }
+
+    return true;
+  }
+
+  /**
+   * 基于最近一次有效鼠标位置立即重算 hover。
+   */
+  refreshHover(): boolean {
+    if (!this.isHoverInteractionAvailable()) {
+      return false;
+    }
+
+    const pickPosition = this.getLatestHoverPosition();
+    if (!pickPosition) {
+      return false;
+    }
+
+    this.cancelPendingHoverFrame();
+    this.pendingHoverPosition = null;
+    return this.updateHoverAtPosition(pickPosition, false);
   }
 
   /**
@@ -297,10 +551,12 @@ export class OverlayService {
     const overlay = this.overlays.get(id);
     if (!overlay) return false;
 
+    this.clearSelectionForOverlay(id, 'removed');
     this.clearOverlayHighlightState(overlay);
     this.unbindOverlayEntities(overlay);
     overlay.remove();
     this.overlays.delete(id);
+    this.creationOrderById.delete(id);
     return true;
   }
 
@@ -328,6 +584,7 @@ export class OverlayService {
     }
 
     if (!visible) {
+      this.clearSelectionForOverlay(id, 'hidden');
       this.clearOverlayHighlightState(overlay);
     }
 
@@ -385,17 +642,20 @@ export class OverlayService {
    */
   setHoverEnabled(enabled: boolean): void {
     const next = !!enabled;
-    this.hoverEnabled = next;
+    this.hoverEnabled = this.picking.enabled && this.picking.hover && next;
 
     if (!next) {
+      this.cancelPendingHoverFrame();
       this.setHighlightTargets(this.hoverHighlightTargets, 'hover', false);
       this.hoverHighlightTargets = [];
       return;
     }
 
-    if (this.hoverHandler === null) {
+    if (this.hoverEnabled && this.hoverHandler === null) {
       this.setupHoverHandler();
     }
+
+    this.resumeHoverAfterInteractionPause();
   }
 
   /**
@@ -403,6 +663,26 @@ export class OverlayService {
    */
   isHoverEnabled(): boolean {
     return this.hoverEnabled;
+  }
+
+  /**
+   * 标记绘制交互是否进行中。
+   * 绘制进行时暂停 hover 与 pointer selection，结束后按最近位置恢复 hover。
+   */
+  setDrawInteractionActive(active: boolean): void {
+    const next = !!active;
+    if (this.drawInteractionActive === next) {
+      return;
+    }
+
+    this.drawInteractionActive = next;
+    if (next) {
+      this.cancelPendingHoverFrame();
+      this.clearHoverTargets();
+      return;
+    }
+
+    this.resumeHoverAfterInteractionPause();
   }
 
   setOverlayEditMode(enabled: boolean, overlayEditOptions?: Record<string, any>): void {
@@ -465,6 +745,7 @@ export class OverlayService {
 
     state.handles = this.createEditHandles(state);
     this.overlayEditState = state;
+    this.activateSelectionForOverlayEdit(target);
 
     handler.setInputAction((click: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
       const picked = this.viewer.scene.pick(click.position);
@@ -525,8 +806,119 @@ export class OverlayService {
     this.overlayEditState = null;
     this.overlayEditEnabled = false;
     this.emitOverlayEditEnd(entity);
+    this.resumeHoverAfterInteractionPause();
     this.viewer.scene.requestRender();
     return entity;
+  }
+
+  private resolveSelectionEntity(entityOrId: OverlayEntity | Entity | string): OverlayEntity | null {
+    const entity = this.resolveOverlayEntity(entityOrId);
+    if (!entity || entity.show === false || typeof entity.id !== 'string') {
+      return null;
+    }
+
+    const overlay = this.overlays.get(entity.id);
+    if (!overlay) {
+      return null;
+    }
+
+    const root = overlay.getEntity() as OverlayEntity;
+    if (!this.isOverlaySelectable(root)) {
+      return null;
+    }
+
+    return root;
+  }
+
+  private commitSelection(next: OverlayEntity | null, reason: OverlaySelectionChangeReason): void {
+    const previous = this.getSelectedOverlay();
+    const previousId = previous?.id ? String(previous.id) : null;
+    const currentId = next?.id ? String(next.id) : null;
+
+    if (previousId === currentId) {
+      return;
+    }
+
+    if (this.clickHighlightTargets.length > 0) {
+      this.setHighlightTargets(this.clickHighlightTargets, 'click', false);
+    }
+    this.clickHighlightTargets = [];
+    this.selectedOverlayId = currentId;
+
+    if (next) {
+      const targets = this.getHighlightTargets(next, 'click');
+      this.clickHighlightTargets = targets;
+      if (targets.length > 0) {
+        this.setHighlightTargets(targets, 'click', true);
+      }
+    }
+
+    this.emitSelectionChange({
+      current: next,
+      previous,
+      currentId,
+      previousId,
+      reason,
+    });
+  }
+
+  private clearSelectionForOverlay(
+    id: string,
+    reason: Extract<OverlaySelectionChangeReason, 'hidden' | 'removed'>,
+  ): void {
+    if (this.selectedOverlayId !== id) {
+      return;
+    }
+
+    this.commitSelection(null, reason);
+  }
+
+  private emitSelectionChange(event: OverlaySelectionChangeEvent): void {
+    this.selectionListeners.forEach((listener) => {
+      try {
+        listener(event);
+      } catch (error) {
+        console.warn('[OverlayService] selection listener failed:', error);
+      }
+    });
+  }
+
+  private invokeOverlayClickCallback(entity: OverlayEntity): void {
+    if (!entity._onClick) {
+      return;
+    }
+
+    try {
+      entity._onClick(entity);
+    } catch (error) {
+      console.warn('[OverlayService] overlay click callback failed:', error);
+    }
+  }
+
+  private handlePointerSelectionClick(overlayEntity: OverlayEntity | null): void {
+    if (overlayEntity && !this.isOverlaySelectable(overlayEntity)) {
+      overlayEntity = null;
+    }
+
+    if (!overlayEntity) {
+      if (this.selectedOverlayId) {
+        this.commitSelection(null, 'empty-click');
+      } else if (this.clickHighlightTargets.length > 0) {
+        this.setHighlightTargets(this.clickHighlightTargets, 'click', false);
+        this.clickHighlightTargets = [];
+      }
+      return;
+    }
+
+    const overlayId = String(overlayEntity.id);
+    if (this.selectedOverlayId === overlayId) {
+      this.commitSelection(null, 'pointer-toggle-off');
+      this.invokeOverlayClickCallback(overlayEntity);
+      return;
+    }
+
+    this.commitSelection(overlayEntity, 'pointer-select');
+    this.invokeOverlayClickCallback(overlayEntity);
   }
 
   private suspendCameraControls(): OverlayEditCameraState {
@@ -594,13 +986,13 @@ export class OverlayService {
       (entity as any)._outerRadius !== undefined ||
       (entity as any)._centerCartographic !== undefined
     ) return 'circle';
-    if (overlayType === 'polygon-primitive' || entity.polygon) return 'polygon';
     if (
       overlayType === 'rectangle-primitive' ||
       overlayType === 'rectangle' ||
       entity.rectangle ||
       (entity as any)._outerRectangle !== undefined
     ) return 'rectangle';
+    if (overlayType === 'polygon-primitive' || entity.polygon) return 'polygon';
     if (entity.point) return 'point';
     if (entity.polyline) return 'polyline';
     return null;
@@ -727,7 +1119,7 @@ export class OverlayService {
     }
 
     if (kind === 'rectangle') {
-      state.controlPoints[handleIndex] = position.clone();
+      state.controlPoints = this.updateRectangleControlPoints(state.controlPoints, handleIndex, position);
       const rect = this.positionsToRectangle(state.controlPoints);
       if (rect) {
         this.applyRectangleCoordinates(state.entity, rect);
@@ -899,6 +1291,24 @@ export class OverlayService {
       }
     }
 
+    const primitiveCenter = (entity as any)._centerCartographic;
+    if (
+      primitiveCenter
+      && Number.isFinite(primitiveCenter.longitude)
+      && Number.isFinite(primitiveCenter.latitude)
+    ) {
+      return Cesium.Cartesian3.fromRadians(
+        primitiveCenter.longitude,
+        primitiveCenter.latitude,
+        Number.isFinite(primitiveCenter.height) ? primitiveCenter.height : 0,
+      );
+    }
+
+    const innerEntityPosition = (entity as any)._innerEntity?.position?.getValue?.(Cesium.JulianDate.now());
+    if (innerEntityPosition) {
+      return innerEntityPosition.clone();
+    }
+
     return null;
   }
 
@@ -1033,6 +1443,37 @@ export class OverlayService {
     ];
   }
 
+  private updateRectangleControlPoints(
+    controlPoints: Cesium.Cartesian3[],
+    handleIndex: number,
+    position: Cesium.Cartesian3,
+  ): Cesium.Cartesian3[] {
+    if (controlPoints.length < 4) {
+      return controlPoints.map((point, index) => (index === handleIndex ? position.clone() : point.clone()));
+    }
+
+    const oppositeIndex = (handleIndex + 2) % 4;
+    const opposite = controlPoints[oppositeIndex];
+    const draggedCarto = Cesium.Cartographic.fromCartesian(position);
+    const oppositeCarto = Cesium.Cartographic.fromCartesian(opposite);
+    if (!draggedCarto || !oppositeCarto) {
+      return controlPoints.map((point, index) => (index === handleIndex ? position.clone() : point.clone()));
+    }
+
+    const west = Math.min(oppositeCarto.longitude, draggedCarto.longitude);
+    const east = Math.max(oppositeCarto.longitude, draggedCarto.longitude);
+    const south = Math.min(oppositeCarto.latitude, draggedCarto.latitude);
+    const north = Math.max(oppositeCarto.latitude, draggedCarto.latitude);
+    const height = draggedCarto.height ?? oppositeCarto.height ?? 0;
+
+    return [
+      Cesium.Cartesian3.fromRadians(west, south, height),
+      Cesium.Cartesian3.fromRadians(east, south, height),
+      Cesium.Cartesian3.fromRadians(east, north, height),
+      Cesium.Cartesian3.fromRadians(west, north, height),
+    ];
+  }
+
   private positionsToRectangle(positions: Cesium.Cartesian3[]): Cesium.Rectangle | null {
     if (positions.length < 2) {
       return null;
@@ -1053,65 +1494,59 @@ export class OverlayService {
     return new Cesium.Rectangle(west, south, east, north);
   }
 
+  private normalizePositiveInteger(value: number | undefined, fallback: number): number {
+    return Number.isFinite(value) && value! > 0 ? Math.max(1, Math.floor(value!)) : fallback;
+  }
+
+  private normalizeNonNegativeNumber(value: number | undefined, fallback: number): number {
+    return Number.isFinite(value) && value! >= 0 ? value! : fallback;
+  }
+
   /**
    * 安装 Hover 处理器
    */
   private setupHoverHandler(): void {
     this.hoverHandler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
 
-    const clearHover = (): void => {
-      this.setHighlightTargets(this.hoverHighlightTargets, 'hover', false);
-      this.hoverHighlightTargets = [];
-    };
-
     this.hoverHandler.setInputAction((movement: Cesium.ScreenSpaceEventHandler.MotionEvent) => {
-      if (!this.hoverEnabled) {
-        clearHover();
-        return;
-      }
-
       if (!movement.endPosition) {
-        clearHover();
+        this.handleCanvasPointerLeave();
         return;
       }
 
-      this.pendingHoverPosition = movement.endPosition;
+      const nextPosition = this.cloneWindowPosition(movement.endPosition);
+      if (!this.isHoverInteractionAvailable()) {
+        this.lastHoverPosition = nextPosition;
+        this.pendingHoverPosition = null;
+        this.clearHoverTargets();
+        return;
+      }
+
+      this.pendingHoverPosition = nextPosition;
       if (this.pendingHoverRaf !== null) {
         return;
       }
 
-      this.pendingHoverRaf = window.requestAnimationFrame(() => {
+      this.pendingHoverRaf = globalThis.requestAnimationFrame(() => {
         this.pendingHoverRaf = null;
 
         const pickPosition = this.pendingHoverPosition;
         this.pendingHoverPosition = null;
+        if (!this.isHoverInteractionAvailable()) {
+          this.clearHoverTargets();
+          return;
+        }
         if (!pickPosition) {
-          clearHover();
+          this.clearHoverTargets();
           return;
         }
-
-        const overlayEntity = this.pickOverlayEntity(pickPosition, 'hover');
-        if (!overlayEntity) {
-          clearHover();
-          return;
-        }
-
-        const targets = this.getHighlightTargets(overlayEntity, 'hover');
-        const isSameTarget =
-          targets.length === this.hoverHighlightTargets.length &&
-          targets.every((target, index) => target === this.hoverHighlightTargets[index]);
-
-        if (isSameTarget) {
-          return;
-        }
-
-        clearHover();
-        this.hoverHighlightTargets = targets;
-        this.setHighlightTargets(targets, 'hover', true);
+        this.updateHoverAtPosition(pickPosition, true);
       });
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
 
-    this.viewer.scene.canvas.addEventListener('mouseleave', clearHover);
+    this.viewer.scene.canvas.addEventListener('mouseleave', () => {
+      this.handleCanvasPointerLeave();
+    });
   }
 
   /**
@@ -1120,32 +1555,18 @@ export class OverlayService {
   private setupClickHandler(): void {
     this.clickHandler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
     this.clickHandler.setInputAction((click: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
+      if (!this.isPointerSelectionInteractionAvailable()) {
+        return;
+      }
+
       const now = Date.now();
-      if (now - this.lastClickPickAt < this.options.clickPickMinIntervalMs) {
+      if (now - this.lastClickPickAt < this.picking.clickDebounceMs) {
         return;
       }
 
       this.lastClickPickAt = now;
       const overlayEntity = this.pickOverlayEntity(click.position, 'click');
-      if (!overlayEntity) {
-        this.setHighlightTargets(this.clickHighlightTargets, 'click', false);
-        this.clickHighlightTargets = [];
-        return;
-      }
-
-      const targets = this.getHighlightTargets(overlayEntity, 'click');
-      const shouldEnable = !this.isHighlightActive(overlayEntity, 'click');
-
-      if (this.clickHighlightTargets.length > 0) {
-        this.setHighlightTargets(this.clickHighlightTargets, 'click', false);
-      }
-
-      this.clickHighlightTargets = shouldEnable ? targets : [];
-      if (targets.length > 0) {
-        this.setHighlightTargets(targets, 'click', shouldEnable);
-      }
-
-      overlayEntity._onClick?.(overlayEntity);
+      this.handlePointerSelectionClick(overlayEntity);
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
   }
 
@@ -1183,33 +1604,62 @@ export class OverlayService {
     reason: 'click' | 'hover',
   ): OverlayEntity | null {
     const pickedObjects = this.safeDrillPick(windowPosition);
-    for (const pickedObject of pickedObjects) {
-      const entity = this.resolvePickedOverlayEntity(pickedObject);
-      if (!entity || entity.show === false) {
-        continue;
-      }
+    const candidates = resolveOverlayPickCandidates(pickedObjects, {
+      reason,
+      resolveRoot: (pickedObject) => this.resolvePickedOverlayRoot(pickedObject),
+      isEligible: ({ root }, pickReason) => {
+        if (root.show === false) {
+          return false;
+        }
 
-      if (reason === 'hover' && !entity._hoverHighlight) {
-        continue;
-      }
+        if (pickReason === 'hover') {
+          return !!root._hoverHighlight;
+        }
 
-      if (reason === 'click' && !entity._clickHighlight && !entity._onClick) {
-        continue;
-      }
+        return this.isOverlaySelectable(root);
+      },
+    });
 
-      return entity;
-    }
-
-    return null;
+    return candidates[0]?.root ?? null;
   }
 
   private safeDrillPick(windowPosition: Cesium.Cartesian2): any[] {
     try {
-      const picks = this.viewer.scene.drillPick(windowPosition);
+      const picks = this.viewer.scene.drillPick(
+        windowPosition,
+        this.picking.drillLimit,
+        this.picking.pickWidth,
+        this.picking.pickHeight,
+      );
       return Array.isArray(picks) ? picks : [];
     } catch {
       return [];
     }
+  }
+
+  private resolvePickedOverlayRoot(pickedObject: any): {
+    overlayId: string;
+    root: OverlayEntity;
+    pickPriority: number;
+    creationOrder: number;
+  } | null {
+    const root = this.resolvePickedOverlayEntity(pickedObject);
+    if (!root || typeof root.id !== 'string') {
+      return null;
+    }
+
+    const overlayId = String(root.id);
+    const creationOrder = this.creationOrderById.get(overlayId);
+    if (creationOrder === undefined) {
+      return null;
+    }
+
+    return {
+      overlayId,
+      root,
+      pickPriority: Number.isFinite(root._pickPriority) ? root._pickPriority! : 0,
+      creationOrder,
+    };
   }
 
   private resolvePickedOverlayEntity(pickedObject: any): OverlayEntity | null {
@@ -1265,7 +1715,170 @@ export class OverlayService {
       return this.getOverlay(entityOrId)?.getEntity() as OverlayEntity | null;
     }
 
+    const mappedOverlay = this.entityOverlayMap.get(entityOrId as Entity);
+    if (mappedOverlay) {
+      return mappedOverlay.getEntity() as OverlayEntity;
+    }
+
+    const overlayId = (entityOrId as OverlayEntity)._overlayId;
+    if (typeof overlayId === 'string') {
+      const rootOverlay = this.overlays.get(overlayId);
+      if (rootOverlay) {
+        return rootOverlay.getEntity() as OverlayEntity;
+      }
+    }
+
+    if (typeof entityOrId.id === 'string') {
+      const rootOverlay = this.overlays.get(String(entityOrId.id));
+      if (rootOverlay) {
+        return rootOverlay.getEntity() as OverlayEntity;
+      }
+    }
+
     return entityOrId as OverlayEntity;
+  }
+
+  private isOverlaySelectable(entity: OverlayEntity): boolean {
+    if (entity._selectable !== undefined) {
+      return entity._selectable;
+    }
+
+    return !!entity._selectableInferred;
+  }
+
+  private isSelectionOwnedByEditTarget(entity: OverlayEntity): boolean {
+    return !!this.overlayEditState && String(this.overlayEditState.entity.id) === String(entity.id);
+  }
+
+  private isHoverInteractionAvailable(): boolean {
+    return this.hoverEnabled && !this.drawInteractionActive && !this.cameraHoverSuspended && !this.overlayEditState;
+  }
+
+  private isPointerSelectionInteractionAvailable(): boolean {
+    return (
+      this.picking.enabled &&
+      this.picking.selection &&
+      this.selectionEnabled &&
+      !this.drawInteractionActive &&
+      !this.overlayEditState
+    );
+  }
+
+  private cancelPendingHoverFrame(): void {
+    if (this.pendingHoverRaf !== null) {
+      globalThis.cancelAnimationFrame?.(this.pendingHoverRaf);
+      this.pendingHoverRaf = null;
+    }
+  }
+
+  private cloneWindowPosition(position: Cesium.Cartesian2): Cesium.Cartesian2 {
+    return {
+      x: position.x,
+      y: position.y,
+    } as Cesium.Cartesian2;
+  }
+
+  private getLatestHoverPosition(): Cesium.Cartesian2 | null {
+    if (this.pendingHoverPosition) {
+      return this.cloneWindowPosition(this.pendingHoverPosition);
+    }
+
+    if (this.lastHoverPosition) {
+      return this.cloneWindowPosition(this.lastHoverPosition);
+    }
+
+    return null;
+  }
+
+  private clearHoverTargets(forgetPosition: boolean = false): void {
+    this.setHighlightTargets(this.hoverHighlightTargets, 'hover', false);
+    this.hoverHighlightTargets = [];
+
+    if (forgetPosition) {
+      this.pendingHoverPosition = null;
+      this.lastHoverPosition = null;
+    }
+  }
+
+  private resumeHoverAfterInteractionPause(): void {
+    if (!this.isHoverInteractionAvailable()) {
+      return;
+    }
+
+    this.refreshHover();
+  }
+
+  private activateSelectionForOverlayEdit(entity: OverlayEntity): void {
+    this.cancelPendingHoverFrame();
+    this.clearHoverTargets();
+    this.commitSelection(entity, 'edit-start');
+  }
+
+  private setupCameraHoverLifecycle(): void {
+    const moveStart = (this.viewer.camera?.moveStart as { addEventListener?: (listener: () => void) => (() => void) | void })?.addEventListener;
+    if (typeof moveStart === 'function') {
+      this.removeCameraMoveStartListener = moveStart.call(this.viewer.camera.moveStart, () => {
+        this.handleCameraMoveStart();
+      }) ?? null;
+    }
+
+    const moveEnd = (this.viewer.camera?.moveEnd as { addEventListener?: (listener: () => void) => (() => void) | void })?.addEventListener;
+    if (typeof moveEnd === 'function') {
+      this.removeCameraMoveEndListener = moveEnd.call(this.viewer.camera.moveEnd, () => {
+        this.handleCameraMoveEnd();
+      }) ?? null;
+    }
+  }
+
+  private handleCameraMoveStart(): void {
+    this.cameraHoverSuspended = true;
+    this.cancelPendingHoverFrame();
+    this.clearHoverTargets();
+  }
+
+  private handleCameraMoveEnd(): void {
+    if (!this.cameraHoverSuspended) {
+      return;
+    }
+
+    this.cameraHoverSuspended = false;
+    this.resumeHoverAfterInteractionPause();
+  }
+
+  private handleCanvasPointerLeave(): void {
+    this.cancelPendingHoverFrame();
+    this.clearHoverTargets(true);
+  }
+
+  private updateHoverAtPosition(
+    pickPosition: Cesium.Cartesian2,
+    respectGovernor: boolean,
+  ): boolean {
+    this.lastHoverPosition = this.cloneWindowPosition(pickPosition);
+
+    if (respectGovernor && !this.pickGovernor.shouldPick('hover', pickPosition)) {
+      return false;
+    }
+
+    const overlayEntity = this.pickOverlayEntity(pickPosition, 'hover');
+    if (!overlayEntity) {
+      this.clearHoverTargets();
+      return true;
+    }
+
+    const targets = this.getHighlightTargets(overlayEntity, 'hover');
+    const isSameTarget =
+      targets.length === this.hoverHighlightTargets.length &&
+      targets.every((target, index) => target === this.hoverHighlightTargets[index]);
+
+    if (isSameTarget) {
+      return true;
+    }
+
+    this.clearHoverTargets();
+    this.hoverHighlightTargets = targets;
+    this.setHighlightTargets(targets, 'hover', true);
+    return true;
   }
 
   private getHighlightTargets(entity: OverlayEntity, reason: 'click' | 'hover'): Entity[] {
@@ -1284,19 +1897,18 @@ export class OverlayService {
   }
 
   private setEntityHighlight(entity: OverlayEntity, reason: 'click' | 'hover', enabled: boolean): void {
-    const highlightConfig = (reason === 'click' ? entity._clickHighlight : entity._hoverHighlight) || true;
     const state = entity._highlightState || {};
     state[reason] = enabled;
     entity._highlightState = state;
 
-    const shouldRemainHighlighted = !!state.click || !!state.hover;
-    if (!shouldRemainHighlighted) {
+    const activeHighlight = this.resolveActiveHighlightOptions(entity);
+    if (!activeHighlight) {
       this.restoreEntityStyle(entity);
       entity._isHighlighted = false;
       return;
     }
 
-    this.applyEntityHighlight(entity, this.normalizeHighlightOptions(highlightConfig, reason));
+    this.applyEntityHighlight(entity, activeHighlight);
     entity._isHighlighted = true;
   }
 
@@ -1312,24 +1924,48 @@ export class OverlayService {
     });
   }
 
+  private resolveActiveHighlightOptions(entity: OverlayEntity): Required<OverlayClickHighlightOptions> | null {
+    const state = entity._highlightState;
+    if (!state?.click && !state?.hover) {
+      return null;
+    }
+
+    const selectionConfig = entity._selectionHighlight ?? entity._clickHighlight;
+    if (state?.click) {
+      if (selectionConfig !== false) {
+        return this.normalizeHighlightOptions(selectionConfig ?? true, 'click');
+      }
+
+      if (!state.hover) {
+        return null;
+      }
+    }
+
+    if (state?.hover && entity._hoverHighlight !== false) {
+      return this.normalizeHighlightOptions(entity._hoverHighlight ?? true, 'hover');
+    }
+
+    return null;
+  }
+
   private normalizeHighlightOptions(
-    options: boolean | OverlayClickHighlightOptions,
+    options: true | OverlayClickHighlightOptions,
     reason: 'click' | 'hover',
   ): Required<OverlayClickHighlightOptions> {
     const defaultColor = reason === 'click'
-      ? Cesium.Color.YELLOW
-      : Cesium.Color.CYAN;
+      ? DEFAULT_SELECTION_HIGHLIGHT_COLOR
+      : DEFAULT_HOVER_HIGHLIGHT_COLOR;
 
-    if (options === true || options === false) {
+    if (options === true) {
       return {
         color: defaultColor,
-        fillAlpha: reason === 'click' ? 0.35 : 0.22,
+        fillAlpha: reason === 'click' ? 0.4 : 0.25,
       };
     }
 
     return {
       color: options.color || defaultColor,
-      fillAlpha: options.fillAlpha ?? (reason === 'click' ? 0.35 : 0.22),
+      fillAlpha: options.fillAlpha ?? (reason === 'click' ? 0.4 : 0.25),
     };
   }
 
@@ -1339,154 +1975,163 @@ export class OverlayService {
     }
 
     const parsed = Cesium.Color.fromCssColorString(color);
-    return parsed || Cesium.Color.YELLOW;
+    return parsed || Cesium.Color.fromCssColorString(DEFAULT_HOVER_HIGHLIGHT_COLOR) || Cesium.Color.YELLOW;
   }
 
   private applyEntityHighlight(entity: OverlayEntity, options: Required<OverlayClickHighlightOptions>): void {
-    if ((entity as any)._overlayType === 'circle-primitive' || (entity as any)._overlayType === 'polygon-primitive') {
-      const hlColor = this.resolveHighlightColor(options.color);
-      try {
-        const overlay = this.entityOverlayMap.get(entity);
-        if (overlay && typeof (overlay as any).applyPrimitiveHighlight === 'function') {
-          (overlay as any).applyPrimitiveHighlight(entity as Entity, hlColor, options.fillAlpha);
+    this.withStyleMutationTrackingSuspended(() => {
+      if ((entity as any)._overlayType === 'circle-primitive' || (entity as any)._overlayType === 'polygon-primitive') {
+        const hlColor = this.resolveHighlightColor(options.color);
+        try {
+          const overlay = this.entityOverlayMap.get(entity);
+          if (overlay && typeof (overlay as any).applyPrimitiveHighlight === 'function') {
+            (overlay as any).applyPrimitiveHighlight(entity as Entity, hlColor, options.fillAlpha);
+          }
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore
+        return;
       }
-      return;
-    }
 
-    const highlightColor = this.resolveHighlightColor(options.color);
-    const snapshot = this.captureEntityStyle(entity);
+      const highlightColor = this.resolveHighlightColor(options.color);
+      const snapshot = this.captureEntityStyle(entity);
 
-    if (entity.point) {
-      entity.point.color = new Cesium.ConstantProperty(highlightColor.withAlpha(0.95));
-      entity.point.outlineColor = new Cesium.ConstantProperty(highlightColor.brighten(0.2, new Cesium.Color()));
-      const basePixelSize = snapshot.point?.pixelSize ?? 10;
-      entity.point.pixelSize = new Cesium.ConstantProperty(basePixelSize + 2);
-    }
+      if (entity.point) {
+        entity.point.color = new Cesium.ConstantProperty(highlightColor.withAlpha(0.95));
+        entity.point.outlineColor = new Cesium.ConstantProperty(highlightColor.brighten(0.2, new Cesium.Color()));
+        const basePixelSize = snapshot.point?.pixelSize ?? 10;
+        entity.point.pixelSize = new Cesium.ConstantProperty(basePixelSize + 2);
+      }
 
-    if (entity.label) {
-      entity.label.fillColor = new Cesium.ConstantProperty(highlightColor);
-      entity.label.outlineColor = new Cesium.ConstantProperty(Cesium.Color.WHITE);
-      entity.label.scale = new Cesium.ConstantProperty((snapshot.label?.scale ?? 1) * 1.06);
-    }
+      if (entity.label) {
+        entity.label.fillColor = new Cesium.ConstantProperty(highlightColor);
+        entity.label.outlineColor = new Cesium.ConstantProperty(Cesium.Color.WHITE);
+        entity.label.scale = new Cesium.ConstantProperty((snapshot.label?.scale ?? 1) * 1.06);
+      }
 
-    if (entity.billboard) {
-      entity.billboard.color = new Cesium.ConstantProperty(highlightColor);
-      entity.billboard.scale = new Cesium.ConstantProperty((snapshot.billboard?.scale ?? 1) * 1.08);
-    }
+      if (entity.billboard) {
+        entity.billboard.color = new Cesium.ConstantProperty(highlightColor);
+        entity.billboard.scale = new Cesium.ConstantProperty((snapshot.billboard?.scale ?? 1) * 1.08);
+      }
 
-    if (entity.polyline) {
-      entity.polyline.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(0.95));
-      entity.polyline.width = new Cesium.ConstantProperty((snapshot.polyline?.width ?? 2) + 1);
-    }
+      if (entity.polyline) {
+        entity.polyline.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(0.95));
+        entity.polyline.width = new Cesium.ConstantProperty((snapshot.polyline?.width ?? 2) + 1);
+      }
 
-    if (entity.polygon) {
-      entity.polygon.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(options.fillAlpha));
-      entity.polygon.outlineColor = new Cesium.ConstantProperty(highlightColor);
-    }
+      if (entity.polygon) {
+        entity.polygon.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(options.fillAlpha));
+        entity.polygon.outlineColor = new Cesium.ConstantProperty(highlightColor);
+      }
 
-    if (entity.rectangle) {
-      entity.rectangle.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(options.fillAlpha));
-      entity.rectangle.outlineColor = new Cesium.ConstantProperty(highlightColor);
-    }
+      if (entity.rectangle) {
+        entity.rectangle.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(options.fillAlpha));
+        entity.rectangle.outlineColor = new Cesium.ConstantProperty(highlightColor);
+      }
 
-    if (entity.ellipse) {
-      entity.ellipse.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(options.fillAlpha));
-      entity.ellipse.outlineColor = new Cesium.ConstantProperty(highlightColor);
-    }
+      if (entity.ellipse) {
+        entity.ellipse.material = new Cesium.ColorMaterialProperty(highlightColor.withAlpha(options.fillAlpha));
+        entity.ellipse.outlineColor = new Cesium.ConstantProperty(highlightColor);
+      }
+    });
   }
 
   private restoreEntityStyle(entity: OverlayEntity): void {
-    if ((entity as any)._overlayType === 'circle-primitive' || (entity as any)._overlayType === 'polygon-primitive') {
-      try {
-        const overlay = this.entityOverlayMap.get(entity);
-        if (overlay && typeof (overlay as any).restorePrimitiveHighlight === 'function') {
-          (overlay as any).restorePrimitiveHighlight(entity as Entity);
+    this.withStyleMutationTrackingSuspended(() => {
+      if ((entity as any)._overlayType === 'circle-primitive' || (entity as any)._overlayType === 'polygon-primitive') {
+        try {
+          const overlay = this.entityOverlayMap.get(entity);
+          if (overlay && typeof (overlay as any).restorePrimitiveHighlight === 'function') {
+            (overlay as any).restorePrimitiveHighlight(entity as Entity);
+          }
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore
+        this.highlightCache.delete(entity);
+        return;
       }
-      return;
-    }
 
-    const snapshot = this.highlightCache.get(entity);
-    if (!snapshot) {
-      return;
-    }
+      const snapshot = this.highlightCache.get(entity);
+      if (!snapshot) {
+        return;
+      }
 
-    if (entity.point) {
-      if (snapshot.point?.color) {
-        entity.point.color = new Cesium.ConstantProperty(snapshot.point.color);
+      if (entity.point) {
+        if (snapshot.point?.color) {
+          entity.point.color = new Cesium.ConstantProperty(snapshot.point.color);
+        }
+        if (snapshot.point?.outlineColor) {
+          entity.point.outlineColor = new Cesium.ConstantProperty(snapshot.point.outlineColor);
+        }
+        if (snapshot.point?.pixelSize !== undefined) {
+          entity.point.pixelSize = new Cesium.ConstantProperty(snapshot.point.pixelSize);
+        }
       }
-      if (snapshot.point?.outlineColor) {
-        entity.point.outlineColor = new Cesium.ConstantProperty(snapshot.point.outlineColor);
-      }
-      if (snapshot.point?.pixelSize !== undefined) {
-        entity.point.pixelSize = new Cesium.ConstantProperty(snapshot.point.pixelSize);
-      }
-    }
 
-    if (entity.label) {
-      if (snapshot.label?.fillColor) {
-        entity.label.fillColor = new Cesium.ConstantProperty(snapshot.label.fillColor);
+      if (entity.label) {
+        if (snapshot.label?.fillColor) {
+          entity.label.fillColor = new Cesium.ConstantProperty(snapshot.label.fillColor);
+        }
+        if (snapshot.label?.outlineColor) {
+          entity.label.outlineColor = new Cesium.ConstantProperty(snapshot.label.outlineColor);
+        }
+        if (snapshot.label?.scale !== undefined) {
+          entity.label.scale = new Cesium.ConstantProperty(snapshot.label.scale);
+        }
       }
-      if (snapshot.label?.outlineColor) {
-        entity.label.outlineColor = new Cesium.ConstantProperty(snapshot.label.outlineColor);
-      }
-      if (snapshot.label?.scale !== undefined) {
-        entity.label.scale = new Cesium.ConstantProperty(snapshot.label.scale);
-      }
-    }
 
-    if (entity.billboard) {
-      if (snapshot.billboard?.color) {
-        entity.billboard.color = new Cesium.ConstantProperty(snapshot.billboard.color);
+      if (entity.billboard) {
+        if (snapshot.billboard?.color) {
+          entity.billboard.color = new Cesium.ConstantProperty(snapshot.billboard.color);
+        }
+        if (snapshot.billboard?.scale !== undefined) {
+          entity.billboard.scale = new Cesium.ConstantProperty(snapshot.billboard.scale);
+        }
       }
-      if (snapshot.billboard?.scale !== undefined) {
-        entity.billboard.scale = new Cesium.ConstantProperty(snapshot.billboard.scale);
-      }
-    }
 
-    if (entity.polyline) {
-      if (snapshot.polyline?.material !== undefined) {
-        entity.polyline.material = snapshot.polyline.material;
+      if (entity.polyline) {
+        if (snapshot.polyline?.material !== undefined) {
+          entity.polyline.material = snapshot.polyline.material;
+        }
+        if (snapshot.polyline?.width !== undefined) {
+          entity.polyline.width = new Cesium.ConstantProperty(snapshot.polyline.width);
+        }
       }
-      if (snapshot.polyline?.width !== undefined) {
-        entity.polyline.width = new Cesium.ConstantProperty(snapshot.polyline.width);
-      }
-    }
 
-    if (entity.polygon) {
-      if (snapshot.polygon?.material !== undefined) {
-        entity.polygon.material = snapshot.polygon.material;
+      if (entity.polygon) {
+        if (snapshot.polygon?.material !== undefined) {
+          entity.polygon.material = snapshot.polygon.material;
+        }
+        if (snapshot.polygon?.outlineColor) {
+          entity.polygon.outlineColor = new Cesium.ConstantProperty(snapshot.polygon.outlineColor);
+        }
       }
-      if (snapshot.polygon?.outlineColor) {
-        entity.polygon.outlineColor = new Cesium.ConstantProperty(snapshot.polygon.outlineColor);
-      }
-    }
 
-    if (entity.rectangle) {
-      if (snapshot.rectangle?.material !== undefined) {
-        entity.rectangle.material = snapshot.rectangle.material;
+      if (entity.rectangle) {
+        if (snapshot.rectangle?.material !== undefined) {
+          entity.rectangle.material = snapshot.rectangle.material;
+        }
+        if (snapshot.rectangle?.outlineColor) {
+          entity.rectangle.outlineColor = new Cesium.ConstantProperty(snapshot.rectangle.outlineColor);
+        }
       }
-      if (snapshot.rectangle?.outlineColor) {
-        entity.rectangle.outlineColor = new Cesium.ConstantProperty(snapshot.rectangle.outlineColor);
-      }
-    }
 
-    if (entity.ellipse) {
-      if (snapshot.ellipse?.material !== undefined) {
-        entity.ellipse.material = snapshot.ellipse.material;
+      if (entity.ellipse) {
+        if (snapshot.ellipse?.material !== undefined) {
+          entity.ellipse.material = snapshot.ellipse.material;
+        }
+        if (snapshot.ellipse?.outlineColor) {
+          entity.ellipse.outlineColor = new Cesium.ConstantProperty(snapshot.ellipse.outlineColor);
+        }
       }
-      if (snapshot.ellipse?.outlineColor) {
-        entity.ellipse.outlineColor = new Cesium.ConstantProperty(snapshot.ellipse.outlineColor);
-      }
-    }
+
+      this.highlightCache.delete(entity);
+    });
   }
 
   private captureEntityStyle(entity: OverlayEntity): OverlayGraphicsSnapshot {
+    this.ensureEntityStyleTracking(entity);
+
     const existing = this.highlightCache.get(entity);
     if (existing) {
       return existing;
@@ -1550,6 +2195,212 @@ export class OverlayService {
     return snapshot;
   }
 
+  private withStyleMutationTrackingSuspended<T>(action: () => T): T {
+    this.styleMutationTrackingSuspendedCount = (this.styleMutationTrackingSuspendedCount ?? 0) + 1;
+    try {
+      return action();
+    } finally {
+      this.styleMutationTrackingSuspendedCount -= 1;
+    }
+  }
+
+  private isStyleMutationTrackingSuspended(): boolean {
+    return (this.styleMutationTrackingSuspendedCount ?? 0) > 0;
+  }
+
+  private getTrackedGraphicsProperties(): WeakMap<object, Set<string>> {
+    if (!this.trackedGraphicsProperties) {
+      this.trackedGraphicsProperties = new WeakMap();
+    }
+
+    return this.trackedGraphicsProperties;
+  }
+
+  private ensureEntityStyleTracking(entity: OverlayEntity): void {
+    if (entity.point) {
+      this.installTrackedGraphicsProperty(entity, entity.point as unknown as Record<string, unknown>, 'color', () => {
+        this.updateHighlightSnapshotValue(entity, 'point', 'color', entity.point?.color?.getValue(Cesium.JulianDate.now()));
+      });
+      this.installTrackedGraphicsProperty(entity, entity.point as unknown as Record<string, unknown>, 'outlineColor', () => {
+        this.updateHighlightSnapshotValue(
+          entity,
+          'point',
+          'outlineColor',
+          entity.point?.outlineColor?.getValue(Cesium.JulianDate.now()),
+        );
+      });
+      this.installTrackedGraphicsProperty(entity, entity.point as unknown as Record<string, unknown>, 'pixelSize', () => {
+        this.updateHighlightSnapshotValue(entity, 'point', 'pixelSize', entity.point?.pixelSize?.getValue(Cesium.JulianDate.now()));
+      });
+    }
+
+    if (entity.label) {
+      this.installTrackedGraphicsProperty(entity, entity.label as unknown as Record<string, unknown>, 'fillColor', () => {
+        this.updateHighlightSnapshotValue(entity, 'label', 'fillColor', entity.label?.fillColor?.getValue(Cesium.JulianDate.now()));
+      });
+      this.installTrackedGraphicsProperty(entity, entity.label as unknown as Record<string, unknown>, 'outlineColor', () => {
+        this.updateHighlightSnapshotValue(
+          entity,
+          'label',
+          'outlineColor',
+          entity.label?.outlineColor?.getValue(Cesium.JulianDate.now()),
+        );
+      });
+      this.installTrackedGraphicsProperty(entity, entity.label as unknown as Record<string, unknown>, 'scale', () => {
+        this.updateHighlightSnapshotValue(entity, 'label', 'scale', entity.label?.scale?.getValue(Cesium.JulianDate.now()));
+      });
+    }
+
+    if (entity.billboard) {
+      this.installTrackedGraphicsProperty(entity, entity.billboard as unknown as Record<string, unknown>, 'color', () => {
+        this.updateHighlightSnapshotValue(
+          entity,
+          'billboard',
+          'color',
+          entity.billboard?.color?.getValue(Cesium.JulianDate.now()),
+        );
+      });
+      this.installTrackedGraphicsProperty(entity, entity.billboard as unknown as Record<string, unknown>, 'scale', () => {
+        this.updateHighlightSnapshotValue(entity, 'billboard', 'scale', entity.billboard?.scale?.getValue(Cesium.JulianDate.now()));
+      });
+    }
+
+    if (entity.polyline) {
+      this.installTrackedGraphicsProperty(entity, entity.polyline as unknown as Record<string, unknown>, 'width', () => {
+        this.updateHighlightSnapshotValue(entity, 'polyline', 'width', entity.polyline?.width?.getValue(Cesium.JulianDate.now()));
+      });
+      this.installTrackedGraphicsProperty(entity, entity.polyline as unknown as Record<string, unknown>, 'material', () => {
+        this.updateHighlightSnapshotValue(entity, 'polyline', 'material', entity.polyline?.material);
+      });
+    }
+
+    if (entity.polygon) {
+      this.installTrackedGraphicsProperty(entity, entity.polygon as unknown as Record<string, unknown>, 'material', () => {
+        this.updateHighlightSnapshotValue(entity, 'polygon', 'material', entity.polygon?.material);
+      });
+      this.installTrackedGraphicsProperty(entity, entity.polygon as unknown as Record<string, unknown>, 'outlineColor', () => {
+        this.updateHighlightSnapshotValue(
+          entity,
+          'polygon',
+          'outlineColor',
+          entity.polygon?.outlineColor?.getValue(Cesium.JulianDate.now()),
+        );
+      });
+    }
+
+    if (entity.rectangle) {
+      this.installTrackedGraphicsProperty(entity, entity.rectangle as unknown as Record<string, unknown>, 'material', () => {
+        this.updateHighlightSnapshotValue(entity, 'rectangle', 'material', entity.rectangle?.material);
+      });
+      this.installTrackedGraphicsProperty(entity, entity.rectangle as unknown as Record<string, unknown>, 'outlineColor', () => {
+        this.updateHighlightSnapshotValue(
+          entity,
+          'rectangle',
+          'outlineColor',
+          entity.rectangle?.outlineColor?.getValue(Cesium.JulianDate.now()),
+        );
+      });
+    }
+
+    if (entity.ellipse) {
+      this.installTrackedGraphicsProperty(entity, entity.ellipse as unknown as Record<string, unknown>, 'material', () => {
+        this.updateHighlightSnapshotValue(entity, 'ellipse', 'material', entity.ellipse?.material);
+      });
+      this.installTrackedGraphicsProperty(entity, entity.ellipse as unknown as Record<string, unknown>, 'outlineColor', () => {
+        this.updateHighlightSnapshotValue(
+          entity,
+          'ellipse',
+          'outlineColor',
+          entity.ellipse?.outlineColor?.getValue(Cesium.JulianDate.now()),
+        );
+      });
+    }
+  }
+
+  private installTrackedGraphicsProperty(
+    entity: OverlayEntity,
+    graphics: Record<string, unknown>,
+    propertyName: string,
+    updateSnapshot: () => void,
+  ): void {
+    const trackedProperties = this.getTrackedGraphicsProperties();
+    const existing = trackedProperties.get(graphics) ?? new Set<string>();
+    if (existing.has(propertyName)) {
+      return;
+    }
+
+    const descriptor = this.findPropertyDescriptor(graphics, propertyName);
+    let fallbackValue = descriptor?.get ? descriptor.get.call(graphics) : graphics[propertyName];
+
+    Object.defineProperty(graphics, propertyName, {
+      configurable: true,
+      enumerable: descriptor?.enumerable ?? true,
+      get: () => (descriptor?.get ? descriptor.get.call(graphics) : fallbackValue),
+      set: (nextValue) => {
+        if (descriptor?.set) {
+          descriptor.set.call(graphics, nextValue);
+        } else {
+          fallbackValue = nextValue;
+        }
+
+        if (this.isStyleMutationTrackingSuspended() || !this.hasTrackedBaseStyleMutation(entity)) {
+          return;
+        }
+
+        updateSnapshot();
+        this.reapplyTrackedHighlightState(entity);
+      },
+    });
+
+    existing.add(propertyName);
+    trackedProperties.set(graphics, existing);
+  }
+
+  private findPropertyDescriptor(target: object, propertyName: string): PropertyDescriptor | undefined {
+    let current: object | null = target;
+    while (current) {
+      const descriptor = Object.getOwnPropertyDescriptor(current, propertyName);
+      if (descriptor) {
+        return descriptor;
+      }
+      current = Object.getPrototypeOf(current);
+    }
+
+    return undefined;
+  }
+
+  private hasTrackedBaseStyleMutation(entity: OverlayEntity): boolean {
+    return !!entity._highlightState && !!(entity._highlightState.click || entity._highlightState.hover);
+  }
+
+  private reapplyTrackedHighlightState(entity: OverlayEntity): void {
+    const activeHighlight = this.resolveActiveHighlightOptions(entity);
+    if (!activeHighlight) {
+      this.restoreEntityStyle(entity);
+      entity._isHighlighted = false;
+      return;
+    }
+
+    this.applyEntityHighlight(entity, activeHighlight);
+    entity._isHighlighted = true;
+  }
+
+  private updateHighlightSnapshotValue<TSection extends HighlightSnapshotSection>(
+    entity: OverlayEntity,
+    section: TSection,
+    key: HighlightSnapshotKey<TSection>,
+    value: NonNullable<OverlayGraphicsSnapshot[TSection]>[HighlightSnapshotKey<TSection>] | undefined,
+  ): void {
+    const snapshot = this.highlightCache.get(entity) ?? {};
+    const sectionSnapshot = {
+      ...(snapshot[section] ?? {}),
+      [key]: value,
+    } as NonNullable<OverlayGraphicsSnapshot[TSection]>;
+
+    snapshot[section] = sectionSnapshot;
+    this.highlightCache.set(entity, snapshot);
+  }
+
   /**
    * 销毁服务
    */
@@ -1558,11 +2409,18 @@ export class OverlayService {
     this.setHighlightTargets(this.hoverHighlightTargets, 'hover', false);
     this.clickHighlightTargets = [];
     this.hoverHighlightTargets = [];
+    this.selectedOverlayId = null;
+    this.selectionListeners.clear();
 
     if (this.pendingHoverRaf !== null) {
-      window.cancelAnimationFrame(this.pendingHoverRaf);
+      globalThis.cancelAnimationFrame?.(this.pendingHoverRaf);
       this.pendingHoverRaf = null;
     }
+
+    this.removeCameraMoveStartListener?.();
+    this.removeCameraMoveStartListener = null;
+    this.removeCameraMoveEndListener?.();
+    this.removeCameraMoveEndListener = null;
 
     this.clickHandler?.destroy();
     this.clickHandler = null;

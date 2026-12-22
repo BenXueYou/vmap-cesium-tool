@@ -45,6 +45,8 @@ export class MarkService {
   private editEnabled = false;
   private editState: EditState | null = null;
   private readonly continuous: boolean;
+  private drawSuspendedOverlayHover: boolean | null = null;
+  private drawSuspendedOverlaySelection: boolean | null = null;
 
   constructor(
     private readonly viewer: Cesium.Viewer,
@@ -77,6 +79,7 @@ export class MarkService {
 
       const context = this.activeDrawContext;
       this.activeDrawContext = null;
+      this.resumeOverlayInteractionsAfterDraw();
       if (!result) {
         options.callbacks?.onDrawEnd?.(null);
         context.options.onComplete?.(null);
@@ -114,6 +117,7 @@ export class MarkService {
       return;
     }
 
+    this.suspendOverlayInteractionsForDraw();
     this.activeDrawContext = { type, options };
     const drawOptions = {
       lineColor: options.color || this.colors[type],
@@ -135,6 +139,7 @@ export class MarkService {
 
   drawPoint(options: MarkDrawOptions = {}): void {
     this.stopDraw();
+    this.suspendOverlayInteractionsForDraw();
     this.activeDrawContext = { type: 'point', options };
     this.callbacks?.onDrawStart?.('point');
     this.pointController.activate({
@@ -157,6 +162,7 @@ export class MarkService {
         this.entities.set(String(entity.id), entity);
         const result = buildMarkDrawResult(entity, options.outputCoordSystem || 'WGS84');
         this.activeDrawContext = null;
+        this.resumeOverlayInteractionsAfterDraw();
         this.callbacks?.onDrawEnd?.(result);
         options.onComplete?.(result);
       },
@@ -179,6 +185,7 @@ export class MarkService {
     this.pointController.deactivate();
     this.drawService.cancelDrawing();
     this.activeDrawContext = null;
+    this.resumeOverlayInteractionsAfterDraw();
   }
 
   cancelDrawing(): void {
@@ -272,6 +279,12 @@ export class MarkService {
           metadata.controlPoints[1] = position.clone();
           metadata.radius = this.calculateCircleRadius(metadata.controlPoints[0], position);
         }
+      } else if (metadata.type === 'rectangle') {
+        metadata.controlPoints = this.updateRectangleControlPoints(
+          metadata.controlPoints,
+          activeHandleIndex,
+          position,
+        );
       } else {
         metadata.controlPoints[activeHandleIndex] = position.clone();
         handleEntities[activeHandleIndex].position = new Cesium.ConstantPositionProperty(position.clone());
@@ -329,6 +342,32 @@ export class MarkService {
     this.stopDraw();
     this.stopEdit();
     this.toolbar?.destroy();
+  }
+
+  private suspendOverlayInteractionsForDraw(): void {
+    if (this.drawSuspendedOverlayHover !== null) {
+      return;
+    }
+
+    this.drawSuspendedOverlayHover = this.overlayService.isHoverEnabled();
+    this.drawSuspendedOverlaySelection = this.overlayService.isSelectionEnabled();
+    this.overlayService.setDrawInteractionActive(true);
+  }
+
+  private resumeOverlayInteractionsAfterDraw(): void {
+    if (this.drawSuspendedOverlayHover === null || this.drawSuspendedOverlaySelection === null) {
+      return;
+    }
+
+    this.overlayService.setDrawInteractionActive(false);
+    if (!this.drawSuspendedOverlayHover) {
+      this.overlayService.setHoverEnabled(false);
+    }
+    if (!this.drawSuspendedOverlaySelection) {
+      this.overlayService.setSelectionEnabled(false);
+    }
+    this.drawSuspendedOverlayHover = null;
+    this.drawSuspendedOverlaySelection = null;
   }
 
   private stripAuxiliary(entity: Cesium.Entity): void {
@@ -462,6 +501,37 @@ export class MarkService {
     const R = 6378137.0;
     const dLon = Math.max(0, radiusMeters) / (R * Math.max(Math.cos(carto.latitude), 1e-6));
     return Cesium.Cartesian3.fromRadians(carto.longitude + dLon, carto.latitude, carto.height ?? 0);
+  }
+
+  private updateRectangleControlPoints(
+    controlPoints: Cesium.Cartesian3[],
+    handleIndex: number,
+    position: Cesium.Cartesian3,
+  ): Cesium.Cartesian3[] {
+    if (controlPoints.length < 4) {
+      return controlPoints.map((point, index) => (index === handleIndex ? position.clone() : point.clone()));
+    }
+
+    const oppositeIndex = (handleIndex + 2) % 4;
+    const opposite = controlPoints[oppositeIndex];
+    const draggedCarto = Cesium.Cartographic.fromCartesian(position);
+    const oppositeCarto = Cesium.Cartographic.fromCartesian(opposite);
+    if (!draggedCarto || !oppositeCarto) {
+      return controlPoints.map((point, index) => (index === handleIndex ? position.clone() : point.clone()));
+    }
+
+    const west = Math.min(oppositeCarto.longitude, draggedCarto.longitude);
+    const east = Math.max(oppositeCarto.longitude, draggedCarto.longitude);
+    const south = Math.min(oppositeCarto.latitude, draggedCarto.latitude);
+    const north = Math.max(oppositeCarto.latitude, draggedCarto.latitude);
+    const height = draggedCarto.height ?? oppositeCarto.height ?? 0;
+
+    return [
+      Cesium.Cartesian3.fromRadians(west, south, height),
+      Cesium.Cartesian3.fromRadians(east, south, height),
+      Cesium.Cartesian3.fromRadians(east, north, height),
+      Cesium.Cartesian3.fromRadians(west, north, height),
+    ];
   }
 
   private getRectanglePositions(controlPoints: Cesium.Cartesian3[]): Cesium.Cartesian3[] {

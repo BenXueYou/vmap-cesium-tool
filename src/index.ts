@@ -21,6 +21,7 @@ export type {
   CustomButtonConfig,
   SearchCallback,
   SearchResult,
+  MapSearchResult,
   MeasurementCallback,
   ZoomCallback,
   MapType,
@@ -36,10 +37,20 @@ export type {
   MapPluginOptions,
   CameraConfig,
   LayersConfig,
+  CapabilityStatus,
+  MapServiceConfig,
+  MapServiceProvider,
+  MapServiceValidationCode,
+  MapServiceValidationOptions,
+  MapServiceValidationResult,
+  MapServiceUpdateResult,
   ProviderType,
   BaseMapConfig,
   BaseMapProviderId,
   MapAuthConfig,
+  OnlineMapServiceConfig,
+  OnlineMapServiceProvider,
+  PrivateMapServiceConfig,
   ProviderSearchOptions,
   CreditsOptions,
   BaseMapRectangle,
@@ -90,9 +101,22 @@ export type {
 } from './core/entities';
 
 // ==================== 服务模块 ====================
-export { OverlayService, DrawService, ToolbarService, createToolbarService } from './core/services';
+export {
+  OverlayService,
+  resolveOverlayPickCandidates,
+  DrawService,
+  ToolbarService,
+  createToolbarService,
+} from './core/services';
 export type {
   OverlayServiceOptions,
+  OverlayPickingOptions,
+  OverlaySelectionChangeEvent,
+  OverlaySelectionChangeReason,
+  OverlayPickCandidate,
+  OverlayPickReason,
+  OverlayPickResolverOptions,
+  OverlayPickRoot,
   DrawMode,
   DrawOptions,
   DrawResult,
@@ -131,7 +155,13 @@ export {
 } from './core/layers';
 export { HeatmapLayer } from './adapters/HeatmapLayerAdapter';
 export { baseMapRegistry } from './core/mapProviders/registry';
-export { ProviderSearchService, createAmapSignature, normalizeMapAuth } from './core/mapProviders/ProviderSearchService';
+export {
+  ProviderSearchError,
+  ProviderSearchService,
+  createAmapSignature,
+  normalizeMapAuth,
+} from './core/mapProviders/ProviderSearchService';
+export { validateMapService } from './core/mapProviders/validation';
 export type {
   ClusterPoint,
   ClusterStyleStep,
