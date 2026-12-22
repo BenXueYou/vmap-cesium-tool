@@ -1,0 +1,375 @@
+import * as Cesium from 'cesium';
+import type { Cartesian3, Entity, Viewer } from 'cesium';
+
+import { DrawEntityFactory } from './entities/drawEntityFactory';
+import { DrawEntityRegistry } from './entities/drawEntityRegistry';
+import {
+  calculateDistance,
+  calculatePolygonArea,
+  calculateRectangleArea,
+  calculateTotalDistance,
+  getMinimumPointCount,
+  getRectangleCornerPositions,
+} from './geometry/drawGeometry';
+import { isValidCartesian3 } from './geometry/drawPosition';
+import { DrawInteractionController } from './DrawInteractionController';
+import { buildHintText, DrawHintController } from './labels/drawHint';
+import { MeasurementLabelFactory } from './labels/measurementLabelFactory';
+import { DrawSessionStore } from './DrawSessionStore';
+import { resolveLabelStyle, resolveMeasurementTheme } from './measurementThemeResolver';
+import type { DrawCallbacks } from './types/drawState';
+import type { DrawMode, DrawOptions, DrawResult, DrawServiceOptions } from './types/drawTypes';
+import { i18n as defaultI18n } from '../../../i18n';
+import {
+  isClosedPolygonSelfIntersecting,
+  wouldCreatePolygonSelfIntersection,
+} from '../../../utils/selfIntersection';
+import { positionsToLngLats } from '../../mapProviders/coordinates/cesium';
+
+export type {
+  DrawArtifacts,
+  DrawMode,
+  DrawOptions,
+  DrawResult,
+  DrawServiceOptions,
+  MeasurementFillStyle,
+  MeasurementLabelOffset,
+  MeasurementStrokeStyle,
+  MeasurementSummaryLabelStyle,
+  MeasurementTheme,
+  MeasurementVertexStyle,
+} from './types/drawTypes';
+
+export class DrawService {
+  private readonly store = new DrawSessionStore();
+  private readonly interactionController: DrawInteractionController;
+  private readonly labelFactory: MeasurementLabelFactory;
+  private readonly hintController: DrawHintController;
+  private readonly entityFactory: DrawEntityFactory;
+  private readonly entityRegistry = new DrawEntityRegistry();
+  private readonly options: DrawServiceOptions;
+  private readonly i18n;
+  private readonly useI18n: boolean;
+
+  private callbacks: DrawCallbacks = {};
+
+  /**
+   * 构造函数，初始化绘图服务实例
+   * @param viewer - Viewer视图实例，用于显示和交互
+   * @param options - DrawServiceOptions类型的配置对象，包含可选的国际化等配置
+   */
+  constructor(private readonly viewer: Viewer, options: DrawServiceOptions = {}) {
+    // 初始化配置选项
+    this.options = options;
+    // 设置国际化配置，如果未提供则使用默认配置
+    this.i18n = options.i18n ?? defaultI18n;
+    // 设置是否使用国际化，默认为true
+    this.useI18n = options.useI18n ?? true;
+    // 创建交互控制器，用于处理绘图交互
+    this.interactionController = new DrawInteractionController(viewer);
+    // 创建标签工厂，用于生成测量标签
+    this.labelFactory = new MeasurementLabelFactory(viewer, {
+      i18n: this.i18n,
+      useI18n: this.useI18n,
+    });
+    // 创建提示控制器，用于显示绘图提示
+    this.hintController = new DrawHintController(viewer);
+    // 创建实体工厂，用于生成绘图实体
+    this.entityFactory = new DrawEntityFactory(viewer, this.labelFactory);
+  }
+
+  private t(key: string): string {
+    if (!this.useI18n) {
+      return key;
+    }
+
+    return this.i18n.t(key);
+  }
+
+  startDrawing(mode: DrawMode, options: DrawOptions = {}): void {
+    if (this.store.isDrawing()) {
+      this.endDrawing();
+    }
+
+    this.resetCurrentSession();
+    this.store.start(mode, options);
+
+    const theme = resolveMeasurementTheme(options);
+    const hintStyle = resolveLabelStyle(theme, 'hintBubble');
+    const syncHint = (position: Cartesian3): void => {
+      if (!this.store.isDrawing()) {
+        return;
+      }
+
+      const text = buildHintText(mode, this.store.getTempPositions().length, {
+        t: (key) => this.t(key),
+      });
+      const currentHintEntity = this.store.getHintEntity();
+      if (!text) {
+        this.store.setHintEntity(this.hintController.remove(currentHintEntity));
+        return;
+      }
+
+      if (!currentHintEntity) {
+        this.store.setHintEntity(this.hintController.show(position, text, hintStyle));
+        return;
+      }
+
+      this.hintController.update(currentHintEntity, position, text, hintStyle);
+    };
+
+    this.interactionController.activate({
+      onLeftClick: (position) => {
+        if (!this.store.isDrawing()) {
+          return;
+        }
+
+        const currentMode = this.store.getMode();
+        const currentOptions = this.store.getOptions();
+        if (currentMode === 'polygon' && currentOptions?.selfIntersectionEnabled) {
+          const existing = this.store.getTempPositions();
+          if (existing.length >= 2) {
+            const allowTouch = !!currentOptions.selfIntersectionAllowTouch;
+            const allowContinue = !!currentOptions.selfIntersectionAllowContinue;
+            const willSelfIntersect = wouldCreatePolygonSelfIntersection(existing, position, {
+              allowTouch,
+            });
+            if (willSelfIntersect && !allowContinue) {
+              return;
+            }
+          }
+        }
+
+        this.store.setPreviewPosition(position);
+        this.store.pushTempPosition(position);
+        syncHint(position);
+        this.renderPreview();
+      },
+      onRightClick: () => {
+        if (!this.store.isDrawing() || this.store.getTempPositions().length === 0) {
+          return;
+        }
+
+        this.store.popTempPosition();
+        const previewPosition = this.store.getPreviewPosition();
+        this.renderPreview(previewPosition ?? undefined);
+        if (previewPosition) {
+          syncHint(previewPosition);
+        }
+      },
+      onMouseMove: (position) => {
+        if (!this.store.isDrawing()) {
+          return;
+        }
+
+        this.store.setPreviewPosition(position);
+        syncHint(position);
+        if (this.store.getTempPositions().length > 0) {
+          this.renderPreview(position);
+        }
+      },
+      onDoubleClick: (position) => {
+        if (!this.store.isDrawing()) {
+          return;
+        }
+
+        this.store.setPreviewPosition(position);
+        this.finishDrawing();
+      },
+    });
+
+    this.callbacks.onDrawStart?.();
+  }
+
+  startDrawingLine(options: DrawOptions = {}): void {
+    this.startDrawing('line', options);
+  }
+
+  startDrawingPolygon(options: DrawOptions = {}): void {
+    this.startDrawing('polygon', options);
+  }
+
+  startDrawingRectangle(options: DrawOptions = {}): void {
+    this.startDrawing('rectangle', options);
+  }
+
+  startDrawingCircle(options: DrawOptions = {}): void {
+    this.startDrawing('circle', options);
+  }
+
+  endDrawing(): void {
+    this.interactionController.deactivate();
+    this.resetCurrentSession();
+    this.store.stop();
+  }
+
+  cancelDrawing(): void {
+    this.interactionController.deactivate();
+    this.resetCurrentSession();
+    this.store.stop();
+  }
+
+  getFinishedEntities(): Entity[] {
+    return this.store.getFinishedEntities();
+  }
+
+  clearAll(): void {
+    this.entityRegistry.clear(this.viewer, this.store.getFinishedEntities(), this.store.getFinishedAuxEntities());
+    this.store.clearFinished();
+  }
+
+  removeEntity(entity: Entity): void {
+    const record = this.store.unregisterFinished(entity);
+    if (!record) {
+      return;
+    }
+
+    this.entityRegistry.removeGroup(this.viewer, entity);
+    this.callbacks.onEntityRemoved?.(entity);
+  }
+
+  onDrawStart(callback: () => void): void {
+    this.callbacks.onDrawStart = callback;
+  }
+
+  onDrawEnd(callback: (result: DrawResult | null) => void): void {
+    this.callbacks.onDrawEnd = callback;
+  }
+
+  onEntityRemoved(callback: (entity: Entity) => void): void {
+    this.callbacks.onEntityRemoved = callback;
+  }
+
+  isDrawingMode(): boolean {
+    return this.store.isDrawing();
+  }
+
+  getCurrentDrawMode(): DrawMode {
+    return this.store.getMode();
+  }
+
+  destroy(): void {
+    this.cancelDrawing();
+    this.clearAll();
+    this.interactionController.destroy();
+  }
+
+  private finishDrawing(): void {
+    const mode = this.store.getMode();
+    const positions = this.store.getSanitizedTempPositions();
+    if (!mode || positions.length < getMinimumPointCount(mode)) {
+      this.endDrawing();
+      this.emitDrawEnd(null);
+      return;
+    }
+
+    if (mode === 'polygon') {
+      const currentOptions = this.store.getOptions();
+      const selfIntersectionEnabled = !!currentOptions?.selfIntersectionEnabled;
+      const allowTouch = !!currentOptions?.selfIntersectionAllowTouch;
+      const allowContinue = !!currentOptions?.selfIntersectionAllowContinue;
+
+      if (selfIntersectionEnabled && !allowContinue) {
+        const isSelfIntersecting = isClosedPolygonSelfIntersecting(positions, { allowTouch });
+        if (isSelfIntersecting) {
+          this.endDrawing();
+          this.emitDrawEnd(null);
+          return;
+        }
+      }
+
+      const area = calculatePolygonArea(positions);
+      const hasValidArea = Number.isFinite(area) && area > 1e-6;
+      if (!hasValidArea) {
+        this.endDrawing();
+        this.emitDrawEnd(null);
+        return;
+      }
+    }
+
+    const artifacts = this.entityFactory.createFinal(mode, positions, resolveMeasurementTheme(this.store.getOptions()));
+    let result: DrawResult | null = null;
+    if (artifacts) {
+      this.entityRegistry.bindAuxiliary(artifacts.primary, artifacts.auxiliary);
+      this.store.registerFinished(artifacts.primary, artifacts.auxiliary);
+      const outputPositions = this.getOutputPositions(mode, positions);
+      const geographicPositions = positionsToLngLats(outputPositions, this.store.getOptions()?.outputCoordSystem || 'WGS84');
+      const outputCoordSystem = this.store.getOptions()?.outputCoordSystem || 'WGS84';
+      result = {
+        type: mode,
+        entity: artifacts.primary,
+        positions: outputPositions,
+        geographicPositions,
+        outputCoordSystem,
+        ...(mode === 'line' ? { distance: calculateTotalDistance(outputPositions) } : {}),
+        ...(mode === 'polygon' ? { area: calculatePolygonArea(outputPositions) } : {}),
+        ...(mode === 'rectangle' ? { area: calculateRectangleArea(outputPositions) } : {}),
+        ...(mode === 'circle' ? this.resolveCircleMetrics(positions) : {}),
+      };
+    }
+
+    this.endDrawing();
+    this.emitDrawEnd(result);
+  }
+
+  private renderPreview(previewPoint?: Cartesian3): void {
+    this.store.getTempEntities().forEach((entity) => this.viewer.entities.remove(entity));
+    this.store.replaceTempEntities([]);
+
+    const basePositions = this.store.getSanitizedTempPositions();
+    const mode = this.store.getMode();
+    if (!mode || basePositions.length === 0) {
+      return;
+    }
+
+    const validPreviewPoint = isValidCartesian3(previewPoint) ? previewPoint.clone() : undefined;
+    const theme = resolveMeasurementTheme(this.store.getOptions());
+    const entities = [
+      ...this.labelFactory.createVertexMarkerEntities(basePositions, theme),
+      ...this.entityFactory.createPreview(mode, basePositions, validPreviewPoint, theme),
+    ];
+    this.store.replaceTempEntities(entities);
+  }
+
+  private resetCurrentSession(): void {
+    this.store.getTempEntities().forEach((entity) => this.viewer.entities.remove(entity));
+    this.store.setHintEntity(this.hintController.remove(this.store.getHintEntity()));
+    this.store.resetTemp();
+  }
+
+  private emitDrawEnd(result: DrawResult | null): void {
+    this.callbacks.onDrawEnd?.(result);
+  }
+
+  private getOutputPositions(mode: Exclude<DrawMode, null>, positions: Cartesian3[]): Cartesian3[] {
+    if (mode === 'rectangle' && positions.length >= 2) {
+      return getRectangleCornerPositions(positions[0], positions[1]);
+    }
+
+    return positions.map((position) => position.clone());
+  }
+
+  private resolveCircleMetrics(positions: Cartesian3[]): Pick<DrawResult, 'radius' | 'area'> {
+    if (positions.length < 2) {
+      return {};
+    }
+
+    const center = positions[0];
+    const edge = positions[1];
+    const centerCarto = Cesium.Cartographic.fromCartesian(center);
+    const edgeCarto = Cesium.Cartographic.fromCartesian(edge);
+    if (!centerCarto || !edgeCarto) {
+      return {};
+    }
+
+    const radius = calculateDistance(centerCarto, edgeCarto);
+    if (!Number.isFinite(radius) || radius <= 0) {
+      return {};
+    }
+
+    return {
+      radius,
+      area: Math.PI * radius * radius,
+    };
+  }
+}

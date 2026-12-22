@@ -1,0 +1,83 @@
+{
+  "name": "@xingm/vmap-cesium-toolbar",
+  "version": "1.0.6",
+  "description": "A powerful Cesium map toolbar plugin with drawing, measurement, and interaction features",
+  "type": "module",
+  "main": "dist/index.es.js",
+  "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.es.js",
+      "default": "./dist/index.es.js"
+    },
+    "./style": "./dist/style.css"
+  },
+  "scripts": {
+    "dev": "vite --force",
+    "build": "vite build --mode lib",
+    "dist": "vite build",
+    "build:dts": "vue-tsc -p tsconfig.dts.json",
+    "build:plugin": "node scripts/build-plugin.js",
+    "docs:dev": "vitepress dev doc",
+    "docs:build": "vitepress build doc",
+    "docs:preview": "vitepress preview doc",
+    "generate:file-list": "node scripts/generate-file-list.js",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tdt-terrain-cesium-plugin": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "cesium": "^1.134.1",
+    "crypto-js": "4.2.0",
+    "tdt-terrain-cesium-plugin": "^1.0.3",
+    "vue": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/cesium": "^1.70.4",
+    "@types/crypto-js": "4.2.2",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "rollup-plugin-dts": "^6.1.0",
+    "vite": "^7.1.2",
+    "vite-plugin-cesium": "^1.2.23",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-static-copy": "^3.1.2",
+    "vitepress": "^1.6.4",
+    "vitest": "4.1.10",
+    "vue-tsc": "^3.0.5"
+  },
+  "keywords": [
+    "cesium",
+    "map",
+    "toolbar",
+    "drawing",
+    "measurement",
+    "vue3",
+    "typescript"
+  ],
+  "author": "pengxueyou",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BenXueYou/vmap-cesium-tool.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BenXueYou/vmap-cesium-tool/issues"
+  },
+  "homepage": "https://github.com/BenXueYou/vmap-cesium-tool#readme"
+}
