@@ -2,8 +2,8 @@ import * as Cesium from "cesium";
 import { BaseDraw, DrawLine, DrawPolygon, DrawRectangle, DrawCircle, type DrawCallbacks, type DrawOptions, type DrawEntity, toggleSelectedStyle } from './drawHelper';
 import { DrawHintHelper } from './drawHelper/DrawHint';
 import { wouldCreatePolygonSelfIntersection, wouldCreatePolygonSelfIntersectionKind } from '../utils/selfIntersection';
-import { i18n } from './i18n';
-import { PickGovernor } from './PickGovernor';
+import { i18n } from '../i18n';
+import { PickGovernor } from '../utils/PickGovernor';
 /**
  * Cesium 绘图辅助工具类
  * 支持绘制点、线、多边形、矩形，并提供编辑和删除功能
@@ -361,7 +361,7 @@ class DrawHelper {
         tempPositions: this.tempPositions,
         offsetHeight: this.offsetHeight,
       }),
-      (key, params) => i18n.t(key, params)
+      (key: string, params?: Record<string, unknown>) => i18n.t(key, params)
     );
 
     // 兜底触发统计：用于确认 NaN 恢复逻辑是否曾经触发过
